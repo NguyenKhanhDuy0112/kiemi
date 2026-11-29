@@ -54,7 +54,8 @@
 - `features/forms/` → màn Biểu mẫu: đặc tả field (R-01), suy từ trang/OpenAPI (`infer-panel.tsx`, R-02)
 - `features/elements/` → kho phần tử + `shared-library.tsx` (thư viện workspace, O-07)
 - `features/{record,history,elements,settings,onboarding,projects,update}/`
-- `components/ui/` → shadcn (không sửa tay) · `components/mascot/` → Cú Kiemi
+- `components/ui/` → shadcn (đã chỉnh theo U-26: dialog, button, bảng… — giữ chỉnh sửa khi thêm lại) · `components/mascot/` → Cú Kiemi
+- Khung v1.3: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`, `hooks/use-sidebar-open.ts`; chuyển động bước ở `motion.css`; cây test `features/tests/{add-menu.tsx,tree-reveal.ts}`
 ## apps/demo-site
 - web mục tiêu cho e2e (`server.ts` + trang HTML); `startDemoServer()` từ `@kiemi/demo-site/server`
 ## packages/

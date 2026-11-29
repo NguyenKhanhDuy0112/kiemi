@@ -3,6 +3,7 @@ import { describeRunError } from '@kiemi/shared';
 import { artifactUrl } from '@main/results/artifact-url';
 import { Mascot } from '@renderer/components/mascot/mascot';
 import { moodForStatus } from '@renderer/components/mascot/mood';
+import { ProgressLine } from '@renderer/components/progress-line';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@renderer/components/ui/dialog';
@@ -62,7 +63,7 @@ import { TableDiff } from './table-diff-view';
 
 const STATUS_BADGE: Record<LiveCaseStatus, string> = {
   queued: 'border-muted-foreground/40 text-muted-foreground',
-  running: 'border-primary/40 bg-info-soft text-primary',
+  running: 'border-brand/40 bg-info-soft text-brand',
   passed: 'border-pass/50 bg-pass-soft text-pass-text',
   failed: 'border-fail/50 bg-fail-soft text-fail-text',
   error: 'border-fail/50 bg-fail-soft text-fail-text',
@@ -409,7 +410,7 @@ export function RunScreen({ runId }: { runId: string }) {
           aria-live="polite"
           className={cn(
             'flex items-center gap-2 border-b px-4 py-2 text-sm',
-            view.paused ? 'bg-warning/10' : 'bg-primary/5',
+            view.paused ? 'bg-warning/10' : 'bg-info-soft',
           )}
         >
           {view.paused?.error ? (
@@ -429,7 +430,7 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           ) : (
             <>
-              <Loader2 className="size-4 animate-spin text-primary" />
+              <Loader2 className="step-spin size-4 text-brand" />
               {view.downloadPercent !== undefined
                 ? tx('ui.run.downloading', { percent: Math.round(view.downloadPercent) })
                 : view.stopping
@@ -443,6 +444,14 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           )}
         </div>
+      )}
+
+      {running && current && current.stepCount > 0 && (
+        <ProgressLine
+          value={current.stepsDone}
+          max={current.stepCount}
+          label={tx('ui.run.progressLabel')}
+        />
       )}
 
       {!running && fixCount > 0 && (
@@ -679,8 +688,8 @@ function CaseView({
               className={cn(
                 'flex flex-col border-b py-1.5 pr-4 text-sm',
                 paused === step.id && 'bg-warning/10 ring-1 ring-inset ring-warning/40',
-                fixStepId === step.id && paused !== step.id && 'bg-primary/5',
-                r?.status === 'running' && 'bg-primary/5',
+                fixStepId === step.id && paused !== step.id && 'bg-info-soft',
+                r?.status === 'running' && 'bg-info-soft',
               )}
               style={{ paddingLeft: `${depth * 24 + 8}px` }}
             >
@@ -779,7 +788,7 @@ function CaseView({
                           type="button"
                           key={a.path}
                           onClick={() => onShot({ src, title })}
-                          className="overflow-hidden rounded-md border hover:ring-2 hover:ring-primary/40"
+                          className="overflow-hidden rounded-md border hover:ring-2 hover:ring-brand/40"
                         >
                           <img src={src} alt={title} className="h-28 w-auto" />
                         </button>

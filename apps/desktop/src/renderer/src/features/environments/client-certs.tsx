@@ -115,6 +115,7 @@ export function ClientCertsForm({
         </div>
       </div>
       <Button
+        variant="outline"
         size="sm"
         className="self-start"
         disabled={!parsed.success}

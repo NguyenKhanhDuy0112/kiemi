@@ -245,7 +245,12 @@ export function NotifySection() {
             </div>
           )}
           <div className="flex items-center gap-2">
-            <Button size="sm" disabled={problem !== null} onClick={() => void save()}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={problem !== null}
+              onClick={() => void save()}
+            >
               {tx('ui.actions.save')}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setDraft(null)}>

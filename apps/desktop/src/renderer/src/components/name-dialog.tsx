@@ -147,7 +147,7 @@ export function NameDialog({
             </div>
           )}
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={onClose}>
               {tx('common.cancel')}
             </Button>
             <Button type="submit" disabled={!name.trim()}>

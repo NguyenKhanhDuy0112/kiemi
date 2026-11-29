@@ -1,18 +1,20 @@
 # PROGRESS
 
 ## Trạng thái hiện tại
+**v1.3 làm lại UI:** M17 (thiết kế) và M18 (nền giao diện + spike bộ ghi) **xong**; tiếp theo M19. Trạng thái các milestone trước: đoạn dưới và nhật ký.
+
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Đang làm dở
-(không có)
+Kiểm tra trước khi làm M19: nếu `main` **chưa** có M18 (`git log origin/main` không thấy commit M18-06) thì PR `milestone/m18-ui-foundation` → `main` chưa được merge (máy không có `gh`, chủ dự án mở/merge trên GitHub). Khi đã merge: cập nhật `main` cục bộ, xóa nhánh đó, xóa đoạn này.
 
 ## Tiếp theo
-**M18 — Nền giao diện**, task đầu: **M20-01** (spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi ghi, thử kiểm tra và lấy giá trị/bảng trên trang đang ghi, tìm giá trị liên quan), rồi M18-01 → M18-06. Tạo nhánh `milestone/m18-ui-foundation` từ `main`. Sau đó M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
+**M19 — Studio: soạn và chạy thử** (M19-01 → M19-05). Tạo nhánh `milestone/m19-studio` từ `main`. **Trước M19-01 hỏi chủ dự án câu tự lưu** (UI-REDESIGN §7; mặc định giữ nút Lưu). Đọc `docs/design/UI-REDESIGN.md` trước.
 
 ## Lưu ý cho task sau
-- Theme **chàm nhạt theo logo** (không còn xanh lá; xanh lá = "đạt"). M18-01 lấy token sáng/tối ở UI-REDESIGN §3; skill `branding` còn cũ tới M18-04 → UI-REDESIGN thắng.
-- Mockup chuẩn: `{StudioCart,Record*,RecorderBar,Studio*,App*}.dc.html` (sinh bằng script tạm không lưu trong repo → từ nay sửa thẳng file). Sửa xong chạy `node scripts/check-mockups.mjs` rồi vẫn chụp xem. App thật phải dùng được ở 960×600.
-- Còn chờ chốt: K-08, K-09 (chưa vào SPEC; M20-01 nên khảo sát cả popup), câu tự lưu (§7). Cạm bẫy M1–M16: `docs/progress-archive.md`.
+- Token mới (skill `branding` đã cập nhật): `primary` chỉ là nền nút chính, nhấn dùng `brand`; một nút chính mỗi màn. Khung: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`; `ui/dialog` tự cuộn, footer dính đáy.
+- Bộ ghi: đọc ADR 0026 trước M20. Khi đang ghi app còn 2 nút "Dừng ghi" + nút "Chạy" kiểu chính → Studio mới phải gọn lại.
+- Kiểm tra app thật: `_electron.launch({ args: [appDir, '--user-data-dir=<tạm>'] })` + `KIEMI_PROJECTS_DIR=<tạm>`, bỏ `ELECTRON_RUN_AS_NODE`; "Mở test mẫu" mở thẳng editor kèm hướng dẫn (bấm "Bỏ qua"). Test component không được nạp `lib/trpc` (mock store). Còn chờ chốt: K-08, K-09.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
@@ -114,3 +116,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M17-02d | Chủ dự án **duyệt** ("làm tiếp") | |
 | 2026-11-29 | M17-03 | Đã vẽ hộp thoại/toast, rỗng/lỗi, chào mừng/linh vật/chuyển động, báo cáo, giao diện tối; PARITY cột Mockup đủ. **Chờ duyệt** | check-mockups: 0 lỗi; sửa chữ 12px và tương phản số bước |
 | 2026-11-29 | M17-03 | Chủ dự án **duyệt**, đổi theme sang chàm nhạt theo logo (U-07/U-12/U-19), đổi màu mọi mockup. **M17 xong** | check-mockups 0 lỗi; sửa thêm 13 nút chưa được gắn kiểu |
+| 2026-11-29 | M20-01, M18-01 → M18-06 | xong | Spike bộ ghi (ADR 0026, tách M20-02a/b); token sáng/tối, khung app + logo, chuyển động bước, skill branding, ＋ trên cây + tự mở cha, khuôn hộp thoại/menu/toast/bảng/màn rỗng. App thật: thư mục 3 cấp, chạy test mẫu, đang ghi, tối, 960×600 |

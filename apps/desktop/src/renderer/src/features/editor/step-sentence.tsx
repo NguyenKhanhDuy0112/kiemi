@@ -46,7 +46,7 @@ export function StepSentence({
             }}
             className={cn(
               'max-w-64 truncate rounded-md border px-1.5 py-0.5 text-[13px] leading-5 hover:bg-accent focus-visible:outline-2',
-              isTarget ? 'border-primary/30 bg-primary/5 font-medium text-primary' : 'bg-muted',
+              isTarget ? 'border-brand/30 bg-info-soft font-medium text-brand' : 'bg-muted',
               hasVar && 'border-warning/50 font-mono',
             )}
           >

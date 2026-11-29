@@ -392,6 +392,7 @@ function MatrixEditor({
 
       <div className="flex flex-wrap items-center gap-2">
         <Button
+          variant="outline"
           size="sm"
           disabled={!saved || m.roles.length === 0 || m.functions.length === 0}
           onClick={() => void generate()}

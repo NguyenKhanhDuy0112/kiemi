@@ -222,7 +222,12 @@ export function AiSection() {
         </div>
       </details>
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" disabled={!projectId || !s.model.trim()} onClick={() => void save()}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!projectId || !s.model.trim()}
+          onClick={() => void save()}
+        >
           {tx('ui.actions.save')}
         </Button>
         <Button size="sm" variant="outline" disabled={!info} onClick={() => void test()}>

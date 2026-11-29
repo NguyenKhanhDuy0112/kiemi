@@ -193,6 +193,7 @@ export function DbConnectionsForm({
           )}
           <div className="flex items-center gap-2 sm:col-span-2">
             <Button
+              variant="outline"
               size="sm"
               disabled={problem !== null}
               onClick={() => {

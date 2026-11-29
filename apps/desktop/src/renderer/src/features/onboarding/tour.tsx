@@ -68,7 +68,7 @@ export function EditorTour() {
     <>
       <div
         aria-hidden
-        className="pointer-events-none fixed z-50 rounded-lg ring-2 ring-primary ring-offset-2 ring-offset-background transition-all"
+        className="pointer-events-none fixed z-50 rounded-lg ring-2 ring-brand ring-offset-2 ring-offset-background transition-all"
         style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }}
       />
       <div

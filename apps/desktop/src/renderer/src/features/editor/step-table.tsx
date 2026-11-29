@@ -15,6 +15,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Step } from '@kiemi/schema';
+import { PendingStep } from '@renderer/components/pending-step';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import {
@@ -44,6 +45,7 @@ import {
 } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { toast } from 'sonner';
+import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { StepStatusIcon } from '../run/step-status';
 import {
@@ -180,6 +182,13 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
   const toggleBreakpoint = useRunStore((s) => s.toggleBreakpoint);
   const latestRunId = useRunStore((s) => (testId ? s.latestByTest[testId] : undefined));
   const selected = useEditorStore((s) => s.selectedId === row.step.id);
+  // A step the recorder just added slides in when its row appears [U-27].
+  const fresh = useRecordStore(
+    (s) =>
+      s.state === 'recording' &&
+      s.testId === testId &&
+      s.recorded.some((r) => r.id === row.step.id),
+  );
   const select = useEditorStore((s) => s.select);
   const apply = useEditorStore((s) => s.apply);
   const del = useDeleteStep();
@@ -200,6 +209,7 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
         selected && 'bg-accent',
         !step.enabled && 'opacity-55',
         isDragging && 'relative z-10 bg-background shadow-md',
+        fresh && 'step-enter',
       )}
       data-selected={selected || undefined}
       onClick={() => select(step.id)}
@@ -321,12 +331,16 @@ export const StepTable = memo(function StepTable({
 }) {
   const tx = useTx();
   const doc = useEditorStore((s) => s.doc);
+  const testId = useEditorStore((s) => s.testId);
   const apply = useEditorStore((s) => s.apply);
   const sensors = useSensors(
     useSensor(PointerSensor, POINTER_OPTIONS),
     useSensor(KeyboardSensor, KEYBOARD_OPTIONS),
   );
   const rows = useMemo(() => (doc ? flatten(doc) : []), [doc]);
+  const waiting = useRecordStore(
+    (s) => s.state === 'recording' && s.mode === 'record' && s.testId === testId,
+  );
   // Same ids → same array, so the sortable context does not re-render every row.
   const idKey = rows.map((r) => r.step.id).join('\n');
   // biome-ignore lint/correctness/useExhaustiveDependencies: `idKey` stands for the ids in order.
@@ -352,6 +366,7 @@ export const StepTable = memo(function StepTable({
               onRunFrom={onRunFrom}
             />
           ))}
+          {waiting && <PendingStep />}
         </ul>
       </SortableContext>
     </DndContext>

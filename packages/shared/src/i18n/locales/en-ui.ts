@@ -129,6 +129,7 @@ export const enUi = {
     steps: '{{count}} steps',
     namePrompt: 'Name',
     defaultTestName: 'New test',
+    addIn: 'Add inside {{name}}',
     defaultFolderName: 'New folder',
     defaultSuiteName: 'New suite',
     tags: 'Tags (comma separated)',
@@ -162,6 +163,7 @@ export const enUi = {
     back: 'Back to list',
   },
   run: {
+    progressLabel: 'Progress of the whole test',
     protectedBanner: 'Running on protected environment “{{name}}”. Data-writing steps are refused.',
     confirmProtected: {
       title1: 'Run on “{{name}}”?',
@@ -1499,6 +1501,7 @@ export const enUi = {
     begin: 'Start recording',
     starting: 'Opening the browser…',
     recording: 'Recording in the browser',
+    waiting: 'Waiting for the next action in the browser',
     newSteps: '{{count}} new steps',
     prefixFailed: 'A step before the insert point failed — the page may not be in the right state.',
     stopped: 'Recording stopped · {{count}} steps added',

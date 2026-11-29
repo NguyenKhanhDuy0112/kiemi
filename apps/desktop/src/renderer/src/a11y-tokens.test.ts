@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -36,7 +36,9 @@ const TEXT_PAIRS: [string, string[]][] = [
   ['pass-text', ['background', 'card', 'muted', 'pass-soft']],
   ['fail-text', ['background', 'card', 'muted', 'fail-soft']],
   ['warning-text', ['background', 'card', 'muted', 'warning-soft']],
-  ['primary', ['info-soft']],
+  ['destructive-foreground', ['destructive']],
+  ['brand', ['background', 'card', 'panel', 'info-soft', 'sidebar']],
+  ['foreground', ['panel', 'info-soft', 'sidebar', 'warning-soft', 'secondary']],
 ];
 
 describe('design tokens are readable (U-13, WCAG AA)', () => {
@@ -57,8 +59,26 @@ describe('design tokens are readable (U-13, WCAG AA)', () => {
     });
   }
 
-  it('white text on the destructive button is readable', () => {
-    expect(contrast('#ffffff', light.destructive ?? '')).toBeGreaterThanOrEqual(4.5);
+  it('every colour of the light theme has its own dark value [U-11, U-19]', () => {
+    expect(Object.keys(tokens('.dark')).sort()).toEqual(Object.keys(light).sort());
+  });
+
+  it('corners are 5–8px, there is no gradient and no second font [U-12]', () => {
+    expect(css).toContain('--radius: 0.375rem;');
+    expect(css).not.toMatch(/gradient\(|monospace|ui-monospace/);
+    const splash = readFileSync(join(__dirname, '../public/splash.css'), 'utf8');
+    expect(splash).not.toContain('gradient(');
+  });
+
+  it('`primary` is only a fill: never used as a text, border or ring colour', () => {
+    const bad = readdirSync(__dirname, { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.tsx'))
+      .filter((f) =>
+        /(?:text|ring|border|outline)-primary(?!-(?:foreground|border))(?![\w-])/.test(
+          readFileSync(join(__dirname, f), 'utf8'),
+        ),
+      );
+    expect(bad).toEqual([]);
   });
 
   it('no text size below 13px', () => {

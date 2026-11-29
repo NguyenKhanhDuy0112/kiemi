@@ -146,7 +146,7 @@ export function EnvironmentsScreen() {
           title={tx('ui.environments.emptyTitle')}
           text={tx('ui.environments.emptyText')}
           action={
-            <Button onClick={newEnv}>
+            <Button variant="outline" onClick={newEnv}>
               <Plus /> {tx('ui.environments.new')}
             </Button>
           }
@@ -1023,6 +1023,7 @@ function SshHopForm({
         secretSelect('passphraseSecret', tx('ui.environments.ssh.passphraseSecret'))}
       <div className="col-span-2">
         <Button
+          variant="outline"
           size="sm"
           disabled={!ready}
           onClick={() => onSave({ ...h, host: h.host.trim(), username: h.username.trim() })}

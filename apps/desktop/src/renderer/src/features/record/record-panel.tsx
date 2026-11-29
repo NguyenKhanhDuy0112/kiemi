@@ -51,12 +51,12 @@ export function RecordPanel({ testId }: { testId: string }) {
     <section
       aria-live="polite"
       aria-label={tx('ui.record.recording')}
-      className="flex flex-col gap-2 border-b bg-primary/5 px-4 py-2 text-sm"
+      className="flex flex-col gap-2 border-b bg-info-soft px-4 py-2 text-sm"
     >
       <div className="flex items-center gap-2">
         {rec.state === 'starting' ? (
           <>
-            <Loader2 className="size-4 animate-spin text-primary" />
+            <Loader2 className="size-4 animate-spin text-brand" />
             <span>
               {rec.download !== null
                 ? tx('ui.record.download', { percent: Math.round(rec.download) })
@@ -65,7 +65,7 @@ export function RecordPanel({ testId }: { testId: string }) {
           </>
         ) : (
           <>
-            <span className="size-2.5 animate-pulse rounded-full bg-fail" aria-hidden />
+            <span className="rec-dot size-2.5 rounded-full bg-fail" aria-hidden />
             <strong>{tx('ui.record.recording')}</strong>
             <span className="text-muted-foreground">
               · {tx('ui.record.newSteps', { count: rec.recorded.length })}
@@ -152,7 +152,7 @@ function PasswordRow({
 
   return (
     <fieldset className="flex flex-wrap items-center gap-2 rounded-md border bg-background p-2">
-      <KeyRound className="size-4 text-primary" />
+      <KeyRound className="size-4 text-brand" />
       <span className="min-w-0 flex-1">
         {stepNo > 0 ? `${stepNo}. ` : ''}
         {tx('ui.record.password')}
