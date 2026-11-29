@@ -1629,6 +1629,18 @@ export const viUi = {
     sshHost: 'bastion.congty.vn',
   },
   settingsScreen: {
+    tabs: 'Các nhóm cài đặt',
+    tab: {
+      env: 'Môi trường',
+      project: 'Dự án và nhóm',
+      notify: 'Tích hợp',
+      ai: 'Trợ lý AI',
+      general: 'Chung',
+      app: 'Ứng dụng',
+    },
+    projectFolder: 'Thư mục dự án và nhóm',
+    projectFolderHint:
+      'Chia sẻ cho nhóm bằng Git hoặc thư mục mạng. Bí mật không nằm trong thư mục.',
     appearance: 'Giao diện',
     themeLabel: 'Sáng / Tối',
     theme: { light: 'Sáng', dark: 'Tối', system: 'Theo hệ thống' },

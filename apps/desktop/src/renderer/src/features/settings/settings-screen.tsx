@@ -1,4 +1,5 @@
 import { SUPPORTED_LANGUAGES } from '@kiemi/shared';
+import { TabbedPage } from '@renderer/components/tabbed-page';
 import { Button } from '@renderer/components/ui/button';
 import { Input } from '@renderer/components/ui/input';
 import { Label } from '@renderer/components/ui/label';
@@ -12,30 +13,80 @@ import {
 import { Switch } from '@renderer/components/ui/switch';
 import { useT } from '@renderer/i18n/use-t';
 import { errorMessage } from '@renderer/lib/errors';
-import { type ThemeChoice, useAppStore } from '@renderer/lib/store';
+import { type SettingsTab, type ThemeChoice, useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, GraduationCap, Loader2 } from 'lucide-react';
-import { useState } from 'react';
+import { BookOpen, FolderOpen, FolderSearch, GraduationCap, Loader2 } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
 import { toast } from 'sonner';
 import { AiSection } from '../ai/ai-section';
+import { EnvironmentsScreen } from '../environments/environments-screen';
 import { NotifySection } from '../notify/notify-section';
 import { useOpenSamples, useSaveSettings } from '../onboarding/onboarding';
+import { useProjectActions } from '../projects/project-actions';
 import { UpdateSection } from '../update/update-section';
 
 type SettingsPatch = Parameters<typeof trpcClient.system.updateSettings.mutate>[0];
 
-/** Settings (S-07): language, theme, default browser, timeout, results folder. */
+export const SETTINGS_TABS: readonly SettingsTab[] = [
+  'env',
+  'project',
+  'notify',
+  'ai',
+  'general',
+  'app',
+];
+
+/** Settings (S-07, U-20): six groups, one tab each. */
 export function SettingsScreen() {
+  const tx = useTx();
+  const tab = useAppStore((s) => s.settingsTab);
+  const setTab = useAppStore((s) => s.setSettingsTab);
+  return (
+    <TabbedPage
+      testId="settings-screen"
+      title={tx('ui.nav.settings')}
+      tabsLabel={tx('ui.settingsScreen.tabs')}
+      tabs={SETTINGS_TABS.map((key) => ({ key, label: tx(`ui.settingsScreen.tab.${key}`) }))}
+      value={tab}
+      onChange={setTab}
+    >
+      {tab === 'env' && <EnvironmentsScreen />}
+      {tab === 'project' && (
+        <Page>
+          <ProjectSection />
+        </Page>
+      )}
+      {tab === 'notify' && (
+        <Page>
+          <NotifySection />
+        </Page>
+      )}
+      {tab === 'ai' && (
+        <Page>
+          <AiSection />
+        </Page>
+      )}
+      {tab === 'general' && <GeneralTab />}
+      {tab === 'app' && <AppTab />}
+    </TabbedPage>
+  );
+}
+
+function Page({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 overflow-auto p-6">{children}</div>
+  );
+}
+
+/** Saves a settings patch and refreshes the cached copy. */
+function useSettingsSave() {
   const tx = useTx();
   const { setLanguage } = useT();
   const qc = useQueryClient();
-  const settings = useQuery(trpc.system.settings.queryOptions());
-  const browsers = useQuery(trpc.system.browsers.queryOptions());
   const setThemeChoice = useAppStore((s) => s.setThemeChoice);
-
-  const save = async (patch: SettingsPatch) => {
+  return async (patch: SettingsPatch) => {
     try {
       const next = await trpcClient.system.updateSettings.mutate(patch);
       qc.setQueryData(trpc.system.settings.queryKey(), next);
@@ -46,15 +97,20 @@ export function SettingsScreen() {
       toast.error(errorMessage(err, tx));
     }
   };
+}
 
+/** "Chung": language, theme, browser, timeout, results folder. */
+function GeneralTab() {
+  const tx = useTx();
+  const save = useSettingsSave();
+  const settings = useQuery(trpc.system.settings.queryOptions());
+  const browsers = useQuery(trpc.system.browsers.queryOptions());
   const s = settings.data;
   if (!s) return null;
   const installed = new Set(browsers.data ?? []);
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 overflow-auto p-6">
-      <h1 className="text-lg font-semibold">{tx('ui.nav.settings')}</h1>
-
+    <Page>
       <section className="flex flex-col gap-4 rounded-lg border p-4">
         <h2 className="text-sm font-semibold">{tx('ui.settingsScreen.appearance')}</h2>
         <div className="flex items-center justify-between gap-4">
@@ -169,6 +225,33 @@ export function SettingsScreen() {
             onCheckedChange={(reduceMotion) => void save({ reduceMotion })}
           />
         </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="set-dir">{tx('ui.settingsScreen.resultsDir')}</Label>
+          <Input
+            id="set-dir"
+            placeholder={tx('ui.settingsScreen.resultsDirHint')}
+            defaultValue={s.resultsDir}
+            onBlur={(e) =>
+              e.target.value !== s.resultsDir && void save({ resultsDir: e.target.value.trim() })
+            }
+          />
+        </div>
+      </section>
+    </Page>
+  );
+}
+
+/** "Ứng dụng": updates, crash reports, guide. */
+function AppTab() {
+  const tx = useTx();
+  const save = useSettingsSave();
+  const settings = useQuery(trpc.system.settings.queryOptions());
+  const s = settings.data;
+  if (!s) return null;
+  return (
+    <Page>
+      <UpdateSection />
+      <section className="flex flex-col gap-4 rounded-lg border p-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-0.5">
             <Label htmlFor="set-crash">{tx('ui.crashReports.setting')}</Label>
@@ -183,23 +266,49 @@ export function SettingsScreen() {
             onCheckedChange={(crashReports) => void save({ crashReports })}
           />
         </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="set-dir">{tx('ui.settingsScreen.resultsDir')}</Label>
-          <Input
-            id="set-dir"
-            placeholder={tx('ui.settingsScreen.resultsDirHint')}
-            defaultValue={s.resultsDir}
-            onBlur={(e) =>
-              e.target.value !== s.resultsDir && void save({ resultsDir: e.target.value.trim() })
-            }
-          />
-        </div>
       </section>
-      <NotifySection />
-      <AiSection />
-      <UpdateSection />
       <GuideSection />
-    </div>
+    </Page>
+  );
+}
+
+/** "Dự án và nhóm": where the project lives on disk, shared with a team through Git or a share [O-11]. */
+function ProjectSection() {
+  const tx = useTx();
+  const projectId = useAppStore((s) => s.projectId) ?? '';
+  const actions = useProjectActions();
+  const status = useQuery({
+    ...trpc.projects.folder.queryOptions({ id: projectId }),
+    enabled: !!projectId,
+  });
+  const path = status.data?.path ?? null;
+  return (
+    <section className="flex flex-col gap-4 rounded-lg border p-4" data-testid="project-section">
+      <h2 className="text-sm font-semibold">{tx('ui.settingsScreen.projectFolder')}</h2>
+      <p className="text-sm text-muted-foreground">{tx('ui.settingsScreen.projectFolderHint')}</p>
+      {path && (
+        <p className="truncate text-sm" title={path}>
+          {tx('ui.projectFolder.savedIn', { path })}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="outline"
+          disabled={!path}
+          onClick={() =>
+            void trpcClient.projects.revealFolder
+              .mutate({ id: projectId })
+              .catch((err: unknown) => toast.error(errorMessage(err, tx)))
+          }
+        >
+          <FolderOpen /> {tx('ui.projectFolder.reveal')}
+        </Button>
+        <Button variant="outline" onClick={actions.openFolder}>
+          <FolderSearch /> {tx('ui.projectFolder.open')}
+        </Button>
+      </div>
+      {actions.dialog}
+    </section>
   );
 }
 

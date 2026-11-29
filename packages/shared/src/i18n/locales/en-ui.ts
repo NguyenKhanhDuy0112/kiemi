@@ -1634,6 +1634,18 @@ export const enUi = {
     sshHost: 'bastion.example.com',
   },
   settingsScreen: {
+    tabs: 'Settings groups',
+    tab: {
+      env: 'Environments',
+      project: 'Project and team',
+      notify: 'Integrations',
+      ai: 'AI assistant',
+      general: 'General',
+      app: 'App',
+    },
+    projectFolder: 'Project folder and team',
+    projectFolderHint:
+      'Share with your team through Git or a network folder. Secrets stay out of the folder.',
     appearance: 'Appearance',
     themeLabel: 'Light / Dark',
     theme: { light: 'Light', dark: 'Dark', system: 'System' },
