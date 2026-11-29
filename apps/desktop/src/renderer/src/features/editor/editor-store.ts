@@ -4,7 +4,15 @@ import { create } from 'zustand';
 const MAX_HISTORY = 100;
 
 /** What the Studio's work panel shows: one thing at a time [K-06]. */
-export type StudioPanel = 'step' | 'data' | 'variables' | 'sessions' | 'environments' | 'quality';
+export type StudioPanel =
+  | 'step'
+  | 'add'
+  | 'addCheck'
+  | 'data'
+  | 'variables'
+  | 'sessions'
+  | 'environments'
+  | 'quality';
 
 interface EditorState {
   testId: string | null;

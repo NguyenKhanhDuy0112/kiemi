@@ -23,22 +23,16 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu';
 import { useT } from '@renderer/i18n/use-t';
-import { groupActions, useActions } from '@renderer/lib/actions';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
   Copy,
   EyeOff,
   GripVertical,
-  ListPlus,
   MoreHorizontal,
   OctagonPause,
   Power,
@@ -51,13 +45,9 @@ import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { StatusIcon, useStepResult } from '../run/step-status';
 import {
-  defaultParams,
   duplicateStep,
   flatten,
-  insertStep,
-  type ListRef,
   moveStep,
-  newStepId,
   type Row,
   removeStep,
   sameList,
@@ -65,71 +55,6 @@ import {
 } from './doc-model';
 import { useEditorStore } from './editor-store';
 import { StepSentence } from './step-sentence';
-
-/** Adds a step of `type` after the selected one (or into `list`), then selects it. */
-export function useAddStep() {
-  const { data: actions } = useActions();
-  const apply = useEditorStore((s) => s.apply);
-  const select = useEditorStore((s) => s.select);
-  return (type: string, list?: ListRef) => {
-    const info = actions?.find((a) => a.type === type);
-    let createdId = '';
-    apply((doc) => {
-      createdId = newStepId(doc);
-      const sel = useEditorStore.getState().selectedId;
-      const step: Step = {
-        id: createdId,
-        action: type,
-        params: info ? defaultParams(info.schema) : {},
-        session: doc.sessions[0] ?? 'default',
-        enabled: true,
-        mode: 'hard',
-      };
-      return insertStep(doc, step, list ? { list } : { afterId: sel });
-    });
-    if (createdId) select(createdId);
-  };
-}
-
-/** "Thêm bước" menu grouped like the SPEC (navigation, input, … assert). */
-export function AddStepMenu({
-  list,
-  variant = 'default',
-}: {
-  list?: ListRef;
-  variant?: 'default' | 'outline' | 'ghost';
-}) {
-  const tx = useTx();
-  const { data: actions } = useActions();
-  const add = useAddStep();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant={variant} size="sm">
-          <ListPlus /> {tx('ui.editor.addStep')}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-64">
-        <DropdownMenuLabel>{tx('ui.editor.addStepHint')}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {groupActions(actions ?? []).map((g) => (
-          <DropdownMenuSub key={g.group}>
-            <DropdownMenuSubTrigger>
-              {tx(`ui.groups.${g.group}`, undefined, g.group)}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="max-h-96 overflow-auto">
-              {g.actions.map((a) => (
-                <DropdownMenuItem key={a.type} onSelect={() => add(a.type, list)}>
-                  {tx(`ui.steps.${a.type}.label`, undefined, a.type)}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
 
 /** Deletes a step with an undo toast instead of a confirmation dialog (U-08). */
 export function useDeleteStep() {

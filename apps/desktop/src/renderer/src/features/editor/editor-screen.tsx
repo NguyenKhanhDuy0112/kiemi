@@ -13,11 +13,12 @@ import { EditorTour } from '../onboarding/tour';
 import { RecordButton } from '../record/record-button';
 import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
+import { AddButtons } from '../studio/step-list-footer';
 import { StudioHeader } from '../studio/studio-header';
 import { WorkPanel } from '../studio/work-panel';
 import { duplicateStep, findStep, savedVariables } from './doc-model';
 import { useEditorStore } from './editor-store';
-import { AddStepMenu, StepTable, useDeleteStep } from './step-table';
+import { StepTable, useDeleteStep } from './step-table';
 import { AdvancedModeContext } from './strategies';
 import { VariableSourcesContext } from './variable-input';
 import type { VariableSources } from './variable-suggest';
@@ -28,6 +29,9 @@ const typingInField = (e: KeyboardEvent) => {
   const t = e.target as HTMLElement | null;
   return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
 };
+
+const inDialog = (e: KeyboardEvent) =>
+  !!(e.target as HTMLElement | null)?.closest?.('[role="dialog"], [role="menu"]');
 
 /** Test editor (S-02): step table + detail panel + Data / Variables / Sessions tabs. */
 /** Same cadence as the main process lock heartbeat (`main/projects/locks.ts`). */
@@ -176,6 +180,9 @@ export function EditorScreen({ testId }: { testId: string }) {
         e.preventDefault();
         if (e.shiftKey) s.redo();
         else s.undo();
+      } else if (e.key === '/' && !mod && !typingInField(e) && !inDialog(e)) {
+        e.preventDefault();
+        s.openPanel('add');
       } else if (mod && e.key.toLowerCase() === 'y' && !typingInField(e)) {
         e.preventDefault();
         s.redo();
@@ -322,7 +329,7 @@ export function EditorScreen({ testId }: { testId: string }) {
                   icon={ListChecks}
                   title={tx('ui.editor.emptyTitle')}
                   text={tx('ui.editor.emptyText')}
-                  action={<AddStepMenu />}
+                  action={<AddButtons primary />}
                 />
               ) : (
                 <>
@@ -330,8 +337,8 @@ export function EditorScreen({ testId }: { testId: string }) {
                     <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
                   </div>
                   {/* Stays in view however long the test is [U-26]. */}
-                  <div className="flex flex-wrap gap-2 border-t bg-panel px-3 py-2.5">
-                    <AddStepMenu variant="outline" />
+                  <div className="flex border-t bg-panel px-3 py-2.5">
+                    <AddButtons />
                   </div>
                 </>
               )}

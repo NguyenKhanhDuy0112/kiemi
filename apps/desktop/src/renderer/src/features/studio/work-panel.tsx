@@ -32,6 +32,7 @@ import { HistoryDialog } from '../editor/history-dialog';
 import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
+import { AddStepPanel } from './add-step-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
@@ -41,6 +42,9 @@ const PANELS = [
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
 ] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
+
+/** Panels opened from the bottom of the step list, not from the menu. */
+const ADD_TITLES = { add: 'ui.editor.addStep', addCheck: 'ui.studio.add.check' } as const;
 
 /**
  * The one work panel beside the steps: it shows one thing at a time, and the "Công cụ" menu holds
@@ -64,7 +68,11 @@ export function WorkPanel({
   const warnings = useLintWarnings(doc);
   const [history, setHistory] = useState(false);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
-  const title = tx(PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title);
+  const title = tx(
+    panel === 'add' || panel === 'addCheck'
+      ? ADD_TITLES[panel]
+      : (PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title),
+  );
 
   return (
     <aside
@@ -123,6 +131,9 @@ export function WorkPanel({
       </div>
       <div className="min-h-0 flex-1 overflow-auto">
         {panel === 'step' && <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />}
+        {(panel === 'add' || panel === 'addCheck') && (
+          <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
+        )}
         {panel === 'data' && <DataTab />}
         {panel === 'variables' && <VariablesTab />}
         {panel === 'sessions' && <SessionsTab />}
