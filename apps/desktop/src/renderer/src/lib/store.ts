@@ -21,6 +21,7 @@ export type View =
   | 'elements'
   | 'library'
   | 'settings';
+export type LibraryTabKey = 'elements' | 'steps' | 'formulas' | 'forms' | 'popups';
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 interface AppState {
@@ -31,6 +32,8 @@ interface AppState {
   /** Run / result screen shown over the current view [S-03, S-04]. */
   openRunId: string | null;
   paletteOpen: boolean;
+  /** Tab shown on the Library page [U-20]. */
+  libraryTab: LibraryTabKey;
   /** Assistant chat panel [AI-13]. */
   aiOpen: boolean;
   /** Recent and pinned projects [O-08]. */
@@ -45,6 +48,9 @@ interface AppState {
   openTest(id: string | null): void;
   openRun(id: string | null): void;
   setPaletteOpen(open: boolean): void;
+  /** Opens the Library page on a tab. */
+  openLibrary(tab: LibraryTabKey): void;
+  setLibraryTab(tab: LibraryTabKey): void;
   setAiOpen(open: boolean): void;
   togglePinProject(id: string): void;
   setPendingRecord(p: { testId: string; url: string } | null): void;
@@ -65,6 +71,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   openTestId: null,
   openRunId: null,
   paletteOpen: false,
+  libraryTab: 'elements',
   aiOpen: false,
   projectPrefs: loadPrefs(),
   pendingRecord: null,
@@ -84,6 +91,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   openTest: (openTestId) => set({ openTestId, view: 'tests', openRunId: null }),
   openRun: (openRunId) => set({ openRunId }),
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  openLibrary: (libraryTab) => set({ libraryTab, view: 'library', openRunId: null }),
+  setLibraryTab: (libraryTab) => set({ libraryTab }),
   setAiOpen: (aiOpen) => set({ aiOpen }),
   setPendingRecord: (pendingRecord) => set({ pendingRecord }),
   setThemeChoice: (themeChoice) => {

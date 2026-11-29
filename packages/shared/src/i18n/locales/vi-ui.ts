@@ -119,6 +119,17 @@ export const viUi = {
     hint: 'Mỗi sản phẩm (web khách hàng, trang quản trị, API…) có test, thư mục và kho phần tử riêng.',
   },
   tree: {
+    create: {
+      title: 'Tạo mới',
+      test: 'Test trống',
+      fromDescription: 'Từ mô tả (Trợ lý)',
+      fromForm: 'Từ biểu mẫu',
+      permission: 'Test phân quyền…',
+      importFile: 'Nhập file test…',
+      imported: 'Đã nhập {{count}} test',
+      missingShared: '{{count}} bước chung chưa có trong dự án — các bước gọi chúng sẽ báo lỗi',
+      missingSecrets: 'Cần nhập lại bí mật: {{names}}',
+    },
     col: { name: 'Tên', steps: 'Bước', lastRun: 'Lần chạy cuối', result: 'Kết quả' },
     stepsShort: '{{count}}',
     neverRun: 'Chưa chạy',
@@ -476,6 +487,9 @@ export const viUi = {
     notRun: '—',
   },
   suite: {
+    moveUp: 'Lên',
+    moveDown: 'Xuống',
+    deleteConfirm: 'Bấm lần nữa để xóa',
     title: 'Bộ test',
     tests: 'Các test trong bộ (chạy theo thứ tự đã chọn)',
     environment: 'Môi trường mặc định',

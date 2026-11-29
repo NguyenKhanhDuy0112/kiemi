@@ -120,6 +120,18 @@ export const enUi = {
     hint: 'Each product (customer site, admin site, API…) has its own tests, folders and element library.',
   },
   tree: {
+    create: {
+      title: 'New',
+      test: 'Empty test',
+      fromDescription: 'From a description (Assistant)',
+      fromForm: 'From a form',
+      permission: 'Permission test…',
+      importFile: 'Import test file…',
+      imported: 'Imported {{count}} test(s)',
+      missingShared:
+        '{{count}} shared step(s) are not in the project — steps calling them will fail',
+      missingSecrets: 'Enter these secrets again: {{names}}',
+    },
     col: { name: 'Name', steps: 'Steps', lastRun: 'Last run', result: 'Result' },
     stepsShort: '{{count}}',
     neverRun: 'Never run',
@@ -476,6 +488,9 @@ export const enUi = {
     notRun: '—',
   },
   suite: {
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    deleteConfirm: 'Click again to delete',
     title: 'Suite',
     tests: 'Tests in the suite (run in the order selected)',
     environment: 'Default environment',

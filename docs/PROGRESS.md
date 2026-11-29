@@ -6,9 +6,10 @@
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Tiếp theo
-**M22 — Gọn toàn app** (nhánh `milestone/m22-slim-app`): M22-02 (Tạo mới ▾, bộ test, Phân quyền) → M22-07. Đọc `docs/design/UI-REDESIGN.md` §5; gỡ mục sidebar cũ chỉ khi chỗ thay thế đã dùng được. Máy chưa có `gh`: push nhánh, người dùng tạo PR/merge.
+**M22 — Gọn toàn app** (nhánh `milestone/m22-slim-app`): M22-03 (Kết quả) → M22-07. Đọc `docs/design/UI-REDESIGN.md` §5; gỡ mục sidebar cũ chỉ khi chỗ thay thế đã dùng được. Máy chưa có `gh`: push nhánh, người dùng tạo PR/merge.
 
 ## Lưu ý cho task sau
+- M22-02: `tests/create-menu.tsx` (menu), `tests/import-file.tsx` (nhập .json/.zip, trước đó UI nhập không còn), `projects/project-actions.tsx` (hook dự án dùng chung sidebar + menu), `components/suite-list.tsx` (bộ test ở sidebar), `store.openLibrary(tab)`. Phân quyền vẫn là màn riêng đến M22-06/07.
 - M22-01: cây test = `features/tests/{tree-rows.ts (buildRows/canDrop, thuần), test-table.tsx (bảng + dnd-kit + đổi tên tại chỗ), row-menu.tsx (MenuEntry dùng cho "…" và chuột phải), tests-screen.tsx (trạng thái + hành động)}`; cột kết quả từ `runs.lastResults`. Test không có cột thứ tự trong DB (sắp theo tên) nên không cần migration.
 - M21: màn cũ (Phần tử/Công thức/Biểu mẫu/Môi trường) vẫn còn ở sidebar, Thư viện dùng lại component của chúng; M22 gỡ sidebar. Tùy chọn chạy mới đi qua `start-input.ts` → `run-manager.ts`.
 - Panel Studio mới = thêm giá trị vào `StudioPanel` (`editor-store.ts`) + `PANELS` và nhánh render ở `studio/work-panel.tsx`. Action chỉ đọc khai `readOnly`; `assert` không có `target` phải thêm vào `CHECK_GROUPS`.
@@ -71,6 +72,7 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 - Ngôn ngữ đang lưu tạm ở `localStorage` (`kiemi.language`) — chuyển sang Cài đặt trong DB ở M3-07 (S-07).
 
 ## Nhật ký
+- 2026-11-29 · **M22-02** Màn Test: nút "Tạo mới ▾" (test, thư mục, sản phẩm, bộ test, từ mô tả, từ biểu mẫu, phân quyền, nhập file, mẫu/nhân bản/mở thư mục dự án, test mẫu), ⌘N / ⌘⇧N; nhóm "Bộ test" trong sidebar (mở, ▶, ＋, chạy theo tag; sửa thứ tự ↑↓ và xóa trong hộp thoại); trạng thái tải [U-20, U-23, J-03, O-12, R-15]
 - 2026-11-29 · **M22-01** Cây test dạng bảng (Tên · Bước · Lần chạy cuối · Kết quả), chuột phải, kéo thả test/thư mục, đổi tên tại chỗ (F2/nhấp đúp) [U-21, U-23]
 - 2026-11-29 · **M21-05** Kiểm tra app thật (`_electron.launch`, bản build): trang Thư viện đủ 5 tab, không tràn ngang ở 1440×900 và 960×600, không lỗi trang. Màn Chạy / hộp thoại chạy chưa kiểm bằng script (cần trình duyệt đang chạy test); phủ bằng unit + typecheck. **M21 xong.**
 - 2026-11-29 · **M21-04d** Khối lỗi của bước: Copy báo cáo bug, Tạo issue, Đề xuất sửa (AI) xếp một hàng nút viền 32px thay cho nút chữ nhỏ. **M21-04 xong.**

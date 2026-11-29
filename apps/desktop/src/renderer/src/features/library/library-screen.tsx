@@ -1,6 +1,6 @@
+import { useAppStore } from '@renderer/lib/store';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import { useState } from 'react';
 import { ElementsScreen } from '../elements/elements-screen';
 import { FormsScreen } from '../forms/forms-screen';
 import { FormulasScreen } from '../formulas/formulas-screen';
@@ -11,7 +11,8 @@ import { SharedStepsTab } from './shared-steps-tab';
 /** "Thư viện": every reusable resource of the project in one place, one tab per kind [U-20]. */
 export function LibraryScreen() {
   const tx = useTx();
-  const [tab, setTab] = useState<LibraryTab>('elements');
+  const tab: LibraryTab = useAppStore((s) => s.libraryTab);
+  const setTab = useAppStore((s) => s.setLibraryTab);
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="library-screen">
       <header className="flex h-12 shrink-0 items-center gap-4 border-b px-4">

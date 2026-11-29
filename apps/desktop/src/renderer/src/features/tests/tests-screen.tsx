@@ -9,19 +9,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@renderer/components/ui/dialog';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@renderer/components/ui/dropdown-menu';
 import { Input } from '@renderer/components/ui/input';
+import { Skeleton } from '@renderer/components/ui/skeleton';
 import { EditorScreen } from '@renderer/features/editor/editor-screen';
 import { errorMessage } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
-import { cn } from '@renderer/lib/utils';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   BookOpen,
@@ -31,7 +25,6 @@ import {
   FileText,
   Folder,
   FolderPlus,
-  Layers,
   Pencil,
   Play,
   Search,
@@ -39,12 +32,14 @@ import {
   Trash2,
   Video,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useOpenSamples } from '../onboarding/onboarding';
+import { useProjectActions } from '../projects/project-actions';
 import { useStartRun } from '../run/run-dialog';
+import { CreateMenu } from './create-menu';
+import { useImportFile } from './import-file';
 import type { MenuEntry } from './row-menu';
-import { SuiteDialog } from './suite-dialog';
 import { type DragRef, type DropRef, TestTable } from './test-table';
 import { expand, pathTo } from './tree-reveal';
 import { buildRows, foldText, type TreeRow } from './tree-rows';
@@ -98,11 +93,12 @@ export function TestTree() {
     run: () => Promise<void>;
   } | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
-  const [openSuite, setOpenSuite] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [renamingKey, setRenamingKey] = useState<string | null>(null);
   const startRun = useStartRun();
   const openSamples = useOpenSamples();
+  const importer = useImportFile();
+  const projectActions = useProjectActions();
 
   const tests = useQuery({
     ...trpc.testCases.list.queryOptions({ projectId }),
@@ -127,15 +123,6 @@ export function TestTree() {
   );
   const productList: ProductNode[] = products.data ?? [];
   const firstProductId = productList[0]?.id ?? null;
-  const allTags = useMemo(
-    () =>
-      [...new Set((tests.data ?? []).flatMap((t) => t.tags))].sort((a, b) => a.localeCompare(b)),
-    [tests.data],
-  );
-  const suites = useQuery({
-    ...trpc.suites.list.queryOptions({ projectId }),
-    enabled: !!projectId,
-  });
   const createTest = useMutation(trpc.testCases.create.mutationOptions());
   const createFolder = useMutation(trpc.folders.create.mutationOptions());
   const createSuite = useMutation(trpc.suites.create.mutationOptions());
@@ -202,6 +189,22 @@ export function TestTree() {
       initial: tx('ui.tree.defaultSuiteName'),
       onSubmit: (name) => run(() => createSuite.mutateAsync({ projectId, name })),
     });
+
+  // ⌘N = new test, ⌘⇧N = new folder, while no field has the focus [U-23].
+  const shortcut = useRef<(e: KeyboardEvent) => void>(() => undefined);
+  shortcut.current = (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'n') return;
+    const t = e.target as HTMLElement | null;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    e.preventDefault();
+    if (e.shiftKey) newFolder();
+    else newTest();
+  };
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => shortcut.current(e);
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, []);
 
   const q = foldText(query.trim());
   const folderList: FolderNode[] = folders.data ?? [];
@@ -422,8 +425,12 @@ export function TestTree() {
     ];
   };
 
+  const loading = tests.isPending || folders.isPending || products.isPending;
   const empty =
-    (tests.data?.length ?? 0) === 0 && folderList.length === 0 && productList.length <= 1;
+    !loading &&
+    (tests.data?.length ?? 0) === 0 &&
+    folderList.length === 0 &&
+    productList.length <= 1;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -442,46 +449,36 @@ export function TestTree() {
           />
         </div>
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" size="sm" onClick={newProduct}>
-            <Boxes /> {tx('ui.product.newProduct')}
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => newFolder()}>
-            <FolderPlus /> {tx('ui.tree.newFolder')}
-          </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
-                <Tag /> {tx('ui.suite.runTag')}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {allTags.length === 0 ? (
-                <DropdownMenuItem disabled>{tx('ui.suite.noTags')}</DropdownMenuItem>
-              ) : (
-                allTags.map((tag) => (
-                  <DropdownMenuItem
-                    key={tag}
-                    onSelect={() => void startRun({ kind: 'tag', projectId, tag })}
-                  >
-                    <Play /> {tag}
-                  </DropdownMenuItem>
-                ))
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button variant="outline" size="sm" onClick={newSuite}>
-            <Layers /> {tx('ui.tree.newSuite')}
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => newTest()}>
-            <FilePlus2 /> {tx('ui.tree.newTest')}
-          </Button>
+          <CreateMenu
+            a={{
+              newTest: () => newTest(),
+              newFolder: () => newFolder(),
+              newProduct,
+              newSuite,
+              fromDescription: () => useAppStore.getState().setAiOpen(true),
+              fromForm: () => useAppStore.getState().openLibrary('forms'),
+              permissionTest: () => useAppStore.getState().setView('permissions'),
+              importFile: importer.pick,
+              templates: projectActions.templates,
+              fromTemplate: projectActions.fromTemplate,
+              cloneProject: projectActions.cloneCurrent,
+              openFolder: projectActions.openFolder,
+              openSamples: () => void run(openSamples),
+            }}
+          />
           {/* The empty state has its own main button [U-23]. */}
           <Button size="sm" variant={empty ? 'outline' : 'default'} onClick={() => recordTest()}>
             <Video /> {tx('ui.tree.recordTest')}
           </Button>
         </div>
       </header>
-      {empty ? (
+      {loading ? (
+        <div className="flex flex-col gap-2 p-4" aria-busy="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-8 w-full" />
+          ))}
+        </div>
+      ) : empty ? (
         <EmptyState
           icon={FileText}
           title={tx('ui.tree.emptyTitle')}
@@ -525,63 +522,11 @@ export function TestTree() {
           {q && !hasTestRow && (
             <p className="p-4 text-sm text-muted-foreground">{tx('ui.tree.noMatch', { query })}</p>
           )}
-          {(suites.data?.length ?? 0) > 0 && (
-            <section className="mt-6">
-              <h2 className="mb-1 px-2 text-xs font-semibold text-muted-foreground uppercase">
-                {tx('ui.tree.suites')}
-              </h2>
-              <ul className="flex flex-col">
-                {(suites.data ?? []).map((s) => (
-                  <li
-                    key={s.id}
-                    className={cn(
-                      'group flex items-center gap-2 rounded-md px-2 py-1 hover:bg-accent',
-                    )}
-                  >
-                    <Layers className="size-4 text-muted-foreground" aria-hidden />
-                    <button
-                      type="button"
-                      className="flex-1 truncate text-left text-sm"
-                      title={tx('ui.suite.edit')}
-                      onClick={() => setOpenSuite(s.id)}
-                    >
-                      {s.name}
-                    </button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="size-7"
-                      aria-label={tx('ui.suite.run')}
-                      onClick={() => void startRun({ kind: 'suite', suiteId: s.id })}
-                    >
-                      <Play />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                      aria-label={tx('ui.actions.delete')}
-                      onClick={() =>
-                        setConfirm({
-                          title: tx('ui.actions.delete'),
-                          name: s.name,
-                          run: () => run(() => trpcClient.suites.remove.mutate({ id: s.id })),
-                        })
-                      }
-                    >
-                      <Trash2 />
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       )}
       <NameDialog state={dialog} onClose={() => setDialog(null)} />
-      {openSuite && (
-        <SuiteDialog projectId={projectId} suiteId={openSuite} onClose={() => setOpenSuite(null)} />
-      )}
+      {importer.input}
+      {projectActions.dialog}
       <Dialog open={confirm !== null} onOpenChange={(o) => !o && setConfirm(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>

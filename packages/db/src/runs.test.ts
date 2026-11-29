@@ -106,7 +106,7 @@ describe('last results per test [U-21]', () => {
     const { services: s, defaultProjectId } = createMemoryServices();
     const t = s.testCases.create({ projectId: defaultProjectId, name: 'A' });
     const u = s.testCases.create({ projectId: defaultProjectId, name: 'B' });
-    const mk = (status: string, finish: boolean) => {
+    const mk = (status: 'passed' | 'failed', finish: boolean) => {
       const run = s.runs.create({ projectId: defaultProjectId, artifactDir: '/tmp/x' });
       s.runs.markRunning(run.id);
       const c = s.runs.addCase({ runId: run.id, testCaseId: t.id });
