@@ -1137,7 +1137,7 @@ export const enUi = {
   },
   formulas: {
     title: 'Formulas',
-    hint: 'Define once, use in every test of the project. Call it like a function: {{example}}. Built in: SUM, AVG, COUNT, MIN, MAX, SUMIF, COUNTIF, FILTER, IF, AND, OR, ROUND, ROUNDUP, ROUNDDOWN.',
+    hint: 'Define once, use in every test of the project. Call it like a function: {{example}}. Built in: SUM, AVG, COUNT, MIN, MAX, SUMPRODUCT, SUMIF, COUNTIF, FILTER, IF, AND, OR, ROUND, ROUNDUP, ROUNDDOWN.',
     add: 'Add formula',
     save: 'Save',
     name: 'Formula name (e.g. OrderTotal)',

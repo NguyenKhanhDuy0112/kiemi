@@ -122,3 +122,24 @@ describe('Vietnamese / English numbers [P-10]', () => {
     expect(en.evaluate('formatMoney(1250000)')).toBe('₫1,250,000');
   });
 });
+
+describe('SUMPRODUCT [K-07]', () => {
+  const store = () => {
+    const s = new VariableStore();
+    s.set('gio', [
+      { gia: '150.000 ₫', sl: '2' },
+      { gia: '80.000 ₫', sl: '1' },
+      { gia: '', sl: '5' },
+    ]);
+    return s;
+  };
+
+  it('multiplies the columns of each row, leaving rows with a blank cell out', () => {
+    expect(store().evaluate("SUMPRODUCT(gio, 'gia', 'sl')")).toBe(380_000);
+  });
+
+  it('names the column that is missing', () => {
+    expect(() => store().evaluate("SUMPRODUCT(gio, 'gia', 'x')")).toThrow(/no column "x"/);
+    expect(() => store().evaluate('SUMPRODUCT(gio)')).toThrow(/columns/);
+  });
+});

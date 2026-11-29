@@ -1136,7 +1136,7 @@ export const viUi = {
   },
   formulas: {
     title: 'Công thức',
-    hint: 'Định nghĩa một lần, dùng ở mọi test của dự án. Gọi trong ô nhập như hàm: {{example}}. Hàm có sẵn: SUM, AVG, COUNT, MIN, MAX, SUMIF, COUNTIF, FILTER, IF, AND, OR, ROUND, ROUNDUP, ROUNDDOWN.',
+    hint: 'Định nghĩa một lần, dùng ở mọi test của dự án. Gọi trong ô nhập như hàm: {{example}}. Hàm có sẵn: SUM, AVG, COUNT, MIN, MAX, SUMPRODUCT, SUMIF, COUNTIF, FILTER, IF, AND, OR, ROUND, ROUNDUP, ROUNDDOWN.',
     add: 'Thêm công thức',
     save: 'Lưu',
     name: 'Tên công thức (vd TongDon)',
