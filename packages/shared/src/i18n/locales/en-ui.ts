@@ -120,6 +120,12 @@ export const enUi = {
     hint: 'Each product (customer site, admin site, API…) has its own tests, folders and element library.',
   },
   tree: {
+    col: { name: 'Name', steps: 'Steps', lastRun: 'Last run', result: 'Result' },
+    stepsShort: '{{count}}',
+    neverRun: 'Never run',
+    open: 'Open',
+    runOne: 'Run this test',
+    editTags: 'Edit name and tags…',
     recordTest: 'Record a test',
     newTest: 'New test',
     newFolder: 'New folder',

@@ -119,6 +119,12 @@ export const viUi = {
     hint: 'Mỗi sản phẩm (web khách hàng, trang quản trị, API…) có test, thư mục và kho phần tử riêng.',
   },
   tree: {
+    col: { name: 'Tên', steps: 'Bước', lastRun: 'Lần chạy cuối', result: 'Kết quả' },
+    stepsShort: '{{count}}',
+    neverRun: 'Chưa chạy',
+    open: 'Mở',
+    runOne: 'Chạy test này',
+    editTags: 'Sửa tên và tag…',
     recordTest: 'Ghi test',
     newTest: 'Test mới',
     newFolder: 'Thư mục mới',

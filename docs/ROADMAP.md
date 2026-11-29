@@ -297,7 +297,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M21-05** Kiểm tra app thật (`_electron.launch`) ở 1440×900 và 960×600, sửa lỗi, mở PR [U-24]
 
 ## M22 — Gọn toàn app
-- [ ] **M22-01** Cây test dạng bảng: chuột phải, kéo thả, đổi tên tại chỗ (xác định có cần cột thứ tự trong DB) [U-21]
+- [x] **M22-01** Cây test dạng bảng: chuột phải, kéo thả, đổi tên tại chỗ (xác định có cần cột thứ tự trong DB) [U-21]
 - [ ] **M22-02** Màn Test: Tạo mới ▾, bộ test, trạng thái dùng chung, Phân quyền [U-20, U-23]
 - [ ] **M22-03** Kết quả (Tổng quan, Lịch sử, So sánh) [U-20]
 - [ ] **M22-04** Kế hoạch (Đợt test, Case thủ công, Độ phủ) [U-20]

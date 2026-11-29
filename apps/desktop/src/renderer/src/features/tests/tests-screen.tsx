@@ -1,6 +1,5 @@
 import { EmptyState } from '@renderer/components/empty-state';
 import { NameDialog, type NameDialogState } from '@renderer/components/name-dialog';
-import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import {
   Dialog,
@@ -14,10 +13,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu';
 import { Input } from '@renderer/components/ui/input';
@@ -31,15 +26,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   BookOpen,
   Boxes,
-  ChevronDown,
-  ChevronRight,
   Copy,
   FilePlus2,
   FileText,
   Folder,
   FolderPlus,
   Layers,
-  MoreHorizontal,
   Pencil,
   Play,
   Search,
@@ -47,16 +39,15 @@ import {
   Trash2,
   Video,
 } from 'lucide-react';
-import { Fragment, type ReactNode, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useOpenSamples } from '../onboarding/onboarding';
 import { useStartRun } from '../run/run-dialog';
-import { AddMenu } from './add-menu';
+import type { MenuEntry } from './row-menu';
 import { SuiteDialog } from './suite-dialog';
+import { type DragRef, type DropRef, TestTable } from './test-table';
 import { expand, pathTo } from './tree-reveal';
-
-const fold = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+import { buildRows, foldText, type TreeRow } from './tree-rows';
 
 interface FolderNode {
   id: string;
@@ -108,6 +99,8 @@ export function TestTree() {
   } | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [openSuite, setOpenSuite] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [renamingKey, setRenamingKey] = useState<string | null>(null);
   const startRun = useStartRun();
   const openSamples = useOpenSamples();
 
@@ -123,6 +116,15 @@ export function TestTree() {
     ...trpc.products.list.queryOptions({ projectId }),
     enabled: !!projectId,
   });
+  const lastResults = useQuery({
+    ...trpc.runs.lastResults.queryOptions({ projectId }),
+    enabled: !!projectId,
+  });
+  const results = useMemo(
+    () =>
+      new Map((lastResults.data ?? []).map((r) => [r.testCaseId, { status: r.status, at: r.at }])),
+    [lastResults.data],
+  );
   const productList: ProductNode[] = products.data ?? [];
   const firstProductId = productList[0]?.id ?? null;
   const allTags = useMemo(
@@ -201,35 +203,21 @@ export function TestTree() {
       onSubmit: (name) => run(() => createSuite.mutateAsync({ projectId, name })),
     });
 
-  const q = fold(query.trim());
-  const visibleTests = useMemo(
-    () =>
-      (tests.data ?? []).filter(
-        (t) => !q || fold(t.name).includes(q) || t.tags.some((tag) => fold(tag).includes(q)),
-      ),
-    [tests.data, q],
-  );
+  const q = foldText(query.trim());
   const folderList: FolderNode[] = folders.data ?? [];
-  const productOf = (productId: string | null) =>
-    productList.some((p) => p.id === productId) ? productId : firstProductId;
-  /** Sub-folders of a folder, or the top folders of a product (`parentId` null). */
-  const childrenOf = (parentId: string | null, productId?: string | null) =>
-    folderList.filter(
-      (f) =>
-        (f.parentId ?? null) === parentId &&
-        (parentId !== null || productOf(f.productId) === productId),
-    );
-  const testsIn = (folderId: string | null, productId?: string | null) =>
-    visibleTests.filter(
-      (t) =>
-        (t.folderId ?? null) === folderId &&
-        (folderId !== null || productOf(t.productId) === productId),
-    );
-  const hasContent = (folderId: string): boolean =>
-    testsIn(folderId).length > 0 || childrenOf(folderId).some((f) => hasContent(f.id));
-  const productHasContent = (productId: string) =>
-    testsIn(null, productId).length > 0 ||
-    childrenOf(null, productId).some((f) => hasContent(f.id));
+  const rows = useMemo(
+    () =>
+      buildRows({
+        products: productList,
+        folders: folderList,
+        tests: tests.data ?? [],
+        collapsed,
+        query: q,
+        results,
+      }),
+    [productList, folderList, tests.data, collapsed, q, results],
+  );
+  const hasTestRow = rows.some((r) => r.kind === 'test');
   const toggle = (id: string) =>
     setCollapsed((c) => {
       const n = new Set(c);
@@ -249,282 +237,189 @@ export function TestTree() {
       });
     });
 
-  // Render helpers (not components): they close over the tree's state.
-  const testRow = (t: (typeof visibleTests)[number], depth: number) => (
-    <li
-      key={t.id}
-      className="group flex min-h-9 items-center gap-2 border-b py-1 pr-1 hover:bg-accent"
-      style={{ paddingLeft: depth * 20 + 8 }}
-    >
-      <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-      <button
-        type="button"
-        className="min-w-0 flex-1 truncate text-left text-sm"
-        onClick={() => openTest(t.id)}
-      >
-        {t.name}
-      </button>
-      {t.tags.map((tag) => (
-        <Badge key={tag} variant="secondary">
-          {tag}
-        </Badge>
-      ))}
-      <span className="text-xs text-muted-foreground">
-        {tx('ui.tree.steps', { count: t.stepCount })}
-      </span>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-            aria-label={tx('ui.actions.more')}
-          >
-            <MoreHorizontal />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            onSelect={() =>
-              setDialog({
-                title: tx('ui.actions.rename'),
-                initial: t.name,
-                tags: t.tags,
-                onSubmit: (name, tags) =>
-                  run(async () => {
-                    const row = await trpcClient.testCases.get.query({ id: t.id });
-                    await trpcClient.testCases.save.mutate({
-                      id: t.id,
-                      version: row.version,
-                      content: { ...row.content, name, tags },
-                    });
-                  }),
-              })
-            }
-          >
-            <Pencil /> {tx('ui.actions.rename')}
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() => void run(() => trpcClient.testCases.duplicate.mutate({ id: t.id }))}
-          >
-            <Copy /> {tx('ui.actions.duplicate')}
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <Folder /> {tx('ui.tree.moveTo')}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              {productList.length > 1 ? (
-                productList.map((p) => (
-                  <DropdownMenuItem
-                    key={p.id}
-                    onSelect={() =>
-                      void run(() =>
-                        trpcClient.testCases.move.mutate({
-                          id: t.id,
-                          folderId: null,
-                          productId: p.id,
-                        }),
-                      )
-                    }
-                  >
-                    {tx('ui.product.rootOf', { name: p.name })}
-                  </DropdownMenuItem>
-                ))
-              ) : (
-                <DropdownMenuItem
-                  onSelect={() =>
-                    void run(() => trpcClient.testCases.move.mutate({ id: t.id, folderId: null }))
-                  }
-                >
-                  {tx('ui.tree.root')}
-                </DropdownMenuItem>
-              )}
-              {folderList.map((f) => (
-                <DropdownMenuItem
-                  key={f.id}
-                  onSelect={() =>
-                    void run(() => trpcClient.testCases.move.mutate({ id: t.id, folderId: f.id }))
-                  }
-                >
-                  {f.name}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => void deleteTest(t)}>
-            <Trash2 /> {tx('ui.actions.delete')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </li>
-  );
-
-  const folderBranch = (f: FolderNode, depth: number): ReactNode => {
-    if (q && !hasContent(f.id)) return null;
-    const open = q !== '' || !collapsed.has(f.id);
-    return (
-      <Fragment key={f.id}>
-        <li
-          className="group flex min-h-9 items-center gap-1 border-b py-1 pr-1 hover:bg-accent"
-          style={{ paddingLeft: depth * 20 + 4 }}
-        >
-          <button
-            type="button"
-            className="flex min-w-0 flex-1 items-center gap-1 text-left text-sm font-medium"
-            aria-expanded={open}
-            onClick={() => toggle(f.id)}
-          >
-            {open ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
-            <Folder className="size-4 text-muted-foreground" aria-hidden />
-            <span className="truncate">{f.name}</span>
-          </button>
-          <AddMenu
-            name={f.name}
-            onNewTest={() => newTest(f.id)}
-            onNewFolder={() => newFolder(f.id)}
-          />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                aria-label={tx('ui.actions.more')}
-              >
-                <MoreHorizontal />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => newTest(f.id)}>
-                <FilePlus2 /> {tx('ui.tree.newTest')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => newFolder(f.id)}>
-                <FolderPlus /> {tx('ui.tree.newFolder')}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() =>
-                  setDialog({
-                    title: tx('ui.actions.rename'),
-                    initial: f.name,
-                    onSubmit: (name) =>
-                      run(() => trpcClient.folders.rename.mutate({ id: f.id, name })),
-                  })
-                }
-              >
-                <Pencil /> {tx('ui.actions.rename')}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                onSelect={() =>
-                  setConfirm({
-                    title: tx('ui.actions.delete'),
-                    name: f.name,
-                    run: () => run(() => trpcClient.folders.remove.mutate({ id: f.id })),
-                  })
-                }
-              >
-                <Trash2 /> {tx('ui.actions.delete')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </li>
-        {open && (
-          <>
-            {childrenOf(f.id).map((c) => folderBranch(c, depth + 1))}
-            {testsIn(f.id).map((t) => testRow(t, depth + 1))}
-          </>
-        )}
-      </Fragment>
-    );
+  /** In-place rename [U-21]: a test renames its document, a folder / product its record. */
+  const renameRow = (row: TreeRow, name: string) => {
+    setRenamingKey(null);
+    void run(async () => {
+      if (row.kind === 'test') {
+        const doc = await trpcClient.testCases.get.query({ id: row.id });
+        await trpcClient.testCases.save.mutate({
+          id: row.id,
+          version: doc.version,
+          content: { ...doc.content, name },
+        });
+      } else if (row.kind === 'folder') {
+        const f = await trpcClient.folders.list.query({ projectId });
+        const cur = f.find((x) => x.id === row.id);
+        if (cur) await trpcClient.folders.rename.mutate({ id: row.id, name, version: cur.version });
+      } else {
+        const p = productList.find((x) => x.id === row.id);
+        if (p)
+          await trpcClient.products.update.mutate({
+            id: p.id,
+            version: p.version,
+            patch: { name },
+          });
+      }
+    });
   };
 
-  const productBranch = (p: ProductNode): ReactNode => {
-    if (q && !productHasContent(p.id)) return null;
-    const open = q !== '' || !collapsed.has(p.id);
-    return (
-      <Fragment key={p.id}>
-        <li className="group flex min-h-9 items-center gap-1 border-b py-1 pr-1 hover:bg-accent">
-          <button
-            type="button"
-            className="flex min-w-0 flex-1 items-center gap-1 pl-1 text-left text-sm font-semibold"
-            aria-expanded={open}
-            title={tx('ui.product.hint')}
-            onClick={() => toggle(p.id)}
-          >
-            {open ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
-            <Boxes className="size-4 text-brand" aria-hidden />
-            <span className="truncate">{p.name}</span>
-          </button>
-          <AddMenu
-            name={p.name}
-            onNewTest={() => newTest(null, p.id)}
-            onNewFolder={() => newFolder(null, p.id)}
-          />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                aria-label={tx('ui.actions.more')}
-              >
-                <MoreHorizontal />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => newTest(null, p.id)}>
-                <FilePlus2 /> {tx('ui.tree.newTest')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => newFolder(null, p.id)}>
-                <FolderPlus /> {tx('ui.tree.newFolder')}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() =>
-                  setDialog({
-                    title: tx('ui.product.rename'),
-                    initial: p.name,
-                    onSubmit: (name) =>
-                      run(() =>
-                        trpcClient.products.update.mutate({
-                          id: p.id,
-                          version: p.version,
-                          patch: { name },
-                        }),
-                      ),
-                  })
-                }
-              >
-                <Pencil /> {tx('ui.actions.rename')}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                disabled={productList.length <= 1}
-                title={productList.length <= 1 ? tx('ui.product.lastProduct') : undefined}
-                onSelect={() =>
-                  setConfirm({
-                    title: tx('ui.actions.delete'),
-                    name: p.name,
-                    run: () => run(() => trpcClient.products.remove.mutate({ id: p.id })),
-                  })
-                }
-              >
-                <Trash2 /> {tx('ui.actions.delete')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </li>
-        {open && (
-          <>
-            {childrenOf(null, p.id).map((f) => folderBranch(f, 1))}
-            {testsIn(null, p.id).map((t) => testRow(t, 1))}
-          </>
-        )}
-      </Fragment>
-    );
+  const editTags = (t: { id: string; name: string; tags: string[] }) =>
+    setDialog({
+      title: tx('ui.tree.editTags'),
+      initial: t.name,
+      tags: t.tags,
+      onSubmit: (name, tags) =>
+        run(async () => {
+          const doc = await trpcClient.testCases.get.query({ id: t.id });
+          await trpcClient.testCases.save.mutate({
+            id: t.id,
+            version: doc.version,
+            content: { ...doc.content, name, tags },
+          });
+        }),
+    });
+
+  const moveRow = (drag: DragRef, target: DropRef) => {
+    const folderId = target.kind === 'folder' ? target.id : null;
+    void run(async () => {
+      if (drag.kind === 'test')
+        await trpcClient.testCases.move.mutate({
+          id: drag.id,
+          folderId,
+          productId: target.productId,
+        });
+      else
+        await trpcClient.folders.move.mutate({
+          id: drag.id,
+          parentId: folderId,
+          productId: target.productId,
+        });
+      // The drop target must be on screen so the moved row is visible.
+      setCollapsed((c) => expand(c, [target.id, target.productId]));
+    });
+  };
+
+  const menuFor = (row: TreeRow): MenuEntry[] => {
+    const rename: MenuEntry = {
+      kind: 'item',
+      label: tx('ui.actions.rename'),
+      icon: <Pencil />,
+      run: () => setRenamingKey(`${row.kind}:${row.id}`),
+    };
+    if (row.kind === 'test') {
+      const moveItems: MenuEntry[] = [
+        ...(productList.length > 1
+          ? productList.map(
+              (p): MenuEntry => ({
+                kind: 'item',
+                label: tx('ui.product.rootOf', { name: p.name }),
+                icon: <Boxes />,
+                run: () =>
+                  void run(() =>
+                    trpcClient.testCases.move.mutate({
+                      id: row.id,
+                      folderId: null,
+                      productId: p.id,
+                    }),
+                  ),
+              }),
+            )
+          : [
+              {
+                kind: 'item',
+                label: tx('ui.tree.root'),
+                icon: <Boxes />,
+                run: () =>
+                  void run(() => trpcClient.testCases.move.mutate({ id: row.id, folderId: null })),
+              } satisfies MenuEntry,
+            ]),
+        ...folderList.map(
+          (f): MenuEntry => ({
+            kind: 'item',
+            label: f.name,
+            icon: <Folder />,
+            run: () =>
+              void run(() => trpcClient.testCases.move.mutate({ id: row.id, folderId: f.id })),
+          }),
+        ),
+      ];
+      return [
+        {
+          kind: 'item',
+          label: tx('ui.tree.open'),
+          icon: <FileText />,
+          run: () => openTest(row.id),
+        },
+        {
+          kind: 'item',
+          label: tx('ui.tree.runOne'),
+          icon: <Play />,
+          run: () => void startRun({ kind: 'test', testCaseId: row.id }),
+        },
+        { kind: 'separator' },
+        rename,
+        {
+          kind: 'item',
+          label: tx('ui.tree.editTags'),
+          icon: <Tag />,
+          run: () => editTags(row),
+        },
+        {
+          kind: 'item',
+          label: tx('ui.actions.duplicate'),
+          icon: <Copy />,
+          run: () => void run(() => trpcClient.testCases.duplicate.mutate({ id: row.id })),
+        },
+        { kind: 'sub', label: tx('ui.tree.moveTo'), icon: <Folder />, items: moveItems },
+        { kind: 'separator' },
+        {
+          kind: 'item',
+          label: tx('ui.actions.delete'),
+          icon: <Trash2 />,
+          destructive: true,
+          run: () => void deleteTest(row),
+        },
+      ];
+    }
+    const productId = row.kind === 'product' ? row.id : row.productId;
+    const parentId = row.kind === 'folder' ? row.id : null;
+    const lastProduct = row.kind === 'product' && productList.length <= 1;
+    return [
+      {
+        kind: 'item',
+        label: tx('ui.tree.newTest'),
+        icon: <FilePlus2 />,
+        run: () => newTest(parentId, productId),
+      },
+      {
+        kind: 'item',
+        label: tx('ui.tree.newFolder'),
+        icon: <FolderPlus />,
+        run: () => newFolder(parentId, productId),
+      },
+      { kind: 'separator' },
+      rename,
+      {
+        kind: 'item',
+        label: tx('ui.actions.delete'),
+        icon: <Trash2 />,
+        destructive: true,
+        disabled: lastProduct,
+        ...(lastProduct ? { hint: tx('ui.product.lastProduct') } : {}),
+        run: () =>
+          setConfirm({
+            title: tx('ui.actions.delete'),
+            name: row.name,
+            run: () =>
+              run(() =>
+                row.kind === 'folder'
+                  ? trpcClient.folders.remove.mutate({ id: row.id })
+                  : trpcClient.products.remove.mutate({ id: row.id }),
+              ),
+          }),
+      },
+    ];
   };
 
   const empty =
@@ -607,10 +502,27 @@ export function TestTree() {
         />
       ) : (
         <div className="flex-1 overflow-auto p-3">
-          <ul className="flex flex-col" aria-label={tx('ui.nav.tests')}>
-            {productList.map((p) => productBranch(p))}
-          </ul>
-          {q && visibleTests.length === 0 && (
+          <TestTable
+            rows={rows}
+            folders={folderList}
+            selectedKey={selectedKey}
+            renamingKey={renamingKey}
+            onSelect={setSelectedKey}
+            onToggle={toggle}
+            onOpenTest={openTest}
+            onNewTest={(r) =>
+              newTest(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
+            }
+            onNewFolder={(r) =>
+              newFolder(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
+            }
+            onRename={renameRow}
+            onCancelRename={() => setRenamingKey(null)}
+            onStartRename={(r) => setRenamingKey(`${r.kind}:${r.id}`)}
+            menuFor={menuFor}
+            onMove={moveRow}
+          />
+          {q && !hasTestRow && (
             <p className="p-4 text-sm text-muted-foreground">{tx('ui.tree.noMatch', { query })}</p>
           )}
           {(suites.data?.length ?? 0) > 0 && (

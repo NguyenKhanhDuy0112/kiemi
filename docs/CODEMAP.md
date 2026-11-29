@@ -60,7 +60,7 @@
 - Studio khi đang ghi (M20, ADR 0026): `studio/` → `record-start-button.tsx`, `record-controls.tsx`, `record-notices.tsx`, `record-log-panel.tsx`, `record-check-panel.tsx` + `check-{form,types,draft}.ts(x)`, `expectation-field.tsx`, `try-result.tsx`, `values-panel.tsx` + `saved-values.ts`, `offered-values.tsx`, `calc{,-options,-builder}.ts(x)`; engine `run/try-step.ts` (cờ `readOnly`)
 - `features/{history,elements,settings,onboarding,projects,update}/`
 - `components/ui/` → shadcn (đã chỉnh theo U-26: dialog, button, bảng… — giữ chỉnh sửa khi thêm lại) · `components/mascot/` → Cú Kiemi
-- Khung v1.3: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`, `hooks/use-sidebar-open.ts`; chuyển động bước ở `motion.css`; cây test `features/tests/{add-menu.tsx,tree-reveal.ts}`
+- Khung v1.3: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`, `hooks/use-sidebar-open.ts`; chuyển động bước ở `motion.css`; cây test `features/tests/{tree-rows.ts,test-table.tsx,row-menu.tsx,add-menu.tsx,tree-reveal.ts}` (bảng, dnd, menu chuột phải; `ui/context-menu.tsx`)
 ## apps/demo-site
 - web mục tiêu cho e2e (`server.ts` + trang HTML); `startDemoServer()` từ `@kiemi/demo-site/server`
 ## packages/
