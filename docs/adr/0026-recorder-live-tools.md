@@ -15,7 +15,7 @@ Test tạm (đã xóa) trên Chrome, `shop.html?bug=vat`, có vá tạm runner �
 Chưa thử: iframe, nhiều tab/phiên, popup, bố cục dạng thẻ (không phải bảng). Sửa/xóa/đổi thứ tự khi ghi: kết luận từ đọc mã, chưa chạy.
 
 ## Quyết định
-1. **Tạm dừng ở phía Node**: `Recorder.setPaused()` bỏ mọi sự kiện thao tác, điều hướng và gợi ý, nhưng vẫn theo dõi tab/URL. Chỉ trỏ phần tử vẫn dùng được. Không dựa vào cờ trong trang.
+1. **Tạm dừng ở phía Node**: `Recorder.setPaused()` bỏ mọi sự kiện thao tác, điều hướng và gợi ý, nhưng vẫn theo dõi tab/URL. Chỉ trỏ phần tử vẫn dùng được. Không dựa vào cờ trong trang. (M20-02a1: kiểm tra, lưu giá trị, lưu đăng nhập mà tester chủ động thêm từ thanh nổi vẫn được ghi; bước cuối bị niêm khi tạm dừng.)
 2. **Áp thay đổi theo id bước, không theo chỉ số** (`apply-changes.ts` đang theo chỉ số). Tài liệu ở renderer là bản chính khi tester sửa, xóa, đổi thứ tự. Mỗi lần như vậy gửi lệnh `seal(stepId)` để `StepCollector` thôi gộp vào bước đó (gõ tiếp tạo bước mới, không ghi đè phần đã sửa, không mất vào bước đã xóa). Gộp nhấp đúp / `pickOption` cũng không chạm bước đã niêm.
 3. **Ghi chèn**: bước mới đi sau bước ghi gần nhất; tester chọn chỗ chèn khác thì đổi mốc ở renderer.
 4. **Thử ngay**: `RunOptions` thêm `sessions` (dùng lại `SessionPages`: không đóng, không chạy dọn dẹp) và cách nạp/lấy lại biến (kể cả bảng) giữa các lần thử — hiện giá trị chỉ thấy trong log. Trong lúc thử: tạm dừng ghi và ẩn thanh nổi (để không lọt vào kiểm tra bố cục/ảnh).

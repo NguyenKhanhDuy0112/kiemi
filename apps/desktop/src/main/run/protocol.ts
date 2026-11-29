@@ -61,7 +61,11 @@ export type RecordCommand =
   | { kind: 'scanForms'; requestId: string }
   | { kind: 'scanElements'; requestId: string }
   | { kind: 'pageContext'; requestId: string }
-  | { kind: 'suggestion'; id: string; accept: boolean };
+  | { kind: 'suggestion'; id: string; accept: boolean }
+  /** Stop / resume turning page actions into steps [K-06]. */
+  | { kind: 'pause'; paused: boolean }
+  /** The tester changed this step in the app (ADR 0026). */
+  | { kind: 'seal'; stepId: string };
 
 /**
  * Messages between the main process and the engine utility process [N-05].

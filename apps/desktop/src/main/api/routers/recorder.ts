@@ -24,6 +24,17 @@ export const recorderRouter = router({
     .input(recordingId)
     .mutation(({ ctx, input }) => ({ stopped: manager(ctx).stop(input.recordingId) })),
 
+  pause: publicProcedure
+    .input(recordingId.extend({ paused: z.boolean() }))
+    .mutation(({ ctx, input }) => ({
+      ok: manager(ctx).setPaused(input.recordingId, input.paused),
+    })),
+
+  /** A recorded step was changed in the app (ADR 0026). */
+  seal: publicProcedure
+    .input(recordingId.extend({ stepId: z.string().min(1) }))
+    .mutation(({ ctx, input }) => ({ ok: manager(ctx).seal(input.recordingId, input.stepId) })),
+
   /** The recording / inspect session in progress, if any. */
   current: publicProcedure.query(({ ctx }) => ctx.recorder?.current() ?? null),
 

@@ -73,6 +73,14 @@ export interface Recorder {
   suggestions(): Suggestion[];
   /** ✓ adds the check after its action; ✕ drops it [M-01]. */
   resolveSuggestion(id: string, accept: boolean): void;
+  /**
+   * While paused, what the tester does on the page and where it navigates is not recorded;
+   * tabs are still followed, and Pick, Highlight and checks added on purpose still work
+   * (ADR 0026) [K-06].
+   */
+  setPaused(paused: boolean): void;
+  /** The tester edited, moved or deleted this step: leave it alone from now on [K-06]. */
+  seal(stepId: string): void;
   /** Stops listening; already-open pages keep working normally. */
   stop(): Promise<Step[]>;
 }
@@ -100,6 +108,8 @@ type PageApi = {
 type W = { __kiemiRecorder?: PageApi };
 
 const DEFAULT_GRACE_MS = 1500;
+/** Events the tester asks for from the toolbar: recorded even while paused. */
+const ADDED_ON_PURPOSE = new Set<RecordedEvent['kind']>(['assert', 'extract', 'saveSession']);
 /** Suggestions kept at most (older ones drop off). */
 const MAX_SUGGESTIONS = 5;
 
@@ -126,6 +136,7 @@ export async function startRecorder(
   let nextTab = 1;
   let nextFrame = 1;
   let stopped = false;
+  let paused = false;
   let startPage: Page | undefined;
   let lastPage: Page | undefined;
   let pending: ((t: RecordedTarget | null) => void) | undefined;
@@ -145,6 +156,8 @@ export async function startRecorder(
 
   const emit = (event: RecordedEvent) => {
     if (stopped || !config.capture) return;
+    // Checked here, not in the page: a flag in the document is lost on reload (ADR 0026).
+    if (paused && !ADDED_ON_PURPOSE.has(event.kind)) return;
     const changes = collector.push(event);
     if (!changes.length) return;
     options.onChange?.(changes, collector.steps);
@@ -169,7 +182,7 @@ export async function startRecorder(
   };
   const suggest = (items: Omit<Suggestion, 'id' | 'afterStepId'>[]) => {
     const after = lastTrigger ?? collector.steps.at(-1)?.id;
-    if (stopped || !config.capture || !after || !items.length) return;
+    if (stopped || paused || !config.capture || !after || !items.length) return;
     for (const item of items) {
       const key = JSON.stringify(item.step);
       if (suggestions.some((x) => JSON.stringify(x.step) === key)) continue;
@@ -340,10 +353,11 @@ export async function startRecorder(
       emit({ ...parsed.data, tab, frame: frameId(source.frame) });
       const k = parsed.data.kind;
       if (
-        k === 'click' ||
-        k === 'select' ||
-        k === 'check' ||
-        (k === 'press' && parsed.data.keys === 'Enter')
+        !paused &&
+        (k === 'click' ||
+          k === 'select' ||
+          k === 'check' ||
+          (k === 'press' && parsed.data.keys === 'Enter'))
       )
         lastTrigger = collector.steps.at(-1)?.id;
     }),
@@ -381,6 +395,13 @@ export async function startRecorder(
     activePage: active,
     suggestions: () => [...suggestions],
     resolveSuggestion,
+    setPaused(next) {
+      if (next === paused) return;
+      paused = next;
+      // What was typed while paused must not overwrite the step recorded before it.
+      if (next) collector.seal();
+    },
+    seal: (stepId) => collector.seal(stepId),
     async pick() {
       pending?.(null);
       const picked = new Promise<RecordedTarget | null>((resolve) => {

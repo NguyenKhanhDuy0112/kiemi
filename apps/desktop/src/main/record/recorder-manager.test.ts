@@ -33,7 +33,13 @@ function setup() {
       { id: 's2', action: 'click', params: { target: { css: '#a' } }, session: 'admin' },
     ],
   });
-  const calls: { options?: RecorderOptions; resolved: [string, boolean][]; started: string[] } = {
+  const calls: {
+    options?: RecorderOptions;
+    resolved: [string, boolean][];
+    started: string[];
+    control: string[];
+  } = {
+    control: [],
     resolved: [],
     started: [],
   };
@@ -68,6 +74,8 @@ function setup() {
       highlight: async () => ({ count: 2 }),
       suggestions: () => [],
       resolveSuggestion: (id, accept) => calls.resolved.push([id, accept]),
+      setPaused: (paused) => calls.control.push(`pause:${paused}`),
+      seal: (stepId) => calls.control.push(`seal:${stepId}`),
       stop: async () => steps,
     };
   };
@@ -231,6 +239,22 @@ describe('RecorderManager [M5]', () => {
       maxLength: 100,
     });
     await caller.recorder.stop({ recordingId: info.recordingId });
+  });
+
+  it('pauses, resumes and seals steps in the recording browser [K-06]', async () => {
+    const { recorder, caller, testId, calls } = setup();
+    const { recordingId } = await caller.recorder.start({ testCaseId: testId });
+    // Asked before the browser is ready: still applied once it is.
+    expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: true });
+    expect(await caller.recorder.current()).toMatchObject({ paused: true });
+    const events = await until(recorder, recordingId, (e) => e.type === 'changes');
+    expect(events).toContainEqual({ type: 'paused', recordingId, paused: true });
+    await caller.recorder.seal({ recordingId, stepId: 'r1' });
+    await caller.recorder.pause({ recordingId, paused: false });
+    await expect.poll(() => calls.control).toEqual(['pause:true', 'seal:r1', 'pause:false']);
+    await caller.recorder.stop({ recordingId });
+    await until(recorder, recordingId, () => false);
+    expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: false });
   });
 
   it('records from step X in its session, after running the steps up to X [K-04]', async () => {

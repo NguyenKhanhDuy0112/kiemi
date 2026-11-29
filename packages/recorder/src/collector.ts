@@ -23,6 +23,8 @@ interface Entry {
   element?: string;
   /** Inserted after this step (accepted suggestion), to keep their order. */
   after?: string;
+  /** Never merged into or removed again: the tester owns it now (ADR 0026). */
+  sealed?: boolean;
 }
 
 /**
@@ -52,6 +54,22 @@ export class StepCollector {
   /** Steps recorded so far, in order. */
   get steps(): Step[] {
     return this.entries.map((e) => e.step);
+  }
+
+  /**
+   * Stops later events from merging into or removing a step the tester edited, moved or
+   * deleted; more typing becomes a new step (ADR 0026) [K-06]. Default: the last step.
+   */
+  seal(stepId?: string): void {
+    const entry =
+      stepId === undefined ? this.entries.at(-1) : this.entries.find((e) => e.step.id === stepId);
+    if (entry) entry.sealed = true;
+  }
+
+  /** The entry at `offset` from the end, only while it may still be merged. */
+  private open(offset = -1): Entry | undefined {
+    const entry = this.entries.at(offset);
+    return entry?.sealed ? undefined : entry;
   }
 
   private nameOf(tab: number): string {
@@ -85,7 +103,7 @@ export class StepCollector {
     this.nameOf(event.tab.id);
     this.currentTab = event.tab.id;
 
-    const last = this.entries.at(-1);
+    const last = this.open();
     switch (event.kind) {
       case 'goto': {
         const url = this.relative(event.url);
@@ -128,7 +146,7 @@ export class StepCollector {
         const element = elementId(event);
         // The browser reports both clicks before the double-click: fold them in.
         for (let i = 0; i < 2; i++) {
-          const prev = this.entries.at(-1);
+          const prev = this.open();
           if (
             prev?.element !== element ||
             prev.step.action !== 'click' ||
@@ -205,8 +223,8 @@ export class StepCollector {
    * changes, or `undefined` when nothing before the click opened a list.
    */
   private mergePick(option: string): StepChange[] | undefined {
-    const last = this.entries.at(-1);
-    const prev = this.entries.at(-2);
+    const last = this.open();
+    const prev = last ? this.open(-2) : undefined;
     let trigger: Entry | undefined;
     let search: string | undefined;
     let drop = 0;

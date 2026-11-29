@@ -105,6 +105,10 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
         }
         post({ type: 'scanResult', requestId, forms });
       })();
+    } else if (c.kind === 'pause') {
+      r.setPaused(c.paused);
+    } else if (c.kind === 'seal') {
+      r.seal(c.stepId);
     } else {
       r.resolveSuggestion(c.id, c.accept);
     }

@@ -61,6 +61,7 @@ export type RecordFeedEvent =
       prefixStatus?: RunStatus;
     }
   | { type: 'download'; recordingId: string; percent: number }
+  | { type: 'paused'; recordingId: string; paused: boolean }
   | { type: 'changes'; recordingId: string; changes: StepChange[] }
   | { type: 'suggestions'; recordingId: string; list: Suggestion[] }
   /** "Dừng" on the in-page toolbar. */
@@ -86,6 +87,7 @@ interface Active {
   history: RecordFeedEvent[];
   listeners: Set<() => void>;
   finished: boolean;
+  paused: boolean;
   worker?: WorkerHandle;
   tunnel?: TunnelLike;
   waiting: Map<string, (value: unknown) => void>;
@@ -98,6 +100,7 @@ export interface RecordingInfo {
   session: string;
   afterStepId: string | null;
   environmentId: string | null;
+  paused: boolean;
 }
 
 const resolveUrl = (url: string, base: string | undefined) => {
@@ -128,6 +131,7 @@ export class RecorderManager {
       session: a.session,
       afterStepId: a.afterStepId ?? null,
       environmentId: a.environmentId,
+      paused: a.paused,
     };
   }
 
@@ -231,6 +235,7 @@ export class RecorderManager {
       history: [],
       listeners: new Set(),
       finished: false,
+      paused: false,
       waiting: new Map(),
     };
     this.#active = active;
@@ -323,6 +328,25 @@ export class RecorderManager {
     const a = this.#get(recordingId);
     if (!a) return false;
     this.#send(a, { kind: 'suggestion', id, accept });
+    return true;
+  }
+
+  /** Pause / resume recording; the browser stays open [K-06]. */
+  setPaused(recordingId: string, paused: boolean): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    if (a.paused === paused) return true;
+    a.paused = paused;
+    this.#send(a, { kind: 'pause', paused });
+    this.#publish(a, { type: 'paused', recordingId, paused });
+    return true;
+  }
+
+  /** The tester edited, moved or deleted a recorded step: the recorder leaves it alone [K-06]. */
+  seal(recordingId: string, stepId: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'seal', stepId });
     return true;
   }
 
@@ -419,6 +443,8 @@ export class RecorderManager {
       });
     });
     worker.send(msg);
+    // A pause asked while the network was still being prepared.
+    if (a.paused) this.#send(a, { kind: 'pause', paused: true });
   }
 
   #onMessage(a: Active, m: WorkerToHost): void {

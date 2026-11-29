@@ -578,3 +578,33 @@ describe('recorder: custom dropdown [W-04]', () => {
     ]);
   });
 });
+
+describe('recorder while paused (ADR 0026) [K-06]', () => {
+  it('records nothing while paused, even after a reload, and leaves sealed steps alone', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    await page.locator('#username').pressSequentially('nhan');
+    await steps(rec, 2);
+
+    rec.setPaused(true);
+    await page.locator('#username').pressSequentially('vien');
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    await page.locator('#username').pressSequentially('tam');
+    await page.locator('#password').pressSequentially('x');
+    await steps(rec, 2);
+    expect(rec.steps[1]?.params.value).toBe('nhan');
+
+    rec.setPaused(false);
+    await page.locator('#password').pressSequentially('y');
+    const list = await steps(rec, 3);
+    expect(list[2]?.params.value).toBe('xy');
+
+    // The tester edits that step in the app: typing on makes a new one.
+    rec.seal(list[2]?.id ?? '');
+    await page.locator('#password').pressSequentially('z');
+    const after = await steps(rec, 4);
+    expect(after.map((s) => s.params.value)).toEqual([undefined, 'nhan', 'xy', 'xyz']);
+  });
+});
