@@ -8,13 +8,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu';
+import { downloadText } from '@renderer/lib/download';
+import { errorMessage } from '@renderer/lib/errors';
+import { trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
   BookmarkCheck,
   ChevronDown,
+  ClipboardList,
   Crosshair,
   Database,
+  Download,
   FlaskConical,
   Globe,
   History,
@@ -23,6 +28,7 @@ import {
   ScrollText,
   ShieldCheck,
   Sigma,
+  Sparkles,
   SquarePen,
   Table2,
   TriangleAlert,
@@ -30,11 +36,14 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
+import { ChatPanel } from '../ai/chat-panel';
 import { type StudioPanel, useEditorStore } from '../editor/editor-store';
 import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
-import { HistoryDialog } from '../editor/history-dialog';
+import { HistoryPanel } from '../editor/history-panel';
 import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
+import { FormsEditor } from '../forms/forms-editor';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
@@ -52,10 +61,12 @@ const PANELS = [
   { panel: 'values', icon: BookmarkCheck, title: 'ui.studio.values.title' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
   { panel: 'formulas', icon: Sigma, title: 'ui.formulas.title' },
+  { panel: 'forms', icon: ClipboardList, title: 'ui.forms.title' },
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
   { panel: 'recordLog', icon: ScrollText, title: 'ui.record.log.title' },
+  { panel: 'assistant', icon: Sparkles, title: 'ui.ai.chat.title' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
 ] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
 
@@ -89,12 +100,24 @@ export function WorkPanel({
   const selectedId = useEditorStore((s) => s.selectedId);
   const warnings = useLintWarnings(doc);
   const recording = useRecordingHere(testId);
-  const [history, setHistory] = useState(false);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
+  /** Saves the test as a `.kiemi.json` file the way it is stored, after the pending edit is saved [J-03]. */
+  const exportTest = async () => {
+    try {
+      await beforeCreate();
+      const out = await trpcClient.io.exportTest.query({ id: testId });
+      downloadText(out.content, out.fileName, 'application/json');
+      toast.success(tx('ui.studio.exportedTest', { name: doc.name }));
+    } catch (err) {
+      toast.error(errorMessage(err, tx));
+    }
+  };
   const title = tx(
     panel === 'add' || panel === 'addCheck'
       ? ADD_TITLES[panel]
-      : (PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title),
+      : panel === 'history'
+        ? 'ui.history2.title'
+        : (PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title),
   );
 
   return (
@@ -102,7 +125,7 @@ export function WorkPanel({
       className={cn(
         'panel-enter flex shrink-0 flex-col border-l bg-panel',
         // Data grids need the room; other contents stay narrow [U-26].
-        panel === 'data'
+        panel === 'data' || panel === 'forms'
           ? 'w-[min(720px,62%)]'
           : 'w-[360px] min-[1200px]:w-[430px] min-[1440px]:w-[470px]',
       )}
@@ -140,8 +163,11 @@ export function WorkPanel({
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuLabel>{tx('ui.studio.thisTest')}</DropdownMenuLabel>
-            <DropdownMenuItem data-testid="history-button" onSelect={() => setHistory(true)}>
+            <DropdownMenuItem data-testid="history-button" onSelect={() => openPanel('history')}>
               <History /> {tx('ui.history2.title')}
+            </DropdownMenuItem>
+            <DropdownMenuItem data-testid="export-test" onSelect={() => void exportTest()}>
+              <Download /> {tx('ui.studio.exportTest')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setDialog('data')}>
               <Table2 /> {tx('ui.toData.menu')}
@@ -171,12 +197,22 @@ export function WorkPanel({
           <FormulasPanel testId={testId} doc={doc} environment={environment} />
         )}
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
+        {panel === 'forms' && (
+          <div className="p-3">
+            <FormsEditor />
+          </div>
+        )}
+        {panel === 'assistant' && (
+          <div className="flex h-full min-h-0 flex-col">
+            <ChatPanel embedded />
+          </div>
+        )}
+        {panel === 'history' && <HistoryPanel testId={testId} doc={doc} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
         {panel === 'recordLog' && <RecordLogPanel doc={doc} />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}
       </div>
-      <HistoryDialog testId={testId} doc={doc} open={history} onOpenChange={setHistory} />
       <EditorDialogs
         testId={testId}
         doc={doc}

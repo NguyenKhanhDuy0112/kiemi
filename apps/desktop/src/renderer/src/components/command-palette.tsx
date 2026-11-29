@@ -7,6 +7,7 @@ import {
   CommandList,
   CommandShortcut,
 } from '@renderer/components/ui/command';
+import { toggleAssistant } from '@renderer/features/ai/open-assistant';
 import { orderProjects } from '@renderer/lib/recent-projects';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
@@ -22,6 +23,7 @@ import {
   Layers,
   Moon,
   Settings,
+  Sparkles,
 } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -98,6 +100,10 @@ export function CommandPalette() {
             }
           >
             <FolderPlus /> {tx('ui.palette.newFolder')}
+          </CommandItem>
+          <CommandItem onSelect={() => go(toggleAssistant)}>
+            <Sparkles /> {tx('ui.palette.assistant')}
+            <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => go(() => setView('environments'))}>
             <Globe /> {tx('ui.palette.goEnvironments')}

@@ -16,7 +16,10 @@ export type StudioPanel =
   | 'environments'
   | 'recordLog'
   | 'values'
-  | 'quality';
+  | 'quality'
+  | 'forms'
+  | 'assistant'
+  | 'history';
 
 interface EditorState {
   testId: string | null;

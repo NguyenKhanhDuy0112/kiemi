@@ -1,14 +1,15 @@
 # PROGRESS
 
 ## Trạng thái hiện tại
-**v1.3 làm lại UI:** M17–M20 **xong** (thiết kế, nền giao diện, Studio soạn, ghi và kiểm tra khi ghi); tiếp theo M20B. Trạng thái các milestone trước: đoạn dưới và nhật ký.
+**v1.3 làm lại UI:** M17–M20B **xong** (thiết kế, nền giao diện, Studio soạn, ghi, kiểm tra khi ghi, công cụ còn lại); tiếp theo M21. Trạng thái các milestone trước: đoạn dưới và nhật ký.
 
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Tiếp theo
-**M20B — Studio: công cụ còn lại** (M20-03 → M20-05). Nhánh `milestone/m20b-studio-tools` từ `main`. Đọc `docs/design/UI-REDESIGN.md` trước. Task lớn hơn ngưỡng CLAUDE.md §2: đề xuất chia cho cả milestone một lần.
+**M21 — Chạy & sửa lỗi, Thư viện** (M21-01 → M21-04). Nhánh `milestone/m21-run-library` từ `main`. Đọc `docs/design/UI-REDESIGN.md` trước. Task lớn hơn ngưỡng CLAUDE.md §2: đề xuất chia cho cả milestone một lần.
 
 ## Lưu ý cho task sau
+- M20B: panel mới = thêm giá trị vào `StudioPanel` (`editor-store.ts`) + `PANELS` và nhánh render ở `studio/work-panel.tsx`; nội dung dùng chung với màn cũ thì tách component (mẫu: `forms/forms-editor.tsx`). Panel rộng 720px chỉ cho `data`/`forms`.
 - Đang ghi: `record/record-store.ts` (`tryStep`, `values`, `offers`; mọi sửa tài liệu ngoài bộ ghi tự niêm bước qua `followEdit`), `studio/{record-check-panel,check-types,calc*,values-panel,add-recorded-step}`; bản nháp kiểm tra ở `check-draft.ts`.
 - Action chỉ đọc khai `readOnly` mới "Thử ngay" được; thêm action `assert` không có `target` bắt buộc phải thêm vào `CHECK_GROUPS` (test đỏ nếu thiếu).
 - Test sửa file dịch/giao diện: chạy cả bộ; `cross-check.e2e` "logs in again" và test mẫu có thể đỏ khi máy tải nặng (chạy riêng để xác nhận). Còn chờ chốt: K-08, K-09.
@@ -70,6 +71,8 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 - Ngôn ngữ đang lưu tạm ở `localStorage` (`kiemi.language`) — chuyển sang Cài đặt trong DB ở M3-07 (S-07).
 
 ## Nhật ký
+- 2026-11-29 · **M20-03a** Biểu mẫu thành panel `forms` trong bảng làm việc Studio (menu Công cụ). Tách `forms/forms-editor.tsx` (dùng chung với màn cũ, bố cục theo container query `@3xl`); 
+- 2026-11-29 · **M20-03b** Panel Biểu mẫu có đủ: đọc từ trang/OpenAPI/Excel, catalog thông báo, sinh case (dùng lại `InferPanel`, `MessageCatalogEditor`, `GenerateDialog`).
 - 2026-11-29 · **M20 xong** (20 task con, M20-02a1 → M20-06): ghi trong Studio (tạm dừng, sửa khi đang ghi, ghi chèn, nhật ký), thanh nổi mới, thêm mọi loại kiểm tra + Thử ngay, lưu giá trị/giá trị liên quan, "Tính toán" không cần cú pháp (`SUMPRODUCT`), e2e giỏ hàng tính sai VAT lệch đúng 3.040 ₫, nút "Ghi test". Sửa kèm: hoàn tác khi đang ghi làm mất bước; ghi không theo môi trường đã chọn; ô trong bảng chỉ có ô nhập đọc ra rỗng; bảng thêm kiểm tra che form ở 960×600. Đã chạy app thật.
 
 ## Nhật ký

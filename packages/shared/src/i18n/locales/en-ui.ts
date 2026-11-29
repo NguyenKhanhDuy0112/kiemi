@@ -83,6 +83,7 @@ export const enUi = {
     goEnvironments: 'Open Environments',
     goSettings: 'Open Settings',
     toggleTheme: 'Toggle light/dark',
+    assistant: 'Open the AI assistant',
   },
   actions: {
     create: 'Create',
@@ -251,6 +252,8 @@ export const enUi = {
     workPanel: 'Work panel',
     tools: 'Tools',
     thisTest: 'This test',
+    exportTest: 'Export test to a file…',
+    exportedTest: 'Exported “{{name}}”.',
     panels: { variables: 'Variables and secrets', step: 'Step details' },
     seconds: '{{value}} s',
     cleanup: 'Cleanup',
@@ -875,7 +878,14 @@ export const enUi = {
     hint: 'Pick an older version to see what differs from the current one, then restore it if needed. The current version is not lost — it becomes one in the history.',
     empty: 'No older versions yet (each save that changes something keeps the previous version).',
     steps: '{{count}} steps',
-    pick: 'Pick a version on the left.',
+    pick: 'Pick a version in the list.',
+    labels: {
+      title: 'Test labels',
+      hint: 'Labels help filter and group tests (e.g. smoke, leave). Type and press Enter.',
+      add: 'Add label',
+      remove: 'Remove label {{tag}}',
+    },
+
     same: 'Identical to the current version.',
     name: 'Name: “{{before}}” → “{{after}}”',
     other: 'Other parts changed: {{parts}}',
@@ -1062,6 +1072,10 @@ export const enUi = {
     },
     chat: {
       title: 'Kiemi Assistant',
+      attach: 'Attach context: {{what}}',
+      attachStep: 'the selected step',
+      attachPage: 'the page being recorded',
+      attachNone: 'Select a step or record to attach context',
       off: 'The AI assistant is off for this project. Turn it on and enter the API key in Settings → AI assistant.',
       openSettings: 'Open Settings',
       empty:

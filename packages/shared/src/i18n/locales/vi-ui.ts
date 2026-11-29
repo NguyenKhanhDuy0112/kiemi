@@ -82,6 +82,7 @@ export const viUi = {
     goEnvironments: 'Mở Môi trường',
     goSettings: 'Mở Cài đặt',
     toggleTheme: 'Đổi giao diện sáng/tối',
+    assistant: 'Mở Trợ lý AI',
   },
   actions: {
     create: 'Tạo',
@@ -250,6 +251,8 @@ export const viUi = {
     workPanel: 'Bảng làm việc',
     tools: 'Công cụ',
     thisTest: 'Test này',
+    exportTest: 'Xuất test ra file…',
+    exportedTest: 'Đã xuất “{{name}}”.',
     panels: { variables: 'Biến và bí mật', step: 'Chi tiết bước' },
     seconds: '{{value}} giây',
     cleanup: 'Dọn dẹp',
@@ -874,7 +877,14 @@ export const viUi = {
     hint: 'Chọn một bản cũ để xem khác gì so với bản hiện tại, rồi khôi phục nếu cần. Bản hiện tại không mất — nó thành một bản trong lịch sử.',
     empty: 'Chưa có bản cũ nào (mỗi lần lưu có thay đổi sẽ giữ lại bản trước).',
     steps: '{{count}} bước',
-    pick: 'Chọn một bản ở bên trái.',
+    pick: 'Chọn một bản trong danh sách.',
+    labels: {
+      title: 'Nhãn của test',
+      hint: 'Nhãn giúp lọc và gom test (vd smoke, nghỉ phép). Gõ rồi nhấn Enter.',
+      add: 'Thêm nhãn',
+      remove: 'Bỏ nhãn {{tag}}',
+    },
+
     same: 'Giống hệt bản hiện tại.',
     name: 'Tên: “{{before}}” → “{{after}}”',
     other: 'Phần khác thay đổi: {{parts}}',
@@ -1061,6 +1071,10 @@ export const viUi = {
     },
     chat: {
       title: 'Trợ lý Kiemi',
+      attach: 'Kèm ngữ cảnh: {{what}}',
+      attachStep: 'bước đang chọn',
+      attachPage: 'trang đang ghi',
+      attachNone: 'Chọn một bước hoặc đang ghi để kèm ngữ cảnh',
       off: 'Trợ lý AI đang tắt cho dự án này. Bật và nhập khóa API ở Cài đặt → Trợ lý AI.',
       openSettings: 'Mở Cài đặt',
       empty:

@@ -55,6 +55,7 @@
 - `features/forms/` → màn Biểu mẫu: đặc tả field (R-01), suy từ trang/OpenAPI (`infer-panel.tsx`, R-02)
 - `features/elements/` → kho phần tử + `shared-library.tsx` (thư viện workspace, O-07)
 - `features/record/` → `record-store.ts` (phiên ghi, `tryStep`, `values`, `offers`), `apply-changes.ts` (áp theo id, `followEdit`), `record-log.ts`, `offers.ts`, `editor-dialogs.tsx`
+- Studio công cụ (M20B): panel trong `studio/work-panel.tsx` — `forms/forms-editor.tsx` (Biểu mẫu), `ai/chat-panel.tsx` `embedded` + `ai/chat-store.ts` (hội thoại) + `ai/chat-context.ts` (kèm bước/trang) + `ai/open-assistant.ts` (⌘J), `editor/history-panel.tsx` + `labels-editor.tsx` (Lịch sử, nhãn); xuất test = `lib/download.ts` `downloadText`
 - Studio khi đang ghi (M20, ADR 0026): `studio/` → `record-start-button.tsx`, `record-controls.tsx`, `record-notices.tsx`, `record-log-panel.tsx`, `record-check-panel.tsx` + `check-{form,types,draft}.ts(x)`, `expectation-field.tsx`, `try-result.tsx`, `values-panel.tsx` + `saved-values.ts`, `offered-values.tsx`, `calc{,-options,-builder}.ts(x)`; engine `run/try-step.ts` (cờ `readOnly`)
 - `features/{history,elements,settings,onboarding,projects,update}/`
 - `components/ui/` → shadcn (đã chỉnh theo U-26: dialog, button, bảng… — giữ chỉnh sửa khi thêm lại) · `components/mascot/` → Cú Kiemi

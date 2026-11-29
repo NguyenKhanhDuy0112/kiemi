@@ -16,3 +16,13 @@ export function reportFileName(title: string, ext: string, now = new Date()): st
   const slug = title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'report';
   return `kiemi-${slug}-${stamp}.${ext}`;
 }
+
+/** Saves text (UTF-8) as a file, e.g. a test exported as JSON. */
+export function downloadText(text: string, fileName: string, type = 'text/plain'): void {
+  const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}

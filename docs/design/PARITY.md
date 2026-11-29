@@ -177,8 +177,8 @@
 | K-04 | Ghi chèn | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | K-05 | Mật khẩu → bí mật | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | M-01 | Gợi ý kiểm tra khi ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
-| M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
-| M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
+| M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | xong |
+| M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | xong |
 | L-01 | Test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
 | L-02 | Hướng dẫn lần đầu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
 | L-03 | 8 bộ test mẫu theo loại | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
@@ -192,7 +192,7 @@
 | O-03 | Loại và màu môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | chưa |
 | O-04 | Kế thừa biến, giá trị hiệu lực | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | xong |
 | O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | xong |
-| O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
+| O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | O-07 | Tài nguyên dùng chung nhiều cấp | Màn Phần tử → thư viện dùng chung | Thư viện (Bước chung, dùng chéo dự án) | M21-02 | có | chưa |
 | O-08 | Chuyển dự án, tìm toàn workspace | Sidebar → chọn dự án, ⌘K | Sidebar → chọn dự án, ⌘K | M18-02, M22-06 | có | chưa |
 | O-09 | Chạy ma trận | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
@@ -237,12 +237,12 @@
 | R-13 | Back/Refresh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | R-14 | Import đặc tả từ Excel | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | có | chưa |
 | R-15 | Mẫu theo loại dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
-| CV-01 | Nhãn kỹ thuật, đặc tính | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
+| CV-01 | Nhãn kỹ thuật, đặc tính | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | CV-02 | Độ phủ trang | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
 | CV-03 | Độ phủ phần tử | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
 | CV-04 | Độ phủ checklist | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
 | CV-05 | Độ phủ yêu cầu | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
-| CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
+| CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | CV-08 | Nhắc sinh thêm case sau ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | CV-09 | Điểm độ phủ, xu hướng | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
 
@@ -307,7 +307,7 @@
 | T-02 | Đợt test | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | có | chưa |
 | T-03 | Case thủ công | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | có | chưa |
 | T-04 | Yêu cầu/ticket | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
-| T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
+| T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | T-07 | Xu hướng, chập chờn, chậm nhất | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
 | X-01 | Báo cáo Excel/PDF | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | chưa |
 | X-02 | Copy báo cáo bug, tạo issue | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
@@ -323,23 +323,23 @@
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
 | AI-01 | Cấu hình nhà cung cấp, khóa | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | chưa |
-| AI-02 | Che dữ liệu, xem dữ liệu sẽ gửi | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-03 | Duyệt kết quả AI bằng diff | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
+| AI-02 | Che dữ liệu, xem dữ liệu sẽ gửi | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-03 | Duyệt kết quả AI bằng diff | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-04 | Chi phí, giới hạn tháng | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | chưa |
-| AI-05 | Mô tả → bước | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-06 | Tài liệu → test | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-08 | Gợi ý case nghiệp vụ | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
+| AI-05 | Mô tả → bước | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-06 | Tài liệu → test | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-08 | Gợi ý case nghiệp vụ | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-09 | Tự sửa selector | Kết quả / bước lỗi → nút Đề xuất sửa | Chạy và sửa lỗi → Đề xuất sửa | M21-04 | có | chưa |
 | AI-10 | Phân loại nguyên nhân lỗi | Kết quả / bước lỗi → nút Đề xuất sửa | Chạy và sửa lỗi → Đề xuất sửa | M21-04 | có | chưa |
 | AI-11 | Viết bug, tóm tắt lần chạy | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
-| AI-13 | Trợ lý chat | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
+| AI-13 | Trợ lý chat | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-15 | Gói kiến thức | Không có giao diện | — | — | — | nền |
 | AI-16 | Công cụ tra cứu dự án | Không có giao diện | — | — | — | nền |
-| AI-17 | Ngữ cảnh trang đang mở | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-18 | Thiết kế test bằng hội thoại | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-19 | Gợi ý case còn thiếu | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-20 | Ghi chú dự án | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
-| AI-21 | Hàng rào hành động, nhật ký | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | chưa |
+| AI-17 | Ngữ cảnh trang đang mở | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-18 | Thiết kế test bằng hội thoại | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-19 | Gợi ý case còn thiếu | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-20 | Ghi chú dự án | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
+| AI-21 | Hàng rào hành động, nhật ký | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 
 ## File giao diện
 Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và test). Thêm file mới thì thêm dòng.
@@ -371,14 +371,14 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 | `features/record/record-button.tsx` | M20-02 | xong |
 | `features/record/record-panel.tsx` | M20-02 | xong |
 | `features/record/more-menu.tsx` | M20-02 | xong |
-| `features/forms/forms-screen.tsx` | M20-03 | chưa |
-| `features/forms/field-row.tsx` | M20-03 | chưa |
-| `features/forms/generate-dialog.tsx` | M20-03 | chưa |
-| `features/forms/infer-panel.tsx` | M20-03 | chưa |
-| `features/forms/message-catalog.tsx` | M20-03 | chưa |
-| `features/ai/chat-panel.tsx` | M20-04 | chưa |
-| `features/editor/history-dialog.tsx` | M20-05 | chưa |
-| `features/editor/quality-button.tsx` | M20-05 | chưa |
+| `features/forms/forms-screen.tsx` | M20-03 | xong |
+| `features/forms/field-row.tsx` | M20-03 | xong |
+| `features/forms/generate-dialog.tsx` | M20-03 | xong |
+| `features/forms/infer-panel.tsx` | M20-03 | xong |
+| `features/forms/message-catalog.tsx` | M20-03 | xong |
+| `features/ai/chat-panel.tsx` | M20-04 | xong |
+| `features/editor/history-dialog.tsx` | M20-05 | xong |
+| `features/editor/quality-button.tsx` | M20-05 | xong |
 | `features/run/run-screen.tsx` | M21-01 | chưa |
 | `features/run/fix-step-panel.tsx` | M21-01 | chưa |
 | `features/elements/elements-screen.tsx` | M21-02 | chưa |

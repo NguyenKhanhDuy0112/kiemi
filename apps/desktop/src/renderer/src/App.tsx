@@ -6,6 +6,7 @@ import { Skeleton } from '@renderer/components/ui/skeleton';
 import { Toaster } from '@renderer/components/ui/sonner';
 import { TooltipProvider } from '@renderer/components/ui/tooltip';
 import { ChatPanel } from '@renderer/features/ai/chat-panel';
+import { toggleAssistant } from '@renderer/features/ai/open-assistant';
 import { WelcomeDialog } from '@renderer/features/onboarding/welcome-dialog';
 import { ProtectedConfirmDialog } from '@renderer/features/run/confirm-protected';
 import { TestsScreen } from '@renderer/features/tests/tests-screen';
@@ -99,6 +100,16 @@ export function App() {
   const aiOpen = useAppStore((s) => s.aiOpen);
   const [sidebarOpen, setSidebarOpen] = useSidebarOpen();
   const inStudio = useInStudio();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        toggleAssistant();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => watchSystemTheme(), []);
   const reduceMotion = settings.data?.reduceMotion;
@@ -159,7 +170,7 @@ export function App() {
             ) : null}
           </Suspense>
         </SidebarInset>
-        {projectId && aiOpen && <ChatPanel />}
+        {projectId && aiOpen && !inStudio && <ChatPanel />}
         <CommandPalette />
         <WelcomeDialog />
         <ProtectedConfirmDialog />
