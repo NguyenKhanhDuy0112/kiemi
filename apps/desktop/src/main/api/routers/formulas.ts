@@ -1,5 +1,5 @@
 import { VariableStore } from '@kiemi/engine';
-import { FormulasSchema } from '@kiemi/schema';
+import { callsFormula, FormulasSchema } from '@kiemi/schema';
 import { z } from 'zod';
 import { publicProcedure, router } from '../trpc';
 
@@ -16,6 +16,23 @@ function parseValue(text: string): unknown {
 
 /** Tries a formula or expression with sample values and shows every step [P-03]. */
 export const formulasRouter = router({
+  /** Which tests call each formula of the project [P-11]. */
+  usages: publicProcedure
+    .input(z.object({ projectId: z.string().min(1) }))
+    .query(({ ctx, input }) => {
+      const names = Object.keys(ctx.services.projects.get(input.projectId).formulas ?? {});
+      const tests = ctx.services.testCases
+        .list(input.projectId)
+        .map((t) => ({ ...t, content: ctx.services.testCases.get(t.id).content }));
+      return Object.fromEntries(
+        names.map((name) => [
+          name,
+          tests
+            .filter((t) => callsFormula([t.content.steps, t.content.cleanup], name))
+            .map((t) => ({ id: t.id, name: t.name })),
+        ]),
+      );
+    }),
   explain: publicProcedure
     .input(
       z.object({

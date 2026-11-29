@@ -14,6 +14,7 @@ import { useT } from '@renderer/i18n/use-t';
 import { applyReduceMotion } from '@renderer/lib/motion';
 import { hideSplash } from '@renderer/lib/splash';
 import { useAppStore, watchSystemTheme } from '@renderer/lib/store';
+import { useInStudio } from '@renderer/lib/studio';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
@@ -97,6 +98,7 @@ export function App() {
   const setProject = useAppStore((s) => s.setProject);
   const aiOpen = useAppStore((s) => s.aiOpen);
   const [sidebarOpen, setSidebarOpen] = useSidebarOpen();
+  const inStudio = useInStudio();
 
   useEffect(() => watchSystemTheme(), []);
   const reduceMotion = settings.data?.reduceMotion;
@@ -122,17 +124,25 @@ export function App() {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <SidebarProvider className="h-screen" open={sidebarOpen} onOpenChange={setSidebarOpen}>
+      {/* The Studio keeps the sidebar as an icon rail and brings its own top bar [K-06]. */}
+      <SidebarProvider
+        className="h-screen"
+        open={!inStudio && sidebarOpen}
+        onOpenChange={inStudio ? () => undefined : setSidebarOpen}
+      >
         <AppSidebar />
-        <SidebarInset className="flex min-h-0 flex-col">
-          <TopBar />
+        <SidebarInset className="flex min-h-0 min-w-0 flex-col">
+          {!inStudio && <TopBar />}
           <Suspense fallback={<ScreenSkeleton />}>
             {projectId && openRunId ? (
-              <main key={`run-${openRunId}`} className="screen-enter flex min-h-0 flex-1 flex-col">
+              <main
+                key={`run-${openRunId}`}
+                className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col"
+              >
                 <RunScreen key={openRunId} runId={openRunId} />
               </main>
             ) : projectId ? (
-              <main key={view} className="screen-enter flex min-h-0 flex-1 flex-col">
+              <main key={view} className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col">
                 {view === 'tests' && <TestsScreen />}
                 {view === 'environments' && <EnvironmentsScreen />}
                 {view === 'forms' && <FormsScreen />}

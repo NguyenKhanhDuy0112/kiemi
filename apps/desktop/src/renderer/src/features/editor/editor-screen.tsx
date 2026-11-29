@@ -1,28 +1,28 @@
 import { EmptyState } from '@renderer/components/empty-state';
 import { Button } from '@renderer/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@renderer/components/ui/tabs';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@renderer/components/ui/tooltip';
 import { errorMessage, isConflict } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Circle, CircleCheck, ListChecks, Loader2, Redo2, Undo2 } from 'lucide-react';
+import { Circle, CircleCheck, ListChecks, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { useCurrentEnvironment } from '../environments/current-environment';
 import { EditorTour } from '../onboarding/tour';
-import { EditorMoreMenu } from '../record/more-menu';
 import { RecordButton } from '../record/record-button';
 import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
+import { EnvironmentNotices } from '../studio/environment-notices';
+import { StudioRunBar } from '../studio/run-bar';
+import { AddButtons } from '../studio/step-list-footer';
+import { StudioHeader } from '../studio/studio-header';
+import { WorkPanel } from '../studio/work-panel';
 import { duplicateStep, findStep, savedVariables } from './doc-model';
 import { useEditorStore } from './editor-store';
-import { DataTab, EnvironmentsTab, SessionsTab, VariablesTab } from './editor-tabs';
-import { HistoryButton } from './history-dialog';
-import { PropsPanel } from './props-panel';
-import { QualityButton } from './quality-button';
-import { AddStepMenu, StepTable, useDeleteStep } from './step-table';
+import { StepTable } from './step-table';
 import { AdvancedModeContext } from './strategies';
+import { useDeleteStep } from './use-delete-step';
 import { VariableSourcesContext } from './variable-input';
 import type { VariableSources } from './variable-suggest';
 
@@ -33,6 +33,11 @@ const typingInField = (e: KeyboardEvent) => {
   return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
 };
 
+const inDialog = (e: KeyboardEvent) =>
+  !!(e.target as HTMLElement | null)?.closest?.('[role="dialog"], [role="menu"]');
+
+const NO_VARIABLES: Record<string, string> = {};
+
 /** Test editor (S-02): step table + detail panel + Data / Variables / Sessions tabs. */
 /** Same cadence as the main process lock heartbeat (`main/projects/locks.ts`). */
 const LOCK_HEARTBEAT_MS = 30_000;
@@ -41,10 +46,7 @@ export function EditorScreen({ testId }: { testId: string }) {
   const tx = useTx();
   const qc = useQueryClient();
   const projectId = useAppStore((s) => s.projectId);
-  const openTest = useAppStore((s) => s.openTest);
-  const detailOpen = useAppStore((s) => s.detailOpen);
-  const store = useEditorStore();
-  const { doc, dirty, version, past, future, selectedId } = store;
+  const { doc, dirty, version, selectedId } = useEditorStore();
   const [focusParam, setFocusParam] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
   /** "Chạy từ bước này" opens the run options preset to that step [H-03]. */
@@ -59,14 +61,14 @@ export function EditorScreen({ testId }: { testId: string }) {
   const test = useQuery(trpc.testCases.get.queryOptions({ id: testId }));
   const settings = useQuery(trpc.system.settings.queryOptions());
   const save = useMutation(trpc.testCases.save.mutationOptions());
-  const envs = useQuery({
-    ...trpc.environments.list.queryOptions({ projectId: projectId ?? '' }),
-    enabled: !!projectId,
-  });
-  const firstEnvId = envs.data?.[0]?.id;
+  const environment = useCurrentEnvironment().current;
   const env = useQuery({
-    ...trpc.environments.get.queryOptions({ id: firstEnvId ?? '' }),
-    enabled: !!firstEnvId,
+    ...trpc.environments.get.queryOptions({ id: environment?.id ?? '' }),
+    enabled: !!environment,
+  });
+  const project = useQuery({
+    ...trpc.projects.get.queryOptions({ id: projectId ?? '' }),
+    enabled: !!projectId,
   });
   // Workspace library steps are called by id too [O-07].
   const library = useQuery(trpc.sharedResources.list.queryOptions({ kind: 'shared_step' }));
@@ -114,8 +116,13 @@ export function EditorScreen({ testId }: { testId: string }) {
     const s = useEditorStore.getState();
     if (!s.doc || !s.dirty || s.testId !== testId) return;
     try {
-      const row = await save.mutateAsync({ id: testId, version: s.version, content: s.doc });
-      useEditorStore.getState().markSaved(row.version);
+      const row = await save.mutateAsync({
+        id: testId,
+        version: s.version,
+        content: s.doc,
+        keepVersion: s.unversioned !== null,
+      });
+      useEditorStore.getState().markSaved(row.version, s.doc);
       qc.setQueryData(trpc.testCases.get.queryKey({ id: testId }), row);
       if (projectId)
         void qc.invalidateQueries({ queryKey: trpc.testCases.list.queryKey({ projectId }) });
@@ -125,13 +132,24 @@ export function EditorScreen({ testId }: { testId: string }) {
     }
   }, [save, testId, qc, projectId, tx]);
 
+  // Pressing Run ends the editing session [T-05].
+  const saveForRun = useCallback(async () => {
+    await doSave();
+    useEditorStore.getState().startSession();
+  }, [doSave]);
+
   // Leaving the editor: flush unsaved changes, then forget the document.
   useEffect(
     () => () => {
       const s = useEditorStore.getState();
       if (s.dirty && s.doc && s.testId === testId) {
         void trpcClient.testCases.save
-          .mutate({ id: testId, version: s.version, content: s.doc })
+          .mutate({
+            id: testId,
+            version: s.version,
+            content: s.doc,
+            keepVersion: s.unversioned !== null,
+          })
           .then(() =>
             qc.invalidateQueries({ queryKey: trpc.testCases.get.queryKey({ id: testId }) }),
           )
@@ -171,6 +189,9 @@ export function EditorScreen({ testId }: { testId: string }) {
         e.preventDefault();
         if (e.shiftKey) s.redo();
         else s.undo();
+      } else if (e.key === '/' && !mod && !typingInField(e) && !inDialog(e)) {
+        e.preventDefault();
+        s.openPanel('add');
       } else if (mod && e.key.toLowerCase() === 'y' && !typingInField(e)) {
         e.preventDefault();
         s.redo();
@@ -215,8 +236,10 @@ export function EditorScreen({ testId }: { testId: string }) {
       data: columns,
       secret: (env.data?.secrets ?? []).map((s) => s.name),
       saved: doc ? savedVariables(doc) : [],
+      formulas: Object.entries(project.data?.formulas ?? {}).map(([name, f]) => ({ name, ...f })),
+      manageFormulas: () => useEditorStore.getState().openPanel('formulas'),
     };
-  }, [doc, env.data, datasets.data]);
+  }, [doc, env.data, datasets.data, project.data]);
 
   const sharedNames = useMemo(
     () =>
@@ -252,69 +275,33 @@ export function EditorScreen({ testId }: { testId: string }) {
   return (
     <AdvancedModeContext.Provider value={settings.data?.advancedMode === true}>
       <VariableSourcesContext.Provider value={sources}>
-        <div className="flex min-h-0 flex-1 flex-col">
-          <header className="flex items-center gap-2 border-b px-3 py-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={tx('ui.editor.back')}
-              onClick={() => openTest(null)}
-            >
-              <ArrowLeft />
-            </Button>
-            <h1 className="min-w-0 truncate text-base font-semibold">{doc.name}</h1>
-            {status}
-            <div className="ml-auto flex items-center gap-1">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx('ui.editor.undo')}
-                    disabled={!past.length}
-                    onClick={store.undo}
-                  >
-                    <Undo2 />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{tx('ui.editor.undo')}</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx('ui.editor.redo')}
-                    disabled={!future.length}
-                    onClick={store.redo}
-                  >
-                    <Redo2 />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{tx('ui.editor.redo')}</TooltipContent>
-              </Tooltip>
-              <QualityButton doc={doc} />
-              <HistoryButton testId={testId} doc={doc} />
-              <EditorMoreMenu testId={testId} doc={doc} beforeCreate={doSave} />
-              <span data-tour="record" className="inline-flex">
-                <RecordButton
-                  testId={testId}
-                  doc={doc}
-                  selectedId={selectedId}
-                  beforeRecord={doSave}
-                />
-              </span>
-              <span data-tour="run" className="inline-flex">
-                <EditorRunButton
-                  testId={testId}
-                  testCase={doc}
-                  beforeRun={doSave}
-                  dialogStartAt={runFrom ?? undefined}
-                  onDialogClose={() => setRunFrom(null)}
-                />
-              </span>
-            </div>
-          </header>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <StudioHeader
+            name={doc.name}
+            productId={test.data?.productId ?? null}
+            folderId={test.data?.folderId ?? null}
+            status={status}
+          >
+            <span data-tour="record" className="inline-flex">
+              <RecordButton
+                testId={testId}
+                doc={doc}
+                selectedId={selectedId}
+                beforeRecord={doSave}
+              />
+            </span>
+            <span data-tour="run" className="inline-flex">
+              <EditorRunButton
+                testId={testId}
+                testCase={doc}
+                beforeRun={saveForRun}
+                dialogStartAt={runFrom ?? undefined}
+                onDialogClose={() => setRunFrom(null)}
+              />
+            </span>
+          </StudioHeader>
+          <EnvironmentNotices doc={doc} />
+          <StudioRunBar testId={testId} />
           <RecordPanel testId={testId} />
           {lockedBy && (
             <div
@@ -345,56 +332,39 @@ export function EditorScreen({ testId }: { testId: string }) {
             </div>
           )}
           <div className="flex min-h-0 flex-1">
-            <Tabs defaultValue="steps" className="flex min-w-0 flex-1 flex-col gap-0">
-              <TabsList className="mx-3 mt-2">
-                <TabsTrigger value="steps">{tx('ui.editor.tabs.steps')}</TabsTrigger>
-                <TabsTrigger value="data">{tx('ui.editor.tabs.data')}</TabsTrigger>
-                <TabsTrigger value="variables">{tx('ui.editor.tabs.variables')}</TabsTrigger>
-                <TabsTrigger value="sessions">{tx('ui.editor.tabs.sessions')}</TabsTrigger>
-                <TabsTrigger value="environments">{tx('ui.editor.tabs.environments')}</TabsTrigger>
-              </TabsList>
-              <TabsContent
-                value="steps"
-                data-tour="steps"
-                className="flex min-h-0 flex-1 flex-col overflow-auto"
-              >
-                {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
-                  <EmptyState
-                    icon={ListChecks}
-                    title={tx('ui.editor.emptyTitle')}
-                    text={tx('ui.editor.emptyText')}
-                    action={<AddStepMenu />}
-                  />
-                ) : (
-                  <>
+            <section
+              data-tour="steps"
+              className="flex min-w-0 flex-1 flex-col"
+              aria-label={tx('ui.editor.tabs.steps')}
+            >
+              {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
+                <EmptyState
+                  icon={ListChecks}
+                  title={tx('ui.editor.emptyTitle')}
+                  text={tx('ui.editor.emptyText')}
+                  action={<AddButtons primary />}
+                />
+              ) : (
+                <>
+                  <div className="min-h-0 flex-1 overflow-auto">
                     <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
-                    <div className="p-3">
-                      <AddStepMenu variant="outline" />
-                    </div>
-                  </>
-                )}
-              </TabsContent>
-              <TabsContent value="data" className="overflow-auto">
-                <DataTab />
-              </TabsContent>
-              <TabsContent value="variables" className="overflow-auto">
-                <VariablesTab />
-              </TabsContent>
-              <TabsContent value="sessions" className="overflow-auto">
-                <SessionsTab />
-              </TabsContent>
-              <TabsContent value="environments" className="overflow-auto">
-                <EnvironmentsTab />
-              </TabsContent>
-            </Tabs>
-            {detailOpen && (
-              <aside
-                className="panel-enter w-96 shrink-0 overflow-auto border-l"
-                aria-label={tx('ui.props.title')}
-              >
-                <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />
-              </aside>
-            )}
+                  </div>
+                  {/* Stays in view however long the test is [U-26]. */}
+                  <div className="flex border-t bg-panel px-3 py-2.5">
+                    <AddButtons />
+                  </div>
+                </>
+              )}
+            </section>
+            <WorkPanel
+              testId={testId}
+              doc={doc}
+              focusParam={focusParam}
+              beforeCreate={doSave}
+              onRunFrom={setRunFrom}
+              productId={test.data?.productId ?? null}
+              environment={env.data?.variables ?? NO_VARIABLES}
+            />
           </div>
         </div>
         <span hidden data-version={version} />

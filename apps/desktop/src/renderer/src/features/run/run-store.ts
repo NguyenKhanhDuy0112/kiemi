@@ -80,6 +80,9 @@ export const useRunStore = create<RunStore>((set, get) => {
     async start(input) {
       const { runId } = await trpcClient.runs.start.mutate(input);
       follow(runId);
+      // The Studio shows this run at once, before its first event arrives.
+      if (input.target.kind === 'test')
+        set({ latestByTest: { ...get().latestByTest, [input.target.testCaseId]: runId } });
       return runId;
     },
 

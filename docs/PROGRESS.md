@@ -6,17 +6,18 @@
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Đang làm dở
-Kiểm tra trước khi làm M19: nếu `main` **chưa** có M18 (`git log origin/main` không thấy commit M18-06) thì PR `milestone/m18-ui-foundation` → `main` chưa được merge (máy không có `gh`, chủ dự án mở/merge trên GitHub). Khi đã merge: cập nhật `main` cục bộ, xóa nhánh đó, xóa đoạn này.
+M19 xong trên nhánh `milestone/m19-studio` (đã push). Kiểm tra trước khi làm M20: nếu `git log origin/main` chưa có commit M19-05b thì PR chưa merge (máy không có `gh`, chủ dự án mở/merge trên GitHub). Khi đã merge: cập nhật `main` cục bộ, xóa nhánh đó, xóa đoạn này.
 
 ## Tiếp theo
-**M19 — Studio: soạn và chạy thử** (M19-01 → M19-05). Tạo nhánh `milestone/m19-studio` từ `main`. **Trước M19-01 hỏi chủ dự án câu tự lưu** (UI-REDESIGN §7; mặc định giữ nút Lưu). Đọc `docs/design/UI-REDESIGN.md` trước.
+**M20 — Studio: ghi và kiểm tra khi ghi** (M20-02a trước, theo thứ tự trong ROADMAP). Nhánh `milestone/m20-record` từ `main`. Đọc `docs/design/UI-REDESIGN.md` và ADR 0026 trước. Task lớn hơn ngưỡng CLAUDE.md §2: đề xuất chia cho cả milestone một lần.
 
 ## Lưu ý cho task sau
-- Token mới (skill `branding` đã cập nhật): `primary` chỉ là nền nút chính, nhấn dùng `brand`; một nút chính mỗi màn. Khung: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`; `ui/dialog` tự cuộn, footer dính đáy.
-- Bộ ghi: đọc ADR 0026 trước M20. Khi đang ghi app còn 2 nút "Dừng ghi" + nút "Chạy" kiểu chính → Studio mới phải gọn lại.
+- Studio: `features/studio/` + `editor/editor-screen.tsx`; nội dung bảng phải = `editor-store.panel` (thêm vào `StudioPanel` + `PANELS` ở `work-panel.tsx`; `select(id)` tự về chi tiết). Chạy từ Studio không mở màn Chạy (`useStartRun`). Lưu: `unversioned`/`keepVersion` (T-05).
+- Bộ ghi: ADR 0026. M20 phải đưa `RecordButton`/`RecordPanel` cũ vào Studio mới; khi đang ghi còn nút "Dừng ghi" kiểu cũ và nút "Chạy" kiểu chính.
 - Kiểm tra app thật: `_electron.launch({ args: [appDir, '--user-data-dir=<tạm>'] })` + `KIEMI_PROJECTS_DIR=<tạm>`, bỏ `ELECTRON_RUN_AS_NODE`; "Mở test mẫu" mở thẳng editor kèm hướng dẫn (bấm "Bỏ qua"). Test component không được nạp `lib/trpc` (mock store). Còn chờ chốt: K-08, K-09.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
+- **Còn lại sau M19:** (1) sửa bước lỗi vẫn mở màn Chạy (M21); (2) ô `expected` của kiểm tra là ô JSON, chữ hiện trong dấu ngoặc kép; ƒx ở ô này thay cả giá trị; (3) mockup có ô đổi "Thao tác" của một bước, chưa làm (chưa có trong SPEC, cần chốt nếu muốn); (4) cảnh báo giá trị thiếu chỉ xét tham chiếu đơn (`{{ten}}`, `{{env.x}}`, `{{secret.x}}`), không xét trong biểu thức hay bước chung.
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
 - **M-03 cũ → mô hình mới** (M11-04): `formVariants` (recorder) chưa dựng từ `FormSpec`; giữ đường cũ cho tới khi có bước "suy FormSpec từ test đã ghi". Giá trị min/max cho **ngày** và quy tắc trim chưa có trong `FieldSpec`.
 - **Quy tắc & catalog thông báo dùng chung giữa dự án** (R-10) chưa làm: hiện chỉ quy tắc có sẵn + catalog theo dự án. Cân nhắc thêm loại `field_rule`/`message_catalog` vào `shared_resources` (kho workspace, O-07) sau M11.
@@ -117,3 +118,16 @@ Kiểm tra trước khi làm M19: nếu `main` **chưa** có M18 (`git log origi
 | 2026-11-29 | M17-03 | Đã vẽ hộp thoại/toast, rỗng/lỗi, chào mừng/linh vật/chuyển động, báo cáo, giao diện tối; PARITY cột Mockup đủ. **Chờ duyệt** | check-mockups: 0 lỗi; sửa chữ 12px và tương phản số bước |
 | 2026-11-29 | M17-03 | Chủ dự án **duyệt**, đổi theme sang chàm nhạt theo logo (U-07/U-12/U-19), đổi màu mọi mockup. **M17 xong** | check-mockups 0 lỗi; sửa thêm 13 nút chưa được gắn kiểu |
 | 2026-11-29 | M20-01, M18-01 → M18-06 | xong | Spike bộ ghi (ADR 0026, tách M20-02a/b); token sáng/tối, khung app + logo, chuyển động bước, skill branding, ＋ trên cây + tự mở cha, khuôn hộp thoại/menu/toast/bảng/màn rỗng. App thật: thư mục 3 cấp, chạy test mẫu, đang ghi, tối, 960×600 |
+| 2026-11-29 | M19-00 | xong | Sửa T-05: tự lưu chỉ giữ một phiên bản mỗi đợt sửa (rời test hoặc Chạy); sửa luôn lỗi sửa trong lúc đang lưu bị coi là đã lưu |
+| 2026-11-29 | M19-01a | xong | Khung Studio: thanh trên riêng (đường dẫn, tên, trạng thái lưu, chọn môi trường, một nút chính), sidebar thành rail, bảng làm việc 360/430/470px; bỏ nút ẩn/hiện bảng chi tiết. App thật 1440 và 960×600 không tràn |
+| 2026-11-29 | M19-01b | xong | Danh sách bước kiểu mới: trạng thái thay cột số, dòng phụ (ghi chú/lỗi), thời gian, tiêu đề Dọn dẹp, vạch chọn trái, "Thêm bước" dính đáy; test 200 bước vẫn đạt |
+| 2026-11-29 | M19-01c | xong | Bảng làm việc một nội dung + menu Công cụ: bỏ 5 tab; chi tiết bước, Dữ liệu (nới rộng), Biến, Phiên, Môi trường, Chất lượng; Lịch sử/Biến thành dữ liệu/Sinh biến thể vào menu. App thật 960×600 đạt |
+| 2026-11-29 | M19-02a | xong | Bảng Thêm bước trong bảng làm việc (nhóm, tìm không dấu, ↑↓ Enter Esc, phím /), nút Thêm kiểm tra lọc nhóm kiểm tra; bỏ menu thả cũ |
+| 2026-11-29 | M19-02b | xong | Chi tiết bước theo mockup: "Bước N · …", Chạy từ bước này, menu ⋯ dùng chung với hàng bước; tên/ghi chú luôn hiện, kiểu lỗi dạng nút trong Nâng cao |
+| 2026-11-29 | M19-03a | xong | Bảng "Biến và bí mật": biến của test, bí mật của môi trường đang chọn (thêm/xóa ngay trong Studio, dùng chung SecretsEditor với màn Môi trường), giá trị hiệu lực |
+| 2026-11-29 | M19-03b | xong | Bảng Dữ liệu: nới rộng, bảng cuộn trong khung riêng, số thứ tự và số dòng; sửa khung flex thiếu min-w-0 làm trang tràn ngang ở 960×600 |
+| 2026-11-29 | M19-03c | xong | Bảng Phần tử: phần tử của test (đổi tên, nơi dùng, xóa khi không dùng; sửa qua trình soạn nên hoàn tác được), lấy từ kho dự án cho bước đang chọn, mở Thư viện đầy đủ |
+| 2026-11-29 | M19-04a | xong | Nút ƒx ở mọi ô giá trị: chọn biến/cột/bí mật/giá trị tự sinh/công thức (chọn đầu vào cho từng tham số), app tự thêm dấu ngoặc |
+| 2026-11-29 | M19-04b | xong | Bảng Công thức trong Studio: tạo/sửa (bản nháp giữ khi chuyển bảng), chạy thử từng bước điền sẵn giá trị đang có, nơi dùng (bước của test + test khác) |
+| 2026-11-29 | M19-05a | xong | Chạy thử trong Studio: không chuyển màn; thanh chạy (tiến độ, tạm dừng/bước tiếp, thử lại/bỏ qua khi lỗi, xem đầy đủ); nút chính đổi thành Dừng. App thật: chạy đạt và bỏ qua bước lỗi |
+| 2026-11-29 | M19-05b | xong | Dải cảnh báo môi trường trong Studio (được bảo vệ, test không chạy trên môi trường này, giá trị còn thiếu + điền tại chỗ); thêm ƒx cho ô giá trị dạng JSON. App thật: điền giá trị thiếu, xác nhận Production, giao diện tối 960×600 |

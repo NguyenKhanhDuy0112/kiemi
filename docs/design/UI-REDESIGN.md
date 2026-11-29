@@ -148,8 +148,8 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 4. M23 chỉ đóng khi không còn dòng `chưa`.
 5. Mỗi màn có mockup chi tiết (hộp thoại, rỗng, lỗi, tối) và chủ dự án duyệt trước khi code.
 
-## 7. Câu hỏi chưa chốt
-1. Tự lưu (bỏ nút Lưu) **chưa được trả lời** → mặc định **giữ nút Lưu**; hỏi lại trước M19-01. Nếu làm: chỉ tạo phiên bản (T-05, tối đa 30) khi rời test hoặc bấm Chạy.
+## 7. Câu hỏi đã chốt
+1. **Lưu test (chốt 2026-11-29):** giữ **tự lưu**, không có nút Lưu (app vốn đã tự lưu; mặc định "giữ nút Lưu" ghi trước đây là sai). Mỗi đợt sửa chỉ tạo một phiên bản, kết thúc khi rời test hoặc bấm Chạy (T-05).
 
 ## 8. Cách làm tiếp
 - Gõ `Làm tiếp.` → đọc `docs/PROGRESS.md` "Tiếp theo" → làm milestone hiện tại theo CLAUDE.md §2. Task có 🔒 phải dừng chờ chủ dự án duyệt.

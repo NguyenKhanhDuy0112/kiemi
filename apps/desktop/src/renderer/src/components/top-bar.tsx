@@ -4,7 +4,7 @@ import { CurrentEnvironmentBadge } from '@renderer/features/environments/environ
 import { UpdateNotice } from '@renderer/features/update/update-notice';
 import { useAppStore } from '@renderer/lib/store';
 import { useTx } from '@renderer/lib/tx';
-import { MessageSquare, PanelRight } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 /**
  * Window top bar: where you are, the environment of the next run and window-level tools.
@@ -15,7 +15,6 @@ export function TopBar() {
   const view = useAppStore((s) => s.view);
   const openRunId = useAppStore((s) => s.openRunId);
   const projectId = useAppStore((s) => s.projectId);
-  const toggleDetail = useAppStore((s) => s.toggleDetail);
   const aiOpen = useAppStore((s) => s.aiOpen);
   const setAiOpen = useAppStore((s) => s.setAiOpen);
 
@@ -36,16 +35,6 @@ export function TopBar() {
           onClick={() => setAiOpen(!aiOpen)}
         >
           <MessageSquare />
-        </Button>
-      )}
-      {view === 'tests' && !openRunId && (
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={tx('ui.nav.toggleDetail')}
-          onClick={toggleDetail}
-        >
-          <PanelRight />
         </Button>
       )}
     </header>

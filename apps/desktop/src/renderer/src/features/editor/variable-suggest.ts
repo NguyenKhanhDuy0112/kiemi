@@ -8,9 +8,13 @@ export interface VariableSources {
   secret: string[];
   /** Saved by steps (extract / api) → bare names. */
   saved: string[];
+  /** Project formulas offered by the "ƒx" picker [P-11]; absent where it is not wired. */
+  formulas?: { name: string; params: string[]; description?: string | undefined }[];
+  /** Opens the formulas panel, where one is made or edited. */
+  manageFormulas?: () => void;
 }
 
-export type SuggestionGroup = keyof VariableSources | 'generator';
+export type SuggestionGroup = 'environment' | 'test' | 'data' | 'secret' | 'saved' | 'generator';
 
 export interface Suggestion {
   group: SuggestionGroup;
@@ -88,3 +92,23 @@ export function applySuggestion(
   const head = `${text.slice(0, open.start)}{{${insert}}}`;
   return { text: head + after.slice(closing), caret: head.length };
 }
+
+/**
+ * Puts a picked value at the caret without the tester typing braces: wrapped in `{{ }}`, or bare
+ * when the caret already sits inside a template [P-11].
+ */
+export function insertValue(
+  text: string,
+  caret: number,
+  insert: string,
+): { text: string; caret: number } {
+  const open = openTemplateAt(text, caret);
+  // A `{{na` still being typed is replaced as a whole.
+  if (open && !text.slice(caret).includes('}}')) return applySuggestion(text, caret, insert);
+  const piece = open ? insert : `{{${insert}}}`;
+  return { text: text.slice(0, caret) + piece + text.slice(caret), caret: caret + piece.length };
+}
+
+/** `Name(a, b)`: the call a formula picker inserts. */
+export const formulaCall = (name: string, args: readonly string[]): string =>
+  `${name}(${args.map((a) => a.trim()).join(', ')})`;

@@ -18,7 +18,13 @@ import {
 } from './doc-model';
 import { useEditorStore } from './editor-store';
 import { fieldKind, targetKind } from './schema-form';
-import { applySuggestion, openTemplateAt, suggest } from './variable-suggest';
+import {
+  applySuggestion,
+  formulaCall,
+  insertValue,
+  openTemplateAt,
+  suggest,
+} from './variable-suggest';
 
 const doc = (): TestCase =>
   TestCaseSchema.parse({
@@ -147,8 +153,35 @@ describe('undo / redo [J-06]', () => {
     s().apply((d) => toggleStep(d, 's2'));
     expect(s().future).toEqual([]);
     expect(s().dirty).toBe(true);
-    s().markSaved(2);
+    s().markSaved(2, s().doc as TestCase);
     expect(s()).toMatchObject({ dirty: false, version: 2 });
+  });
+});
+
+describe('one history version per editing session [T-05]', () => {
+  beforeEach(() => useEditorStore.getState().load('t', doc(), 1));
+  const s = () => useEditorStore.getState();
+  const current = () => s().doc as TestCase;
+
+  it('asks for a version until a changing save, and again after Run', () => {
+    // An edit undone before the save changes nothing, so the version is still owed.
+    s().apply((d) => removeStep(d, 's1'));
+    s().undo();
+    s().markSaved(2, current());
+    expect(s().unversioned).not.toBeNull();
+    s().apply((d) => removeStep(d, 's1'));
+    s().markSaved(3, current());
+    expect(s().unversioned).toBeNull();
+    s().startSession();
+    expect(s().unversioned).toBe(s().doc);
+  });
+
+  it('stays dirty when edits arrive while a save is on its way', () => {
+    s().apply((d) => removeStep(d, 's1'));
+    const sent = current();
+    s().apply((d) => removeStep(d, 's4'));
+    s().markSaved(2, sent);
+    expect(s().dirty).toBe(true);
   });
 });
 
@@ -278,5 +311,38 @@ describe('nextEnvLimit [O-06]', () => {
     });
     expect(nextEnvLimit(picked, { toggle: 'Staging' })).toEqual({ only: [] });
     expect(nextEnvLimit(picked, { mode: 'all' })).toBeUndefined();
+  });
+});
+
+describe('studio work panel [K-06]', () => {
+  beforeEach(() => useEditorStore.getState().load('panel', doc(), 1));
+  const s = () => useEditorStore.getState();
+
+  it('shows one thing at a time and returns to the details when a step is picked', () => {
+    s().openPanel('data');
+    s().select(null);
+    expect(s().panel).toBe('data');
+    s().select('s1');
+    expect(s().panel).toBe('step');
+  });
+
+  it('keeps the open panel when the same test is reloaded', () => {
+    s().openPanel('variables');
+    s().load('panel', doc(), 2);
+    expect(s().panel).toBe('variables');
+    s().load('other', doc(), 1);
+    expect(s().panel).toBe('step');
+  });
+});
+
+describe('value picker [P-11]', () => {
+  it('writes the braces for the tester', () => {
+    expect(insertValue('Mã ', 3, 'row.ma')).toEqual({ text: 'Mã {{row.ma}}', caret: 13 });
+    expect(insertValue('', 0, formulaCall('Tong', [' gio ', '0'])).text).toBe('{{Tong(gio, 0)}}');
+  });
+
+  it('adds no second pair of braces inside a template', () => {
+    expect(insertValue('{{a + }}', 6, 'phi').text).toBe('{{a + phi}}');
+    expect(insertValue('{{ro', 4, 'row.ma').text).toBe('{{row.ma}}');
   });
 });

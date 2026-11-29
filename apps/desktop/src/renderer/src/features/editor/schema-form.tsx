@@ -13,14 +13,15 @@ import { Switch } from '@renderer/components/ui/switch';
 import { Textarea } from '@renderer/components/ui/textarea';
 import { useTx } from '@renderer/lib/tx';
 import { Crosshair, Loader2, Plus, ScanEye, Trash2 } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { useContext, useEffect, useId, useState } from 'react';
 import { toast } from 'sonner';
 import { toLocator } from '../record/apply-changes';
 import { useEditorStore } from './editor-store';
 import { usePickSource } from './pick-context';
 import { ROLES, type TargetKind, targetKindsFor, useAdvancedMode } from './strategies';
 import { StrategiesEditor } from './strategies-editor';
-import { VariableInput } from './variable-input';
+import { ValuePicker } from './value-picker';
+import { VariableInput, VariableSourcesContext } from './variable-input';
 
 export type JsonSchema = {
   type?: string | string[];
@@ -383,14 +384,30 @@ function JsonField({
     value === undefined ? '' : JSON.stringify(value, null, 2),
   );
   const [bad, setBad] = useState(false);
+  const sources = useContext(VariableSourcesContext);
   useEffect(() => {
     setText(value === undefined ? '' : JSON.stringify(value, null, 2));
   }, [value]);
+  // "ƒx" replaces a single value; a list or object typed here must not be thrown away [P-11].
+  const single = value === null || typeof value !== 'object';
   return (
     <>
+      {single && (
+        <div className="self-end">
+          <ValuePicker
+            sources={sources}
+            formulas={sources.formulas ?? []}
+            onManage={sources.manageFormulas}
+            onPick={(expression) => {
+              setBad(false);
+              onChange(`{{${expression}}}`);
+            }}
+          />
+        </div>
+      )}
       <Textarea
         id={id}
-        className="min-h-24 font-mono text-xs"
+        className="min-h-24 text-sm"
         value={text}
         aria-invalid={bad || undefined}
         onChange={(e) => {

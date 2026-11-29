@@ -14,146 +14,41 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { Step } from '@kiemi/schema';
+import { describeRunError } from '@kiemi/shared';
 import { PendingStep } from '@renderer/components/pending-step';
 import { Badge } from '@renderer/components/ui/badge';
-import { Button } from '@renderer/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '@renderer/components/ui/dropdown-menu';
-import { groupActions, useActions } from '@renderer/lib/actions';
+import { useT } from '@renderer/i18n/use-t';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import {
-  Copy,
-  EyeOff,
-  GripVertical,
-  ListPlus,
-  MoreHorizontal,
-  OctagonPause,
-  Power,
-  StepForward,
-  Trash2,
-} from 'lucide-react';
-import { memo, useMemo } from 'react';
-import { toast } from 'sonner';
+import { EyeOff, GripVertical } from 'lucide-react';
+import { Fragment, memo, useMemo } from 'react';
 import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
-import { StepStatusIcon } from '../run/step-status';
-import {
-  defaultParams,
-  duplicateStep,
-  flatten,
-  insertStep,
-  type ListRef,
-  moveStep,
-  newStepId,
-  type Row,
-  removeStep,
-  sameList,
-  toggleStep,
-} from './doc-model';
+import { StatusIcon, useStepResult } from '../run/step-status';
+import { flatten, moveStep, type Row, sameList } from './doc-model';
 import { useEditorStore } from './editor-store';
+import { StepMenu } from './step-menu';
 import { StepSentence } from './step-sentence';
-
-/** Adds a step of `type` after the selected one (or into `list`), then selects it. */
-export function useAddStep() {
-  const { data: actions } = useActions();
-  const apply = useEditorStore((s) => s.apply);
-  const select = useEditorStore((s) => s.select);
-  return (type: string, list?: ListRef) => {
-    const info = actions?.find((a) => a.type === type);
-    let createdId = '';
-    apply((doc) => {
-      createdId = newStepId(doc);
-      const sel = useEditorStore.getState().selectedId;
-      const step: Step = {
-        id: createdId,
-        action: type,
-        params: info ? defaultParams(info.schema) : {},
-        session: doc.sessions[0] ?? 'default',
-        enabled: true,
-        mode: 'hard',
-      };
-      return insertStep(doc, step, list ? { list } : { afterId: sel });
-    });
-    if (createdId) select(createdId);
-  };
-}
-
-/** "Thêm bước" menu grouped like the SPEC (navigation, input, … assert). */
-export function AddStepMenu({
-  list,
-  variant = 'default',
-}: {
-  list?: ListRef;
-  variant?: 'default' | 'outline' | 'ghost';
-}) {
-  const tx = useTx();
-  const { data: actions } = useActions();
-  const add = useAddStep();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant={variant} size="sm">
-          <ListPlus /> {tx('ui.editor.addStep')}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-64">
-        <DropdownMenuLabel>{tx('ui.editor.addStepHint')}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {groupActions(actions ?? []).map((g) => (
-          <DropdownMenuSub key={g.group}>
-            <DropdownMenuSubTrigger>
-              {tx(`ui.groups.${g.group}`, undefined, g.group)}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="max-h-96 overflow-auto">
-              {g.actions.map((a) => (
-                <DropdownMenuItem key={a.type} onSelect={() => add(a.type, list)}>
-                  {tx(`ui.steps.${a.type}.label`, undefined, a.type)}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-/** Deletes a step with an undo toast instead of a confirmation dialog (U-08). */
-export function useDeleteStep() {
-  const tx = useTx();
-  const apply = useEditorStore((s) => s.apply);
-  const undo = useEditorStore((s) => s.undo);
-  const select = useEditorStore((s) => s.select);
-  return (step: Step) => {
-    apply((d) => removeStep(d, step.id));
-    select(null);
-    toast(
-      tx('ui.actions.deleted', {
-        name: tx(`ui.steps.${step.action}.label`, undefined, step.action),
-      }),
-      {
-        action: { label: tx('common.undo'), onClick: () => undo() },
-      },
-    );
-  };
-}
 
 interface StepRowProps {
   row: Row;
   sharedNames: ReadonlyMap<string, string>;
   onChip: (id: string, param: string) => void;
   onRunFrom?: ((stepId: string) => void) | undefined;
+}
+
+function StepDuration({ ms }: { ms: number }) {
+  const tx = useTx();
+  const { language } = useT();
+  const value = (ms / 1000).toLocaleString(language, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return (
+    <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">
+      {tx('ui.studio.seconds', { value })}
+    </span>
+  );
 }
 
 /** Rows only re-render when their own step (or position) changes (N-05: 200 steps stay smooth). */
@@ -190,23 +85,26 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
       s.recorded.some((r) => r.id === row.step.id),
   );
   const select = useEditorStore((s) => s.select);
-  const apply = useEditorStore((s) => s.apply);
-  const del = useDeleteStep();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: row.step.id,
   });
   const { step } = row;
+  const result = useStepResult(testId, step.id);
+  const error = result?.error ? describeRunError(result.error, tx).message : undefined;
+  const note = error ?? step.note;
   return (
     <li
       ref={setNodeRef}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
-        paddingLeft: `${row.depth * 24 + 4}px`,
+        paddingLeft: `${row.depth * 24}px`,
       }}
       className={cn(
-        'group flex items-center gap-2 border-b py-1.5 pr-2 text-sm',
-        selected && 'bg-accent',
+        // The selected step is marked by a pale background and a bar on the left [U-26].
+        'group flex min-h-10 items-center gap-1.5 border-b border-l-[3px] border-l-transparent py-1.5 pr-2 text-sm',
+        selected && 'border-l-brand bg-accent',
+        result?.status === 'running' && 'bg-info-soft',
         !step.enabled && 'opacity-55',
         isDragging && 'relative z-10 bg-background shadow-md',
         fresh && 'step-enter',
@@ -220,17 +118,18 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
     >
       <button
         type="button"
-        className="cursor-grab rounded p-0.5 text-muted-foreground hover:bg-muted"
+        className="cursor-grab rounded p-0.5 text-muted-foreground opacity-0 hover:bg-muted group-hover:opacity-100 focus-visible:opacity-100"
         aria-label={tx('ui.editor.dragHandle')}
         {...attributes}
         {...listeners}
       >
         <GripVertical className="size-4" />
       </button>
+      {/* The number column: the run status takes the number's place; a click sets a breakpoint. */}
       <button
         type="button"
         className={cn(
-          'relative w-9 shrink-0 rounded text-right text-xs tabular-nums text-muted-foreground hover:bg-muted',
+          'relative flex h-6 w-9 shrink-0 items-center justify-center rounded text-[13px] tabular-nums text-muted-foreground hover:bg-muted',
           hasBreakpoint && 'font-semibold text-fail-text',
         )}
         title={tx(hasBreakpoint ? 'ui.run.breakpointRemove' : 'ui.run.breakpointAdd')}
@@ -242,11 +141,10 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
         }}
       >
         {hasBreakpoint && (
-          <span className="absolute top-1/2 left-0.5 size-2 -translate-y-1/2 rounded-full bg-fail" />
+          <span className="absolute top-1/2 left-0 size-2 -translate-y-1/2 rounded-full bg-fail" />
         )}
-        {row.no}
+        {result ? <StatusIcon status={result.status} /> : row.no}
       </button>
-      <StepStatusIcon testId={testId} stepId={step.id} />
       <div className="min-w-0 flex-1">
         {elements && (
           <StepSentence
@@ -255,6 +153,14 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
             sharedNames={sharedNames}
             onChipClick={(p) => onChip(step.id, p)}
           />
+        )}
+        {note && (
+          <p
+            className={cn('truncate text-[13px] text-muted-foreground', error && 'text-fail-text')}
+            title={note}
+          >
+            {note}
+          </p>
         )}
       </div>
       {multiSession && <Badge variant="secondary">{step.session}</Badge>}
@@ -265,52 +171,12 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
           <EyeOff /> {tx('ui.editor.disabled')}
         </Badge>
       )}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
-            aria-label={tx('ui.actions.more')}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <MoreHorizontal />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            onSelect={() => {
-              let newId: string | undefined;
-              apply((d) => {
-                const r = duplicateStep(d, step.id);
-                newId = r.newId;
-                return r.doc;
-              });
-              if (newId) select(newId);
-            }}
-          >
-            <Copy /> {tx('ui.actions.duplicate')}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => apply((d) => toggleStep(d, step.id))}>
-            <Power /> {step.enabled ? tx('ui.editor.disable') : tx('ui.editor.enable')}
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() => testId && toggleBreakpoint(testId, step.id, latestRunId)}
-          >
-            <OctagonPause />{' '}
-            {tx(hasBreakpoint ? 'ui.run.breakpointRemove' : 'ui.run.breakpointAdd')}
-          </DropdownMenuItem>
-          {row.list.kind === 'root' && onRunFrom && (
-            <DropdownMenuItem onSelect={() => onRunFrom(step.id)}>
-              <StepForward /> {tx('ui.run.runFromHere')}
-            </DropdownMenuItem>
-          )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => del(step)}>
-            <Trash2 /> {tx('ui.actions.delete')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {result?.durationMs !== undefined && <StepDuration ms={result.durationMs} />}
+      <StepMenu
+        row={row}
+        onRunFrom={onRunFrom}
+        className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
+      />
     </li>
   );
 }, sameRowProps);
@@ -357,14 +223,15 @@ export const StepTable = memo(function StepTable({
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={items} strategy={verticalListSortingStrategy}>
         <ul className="flex flex-col" aria-label={tx('ui.editor.tabs.steps')}>
-          {rows.map((row) => (
-            <StepRow
-              key={row.step.id}
-              row={row}
-              sharedNames={sharedNames}
-              onChip={onChip}
-              onRunFrom={onRunFrom}
-            />
+          {rows.map((row, i) => (
+            <Fragment key={row.step.id}>
+              {row.list.kind === 'cleanup' && rows[i - 1]?.list.kind !== 'cleanup' && (
+                <li className="border-b bg-panel px-3 py-1.5 text-[13px] font-semibold text-muted-foreground">
+                  {tx('ui.studio.cleanup')}
+                </li>
+              )}
+              <StepRow row={row} sharedNames={sharedNames} onChip={onChip} onRunFrom={onRunFrom} />
+            </Fragment>
           ))}
           {waiting && <PendingStep />}
         </ul>

@@ -39,7 +39,7 @@ export function EffectiveVariables({ testCaseId }: { testCaseId: string }) {
 
   return (
     <section
-      className="flex flex-col gap-2 rounded-lg border p-3"
+      className="flex flex-col gap-2 overflow-x-auto rounded-lg border bg-background p-3"
       aria-label={tx('ui.variables.effective')}
     >
       <div className="flex flex-wrap items-center gap-2">

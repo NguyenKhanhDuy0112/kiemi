@@ -159,7 +159,13 @@ export class TestCaseService {
    * Saves a new version of the test document. Older documents are migrated;
    * the name/tags/description columns follow the document.
    */
-  save(id: string, document: unknown, expectedVersion?: number): TestCaseRow {
+  save(
+    id: string,
+    document: unknown,
+    expectedVersion?: number,
+    /** The editor autosaves: it keeps one version per editing session [T-05]. */
+    { keepVersion = true }: { keepVersion?: boolean } = {},
+  ): TestCaseRow {
     let content: TestCase;
     try {
       content = parseTestCase(document).testCase;
@@ -172,7 +178,7 @@ export class TestCaseService {
     if (content.id !== id) content = { ...content, id };
     const before = this.repo.get(id);
     const saved = this.repo.update(id, this.#columns(content), expectedVersion);
-    this.#remember(before, content);
+    if (keepVersion) this.#remember(before, content);
     return saved;
   }
 
