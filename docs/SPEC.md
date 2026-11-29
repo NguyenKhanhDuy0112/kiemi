@@ -416,7 +416,7 @@ Phủ theo chuẩn (ISO/IEC 25010, kỹ thuật thiết kế ISTQB) và **đo** 
 | T-02 | **Test plan & đợt test** theo release: chọn test/suite, giao người, theo dõi Pass/Fail/Blocked/Chưa chạy; gồm case thủ công | v1.1 | Dashboard "Release 3.2: 120 case, 110 pass…" |
 | T-03 | **Case thủ công**: bước + kết quả mong đợi; đánh dấu từng bước pass/fail, đính kèm ảnh; chuyển dần sang tự động | v1.1 | |
 | T-04 | **Gắn yêu cầu/ticket** + độ phủ yêu cầu | v1.2 | |
-| T-05 | **Lịch sử phiên bản test** + so sánh 2 phiên bản (thay J-05) | v1.2 | |
+| T-05 | **Lịch sử phiên bản test** + so sánh 2 phiên bản (thay J-05). Test vẫn tự lưu (không có nút Lưu); **mỗi đợt sửa chỉ giữ một phiên bản** (nội dung trước đợt sửa). Đợt sửa kết thúc khi rời test hoặc bấm Chạy; tối đa 30 phiên bản mỗi test. *Sửa 2026-11-29* | v1.2 | Sửa liên tục 40 lần rồi rời test → lịch sử thêm đúng 1 phiên bản; bấm Chạy rồi sửa tiếp → thêm 1 phiên bản nữa |
 | T-06 | **Trạng thái duyệt test**: Nháp → Chờ duyệt → Đã duyệt | v1.x | |
 | T-07 | **Thống kê xu hướng**: tỷ lệ pass theo thời gian, test chập chờn, test chậm nhất | v1.2 | |
 
@@ -499,6 +499,7 @@ Load testing · Pentest · App mobile native · App desktop · Vượt captcha �
 | 2026-11-29 | K-07 | Thêm: kiểm tra, biến, công thức đầy đủ khi đang ghi; tự lưu giá trị; tính kỳ vọng không cần gõ cú pháp; thử ngay | Thanh ghi hiện chỉ có 4 loại kiểm tra, không có công thức — người dùng chốt |
 | 2026-11-29 | U-07, U-12, U-19, K-06 | Xanh lá pastel; chữ 14px, một font; Studio dùng một bảng làm việc theo ngữ cảnh thay thanh công cụ + dãy tab | Người dùng thấy bản trước sơ sài, rối mắt; duyệt mockup `StudioCart` |
 | 2026-11-29 | U-07, U-12, U-19 | Đổi theme từ xanh lá pastel sang **chàm nhạt theo logo**; xanh lá chỉ còn nghĩa "đạt" | Người dùng muốn theme giống logo, chọn phương án B sau khi so 3 bộ màu |
+| 2026-11-29 | T-05 | Sửa: giữ tự lưu; mỗi đợt sửa chỉ tạo một phiên bản (kết thúc khi rời test hoặc Chạy) | Tự lưu 0,8 giây tạo phiên bản liên tục, đẩy hết bản cũ ra khỏi giới hạn 30 — người dùng chốt |
 
 ---
 

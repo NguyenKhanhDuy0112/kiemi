@@ -5,11 +5,8 @@
 
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
-## Đang làm dở
-Kiểm tra trước khi làm M19: nếu `main` **chưa** có M18 (`git log origin/main` không thấy commit M18-06) thì PR `milestone/m18-ui-foundation` → `main` chưa được merge (máy không có `gh`, chủ dự án mở/merge trên GitHub). Khi đã merge: cập nhật `main` cục bộ, xóa nhánh đó, xóa đoạn này.
-
 ## Tiếp theo
-**M19 — Studio: soạn và chạy thử** (M19-01 → M19-05). Tạo nhánh `milestone/m19-studio` từ `main`. **Trước M19-01 hỏi chủ dự án câu tự lưu** (UI-REDESIGN §7; mặc định giữ nút Lưu). Đọc `docs/design/UI-REDESIGN.md` trước.
+**M19 — Studio: soạn và chạy thử** (M19-00 → M19-05), nhánh `milestone/m19-studio`. Câu tự lưu đã chốt (T-05 sửa). M19-01 lớn hơn ngưỡng CLAUDE.md §2: chia nhỏ phải được chốt trước khi code. Đọc `docs/design/UI-REDESIGN.md` trước.
 
 ## Lưu ý cho task sau
 - Token mới (skill `branding` đã cập nhật): `primary` chỉ là nền nút chính, nhấn dùng `brand`; một nút chính mỗi màn. Khung: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`; `ui/dialog` tự cuộn, footer dính đáy.
