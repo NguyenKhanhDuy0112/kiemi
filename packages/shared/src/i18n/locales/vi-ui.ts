@@ -116,6 +116,7 @@ export const viUi = {
     hint: 'Mỗi sản phẩm (web khách hàng, trang quản trị, API…) có test, thư mục và kho phần tử riêng.',
   },
   tree: {
+    recordTest: 'Ghi test',
     newTest: 'Test mới',
     newFolder: 'Thư mục mới',
     newSuite: 'Bộ test mới',

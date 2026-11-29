@@ -23,6 +23,8 @@ interface StartOptions {
   url?: string | undefined;
   afterStepId?: string | undefined;
   loginName?: string | undefined;
+  /** The environment chosen in the app; undefined = the first one, null = none. */
+  environmentId?: string | null | undefined;
 }
 
 interface RecordStore {
@@ -295,6 +297,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
           ...(o.url ? { url: o.url } : {}),
           ...(o.afterStepId ? { afterStepId: o.afterStepId } : {}),
           ...(o.loginName ? { loginName: o.loginName } : {}),
+          ...(o.environmentId === undefined ? {} : { environmentId: o.environmentId }),
         });
         // One undo removes everything recorded.
         if (o.mode === 'record' && editor.testId === o.testId) {

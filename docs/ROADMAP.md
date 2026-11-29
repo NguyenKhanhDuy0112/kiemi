@@ -270,7 +270,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-09c1** Phép tính (không cú pháp) → công thức, giá trị từng bước tính [K-07, P-11]
 - [x] **M20-09c2** Giao diện tính kỳ vọng, xem dạng công thức, tạo/lưu công thức dùng chung [K-07, P-11]
 - [x] **M20-09c3** E2e giỏ hàng trên demo-site: web tính sai VAT → báo lỗi đúng số lệch [K-07, P-11]
-- [ ] **M20-06** Nút "Ghi test" ở màn Test (tạo test và ghi luôn) [K-06]
+- [x] **M20-06** Nút "Ghi test" ở màn Test (tạo test và ghi luôn) [K-06]
 
 ## M20B — Studio: công cụ còn lại
 - [ ] **M20-03** Biểu mẫu trong Studio (quét, quy tắc, sinh case) [K-06]

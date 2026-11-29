@@ -117,6 +117,7 @@ export const enUi = {
     hint: 'Each product (customer site, admin site, API…) has its own tests, folders and element library.',
   },
   tree: {
+    recordTest: 'Record a test',
     newTest: 'New test',
     newFolder: 'New folder',
     newSuite: 'New suite',

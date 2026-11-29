@@ -27,6 +27,7 @@ import { Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useRecordStore } from '../record/record-store';
+import { useRunStore } from '../run/run-store';
 
 const NO_LOGIN = '__none__';
 
@@ -38,6 +39,9 @@ function lastUrl(doc: TestCase): string {
   }
   return '';
 }
+
+/** Recording runs on the environment chosen in the top bar, like a run does [K-06, O-03]. */
+const chosen = () => useRunStore.getState().prefs.environmentId;
 
 /** "Ghi lại" in the editor header [K-01, K-04, F-02]; `RecordControls` takes over while recording. */
 export function RecordStartButton({
@@ -73,7 +77,7 @@ export function RecordStartButton({
     void (async () => {
       try {
         await beforeRecord();
-        await rec.start({ testId, mode: 'record', url: pending.url });
+        await rec.start({ testId, mode: 'record', url: pending.url, environmentId: chosen() });
       } catch (err) {
         toast.error(errorMessage(err, tx));
       }
@@ -88,6 +92,7 @@ export function RecordStartButton({
       await rec.start({
         testId,
         mode: 'record',
+        environmentId: chosen(),
         ...(after ? { afterStepId: after } : { url: url.trim() || undefined }),
         ...(!after && login !== NO_LOGIN ? { loginName: login } : {}),
       });
