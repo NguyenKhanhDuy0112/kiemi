@@ -21,6 +21,7 @@ import {
   FolderPlus,
   Globe,
   Layers,
+  Library,
   Moon,
   Settings,
   Sparkles,
@@ -107,6 +108,9 @@ export function CommandPalette() {
           </CommandItem>
           <CommandItem onSelect={() => go(() => setView('environments'))}>
             <Globe /> {tx('ui.palette.goEnvironments')}
+          </CommandItem>
+          <CommandItem onSelect={() => go(() => setView('library'))}>
+            <Library /> {tx('ui.palette.goLibrary')}
           </CommandItem>
           <CommandItem onSelect={() => go(() => setView('settings'))}>
             <Settings /> {tx('ui.palette.goSettings')}
