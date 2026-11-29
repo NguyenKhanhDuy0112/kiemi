@@ -20,6 +20,7 @@ import {
   ListChecks,
   Monitor,
   ShieldCheck,
+  Sigma,
   SquarePen,
   Table2,
   TriangleAlert,
@@ -35,12 +36,14 @@ import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
+import { FormulasPanel } from './formulas-panel';
 import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
   { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
+  { panel: 'formulas', icon: Sigma, title: 'ui.formulas.title' },
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
@@ -61,6 +64,7 @@ export function WorkPanel({
   beforeCreate,
   onRunFrom,
   productId,
+  environment,
 }: {
   testId: string;
   doc: TestCase;
@@ -68,6 +72,7 @@ export function WorkPanel({
   beforeCreate: () => Promise<void>;
   onRunFrom: (stepId: string) => void;
   productId: string | null;
+  environment: Record<string, string>;
 }) {
   const tx = useTx();
   const panel = useEditorStore((s) => s.panel);
@@ -146,6 +151,9 @@ export function WorkPanel({
         )}
         {panel === 'data' && <DataTab />}
         {panel === 'variables' && <VariablesPanel />}
+        {panel === 'formulas' && (
+          <FormulasPanel testId={testId} doc={doc} environment={environment} />
+        )}
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}

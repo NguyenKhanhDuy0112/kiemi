@@ -34,6 +34,8 @@ const typingInField = (e: KeyboardEvent) => {
 const inDialog = (e: KeyboardEvent) =>
   !!(e.target as HTMLElement | null)?.closest?.('[role="dialog"], [role="menu"]');
 
+const NO_VARIABLES: Record<string, string> = {};
+
 /** Test editor (S-02): step table + detail panel + Data / Variables / Sessions tabs. */
 /** Same cadence as the main process lock heartbeat (`main/projects/locks.ts`). */
 const LOCK_HEARTBEAT_MS = 30_000;
@@ -233,6 +235,7 @@ export function EditorScreen({ testId }: { testId: string }) {
       secret: (env.data?.secrets ?? []).map((s) => s.name),
       saved: doc ? savedVariables(doc) : [],
       formulas: Object.entries(project.data?.formulas ?? {}).map(([name, f]) => ({ name, ...f })),
+      manageFormulas: () => useEditorStore.getState().openPanel('formulas'),
     };
   }, [doc, env.data, datasets.data, project.data]);
 
@@ -356,6 +359,7 @@ export function EditorScreen({ testId }: { testId: string }) {
               beforeCreate={doSave}
               onRunFrom={setRunFrom}
               productId={test.data?.productId ?? null}
+              environment={env.data?.variables ?? NO_VARIABLES}
             />
           </div>
         </div>

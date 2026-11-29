@@ -29,3 +29,17 @@ export const FormulasSchema = z.record(FormulaNameSchema, FormulaSchema).superRe
   }
 });
 export type Formulas = z.infer<typeof FormulasSchema>;
+
+/** True when any text inside `value` calls the formula (names ignore case) [P-11]. */
+export function callsFormula(value: unknown, name: string): boolean {
+  const call = new RegExp(
+    `(?<![\\p{L}\\p{N}_.])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\(`,
+    'iu',
+  );
+  const walk = (v: unknown): boolean => {
+    if (typeof v === 'string') return call.test(v);
+    if (Array.isArray(v)) return v.some(walk);
+    return !!v && typeof v === 'object' && Object.values(v).some(walk);
+  };
+  return name !== '' && walk(value);
+}

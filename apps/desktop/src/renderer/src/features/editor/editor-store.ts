@@ -12,6 +12,7 @@ export type StudioPanel =
   | 'variables'
   | 'sessions'
   | 'elements'
+  | 'formulas'
   | 'environments'
   | 'quality';
 
