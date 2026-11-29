@@ -5,6 +5,8 @@ import { ElementsScreen } from '../elements/elements-screen';
 import { FormsScreen } from '../forms/forms-screen';
 import { FormulasScreen } from '../formulas/formulas-screen';
 import { LIBRARY_TABS, type LibraryTab } from './library-tabs';
+import { PopupsTab } from './popups-tab';
+import { SharedStepsTab } from './shared-steps-tab';
 
 /** "Thư viện": every reusable resource of the project in one place, one tab per kind [U-20]. */
 export function LibraryScreen() {
@@ -34,6 +36,8 @@ export function LibraryScreen() {
       </header>
       <div role="tabpanel" className="flex min-h-0 flex-1 flex-col">
         {tab === 'elements' && <ElementsScreen />}
+        {tab === 'steps' && <SharedStepsTab />}
+        {tab === 'popups' && <PopupsTab />}
         {tab === 'formulas' && <FormulasScreen />}
         {tab === 'forms' && <FormsScreen />}
       </div>

@@ -52,11 +52,14 @@ export function SharedLibrary({
   projectElements,
   testDoc,
   onSaveDoc,
+  stepsOnly = false,
 }: {
   projectId: string;
   projectElements: { id: string; name: string; locator: Locator; pageUrl: string | null }[];
   testDoc: TestCase | undefined;
   onSaveDoc: (doc: TestCase) => void;
+  /** The Library's "Bước chung" tab shows steps only; elements have their own tab. */
+  stepsOnly?: boolean;
 }) {
   const tx = useTx();
   const qc = useQueryClient();
@@ -74,7 +77,7 @@ export function SharedLibrary({
     }
   };
   const libSteps = (library.data ?? []).filter((r) => r.kind === 'shared_step');
-  const libElements = (library.data ?? []).filter((r) => r.kind === 'element');
+  const libElements = stepsOnly ? [] : (library.data ?? []).filter((r) => r.kind === 'element');
 
   return (
     <section aria-labelledby="lib-title" className="border-t p-4 lg:col-span-2">
@@ -111,11 +114,13 @@ export function SharedLibrary({
               </li>
             ))}
           </ul>
-          <h3 className="mt-4 mb-2 text-xs font-semibold text-muted-foreground uppercase">
-            {tx('ui.library.projectElements')}
-          </h3>
+          {!stepsOnly && (
+            <h3 className="mt-4 mb-2 text-xs font-semibold text-muted-foreground uppercase">
+              {tx('ui.library.projectElements')}
+            </h3>
+          )}
           <ul className="flex flex-col gap-2">
-            {projectElements.map((el) => (
+            {(stepsOnly ? [] : projectElements).map((el) => (
               <li key={el.id} className="flex items-center gap-2 rounded-lg border p-3">
                 <span className="flex-1 truncate text-sm font-medium">{el.name}</span>
                 <Button

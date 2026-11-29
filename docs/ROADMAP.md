@@ -287,7 +287,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M21-01c** Thử lại/tiếp tục/bỏ qua/chạy đến bước; cập nhật kỳ vọng, báo bug; phạm vi sửa [FX-05, FX-07, FX-08]
 - [x] **M21-02a** Trang Thư viện: khung, điều hướng, tab Phần tử [J-01, J-02, C-01, U-20]
 - [x] **M21-02b** Thư viện: tab Công thức và Biểu mẫu (dùng lại component) [U-20]
-- [ ] **M21-02c** Thư viện: tab Bước chung và Popup, dùng chéo dự án [D-01, O-07]
+- [x] **M21-02c** Thư viện: tab Bước chung và Popup, dùng chéo dự án [D-01, O-07]
 - [ ] **M21-03a** Hộp thoại chạy mới: trình duyệt, kích thước, console/network, dừng khi lỗi đầu tiên [F-04, G-03, G-05, H-04]
 - [ ] **M21-03b** Hộp thoại chạy: môi trường, bộ test, chạy ma trận, xác nhận môi trường được bảo vệ [H-01, H-02, O-09]
 - [ ] **M21-04a** Chi tiết kết quả: bước, ảnh, video, trace, lỗi và gợi ý [S-04, I-01..04]

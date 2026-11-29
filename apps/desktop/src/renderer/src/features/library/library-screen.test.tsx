@@ -5,6 +5,10 @@ import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LibraryScreen } from './library-screen';
 
+vi.mock('./shared-steps-tab', () => ({
+  SharedStepsTab: () => <div data-testid="steps-tab" />,
+}));
+vi.mock('./popups-tab', () => ({ PopupsTab: () => <div data-testid="popups-tab" /> }));
 vi.mock('../forms/forms-screen', () => ({
   FormsScreen: () => <div data-testid="forms-tab" />,
 }));
@@ -39,5 +43,17 @@ describe('Library page [U-20]', () => {
     expect(screen.getByTestId('formulas-tab')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: 'Biểu mẫu' }));
     expect(screen.getByTestId('forms-tab')).toBeTruthy();
+  });
+
+  it('has tabs for shared steps and pop-ups', () => {
+    render(
+      <I18nextProvider i18n={createI18n()}>
+        <LibraryScreen />
+      </I18nextProvider>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Bước chung' }));
+    expect(screen.getByTestId('steps-tab')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Popup' }));
+    expect(screen.getByTestId('popups-tab')).toBeTruthy();
   });
 });
