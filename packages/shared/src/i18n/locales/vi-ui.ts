@@ -82,6 +82,7 @@ export const viUi = {
     goEnvironments: 'Mở Môi trường',
     goSettings: 'Mở Cài đặt',
     toggleTheme: 'Đổi giao diện sáng/tối',
+    assistant: 'Mở Trợ lý AI',
   },
   actions: {
     create: 'Tạo',
@@ -1061,6 +1062,10 @@ export const viUi = {
     },
     chat: {
       title: 'Trợ lý Kiemi',
+      attach: 'Kèm ngữ cảnh: {{what}}',
+      attachStep: 'bước đang chọn',
+      attachPage: 'trang đang ghi',
+      attachNone: 'Chọn một bước hoặc đang ghi để kèm ngữ cảnh',
       off: 'Trợ lý AI đang tắt cho dự án này. Bật và nhập khóa API ở Cài đặt → Trợ lý AI.',
       openSettings: 'Mở Cài đặt',
       empty:

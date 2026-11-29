@@ -83,6 +83,7 @@ export const enUi = {
     goEnvironments: 'Open Environments',
     goSettings: 'Open Settings',
     toggleTheme: 'Toggle light/dark',
+    assistant: 'Open the AI assistant',
   },
   actions: {
     create: 'Create',
@@ -1062,6 +1063,10 @@ export const enUi = {
     },
     chat: {
       title: 'Kiemi Assistant',
+      attach: 'Attach context: {{what}}',
+      attachStep: 'the selected step',
+      attachPage: 'the page being recorded',
+      attachNone: 'Select a step or record to attach context',
       off: 'The AI assistant is off for this project. Turn it on and enter the API key in Settings → AI assistant.',
       openSettings: 'Open Settings',
       empty:

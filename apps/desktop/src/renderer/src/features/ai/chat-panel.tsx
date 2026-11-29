@@ -8,8 +8,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, Loader2, Send, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { useEditorStore } from '../editor/editor-store';
 import { fileToBase64 } from '../editor/editor-tabs';
+import { useRecordStore } from '../record/record-store';
 import { AiSection } from './ai-section';
+import { joinContext, stepContext } from './chat-context';
 import { type CaseRow, type Chat, type Proposal, useChatStore } from './chat-store';
 
 const stepLabel = (s: Record<string, unknown>): string =>
@@ -96,6 +99,29 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
     tokens: number;
   } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  // Inside the Studio the assistant sees the selected step and the page being recorded [U-22].
+  const selectedStep = useEditorStore((s) => (embedded ? stepContext(s.doc, s.selectedId) : null));
+  const recordingId = useRecordStore((s) =>
+    embedded && s.mode === 'record' && s.testId === useEditorStore.getState().testId
+      ? s.recordingId
+      : null,
+  );
+  const [attach, setAttach] = useState(true);
+  const attachable = [selectedStep && 'attachStep', recordingId && 'attachPage'].filter(
+    (x): x is 'attachStep' | 'attachPage' => !!x,
+  );
+  const contextFor = async (): Promise<string | undefined> => {
+    if (!attach) return undefined;
+    let page: string | null = null;
+    if (recordingId) {
+      try {
+        page = await trpcClient.recorder.pageContext.query({ recordingId });
+      } catch {
+        page = null; // the page is optional; the chat still works without it
+      }
+    }
+    return joinContext([selectedStep, page]) ?? undefined;
+  };
   const enabled = settings.data?.enabled === true;
 
   const showPreview = async () => {
@@ -124,7 +150,13 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
       const withTable = cases.length
         ? `${text}\n\n[Current case table]\n${JSON.stringify(cases)}`
         : text;
-      const r = await trpcClient.ai.chat.mutate({ projectId, history, message: withTable });
+      const context = await contextFor();
+      const r = await trpcClient.ai.chat.mutate({
+        projectId,
+        history,
+        message: withTable,
+        ...(context ? { context } : {}),
+      });
       setMsgs((m) => [
         ...m,
         { role: 'assistant', text: r.reply, proposal: r.proposal, problems: r.problems },
@@ -371,6 +403,21 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
                 if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void send();
               }}
             />
+            {embedded && (
+              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={attach && attachable.length > 0}
+                  disabled={attachable.length === 0}
+                  onChange={(e) => setAttach(e.target.checked)}
+                />
+                {attachable.length > 0
+                  ? tx('ui.ai.chat.attach', {
+                      what: attachable.map((k) => tx(`ui.ai.chat.${k}`)).join(' · '),
+                    })
+                  : tx('ui.ai.chat.attachNone')}
+              </label>
+            )}
             <div className="flex flex-wrap gap-2">
               {(['missing', 'business'] as const).map((mode) => (
                 <Button
