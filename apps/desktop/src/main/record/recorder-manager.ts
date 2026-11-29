@@ -7,7 +7,7 @@ import {
   type SavedLogin,
   type ScannedForm,
 } from '@kiemi/engine';
-import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
+import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
 import {
   CURRENT_SCHEMA_VERSION,
   DEFAULT_SESSION,
@@ -264,12 +264,12 @@ export class RecorderManager {
   }
 
   /** Lets the tester click an element in the recording browser [C-06]. */
-  pick(recordingId: string): Promise<Locator | null> {
+  pick(recordingId: string): Promise<PickedElement | null> {
     const a = this.#get(recordingId);
     if (!a) return Promise.resolve(null);
     const requestId = uuidv7();
-    const done = new Promise<Locator | null>((resolve) =>
-      a.waiting.set(requestId, (v) => resolve(v as Locator | null)),
+    const done = new Promise<PickedElement | null>((resolve) =>
+      a.waiting.set(requestId, (v) => resolve(v as PickedElement | null)),
     );
     this.#send(a, { kind: 'pick', requestId });
     return done;
@@ -498,7 +498,7 @@ export class RecorderManager {
         }
         return;
       case 'pickResult':
-        a.waiting.get(m.requestId)?.(m.locator);
+        a.waiting.get(m.requestId)?.(m.element);
         a.waiting.delete(m.requestId);
         return;
       case 'scanResult':

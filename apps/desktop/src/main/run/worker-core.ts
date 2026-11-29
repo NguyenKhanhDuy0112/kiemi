@@ -221,7 +221,13 @@ export function createEngineWorker(post: (msg: WorkerToHost) => void, deps: Work
           void liveRecorder(msg.strings)
             .then((r) => r?.pick() ?? null)
             .catch(() => null)
-            .then((locator) => post({ type: 'pickResult', requestId: msg.requestId, locator }));
+            .then((locator) =>
+              post({
+                type: 'pickResult',
+                requestId: msg.requestId,
+                element: locator ? { locator, seen: {} } : null,
+              }),
+            );
           return;
         case 'liveHighlight':
           void liveRecorder(msg.strings)

@@ -1,4 +1,4 @@
-import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
+import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
 import type { Locator, RunError, TestCase } from '@kiemi/schema';
 import { trpcClient } from '@renderer/lib/trpc';
 import { create } from 'zustand';
@@ -53,6 +53,8 @@ interface RecordStore {
   /** True while waiting for the tester to click an element in the browser [K-06]. */
   picking: boolean;
   cancelPick(): Promise<void>;
+  /** `pick` with what the element shows, for adding a check [K-07]. */
+  pickElement(testId: string): Promise<PickedElement | null>;
   highlight(testId: string, locator: Locator): Promise<HighlightResult>;
   resolveSuggestion(id: string, accept: boolean): Promise<void>;
   dropPassword(stepId: string): void;
@@ -306,14 +308,20 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     },
 
     async pick(testId) {
+      return (await get().pickElement(testId))?.locator ?? null;
+    },
+
+    async pickElement(testId) {
       const id = await ensureSession(testId);
       if (!id) return null;
       set({ picking: true });
       try {
-        const { locator } = await trpcClient.recorder.pick.mutate({ recordingId: id });
+        const { element } = await trpcClient.recorder.pick.mutate({ recordingId: id });
         // Leaves the chosen element marked for a moment, so the tester sees what was taken.
-        if (locator) void trpcClient.recorder.highlight.mutate({ recordingId: id, locator });
-        return locator;
+        if (element) {
+          void trpcClient.recorder.highlight.mutate({ recordingId: id, locator: element.locator });
+        }
+        return element;
       } finally {
         set({ picking: false });
       }

@@ -16,6 +16,8 @@ export function AddButtons({
 }) {
   const tx = useTx();
   const openPanel = useEditorStore((s) => s.openPanel);
+  // The open check panel has the primary button then [U-23].
+  const checking = useEditorStore((s) => s.panel === 'addCheck');
   return (
     <div className="flex flex-wrap justify-center gap-2">
       <Button size="sm" variant={primary ? 'default' : 'outline'} onClick={() => openPanel('add')}>
@@ -23,7 +25,7 @@ export function AddButtons({
       </Button>
       <Button
         size="sm"
-        variant={recording ? 'default' : 'outline'}
+        variant={recording && !checking ? 'default' : 'outline'}
         onClick={() => openPanel('addCheck')}
       >
         <SquareCheckBig /> {tx('ui.studio.add.check')}

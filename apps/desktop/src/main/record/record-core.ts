@@ -61,9 +61,9 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
     const r = recorder;
     if (c.kind === 'pick') {
       void r
-        .pick()
+        .pickElement()
         .catch(() => null)
-        .then((locator) => post({ type: 'pickResult', requestId: c.requestId, locator }));
+        .then((element) => post({ type: 'pickResult', requestId: c.requestId, element }));
     } else if (c.kind === 'highlight') {
       void r
         .highlight(c.locator)

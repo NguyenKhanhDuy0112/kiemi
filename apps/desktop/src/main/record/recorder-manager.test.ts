@@ -71,6 +71,7 @@ function setup() {
       page: undefined,
       activePage: () => undefined,
       pick: async () => picked,
+      pickElement: async () => ({ locator: picked, seen: { text: 'Lưu' } }),
       cancelPick: () => calls.control.push('cancelPick'),
       highlight: async () => ({ count: 2 }),
       suggestions: () => [],
@@ -204,6 +205,7 @@ describe('RecorderManager [M5]', () => {
 
     expect(await caller.recorder.pick({ recordingId: info.recordingId })).toEqual({
       locator: picked,
+      element: { locator: picked, seen: { text: 'Lưu' } },
     });
     expect(
       await caller.recorder.highlight({ recordingId: info.recordingId, locator: picked }),

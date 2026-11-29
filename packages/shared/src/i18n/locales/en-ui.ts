@@ -137,6 +137,18 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    check: {
+      intro: 'Point at what to check in the browser. While pointing, clicks do not become steps.',
+      point: 'Point at an element',
+      pointAgain: 'Point at another element',
+      shows: 'The page shows: {{value}}',
+      suited: 'Checks that suit it',
+      others: 'Other element checks ({{count}})',
+      otherType: 'Choose another check',
+      add: 'Add the check to the test',
+      added: 'Added the check “{{name}}”',
+      missing: 'Still needed: {{names}}',
+    },
     protectedNotice:
       '“{{name}}” is protected: a run asks twice, and steps that write data are blocked.',
     notForEnvironment: 'This test is set not to run on “{{name}}”.',

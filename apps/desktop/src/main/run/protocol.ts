@@ -9,7 +9,7 @@ import type {
   ScannedForm,
   SimilarCandidate,
 } from '@kiemi/engine';
-import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
+import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
 import type {
   Env,
   Locator,
@@ -138,7 +138,7 @@ export type WorkerToHost =
   | { type: 'loginSaved'; name: string; login: SavedLogin }
   | { type: 'liveRecorded'; requestId: string; steps: Step[] }
   | { type: 'similarResult'; requestId: string; candidates: SimilarCandidate[] }
-  | { type: 'pickResult'; requestId: string; locator: Locator | null }
+  | { type: 'pickResult'; requestId: string; element: PickedElement | null }
   | { type: 'highlightResult'; requestId: string; result: HighlightResult }
   | { type: 'scanResult'; requestId: string; forms: ScannedForm[] }
   | { type: 'pageContextResult'; requestId: string; context: PageContext | null }

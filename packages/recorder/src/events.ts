@@ -72,7 +72,20 @@ export const UiEventSchema = z.discriminatedUnion('kind', [
   /** Pick mode ended (menu answered, or Esc). */
   z.object({ kind: z.literal('pickDone'), cancelled: z.boolean().optional() }),
   /** An element chosen with Pick [C-06]. */
-  z.object({ kind: z.literal('picked'), target: RecordedTargetSchema }),
+  z.object({
+    kind: z.literal('picked'),
+    target: RecordedTargetSchema,
+    /** What the element shows now [K-07]. Never the value of a password field. */
+    seen: z
+      .object({
+        text: z.string().max(10_000).optional(),
+        value: z.string().max(10_000).optional(),
+        checked: z.boolean().optional(),
+      })
+      .default({}),
+    /** The table the element is in (or is), for whole-table checks. */
+    table: RecordedTargetSchema.optional(),
+  }),
   /** What appeared on the page after an action: candidate checks [M-01]. */
   z.object({
     kind: z.literal('suggest'),
@@ -101,6 +114,13 @@ export const UiEventSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 export type UiEvent = z.infer<typeof UiEventSchema>;
+
+/** An element the tester pointed at, with what it showed at that moment [C-06, K-07]. */
+export interface PickedElement {
+  locator: RecordedTarget['locator'];
+  seen: { text?: string | undefined; value?: string | undefined; checked?: boolean | undefined };
+  table?: RecordedTarget['locator'] | undefined;
+}
 
 /** A tab of the recorded browser context: stable id + 1-based position. */
 export interface TabRef {

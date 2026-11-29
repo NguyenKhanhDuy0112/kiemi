@@ -5,8 +5,8 @@ import type { BrowserContext, Disposable, Frame, Page } from 'playwright-core';
 import { type CollectorOptions, type StepChange, StepCollector } from './collector';
 import {
   PageEventSchema,
+  type PickedElement,
   type RecordedEvent,
-  type RecordedTarget,
   type TabRef,
   UiEventSchema,
 } from './events';
@@ -72,6 +72,8 @@ export interface Recorder {
   activePage(): Page | undefined;
   /** Lets the tester click an element; resolves with its locator, or null on Esc [C-06]. */
   pick(): Promise<Locator | null>;
+  /** Like `pick`, with what the element shows and the table around it [K-07]. */
+  pickElement(): Promise<PickedElement | null>;
   /** Leaves pick mode: the waiting `pick()` resolves with null [K-06]. */
   cancelPick(): void;
   /** Shows where a locator points on the active tab and how many elements match [C-06]. */
@@ -149,7 +151,7 @@ export async function startRecorder(
   let paused = false;
   let startPage: Page | undefined;
   let lastPage: Page | undefined;
-  let pending: ((t: RecordedTarget | null) => void) | undefined;
+  let pending: ((t: PickedElement | null) => void) | undefined;
   let suggestions: Suggestion[] = [];
   /** Step of the last action the page watches for changes (click, Enter, choice, tick). */
   let lastTrigger: string | undefined;
@@ -358,7 +360,11 @@ export async function startRecorder(
         return true;
       case 'picked':
         await setPick(null);
-        pending?.(e.target);
+        pending?.({
+          locator: e.target.locator,
+          seen: e.seen,
+          ...(e.table ? { table: e.table.locator } : {}),
+        });
         pending = undefined;
         return true;
       case 'suggest':
@@ -438,6 +444,18 @@ export async function startRecorder(
     return livePages().at(-1);
   };
 
+  const pickElement = async () => {
+    pending?.(null);
+    const picked = new Promise<PickedElement | null>((resolve) => {
+      pending = resolve;
+    });
+    await active()
+      ?.bringToFront()
+      .catch(() => undefined);
+    await setPick('pick');
+    return picked;
+  };
+
   return {
     get steps() {
       return collector.steps;
@@ -452,16 +470,9 @@ export async function startRecorder(
     seal: (stepId) => collector.seal(stepId),
     cancelPick,
     async pick() {
-      pending?.(null);
-      const picked = new Promise<RecordedTarget | null>((resolve) => {
-        pending = resolve;
-      });
-      await active()
-        ?.bringToFront()
-        .catch(() => undefined);
-      await setPick('pick');
-      return (await picked)?.locator ?? null;
+      return (await pickElement())?.locator ?? null;
     },
+    pickElement,
     async highlight(locator, label = strings.picked ?? '') {
       const page = active();
       if (!page) return { count: 0 };

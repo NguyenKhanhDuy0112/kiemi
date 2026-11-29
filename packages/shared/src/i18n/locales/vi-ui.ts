@@ -136,6 +136,19 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    check: {
+      intro:
+        'Chỉ vào chỗ cần kiểm tra trên trình duyệt. Lúc đang chỉ, bấm trên trang không tạo bước.',
+      point: 'Chỉ phần tử trên trang',
+      pointAgain: 'Chỉ phần tử khác',
+      shows: 'Trang đang hiện: {{value}}',
+      suited: 'Kiểm tra phù hợp',
+      others: 'Loại khác cho phần tử ({{count}})',
+      otherType: 'Chọn loại khác',
+      add: 'Thêm kiểm tra vào test',
+      added: 'Đã thêm kiểm tra “{{name}}”',
+      missing: 'Còn thiếu: {{names}}',
+    },
     protectedNotice:
       '“{{name}}” được bảo vệ: khi chạy phải xác nhận 2 lần, các bước ghi dữ liệu bị chặn.',
     notForEnvironment: 'Test này được đặt là không chạy trên “{{name}}”.',

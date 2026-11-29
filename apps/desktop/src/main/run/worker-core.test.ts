@@ -54,7 +54,11 @@ describe('engine worker: fixing a failed step [FX-02, FX-03]', () => {
     await worker.handle({ type: 'livePick', requestId: 'p1', strings: {} });
     await worker.handle({ type: 'liveHighlight', requestId: 'h1', locator, strings: {} });
     await tick();
-    expect(posted).toContainEqual({ type: 'pickResult', requestId: 'p1', locator });
+    expect(posted).toContainEqual({
+      type: 'pickResult',
+      requestId: 'p1',
+      element: { locator, seen: {} },
+    });
     expect(posted).toContainEqual({
       type: 'highlightResult',
       requestId: 'h1',

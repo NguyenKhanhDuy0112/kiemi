@@ -38,6 +38,8 @@ import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
 import { FormulasPanel } from './formulas-panel';
+import { RecordCheckPanel } from './record-check-panel';
+import { useRecordingHere } from './record-controls';
 import { RecordLogPanel } from './record-log-panel';
 import { RecordNotices } from './record-notices';
 import { VariablesPanel } from './variables-panel';
@@ -83,6 +85,7 @@ export function WorkPanel({
   const openPanel = useEditorStore((s) => s.openPanel);
   const selectedId = useEditorStore((s) => s.selectedId);
   const warnings = useLintWarnings(doc);
+  const recording = useRecordingHere(testId);
   const [history, setHistory] = useState(false);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
   const title = tx(
@@ -151,8 +154,12 @@ export function WorkPanel({
         {panel === 'step' && (
           <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} onRunFrom={onRunFrom} />
         )}
-        {(panel === 'add' || panel === 'addCheck') && (
-          <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
+        {panel === 'addCheck' && recording ? (
+          <RecordCheckPanel testId={testId} />
+        ) : (
+          (panel === 'add' || panel === 'addCheck') && (
+            <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
+          )
         )}
         {panel === 'data' && <DataTab />}
         {panel === 'variables' && <VariablesPanel />}

@@ -39,9 +39,10 @@ export const recorderRouter = router({
   current: publicProcedure.query(({ ctx }) => ctx.recorder?.current() ?? null),
 
   /** Waits for the tester to click an element; null if cancelled [C-06]. */
-  pick: publicProcedure
-    .input(recordingId)
-    .mutation(async ({ ctx, input }) => ({ locator: await manager(ctx).pick(input.recordingId) })),
+  pick: publicProcedure.input(recordingId).mutation(async ({ ctx, input }) => {
+    const element = await manager(ctx).pick(input.recordingId);
+    return { locator: element?.locator ?? null, element };
+  }),
 
   cancelPick: publicProcedure
     .input(recordingId)

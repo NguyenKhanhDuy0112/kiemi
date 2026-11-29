@@ -955,7 +955,20 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       if (!t) return;
       const purpose = state.pick;
       if (purpose === 'pick') {
-        send({ kind: 'picked', target: target(t) });
+        const secret = isInput(t) && (t as HTMLInputElement).type === 'password';
+        const value = secret ? undefined : fieldValue(t);
+        const text = value === undefined && !secret ? visibleText(t) : '';
+        const table = t.closest('table, [role="table"], [role="grid"], [role="treegrid"]');
+        send({
+          kind: 'picked',
+          target: target(t),
+          seen: {
+            ...(value === undefined ? {} : { value: value.slice(0, 1000) }),
+            ...(text ? { text: text.slice(0, 1000) } : {}),
+            ...(isCheckable(t) ? { checked: t.checked } : {}),
+          },
+          ...(table ? { table: target(table) } : {}),
+        });
         stopPick();
         return;
       }

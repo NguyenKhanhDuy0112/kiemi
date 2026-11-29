@@ -658,3 +658,28 @@ describe('pointing from the app while recording [K-06, K-07]', () => {
     await steps(rec, 2);
   });
 });
+
+describe('what a pointed element shows [K-07]', () => {
+  it('reports the text, the value and the table around it, never a password', async () => {
+    const rec = await record('/p.html', 300, {
+      '/p.html': `<table id="cart"><tr><th>Tên</th></tr><tr><td id="c">Áo thun</td></tr></table>
+        <input id="n" value="12"><input id="p" type="password" value="bimat">`,
+    });
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const point = async (selector: string) => {
+      const picked = rec.pickElement();
+      await new Promise((r) => setTimeout(r, 300));
+      await page.locator(selector).click();
+      return picked;
+    };
+    const cell = await point('#c');
+    expect(cell?.seen).toEqual({ text: 'Áo thun' });
+    expect(cell?.table?.fingerprint?.tag).toBe('table');
+    expect((await point('#n'))?.seen).toEqual({ value: '12' });
+    const secret = await point('#p');
+    expect(secret?.seen).toEqual({});
+    expect(JSON.stringify(secret)).not.toContain('bimat');
+    await steps(rec, 1);
+  });
+});

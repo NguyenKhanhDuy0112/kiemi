@@ -690,7 +690,7 @@ export class RunManager {
         active.waiting.delete(msg.requestId);
         return;
       case 'pickResult':
-        active.waiting.get(msg.requestId)?.resolve(msg.locator);
+        active.waiting.get(msg.requestId)?.resolve(msg.element?.locator ?? null);
         active.waiting.delete(msg.requestId);
         return;
       case 'highlightResult':
