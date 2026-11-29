@@ -1560,6 +1560,7 @@ export const enUi = {
       dropped: '→ merged with the next action',
       removed: '→ the step was deleted',
     },
+    pickingHint: 'Click an element in the browser (Esc to cancel). Clicks do not become steps now.',
     stop: 'Stop recording',
     dialogTitle: 'Record actions',
     dialogText: 'Kiemi opens a browser. Use the page as usual; each action becomes a step.',

@@ -43,6 +43,10 @@ export const recorderRouter = router({
     .input(recordingId)
     .mutation(async ({ ctx, input }) => ({ locator: await manager(ctx).pick(input.recordingId) })),
 
+  cancelPick: publicProcedure
+    .input(recordingId)
+    .mutation(({ ctx, input }) => ({ ok: manager(ctx).cancelPick(input.recordingId) })),
+
   highlight: publicProcedure
     .input(recordingId.extend({ locator: LocatorSchema }))
     .mutation(({ ctx, input }) => manager(ctx).highlight(input.recordingId, input.locator)),

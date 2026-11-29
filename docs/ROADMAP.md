@@ -257,7 +257,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-02b2** Sửa, xóa, đổi thứ tự khi đang ghi (niêm bước); ghi chèn [K-06]
 - [x] **M20-02b3** Gợi ý kiểm tra, mật khẩu → bí mật, nhật ký ghi; bỏ `RecordButton`/`RecordPanel` cũ [K-06, U-24]
 - [x] **M20-07a** Thanh nổi mới trên trình duyệt đang ghi (`recorder/src/injected.ts`) [K-06, U-24]
-- [ ] **M20-07b** Chỉ phần tử và tô sáng từ app khi đang ghi; đang chỉ thì bấm trên trang không tạo bước [K-06, K-07]
+- [x] **M20-07b** Chỉ phần tử và tô sáng từ app khi đang ghi; đang chỉ thì bấm trên trang không tạo bước [K-06, K-07]
 - [ ] **M20-08a1** Thêm kiểm tra theo phần tử khi đang ghi: chỉ phần tử → loại phù hợp → thêm đúng vị trí ghi [K-07]
 - [ ] **M20-08a2** Kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
 - [ ] **M20-08b** Kiểm tra không cần phần tử khi đang ghi: URL, tiêu đề, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục và các loại còn lại trong registry; test đối chiếu registry ↔ danh sách chọn (thiếu loại nào là đỏ) [K-07]

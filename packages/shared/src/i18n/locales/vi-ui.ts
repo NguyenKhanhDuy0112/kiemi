@@ -1556,6 +1556,8 @@ export const viUi = {
       dropped: '→ gộp với thao tác sau',
       removed: '→ bước đã bị xóa',
     },
+    pickingHint:
+      'Bấm vào phần tử trên trình duyệt (Esc để hủy). Lúc này bấm trên trang không tạo bước.',
     stop: 'Dừng ghi',
     dialogTitle: 'Ghi thao tác',
     dialogText: 'Kiemi mở trình duyệt. Bạn thao tác như bình thường, mỗi thao tác thành một bước.',

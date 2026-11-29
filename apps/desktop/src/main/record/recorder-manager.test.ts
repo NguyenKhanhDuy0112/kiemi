@@ -71,6 +71,7 @@ function setup() {
       page: undefined,
       activePage: () => undefined,
       pick: async () => picked,
+      cancelPick: () => calls.control.push('cancelPick'),
       highlight: async () => ({ count: 2 }),
       suggestions: () => [],
       resolveSuggestion: (id, accept) => calls.resolved.push([id, accept]),
@@ -207,6 +208,8 @@ describe('RecorderManager [M5]', () => {
     expect(
       await caller.recorder.highlight({ recordingId: info.recordingId, locator: picked }),
     ).toEqual({ count: 2 });
+    await caller.recorder.cancelPick({ recordingId: info.recordingId });
+    await expect.poll(() => calls.control).toEqual(['cancelPick']);
     await caller.recorder.suggestion({ recordingId: info.recordingId, id: 'sg1', accept: true });
     await new Promise((r) => setTimeout(r, 20));
     expect(calls.resolved).toEqual([['sg1', true]]);

@@ -50,6 +50,9 @@ interface RecordStore {
   recordAfter(stepId: string): void;
   /** Pick an element in the browser; opens a Pick-only browser if none is open [C-06]. */
   pick(testId: string): Promise<Locator | null>;
+  /** True while waiting for the tester to click an element in the browser [K-06]. */
+  picking: boolean;
+  cancelPick(): Promise<void>;
   highlight(testId: string, locator: Locator): Promise<HighlightResult>;
   resolveSuggestion(id: string, accept: boolean): Promise<void>;
   dropPassword(stepId: string): void;
@@ -230,6 +233,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     environmentId: null,
     track: newTrack(null),
     paused: false,
+    picking: false,
     suggestions: [],
     log: [],
     secretIds: new Set(),
@@ -304,8 +308,20 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     async pick(testId) {
       const id = await ensureSession(testId);
       if (!id) return null;
-      const { locator } = await trpcClient.recorder.pick.mutate({ recordingId: id });
-      return locator;
+      set({ picking: true });
+      try {
+        const { locator } = await trpcClient.recorder.pick.mutate({ recordingId: id });
+        // Leaves the chosen element marked for a moment, so the tester sees what was taken.
+        if (locator) void trpcClient.recorder.highlight.mutate({ recordingId: id, locator });
+        return locator;
+      } finally {
+        set({ picking: false });
+      }
+    },
+
+    async cancelPick() {
+      const id = get().recordingId;
+      if (id) await trpcClient.recorder.cancelPick.mutate({ recordingId: id });
     },
 
     async highlight(testId, locator) {

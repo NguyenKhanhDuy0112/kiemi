@@ -634,3 +634,27 @@ describe('floating toolbar [K-06]', () => {
     await steps(rec, 2);
   });
 });
+
+describe('pointing from the app while recording [K-06, K-07]', () => {
+  it('turns no click into a step, also after a reload, until pick ends', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const first = rec.pick();
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    await page.waitForLoadState('domcontentloaded');
+    await new Promise((r) => setTimeout(r, 300));
+    await page.locator('#username').click();
+    expect((await first)?.strategies.length).toBeGreaterThan(0);
+    await steps(rec, 1);
+
+    const second = rec.pick();
+    await new Promise((r) => setTimeout(r, 200));
+    rec.cancelPick();
+    expect(await second).toBeNull();
+    await new Promise((r) => setTimeout(r, 200));
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 2);
+  });
+});

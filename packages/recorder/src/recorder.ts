@@ -72,6 +72,8 @@ export interface Recorder {
   activePage(): Page | undefined;
   /** Lets the tester click an element; resolves with its locator, or null on Esc [C-06]. */
   pick(): Promise<Locator | null>;
+  /** Leaves pick mode: the waiting `pick()` resolves with null [K-06]. */
+  cancelPick(): void;
   /** Shows where a locator points on the active tab and how many elements match [C-06]. */
   highlight(locator: Locator, label?: string): Promise<HighlightResult>;
   /** Suggested checks waiting for ✓ [M-01]. */
@@ -101,8 +103,10 @@ interface TabState {
   lastNavigatedAt: number;
 }
 
+type PickPurpose = 'pick' | 'assert' | 'extract';
+
 type PageApi = {
-  setPick(purpose: 'pick' | 'assert' | 'extract' | null): void;
+  setPick(purpose: PickPurpose | null): void;
   setSteps(count: number): void;
   setPaused(paused: boolean): void;
   askLogin(): void;
@@ -155,15 +159,26 @@ export async function startRecorder(
   const eachFrame = async (fn: (f: Frame) => Promise<unknown>, pages = livePages()) => {
     await Promise.all(pages.flatMap((p) => p.frames().map((f) => fn(f).catch(() => undefined))));
   };
-  const setPick = (purpose: 'pick' | 'assert' | 'extract' | null) =>
-    eachFrame((f) =>
-      f.evaluate((p) => (window as unknown as W).__kiemiRecorder?.setPick(p), purpose),
-    );
+  /** What the tester is pointing for; while set, nothing done on the page becomes a step. */
+  let picking: PickPurpose | null = null;
+  const applyPick = (f: Frame) =>
+    f.evaluate((p) => (window as unknown as W).__kiemiRecorder?.setPick(p), picking);
+  const setPick = (purpose: PickPurpose | null) => {
+    picking = purpose;
+    return eachFrame(applyPick);
+  };
+  const cancelPick = () => {
+    pending?.(null);
+    pending = undefined;
+    void setPick(null);
+  };
 
   const emit = (event: RecordedEvent) => {
     if (stopped || !config.capture) return;
     // Checked here, not in the page: a flag in the document is lost on reload (ADR 0026).
-    if (paused && !ADDED_ON_PURPOSE.has(event.kind)) return;
+    // While pointing, a click chooses an element. A frame that loaded just now may not know
+    // yet, so this is checked here too [K-07].
+    if ((paused || picking) && !ADDED_ON_PURPOSE.has(event.kind)) return;
     const changes = collector.push(event);
     if (!changes.length) return;
     options.onChange?.(changes, collector.steps);
@@ -296,7 +311,10 @@ export async function startRecorder(
     lastPage = page;
     page.on('framenavigated', (frame) => onNavigated(page, frame));
     page.on('domcontentloaded', () => {
-      if (!stopped) void paintToolbar(page);
+      if (stopped) return;
+      void paintToolbar(page);
+      // A page that loads while the tester is pointing is in pick mode too.
+      if (picking) void eachFrame(applyPick, [page]);
     });
     page.on('close', () => tabs.delete(page));
   };
@@ -432,6 +450,7 @@ export async function startRecorder(
     resolveSuggestion,
     setPaused: applyPaused,
     seal: (stepId) => collector.seal(stepId),
+    cancelPick,
     async pick() {
       pending?.(null);
       const picked = new Promise<RecordedTarget | null>((resolve) => {

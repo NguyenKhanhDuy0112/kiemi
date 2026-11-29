@@ -12,7 +12,7 @@ import { useAppStore } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Check, ChevronDown, KeyRound, Lightbulb, X } from 'lucide-react';
+import { Check, ChevronDown, Crosshair, KeyRound, Lightbulb, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { findStep, updateStep } from '../editor/doc-model';
@@ -54,8 +54,10 @@ export function RecordNotices({ testId }: { testId: string }) {
     }
   }, [rec.state, rec.error, rec.testId, testId, tx]);
 
-  if (rec.testId !== testId || rec.mode !== 'record' || !rec.recordingId) return null;
-  if (!rec.prefixFailed && !rec.passwords.length && !rec.suggestions.length) return null;
+  if (rec.testId !== testId || !rec.recordingId) return null;
+  const recording = rec.mode === 'record';
+  const quiet = !rec.prefixFailed && !rec.passwords.length && !rec.suggestions.length;
+  if (!rec.picking && (!recording || quiet)) return null;
 
   return (
     <section
@@ -64,6 +66,17 @@ export function RecordNotices({ testId }: { testId: string }) {
       data-testid="record-notices"
       className="flex max-h-[45%] shrink-0 flex-col gap-2 overflow-auto border-b bg-info-soft px-3 py-2 text-sm"
     >
+      {rec.picking && (
+        <div role="status" className="flex items-center gap-2">
+          <Crosshair className="size-4 shrink-0 text-brand" />
+          <span className="min-w-0 flex-1">
+            {tx(recording ? 'ui.record.pickingHint' : 'ui.record.pickHint')}
+          </span>
+          <Button size="sm" variant="outline" onClick={() => void rec.cancelPick()}>
+            {tx('common.cancel')}
+          </Button>
+        </div>
+      )}
       {rec.prefixFailed && (
         <p role="alert" className="text-warning-text">
           {tx('ui.record.prefixFailed')}

@@ -275,6 +275,14 @@ export class RecorderManager {
     return done;
   }
 
+  /** The tester gave up pointing from the app: the waiting `pick` answers null [K-06]. */
+  cancelPick(recordingId: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'cancelPick' });
+    return true;
+  }
+
   /** Shows a locator in the recording browser; 0 / 1 / several matches [C-06]. */
   highlight(recordingId: string, locator: Locator): Promise<HighlightResult> {
     const a = this.#get(recordingId);

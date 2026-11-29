@@ -57,6 +57,7 @@ export interface RecordStart {
 export type RecordCommand =
   | { kind: 'stop' }
   | { kind: 'pick'; requestId: string }
+  | { kind: 'cancelPick' }
   | { kind: 'highlight'; requestId: string; locator: Locator }
   | { kind: 'scanForms'; requestId: string }
   | { kind: 'scanElements'; requestId: string }
