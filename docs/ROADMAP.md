@@ -232,7 +232,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M18-03** Component trạng thái bước + chuyển động (trượt vào, skeleton, quay, tick, tiến độ), áp vào bảng bước và màn Chạy hiện tại [U-27, U-17]
 - [x] **M18-04** Cập nhật skill `branding` theo UI-REDESIGN [U-26]
 - [x] **M18-05** Cây test: ＋ trên dòng, tự mở thư mục cha khi tạo (sửa nhanh lỗi "không tạo được thư mục lồng") [U-21]
-- [ ] **M18-06** Khuôn chung cho hộp thoại, menu, toast, màn rỗng (`name-dialog`, `empty-state`) [U-26, U-24]
+- [x] **M18-06** Khuôn chung cho hộp thoại, menu, toast, màn rỗng (`name-dialog`, `empty-state`) [U-26, U-24]
 
 ## M19 — Studio: soạn và chạy thử
 - [ ] **M19-01** Khung Studio: thanh trên (dự án/sản phẩm/thư mục, môi trường), danh sách bước mới, khung bảng làm việc theo ngữ cảnh + menu Công cụ (hỏi câu tự lưu, UI-REDESIGN §7) [K-06]
