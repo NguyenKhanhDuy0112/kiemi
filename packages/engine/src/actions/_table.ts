@@ -14,10 +14,20 @@ export function readTable(locator: Locator): Promise<TableRow[]> {
       r.querySelector('td, [role="cell"], [role="gridcell"]') === null;
     const header = rows.find(isHeader);
     const names = header ? [...header.children].map(text) : [];
+    // A cell that only holds a box (the quantity in a cart) reads as what is in it.
+    const cellText = (c: Element) => {
+      const box = c.querySelector(
+        'input:not([type="checkbox"], [type="radio"], [type="password"], [type="hidden"]), select, textarea',
+      ) as HTMLInputElement | HTMLSelectElement | null;
+      const own = text(c);
+      if (!box) return own;
+      if ('selectedOptions' in box) return (box.selectedOptions[0]?.label ?? own).trim();
+      return own === '' ? box.value.trim() : own;
+    };
     return rows
       .filter((r) => !isHeader(r))
       .map((r) => {
-        const cells = [...r.children].map(text);
+        const cells = [...r.children].map(cellText);
         const item: Record<string, unknown> = { text: text(r), cells };
         names.forEach((n, i) => {
           if (n && !(n in item)) item[n] = cells[i] ?? '';
@@ -48,6 +58,16 @@ export function readVirtual(locator: Locator, maxRows = VIRTUAL_MAX_ROWS): Promi
     }
     const isHeader = (r: Element) =>
       r.querySelector('td, [role="cell"], [role="gridcell"]') === null;
+    // Same rule as `readTable`: a cell that only holds a box reads as what is in it.
+    const cellText = (c: Element) => {
+      const box = c.querySelector(
+        'input:not([type="checkbox"], [type="radio"], [type="password"], [type="hidden"]), select, textarea',
+      ) as HTMLInputElement | HTMLSelectElement | null;
+      const own = text(c);
+      if (!box) return own;
+      if ('selectedOptions' in box) return (box.selectedOptions[0]?.label ?? own).trim();
+      return own === '' ? box.value.trim() : own;
+    };
     let names: string[] = [];
     const found = new Map<string, { order: number; item: Record<string, unknown> }>();
     const collect = () => {
@@ -62,7 +82,7 @@ export function readVirtual(locator: Locator, maxRows = VIRTUAL_MAX_ROWS): Promi
         const idx = r.getAttribute('aria-rowindex');
         const key = idx ? `i${idx}` : `t${text(r)}`;
         if (found.has(key)) continue;
-        const cells = [...r.children].map(text);
+        const cells = [...r.children].map(cellText);
         const item: Record<string, unknown> = { text: text(r), cells };
         names.forEach((n, i) => {
           if (n && !(n in item)) item[n] = cells[i] ?? '';
