@@ -109,7 +109,10 @@ export function AiSection() {
   const needsKey = s.kind !== 'ollama';
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border p-4" data-testid="ai-section">
+    <section
+      className="@container flex flex-col gap-3 rounded-lg border p-4"
+      data-testid="ai-section"
+    >
       <h2 className="flex items-center gap-2 text-sm font-semibold">
         <Sparkles className="size-4 text-muted-foreground" aria-hidden />
         {tx('ui.ai.title')}
@@ -124,7 +127,7 @@ export function AiSection() {
         />
         {tx('ui.ai.enabled')}
       </label>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 @lg:grid-cols-2">
         <select
           className="h-9 rounded-md border bg-background px-2 text-sm"
           aria-label={tx('ui.ai.provider')}
@@ -182,7 +185,7 @@ export function AiSection() {
         />
         {tx('ui.ai.localOnly')}
       </label>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 @lg:grid-cols-3">
         {(['limitTokens', 'priceIn', 'priceOut'] as const).map((f) => (
           <Input
             key={f}
@@ -209,7 +212,7 @@ export function AiSection() {
         <summary className="cursor-pointer text-xs text-muted-foreground">
           {tx('ui.ai.taskModels')}
         </summary>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        <div className="mt-2 grid gap-2 @lg:grid-cols-2">
           {AI_TASKS.map((t) => (
             <Input
               key={t}
