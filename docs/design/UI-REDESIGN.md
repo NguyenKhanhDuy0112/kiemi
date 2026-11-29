@@ -22,7 +22,7 @@ Nguyên nhân đã xác minh trong code: thư mục lồng có hỗ trợ nhưng
 - **Phong cách cũ** (chỉ tham khảo nội dung, phải vẽ lại ở M17-02): `Run`, `Results`, `Plans`, `Library`, `Settings`. `FeatureMap` là bản gộp tính năng theo nhóm, viết trước khi Studio đổi bố cục.
 - Số liệu và tên trong mockup là minh họa.
 
-**Bản đang chờ duyệt (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Khác §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. Nếu được duyệt → sửa SPEC U-12/U-19 và §3, §5.
+**Bản đang chờ duyệt (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Khác §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. Nếu được duyệt → sửa SPEC U-12/U-19 và §3, §5. **K-07 đã chốt (2026-11-29)**: kiểm tra, biến, công thức đầy đủ khi đang ghi; màn ghi phải hiện dự án · sản phẩm · môi trường.
 
 ## 3. Phong cách [U-12, U-19, U-25, U-26]
 **Giống công cụ desktop do người thiết kế, không giống "giao diện AI".**

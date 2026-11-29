@@ -32,8 +32,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 
   <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
     <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #D8E8DD">
-      <h1 style="margin:0;font-size:16px">Giỏ hàng và mã giảm giá</h1>
-      <span style="padding:2px 10px;border:1px solid #E4CF8E;border-radius:6px;background:#FFF6D9;color:#5F4500;font-size:13px">UAT</span>
+      <div style="min-width:0"><div style="font-size:12px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
+      <button type="button" onClick="{{ toggleEnv }}" aria-expanded="{{ envOpen }}" style="height:34px;padding:0 12px;border:1px solid {{ env.border }};border-radius:7px;background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">Môi trường: {{ env.name }} ▾</button>
       <span style="flex-grow:1"></span>
       <span style="display:flex;align-items:center;gap:8px;color:#9B2C34;font-weight:600"><span style="width:9px;height:9px;border-radius:5px;background:#C2414B;animation:pulse 1.2s infinite"></span>{{ recText }}</span>
       <button type="button" onClick="{{ reset }}" style="height:34px;padding:0 12px;border:0;background:transparent;color:#4D6356">Làm lại ví dụ</button>
@@ -41,12 +41,22 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
       <button type="button" style="height:34px;padding:0 16px;border:1px solid #C3DACB;border-radius:7px;background:#fff;font-weight:600">Dừng ghi</button>
     </header>
 
+    <sc-if value="{{ envOpen }}">
+      <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid #D8E8DD;background:#F7FBF8">
+        <span>Sản phẩm <strong>Web bán hàng</strong> chạy ở:</span>
+        <sc-for list="{{ envs }}" as="v"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="padding:4px 12px;border:{{ v.line }};border-radius:7px;background:{{ v.bg }};color:{{ v.fg }};text-align:left"><strong>{{ v.name }}</strong> · {{ v.url }}</button></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isProd }}">
+      <div role="alert" style="flex-shrink:0;padding:8px 16px;background:#FBE3E4;color:#9B2C34;font-weight:600">Production được bảo vệ. Khi chạy lại, các bước ghi dữ liệu bị chặn và phải xác nhận 2 lần.</div>
+    </sc-if>
+
     <div style="flex-grow:1;min-height:0;display:flex">
 
       <section aria-label="Trình duyệt đang ghi" style="width:548px;flex-shrink:0;box-sizing:border-box;padding:14px;background:#F2F4F3;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;gap:8px">
         <div style="font-size:13px;color:#4D6356">Trình duyệt đang ghi (cửa sổ riêng, đặt cạnh để minh họa)</div>
         <div style="flex-grow:1;min-height:0;display:flex;flex-direction:column;border:1px solid #CBD3CF;border-radius:8px;background:#fff;overflow:hidden">
-          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E3E8E5;background:#FAFBFA;font-size:13px;color:#55625B">shop.example/{{ path }}</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E3E8E5;background:#FAFBFA;font-size:13px;color:#55625B">{{ env.url }}/{{ path }}</div>
           <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #E3E8E5">
             <button type="button" onClick="{{ goShop }}" style="border:0;background:transparent;padding:0;font-weight:700">Cửa hàng mẫu</button>
             <span style="flex-grow:1"></span>
@@ -165,7 +175,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 class Component extends DCLogic {
   state = this.initial();
   initial() {
-    return { page: 'shop', a: 0, b: 0, code: false, bug: false, paused: false, panel: 'values', source: 0, discPct: '10', vatPct: '8', shipFee: '25000', freeFrom: '300000', tol: '0', soft: false, showText: false,
+    return { page: 'shop', a: 0, b: 0, code: false, bug: false, paused: false, panel: 'values', source: 0, envOpen: false, envIndex: 0, discPct: '10', vatPct: '8', shipFee: '25000', freeFrom: '300000', tol: '0', soft: false, showText: false,
       log: [{ text: 'Mở trang Cửa hàng' }] };
   }
   renderVals() {
@@ -201,7 +211,15 @@ class Component extends DCLogic {
     const picking = s.panel === 'pick';
     const names = ['Tính toán', 'Nhập tay', 'Biến', 'Cột dữ liệu'];
     const otherText = ['', 'Gõ số tiền mong đợi, ví dụ 333.124.', 'Chọn một biến hoặc bí mật đã có.', 'Lấy từ cột “tổng mong đợi” trong dữ liệu, mỗi dòng chạy một lần.'];
+    const envList = [
+      { name: 'UAT', url: 'uat.shop.example', bg: '#FFF6D9', border: '#E4CF8E', fg: '#5F4500' },
+      { name: 'Staging', url: 'stg.shop.example', bg: '#EAF0FB', border: '#B9C9EA', fg: '#25407A' },
+      { name: 'Production', url: 'shop.example', bg: '#FBE3E4', border: '#E7AEB3', fg: '#9B2C34' }
+    ];
     return {
+      env: envList[s.envIndex], isProd: s.envIndex === 2, envOpen: s.envOpen,
+      toggleEnv: () => this.setState({ envOpen: !s.envOpen }),
+      envs: envList.map((v, i) => Object.assign({}, v, { on: s.envIndex === i, line: s.envIndex === i ? '2px solid #2F7A4F' : '2px solid ' + v.border, pick: () => this.setState({ envIndex: i, envOpen: false }) })),
       recText: s.paused ? 'Đã tạm dừng' : 'Đang ghi',
       pauseLabel: s.paused ? 'Ghi tiếp' : 'Tạm dừng',
       togglePause: () => this.setState({ paused: !s.paused }),
