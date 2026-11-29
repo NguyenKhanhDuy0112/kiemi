@@ -331,19 +331,30 @@ export function RunScreen({ runId }: { runId: string }) {
                   <Button size="sm" onClick={() => void decide(runId, 'retry')}>
                     <RotateCcw /> {tx('ui.run.retryStep')}
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => void decide(runId, 'continue')}
-                  >
-                    <Play /> {tx('ui.run.continueAfter')}
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => void decide(runId, 'skip')}>
-                    <StepForward /> {tx('ui.run.skipStep')}
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => void decide(runId, 'stop')}>
-                    <Square /> {tx('ui.run.endTest')}
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        aria-label={tx('ui.run.moreActions')}
+                        title={tx('ui.run.moreActions')}
+                      >
+                        <Ellipsis />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'continue')}>
+                        <Play /> {tx('ui.run.continueAfter')}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'skip')}>
+                        <StepForward /> {tx('ui.run.skipStep')}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'stop')}>
+                        <Square /> {tx('ui.run.endTest')}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               ) : view.paused ? (
                 <>

@@ -6,7 +6,7 @@
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Tiếp theo
-**M21 — Chạy & sửa lỗi, Thư viện** đang làm, nhánh `milestone/m21-run-library` (đã chia 13 task, xong M21-01a, 01b). Tiếp: M21-01c (`run/quick-fixes.tsx`, `run-screen.tsx` nút quyết định) → 02a… Đọc `docs/design/UI-REDESIGN.md`, mockup `AppRun.dc.html`/`StudioRun.dc.html` (xem chữ bằng `sed 's/<[^>]*>/\n/g'`). Máy chưa có `gh`: push nhánh rồi nhờ người dùng tạo PR/merge.
+**M21 — Chạy & sửa lỗi, Thư viện** đang làm, nhánh `milestone/m21-run-library` (đã chia 13 task, xong M21-01a..c). Tiếp: M21-02a (Thư viện; mẫu `elements/shared-library.tsx`, mockup `AppLibrary.dc.html`) → 02a… Đọc `docs/design/UI-REDESIGN.md`, mockup `AppRun.dc.html`/`StudioRun.dc.html` (xem chữ bằng `sed 's/<[^>]*>/\n/g'`). Máy chưa có `gh`: push nhánh rồi nhờ người dùng tạo PR/merge.
 
 ## Lưu ý cho task sau
 - M20B: panel mới = thêm giá trị vào `StudioPanel` (`editor-store.ts`) + `PANELS` và nhánh render ở `studio/work-panel.tsx`; nội dung dùng chung với màn cũ thì tách component (mẫu: `forms/forms-editor.tsx`). Panel rộng 720px chỉ cho `data`/`forms`.
@@ -71,6 +71,7 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 - Ngôn ngữ đang lưu tạm ở `localStorage` (`kiemi.language`) — chuyển sang Cài đặt trong DB ở M3-07 (S-07).
 
 ## Nhật ký
+- 2026-11-29 · **M21-01c** Khi tạm dừng vì lỗi: "Thử lại" là nút chính, Tiếp tục/Bỏ qua/Kết thúc test vào menu "⋯". Cập nhật kỳ vọng, báo bug, phạm vi sửa đã có trong `quick-fixes` và panel sửa.
 - 2026-11-29 · **M21-01b** Bảng "Sửa bước" (FX-01..04 đã đủ chức năng) mang dáng bảng làm việc: nền `bg-panel`, thanh tiêu đề "Sửa bước N", nút gói hàng, nút chính dính đáy.
 - 2026-11-29 · **M21-01a** Màn Chạy: thanh trên còn 1 nút chính (Chạy lại) + menu "⋯" (mở thư mục, xuất HTML/Excel/PDF); hàng bước cao ≥36px, vạch trái 3px theo trạng thái, hàng skeleton khi chờ bước kế (`PendingStep`). Chuyển động (spin/tick/progress) đã có sẵn từ M8/M18.
 - 2026-11-29 · **M20-03a** Biểu mẫu thành panel `forms` trong bảng làm việc Studio (menu Công cụ). Tách `forms/forms-editor.tsx` (dùng chung với màn cũ, bố cục theo container query `@3xl`); 
