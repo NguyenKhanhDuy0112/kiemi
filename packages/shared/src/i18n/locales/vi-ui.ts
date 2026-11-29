@@ -136,6 +136,23 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    values: {
+      title: 'Giá trị đã lưu',
+      empty: 'Chưa lưu giá trị nào.',
+      notRead: 'Chưa đọc — có khi chạy test',
+      table: '{{count}} dòng · {{columns}}',
+      save: 'Chỉ chỗ cần lưu',
+      what: 'Lưu cái gì',
+      name: 'Tên giá trị',
+      badName: 'Tên gồm chữ không dấu, số, dấu _ và không bắt đầu bằng số',
+      confirm: 'Lưu giá trị',
+      saved: 'Đã lưu “{{name}}”, dùng được ngay',
+      kinds: {
+        text: 'Chữ đang thấy',
+        value: 'Giá trị trong ô',
+        table: 'Cả bảng',
+      },
+    },
     check: {
       try: 'Thử ngay',
       tryPassed: 'Thử ngay: đạt',

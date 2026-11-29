@@ -11,6 +11,7 @@ import {
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
+  BookmarkCheck,
   ChevronDown,
   Crosshair,
   Database,
@@ -42,11 +43,13 @@ import { RecordCheckPanel } from './record-check-panel';
 import { useRecordingHere } from './record-controls';
 import { RecordLogPanel } from './record-log-panel';
 import { RecordNotices } from './record-notices';
+import { ValuesPanel } from './values-panel';
 import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
   { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
+  { panel: 'values', icon: BookmarkCheck, title: 'ui.studio.values.title' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
   { panel: 'formulas', icon: Sigma, title: 'ui.formulas.title' },
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
@@ -162,6 +165,7 @@ export function WorkPanel({
           )
         )}
         {panel === 'data' && <DataTab />}
+        {panel === 'values' && <ValuesPanel testId={testId} doc={doc} />}
         {panel === 'variables' && <VariablesPanel />}
         {panel === 'formulas' && (
           <FormulasPanel testId={testId} doc={doc} environment={environment} />

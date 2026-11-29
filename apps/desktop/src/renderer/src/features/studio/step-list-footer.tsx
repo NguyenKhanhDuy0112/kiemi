@@ -1,6 +1,7 @@
 import { Button } from '@renderer/components/ui/button';
 import { useTx } from '@renderer/lib/tx';
-import { ListPlus, SquareCheckBig } from 'lucide-react';
+import { BookmarkCheck, ListPlus, SquareCheckBig } from 'lucide-react';
+import { savedVariables } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
 
 /**
@@ -18,6 +19,7 @@ export function AddButtons({
   const openPanel = useEditorStore((s) => s.openPanel);
   // The open check panel has the primary button then [U-23].
   const checking = useEditorStore((s) => s.panel === 'addCheck');
+  const saved = useEditorStore((s) => (s.doc ? savedVariables(s.doc).length : 0));
   return (
     <div className="flex flex-wrap justify-center gap-2">
       <Button size="sm" variant={primary ? 'default' : 'outline'} onClick={() => openPanel('add')}>
@@ -30,6 +32,12 @@ export function AddButtons({
       >
         <SquareCheckBig /> {tx('ui.studio.add.check')}
       </Button>
+      {(recording || saved > 0) && (
+        <Button size="sm" variant="outline" onClick={() => openPanel('values')}>
+          <BookmarkCheck /> {tx('ui.studio.values.title')}
+          {saved > 0 && ` (${saved})`}
+        </Button>
+      )}
     </div>
   );
 }

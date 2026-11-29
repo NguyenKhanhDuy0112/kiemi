@@ -137,6 +137,23 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    values: {
+      title: 'Saved values',
+      empty: 'No saved value yet.',
+      notRead: 'Not read yet — filled when the test runs',
+      table: '{{count}} rows · {{columns}}',
+      save: 'Point at what to save',
+      what: 'What to save',
+      name: 'Value name',
+      badName: 'Letters, digits and _ only, not starting with a digit',
+      confirm: 'Save value',
+      saved: 'Saved “{{name}}”, ready to use',
+      kinds: {
+        text: 'The text shown',
+        value: 'The field value',
+        table: 'The whole table',
+      },
+    },
     check: {
       try: 'Try now',
       tryPassed: 'Try now: passed',

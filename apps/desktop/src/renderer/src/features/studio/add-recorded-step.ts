@@ -1,5 +1,4 @@
 import type { Step, TestCase } from '@kiemi/schema';
-import { trpcClient } from '@renderer/lib/trpc';
 import { findStep, insertStep, newStepId } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
 import { useRecordStore } from '../record/record-store';
@@ -15,21 +14,16 @@ export function recordingSession(doc: TestCase, cursor: string | null): string {
 
 /** Tries a check being made on the page now open, without adding it [K-07]. */
 export async function tryDraft(action: string, params: Record<string, unknown>) {
-  const { recordingId, track } = useRecordStore.getState();
+  const { track, tryStep } = useRecordStore.getState();
   const doc = useEditorStore.getState().doc;
-  if (!recordingId || !doc) return null;
-  return trpcClient.recorder.try.mutate({
-    recordingId,
-    step: {
-      id: 'try',
-      action,
-      params,
-      session: recordingSession(doc, track.cursor),
-      enabled: true,
-      mode: 'hard',
-    },
-    elements: doc.elements,
-    testVariables: doc.variables,
+  if (!doc) return null;
+  return tryStep({
+    id: 'try',
+    action,
+    params,
+    session: recordingSession(doc, track.cursor),
+    enabled: true,
+    mode: 'hard',
   });
 }
 

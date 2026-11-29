@@ -1,5 +1,6 @@
 import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
-import type { Locator, RunError, TestCase } from '@kiemi/schema';
+import type { Locator, RunError, Step, TestCase } from '@kiemi/schema';
+import type { TryOutcome } from '@main/run/protocol';
 import { trpcClient } from '@renderer/lib/trpc';
 import { create } from 'zustand';
 import { useEditorStore } from '../editor/editor-store';
@@ -34,6 +35,13 @@ interface RecordStore {
   track: RecordTrack;
   paused: boolean;
   suggestions: Suggestion[];
+  /** Values saved while recording, as the recording browser holds them [K-07]. */
+  values: Record<string, unknown>;
+  /**
+   * Runs one read-only step on the page now open, without adding or recording it; keeps the
+   * values it saves. Null when nothing is being recorded [K-07].
+   */
+  tryStep(step: Step): Promise<TryOutcome | null>;
   /** "Nhật ký ghi": kept after stopping, until the next recording. */
   log: LogEntry[];
   /** Steps typed into password fields: masked in the log. */
@@ -118,6 +126,14 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         };
         if (at >= 0) passwords[at] = p;
         else passwords.push(p);
+      }
+    }
+    // A value saved from the toolbar in the page is read right away, so it can be used.
+    for (const c of changes) {
+      if (c.type === 'add' && (c.step.action === 'extract' || c.step.action === 'extractTable')) {
+        void get()
+          .tryStep(c.step)
+          .catch(() => undefined);
       }
     }
     const secretIds = new Set([...s.secretIds, ...passwords.map((p) => p.stepId)]);
@@ -237,6 +253,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     paused: false,
     picking: false,
     suggestions: [],
+    values: {},
     log: [],
     secretIds: new Set(),
     passwords: [],
@@ -257,7 +274,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         paused: false,
         suggestions: [],
         // A Pick-only browser does not wipe the log of the last recording.
-        ...(o.mode === 'record' ? { log: [], secretIds: new Set<string>() } : {}),
+        ...(o.mode === 'record' ? { log: [], secretIds: new Set<string>(), values: {} } : {}),
         passwords: [],
         prefixFailed: false,
         download: null,
@@ -305,6 +322,20 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         void trpcClient.recorder.seal.mutate({ recordingId, stepId: last });
       }
       set({ track: { ...track, cursor: stepId, sealed } });
+    },
+
+    async tryStep(step) {
+      const { recordingId } = get();
+      const doc = useEditorStore.getState().doc;
+      if (!recordingId || !doc) return null;
+      const outcome = await trpcClient.recorder.try.mutate({
+        recordingId,
+        step,
+        elements: doc.elements,
+        testVariables: doc.variables,
+      });
+      if (outcome && get().recordingId === recordingId) set({ values: outcome.variables });
+      return outcome;
     },
 
     async pick(testId) {

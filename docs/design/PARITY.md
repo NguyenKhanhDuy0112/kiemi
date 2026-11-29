@@ -479,6 +479,6 @@ Mọi loại trong nhóm kiểm tra của registry (35), kèm bước lấy dữ
 | `assertExpected` | Số, ngày, tính toán · Theo công thức hoặc Excel | `RecordChecks` | có | xong |
 | `assertSame` | Số, ngày, tính toán · So sánh giữa 2 nơi | `RecordChecks` | có | xong |
 | `assertLive` | Thời gian thực · Cập nhật tức thì | `RecordChecks` | không | xong |
-| `extract` | Lưu một giá trị | `RecordValues` | có | chưa |
-| `extractTable` | Lưu danh sách / bảng | `RecordValues` | có | chưa |
+| `extract` | Lưu một giá trị | `RecordValues` | có | xong |
+| `extractTable` | Lưu danh sách / bảng | `RecordValues` | có | xong |
 | `generateFile` | Dữ liệu → tạo file tải lên (form chi tiết thuộc "Thêm bước", M17-02c) | `RecordValues` (nút) | không | chưa |
