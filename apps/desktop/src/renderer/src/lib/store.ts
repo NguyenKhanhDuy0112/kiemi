@@ -19,6 +19,7 @@ export type View =
   | 'plans'
   | 'permissions'
   | 'elements'
+  | 'library'
   | 'settings';
 export type ThemeChoice = 'light' | 'dark' | 'system';
 

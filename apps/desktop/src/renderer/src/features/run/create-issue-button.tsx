@@ -49,8 +49,8 @@ export function CreateIssueButton({
     return (
       <Button
         size="sm"
-        variant="ghost"
-        className="mt-1 h-6 px-2 text-xs"
+        variant="outline"
+        className="h-8 px-2.5 text-[13px]"
         onClick={() => void create(one.id)}
       >
         <Send /> {tx('ui.bug.createIssue')}
@@ -59,7 +59,7 @@ export function CreateIssueButton({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="sm" variant="ghost" className="mt-1 h-6 px-2 text-xs">
+        <Button size="sm" variant="outline" className="h-8 px-2.5 text-[13px]">
           <Send /> {tx('ui.bug.createIssue')}
         </Button>
       </DropdownMenuTrigger>

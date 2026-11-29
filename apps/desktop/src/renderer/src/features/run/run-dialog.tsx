@@ -24,7 +24,7 @@ import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
 import { TRPCClientError } from '@trpc/client';
-import { Grid3x3, Play } from 'lucide-react';
+import { Grid3x3, Play, ShieldAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useProtectedConfirm } from './confirm-protected';
@@ -45,6 +45,10 @@ export type RunTargetInput = StartRunInput['target'];
 const NO_ENV = '__none__';
 const DEFAULT_ENV = '__default__';
 const SLOW = [0, 500, 1000, 2000];
+const BROWSERS = ['auto', 'msedge', 'chrome', 'chromium'] as const;
+const SCREENS = ['default', 'laptop', 'desktop', 'tablet', 'mobile'] as const;
+type BrowserChoice = (typeof BROWSERS)[number];
+type ScreenChoice = (typeof SCREENS)[number];
 
 /** Starts a run with the remembered options + the test's breakpoints, then opens the Run screen. */
 export function useStartRun() {
@@ -135,6 +139,10 @@ export function RunDialog({
   const [video, setVideo] = useState(false);
   const [trace, setTrace] = useState(false);
   const [matrix, setMatrix] = useState(false);
+  const [browser, setBrowser] = useState<BrowserChoice>('auto');
+  const [screen, setScreen] = useState<ScreenChoice>('default');
+  const [failConsole, setFailConsole] = useState(false);
+  const [failHttp, setFailHttp] = useState(false);
 
   // Fresh form from the remembered options each time it opens.
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset only when the dialog opens.
@@ -155,9 +163,19 @@ export function RunDialog({
     setShots(prefs.screenshots ?? 'onFailure');
     setVideo(prefs.video ?? false);
     setTrace(prefs.trace ?? false);
+    setBrowser(prefs.browser ?? 'auto');
+    setScreen(prefs.screen ?? 'default');
+    setFailConsole(prefs.failOnConsoleError ?? false);
+    setFailHttp(prefs.failOnHttpError ?? false);
   }, [open]);
 
   const single = target.kind === 'test';
+  const chosenEnv =
+    env === NO_ENV
+      ? undefined
+      : env === DEFAULT_ENV
+        ? envs.data?.[0]
+        : envs.data?.find((e) => e.id === env);
   const submit = async () => {
     const next: RunPrefs = {
       ...(env === DEFAULT_ENV ? {} : { environmentId: env === NO_ENV ? null : env }),
@@ -167,6 +185,10 @@ export function RunDialog({
       screenshots: shots,
       video,
       trace,
+      ...(browser === 'auto' ? {} : { browser }),
+      ...(screen === 'default' ? {} : { screen }),
+      ...(failConsole ? { failOnConsoleError: true } : {}),
+      ...(failHttp ? { failOnHttpError: true } : {}),
     };
     setPrefs(next);
     onOpenChange(false);
@@ -195,6 +217,15 @@ export function RunDialog({
             <DialogTitle>{tx('ui.run.dialog.title')}</DialogTitle>
             <DialogDescription>{tx('ui.run.dialog.description')}</DialogDescription>
           </DialogHeader>
+          {chosenEnv?.protected && (
+            <p
+              role="status"
+              className="flex items-center gap-2 rounded-md border border-fail bg-fail-soft px-3 py-2 text-sm font-medium text-fail-text"
+            >
+              <ShieldAlert className="size-4 shrink-0" aria-hidden />
+              {tx('ui.run.dialog.protectedNote', { name: chosenEnv.name })}
+            </p>
+          )}
           <div className="flex flex-col gap-4">
             {row(
               'run-env',
@@ -237,6 +268,40 @@ export function RunDialog({
                   </SelectContent>
                 </Select>,
               )}
+            {row(
+              'run-browser',
+              tx('ui.run.dialog.browser'),
+              <Select value={browser} onValueChange={(v) => setBrowser(v as BrowserChoice)}>
+                <SelectTrigger id="run-browser" className="w-56">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {BROWSERS.map((b) => (
+                    <SelectItem key={b} value={b}>
+                      {b === 'auto'
+                        ? tx('ui.run.dialog.browserAuto')
+                        : tx(`ui.run.matrix.browser.${b}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>,
+            )}
+            {row(
+              'run-screen',
+              tx('ui.run.dialog.screen'),
+              <Select value={screen} onValueChange={(v) => setScreen(v as ScreenChoice)}>
+                <SelectTrigger id="run-screen" className="w-56">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SCREENS.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {tx(`ui.run.dialog.screens.${s}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>,
+            )}
             {row(
               'run-slow',
               tx('ui.run.dialog.slowMo'),
@@ -289,6 +354,20 @@ export function RunDialog({
                 <Switch id="run-stop" checked={stopOnFailure} onCheckedChange={setStopOnFailure} />,
                 tx('ui.run.dialog.stopOnFailureHint'),
               )}
+            {row(
+              'run-fail-console',
+              tx('ui.run.dialog.failConsole'),
+              <Switch
+                id="run-fail-console"
+                checked={failConsole}
+                onCheckedChange={setFailConsole}
+              />,
+            )}
+            {row(
+              'run-fail-http',
+              tx('ui.run.dialog.failHttp'),
+              <Switch id="run-fail-http" checked={failHttp} onCheckedChange={setFailHttp} />,
+            )}
             {row(
               'run-video',
               tx('ui.run.dialog.video'),

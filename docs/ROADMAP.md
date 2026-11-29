@@ -282,10 +282,19 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-05c** Kiểm tra app thật ở 960×600 (`_electron.launch`), sửa lỗi tìm được [K-06]
 
 ## M21 — Chạy & sửa lỗi, Thư viện
-- [ ] **M21-01** Màn Chạy và sửa lỗi theo giao diện mới [U-26, U-27]
-- [ ] **M21-02** Thư viện: Phần tử, Công thức, Biểu mẫu, Bước chung, Popup [U-20]
-- [ ] **M21-03** Hộp thoại chạy: tùy chọn chạy, bộ test, chạy ma trận, xác nhận môi trường được bảo vệ [U-24]
-- [ ] **M21-04** Chi tiết kết quả: ma trận ô × quy tắc, so bảng, sửa dòng dữ liệu, nhật ký sửa, sửa nhanh, tạo issue, đề xuất sửa [U-24]
+- [x] **M21-01a** Khung màn Chạy: tiến độ, danh sách bước có chuyển động, dừng/tạm dừng/bước tiếp [S-03, H-03, U-27]
+- [x] **M21-01b** Bảng sửa lỗi khi tạm dừng: sửa bước tại chỗ, chọn lại phần tử, chèn bước [FX-01..04]
+- [x] **M21-01c** Thử lại/tiếp tục/bỏ qua/chạy đến bước; cập nhật kỳ vọng, báo bug; phạm vi sửa [FX-05, FX-07, FX-08]
+- [x] **M21-02a** Trang Thư viện: khung, điều hướng, tab Phần tử [J-01, J-02, C-01, U-20]
+- [x] **M21-02b** Thư viện: tab Công thức và Biểu mẫu (dùng lại component) [U-20]
+- [x] **M21-02c** Thư viện: tab Bước chung và Popup, dùng chéo dự án [D-01, O-07]
+- [x] **M21-03a** Hộp thoại chạy mới: trình duyệt, kích thước, console/network, dừng khi lỗi đầu tiên [F-04, G-03, G-05, H-04]
+- [x] **M21-03b** Hộp thoại chạy: môi trường, bộ test, chạy ma trận, xác nhận môi trường được bảo vệ [H-01, H-02, O-09]
+- [x] **M21-04a** Chi tiết kết quả: bước, ảnh, video, trace, lỗi và gợi ý [S-04, I-01..04]
+- [x] **M21-04b** Chi tiết kết quả: ma trận ô × quy tắc, so bảng [U-24]
+- [x] **M21-04c** Sửa dòng dữ liệu, nhật ký sửa, sửa nhanh, chạy lại từ Kết quả [FX-06, FX-09, FX-10]
+- [x] **M21-04d** Tạo issue, đề xuất sửa [U-24]
+- [x] **M21-05** Kiểm tra app thật (`_electron.launch`) ở 1440×900 và 960×600, sửa lỗi, mở PR [U-24]
 
 ## M22 — Gọn toàn app
 - [ ] **M22-01** Cây test dạng bảng: chuột phải, kéo thả, đổi tên tại chỗ (xác định có cần cột thứ tự trong DB) [U-21]

@@ -3,10 +3,18 @@ import { describeRunError } from '@kiemi/shared';
 import { artifactUrl } from '@main/results/artifact-url';
 import { Mascot } from '@renderer/components/mascot/mascot';
 import { moodForStatus } from '@renderer/components/mascot/mood';
+import { PendingStep } from '@renderer/components/pending-step';
 import { ProgressLine } from '@renderer/components/progress-line';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@renderer/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@renderer/components/ui/dropdown-menu';
 import { downloadBase64, reportFileName } from '@renderer/lib/download';
 import { envColor } from '@renderer/lib/environment';
 import { errorMessage } from '@renderer/lib/errors';
@@ -18,8 +26,10 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
   Bug,
+  ChevronRight,
   CircleAlert,
   Download,
+  Ellipsis,
   FileSearch,
   FileSpreadsheet,
   FileText,
@@ -45,6 +55,7 @@ import { FixLog } from './fix-log';
 import { FixStepPanel } from './fix-step-panel';
 import { FormMatrixView } from './form-matrix';
 import { outcomesOf } from './form-outcomes';
+import { passedGroups } from './passed-groups';
 import { buildHtmlReport } from './report';
 import { buildReportSheets } from './report-tables';
 import { useStartRun } from './run-dialog';
@@ -322,19 +333,30 @@ export function RunScreen({ runId }: { runId: string }) {
                   <Button size="sm" onClick={() => void decide(runId, 'retry')}>
                     <RotateCcw /> {tx('ui.run.retryStep')}
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => void decide(runId, 'continue')}
-                  >
-                    <Play /> {tx('ui.run.continueAfter')}
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => void decide(runId, 'skip')}>
-                    <StepForward /> {tx('ui.run.skipStep')}
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => void decide(runId, 'stop')}>
-                    <Square /> {tx('ui.run.endTest')}
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        aria-label={tx('ui.run.moreActions')}
+                        title={tx('ui.run.moreActions')}
+                      >
+                        <Ellipsis />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'continue')}>
+                        <Play /> {tx('ui.run.continueAfter')}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'skip')}>
+                        <StepForward /> {tx('ui.run.skipStep')}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onSelect={() => void decide(runId, 'stop')}>
+                        <Square /> {tx('ui.run.endTest')}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               ) : view.paused ? (
                 <>
@@ -366,22 +388,35 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           ) : (
             <>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => void trpcClient.runs.openFolder.mutate({ runId })}
-              >
-                <FolderOpen /> {tx('ui.run.openFolder')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportReport()}>
-                <Download /> {tx('ui.run.exportReport')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportFile('xlsx')}>
-                <FileSpreadsheet /> {tx('ui.run.exportExcel')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportFile('pdf')}>
-                <FileText /> {tx('ui.run.exportPdf')}
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    aria-label={tx('ui.run.moreActions')}
+                    title={tx('ui.run.moreActions')}
+                  >
+                    <Ellipsis />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onSelect={() => void trpcClient.runs.openFolder.mutate({ runId })}
+                  >
+                    <FolderOpen /> {tx('ui.run.openFolder')}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => void exportReport()}>
+                    <Download /> {tx('ui.run.exportReport')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => void exportFile('xlsx')}>
+                    <FileSpreadsheet /> {tx('ui.run.exportExcel')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => void exportFile('pdf')}>
+                    <FileText /> {tx('ui.run.exportPdf')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               {canFix && (
                 <Button size="sm" variant="outline" onClick={() => void fixAndRerun()}>
                   <Wrench /> {tx('ui.run.fixAndRerun')}
@@ -579,6 +614,7 @@ export function RunScreen({ runId }: { runId: string }) {
                   : undefined
               }
               onShot={setShot}
+              foldPassed={!running}
             />
           ) : null}
         </div>
@@ -629,6 +665,7 @@ function CaseView({
   fixStepId,
   onSelectStep,
   onShot,
+  foldPassed,
 }: {
   runId: string;
   c: LiveCase;
@@ -647,9 +684,22 @@ function CaseView({
   fixStepId: string | undefined;
   onSelectStep: ((stepId: string) => void) | undefined;
   onShot: (s: { src: string; title: string }) => void;
+  /** Finished run: fold long runs of passed steps into one line. */
+  foldPassed: boolean;
 }) {
   const tx = useTx();
   const rows = doc ? [...walk(doc.steps, '', 0), ...walk(doc.cleanup, 'C', 0)] : [];
+  const [openGroups, setOpenGroups] = useState<ReadonlySet<number>>(new Set());
+  const groups = foldPassed
+    ? passedGroups(rows.length, (i) => {
+        const r = c.steps[rows[i]?.step.id ?? ''];
+        return (
+          r?.status === 'passed' &&
+          !r.artifacts.some((a) => a.kind === 'screenshot') &&
+          !breakpoints?.includes(rows[i]?.step.id ?? '')
+        );
+      })
+    : [];
   const videos = c.artifacts.filter((a) => a.kind === 'video');
   const traces = c.artifacts.filter((a) => a.kind === 'trace');
   return (
@@ -677,19 +727,53 @@ function CaseView({
         {rows.length === 0 && Object.keys(c.steps).length === 0 && (
           <li className="px-4 py-3 text-sm text-muted-foreground">{tx('ui.run.noSteps')}</li>
         )}
-        {rows.map(({ step, no, depth, top }) => {
+        {rows.map(({ step, no, depth, top }, idx) => {
           const r = c.steps[step.id];
           const bp = breakpoints?.includes(step.id) ?? false;
-          return (
+          const group = groups.find((g) => idx >= g.start && idx <= g.end);
+          const folded = group !== undefined && !openGroups.has(group.start);
+          if (folded && group && idx !== group.start) return null;
+          const summary =
+            group && idx === group.start ? (
+              <li key={`fold-${group.start}`} className="border-b">
+                <button
+                  type="button"
+                  aria-expanded={!folded}
+                  onClick={() =>
+                    setOpenGroups((o) => {
+                      const next = new Set(o);
+                      if (next.has(group.start)) next.delete(group.start);
+                      else next.add(group.start);
+                      return next;
+                    })
+                  }
+                  className="flex min-h-9 w-full items-center gap-2 border-l-[3px] border-l-transparent px-3 text-left text-sm text-pass-text hover:bg-accent/60"
+                >
+                  <ChevronRight
+                    className={cn('size-4 transition-transform', !folded && 'rotate-90')}
+                  />
+                  <span className="font-medium">
+                    {tx('ui.run.passedGroup', {
+                      from: rows[group.start]?.no,
+                      to: rows[group.end]?.no,
+                      count: group.end - group.start + 1,
+                    })}
+                  </span>
+                </button>
+              </li>
+            ) : null;
+          if (folded) return summary;
+          const item = (
             <li
               key={step.id}
               data-step={step.id}
               data-status={r?.status ?? 'none'}
               className={cn(
-                'flex flex-col border-b py-1.5 pr-4 text-sm',
+                'flex min-h-9 flex-col justify-center border-b border-l-[3px] border-l-transparent py-1.5 pr-4 text-sm',
                 paused === step.id && 'bg-warning/10 ring-1 ring-inset ring-warning/40',
-                fixStepId === step.id && paused !== step.id && 'bg-info-soft',
-                r?.status === 'running' && 'bg-info-soft',
+                fixStepId === step.id && paused !== step.id && 'border-l-brand bg-info-soft',
+                r?.status === 'running' && 'border-l-brand bg-info-soft',
+                r?.status === 'failed' && 'border-l-fail bg-fail-soft',
               )}
               style={{ paddingLeft: `${depth * 24 + 8}px` }}
             >
@@ -759,21 +843,23 @@ function CaseView({
                   {diffOf(r.error.details) && (
                     <TableDiff diff={diffOf(r.error.details) as TableDiffView} />
                   )}
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="mt-1 h-6 px-2 text-xs"
-                    onClick={() => onCopyBug(step.id)}
-                  >
-                    <Bug /> {tx('ui.bug.copy')}
-                  </Button>
-                  <CreateIssueButton build={() => onBuildIssue(step.id)} />
-                  <SuggestFixButton
-                    testCaseId={c.testCaseId}
-                    stepId={step.id}
-                    error={r.error}
-                    environmentName={environmentName}
-                  />
+                  <div className="mt-2 flex flex-wrap items-start gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 px-2.5 text-[13px]"
+                      onClick={() => onCopyBug(step.id)}
+                    >
+                      <Bug /> {tx('ui.bug.copy')}
+                    </Button>
+                    <CreateIssueButton build={() => onBuildIssue(step.id)} />
+                    <SuggestFixButton
+                      testCaseId={c.testCaseId}
+                      stepId={step.id}
+                      error={r.error}
+                      environmentName={environmentName}
+                    />
+                  </div>
                 </div>
               )}
               {r?.artifacts.some((a) => a.kind === 'screenshot') && (
@@ -798,7 +884,12 @@ function CaseView({
               )}
             </li>
           );
+          return summary ? [summary, item] : item;
         })}
+        {c.status === 'running' &&
+          !paused &&
+          rows.length > 0 &&
+          !Object.values(c.steps).some((s) => s.status === 'running') && <PendingStep />}
       </ul>
       {(videos.length > 0 || traces.length > 0) && (
         <div className="flex flex-col gap-3 p-4">

@@ -37,16 +37,18 @@ export function FixRowPanel({ runId, runCaseId }: { runId: string; runCaseId: st
   };
 
   return (
-    <fieldset className="flex flex-col gap-2 border-t px-4 py-3 text-xs" data-testid="fix-row">
+    <fieldset className="flex flex-col gap-2 border-t px-3 py-3 text-[13px]" data-testid="fix-row">
       <legend className="sr-only">{tx('ui.run.rowTitle', { row: data.data.rowIndex + 1 })}</legend>
-      <p className="font-medium">{tx('ui.run.rowTitle', { row: data.data.rowIndex + 1 })}</p>
+      <p className="text-sm font-semibold">
+        {tx('ui.run.rowTitle', { row: data.data.rowIndex + 1 })}
+      </p>
       {data.data.columns.map((col) => (
         <div key={col} className="flex items-center gap-2">
-          <span className="w-24 shrink-0 truncate text-muted-foreground" title={col}>
+          <span className="w-28 shrink-0 truncate text-muted-foreground" title={col}>
             {col}
           </span>
           <Input
-            className="h-8"
+            className="h-9"
             aria-label={col}
             value={draft[col] ?? ''}
             onChange={(e) => setDraft((d) => ({ ...d, [col]: e.target.value }))}

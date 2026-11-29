@@ -30,6 +30,12 @@ export const RunOptionsInputSchema = z.object({
   stopOnFailure: z.boolean().optional(),
   /** Browser for this run only (matrix run); default = the setting [O-09]. */
   browser: z.enum(['auto', 'msedge', 'chrome', 'chromium']).optional(),
+  /** Screen size or phone/tablet emulation; default = the engine's size [G-03]. */
+  screen: z.enum(['default', 'laptop', 'desktop', 'tablet', 'mobile']).optional(),
+  /** Fail a step when the page logs a JS error [F-04]. */
+  failOnConsoleError: z.boolean().optional(),
+  /** Fail a step when a request answers 4xx/5xx [F-04]. */
+  failOnHttpError: z.boolean().optional(),
   screenshots: z.enum(['onFailure', 'always', 'off']).optional(),
   video: z.boolean().optional(),
   trace: z.boolean().optional(),

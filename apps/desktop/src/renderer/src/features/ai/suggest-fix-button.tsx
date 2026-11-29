@@ -99,25 +99,27 @@ export function SuggestFixButton({
   };
 
   return (
-    <div className="mt-1 flex flex-col gap-2" data-testid="ai-fix">
-      <Button
-        size="sm"
-        variant="ghost"
-        className="h-6 w-fit px-2 text-xs"
-        disabled={busy}
-        onClick={() => void ask()}
-      >
-        {busy ? <Loader2 className="animate-spin" /> : <Sparkles />} {tx('ui.ai.fix.button')}
-      </Button>
-      <Button
-        size="sm"
-        variant="ghost"
-        className="h-6 w-fit px-2 text-xs"
-        disabled={writing}
-        onClick={() => void writeBug()}
-      >
-        {writing ? <Loader2 className="animate-spin" /> : <Sparkles />} {tx('ui.ai.fix.writeBug')}
-      </Button>
+    <div className="flex flex-col gap-2" data-testid="ai-fix">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          className="h-8 w-fit px-2.5 text-[13px]"
+          disabled={busy}
+          onClick={() => void ask()}
+        >
+          {busy ? <Loader2 className="animate-spin" /> : <Sparkles />} {tx('ui.ai.fix.button')}
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          className="h-8 w-fit px-2.5 text-[13px]"
+          disabled={writing}
+          onClick={() => void writeBug()}
+        >
+          {writing ? <Loader2 className="animate-spin" /> : <Sparkles />} {tx('ui.ai.fix.writeBug')}
+        </Button>
+      </div>
       {bug && (
         <div className="flex flex-col gap-1 rounded-md border bg-muted/30 p-2 text-xs">
           <pre className="max-h-48 overflow-auto whitespace-pre-wrap">{bug}</pre>

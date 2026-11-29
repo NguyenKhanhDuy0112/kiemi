@@ -44,6 +44,7 @@ import {
   History,
   LayoutDashboard,
   LayoutTemplate,
+  Library,
   ListChecks,
   Pin,
   PinOff,
@@ -68,6 +69,7 @@ const NAV: { view: View; icon: typeof FileText }[] = [
   { view: 'plans', icon: ClipboardCheck },
   { view: 'permissions', icon: ShieldCheck },
   { view: 'elements', icon: Crosshair },
+  { view: 'library', icon: Library },
 ];
 
 /** Left sidebar (U-01): project switcher + main sections. */

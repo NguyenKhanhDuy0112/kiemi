@@ -57,6 +57,11 @@ const PermissionsScreen = lazy(() =>
     default: m.PermissionsScreen,
   })),
 );
+const LibraryScreen = lazy(() =>
+  import('@renderer/features/library/library-screen').then((m) => ({
+    default: m.LibraryScreen,
+  })),
+);
 const FormulasScreen = lazy(() =>
   import('@renderer/features/formulas/formulas-screen').then((m) => ({
     default: m.FormulasScreen,
@@ -164,6 +169,7 @@ export function App() {
                 {view === 'plans' && <PlansScreen />}
                 {view === 'permissions' && <PermissionsScreen />}
                 {view === 'elements' && <ElementsScreen />}
+                {view === 'library' && <LibraryScreen />}
                 {view === 'settings' && <SettingsScreen />}
                 {view === 'history' && <HistoryScreen />}
               </main>
