@@ -226,7 +226,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M17-03** 🔒 Mockup hộp thoại, trạng thái rỗng/lỗi, chào mừng/splash/linh vật, giao diện tối; cập nhật PARITY cột mockup đến khi đủ [U-24, U-11, U-18] *(duyệt 2026-11-29, kèm đổi theme chàm theo logo [U-07, U-12, U-19])*
 
 ## M18 — Nền giao diện
-- [ ] **M20-01** *(chuyển lên đầu M18 để biết sớm rủi ro của K-07)* Spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi đang ghi; thử kiểm tra và lấy giá trị/bảng thật trên trang đang ghi; tìm giá trị liên quan quanh phần tử được bấm. Kết quả: ADR + ước lượng lại M20; phần nào không khả thi → báo chủ dự án trước khi đi tiếp [K-06, K-07]
+- [x] **M20-01** *(chuyển lên đầu M18 để biết sớm rủi ro của K-07)* Spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi đang ghi; thử kiểm tra và lấy giá trị/bảng thật trên trang đang ghi; tìm giá trị liên quan quanh phần tử được bấm. Kết quả: ADR + ước lượng lại M20; phần nào không khả thi → báo chủ dự án trước khi đi tiếp [K-06, K-07]
 - [ ] **M18-01** Design token sáng/tối + test tương phản [U-12, U-19, U-13]
 - [ ] **M18-02** Khung app: logo, sidebar kiểu mới (chưa gỡ mục nào), thanh trên, quy tắc một nút chính [U-25, U-23, U-26]
 - [ ] **M18-03** Component trạng thái bước + chuyển động (trượt vào, skeleton, quay, tick, tiến độ), áp vào bảng bước và màn Chạy hiện tại [U-27, U-17]
@@ -243,7 +243,8 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 
 ## M20 — Studio: ghi và kiểm tra khi ghi (K-07)
 > Thứ tự theo phụ thuộc, làm từ trên xuống. M20-01 đã chuyển lên M18; task 08/09 chỉnh lại theo kết quả spike. Hết M20 = ghi được một test thật có đủ kiểm tra và công thức trên app mới.
-- [ ] **M20-02** Ghi trực tiếp trong Studio: bước hiện ngay, tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự, ghi chèn, gợi ý kiểm tra, mật khẩu → bí mật, nhật ký [K-06, U-27]
+- [ ] **M20-02a** Lõi bộ ghi: tạm dừng phía Node, áp thay đổi theo id bước, `seal` khi sửa/xóa/đổi thứ tự (ADR 0026) [K-06]
+- [ ] **M20-02b** Ghi trực tiếp trong Studio: bước hiện ngay, tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự, ghi chèn, gợi ý kiểm tra, mật khẩu → bí mật, nhật ký [K-06, U-27]
 - [ ] **M20-07** Thanh nổi, chỉ phần tử, tô sáng trên trình duyệt khi ghi (`recorder/src/injected.ts`); khi đang chỉ, bấm trên trang không tạo bước [K-06, K-07, U-24]
 - [ ] **M20-08a** Thêm kiểm tra theo phần tử khi đang ghi: loại lọc theo phần tử (hiển thị, trạng thái, chữ, giá trị, số, ngày, đếm, bảng, sắp xếp, tổng, so danh sách…), kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
 - [ ] **M20-08b** Kiểm tra không cần phần tử khi đang ghi: URL, tiêu đề, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục và các loại còn lại trong registry; test đối chiếu registry ↔ danh sách chọn (thiếu loại nào là đỏ) [K-07]
