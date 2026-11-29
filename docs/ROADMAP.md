@@ -259,7 +259,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-07a** Thanh nổi mới trên trình duyệt đang ghi (`recorder/src/injected.ts`) [K-06, U-24]
 - [x] **M20-07b** Chỉ phần tử và tô sáng từ app khi đang ghi; đang chỉ thì bấm trên trang không tạo bước [K-06, K-07]
 - [x] **M20-08a1** Thêm kiểm tra theo phần tử khi đang ghi: chỉ phần tử → loại phù hợp → thêm đúng vị trí ghi [K-07]
-- [ ] **M20-08a2** Kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
+- [x] **M20-08a2** Kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
 - [ ] **M20-08b** Kiểm tra không cần phần tử khi đang ghi: URL, tiêu đề, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục và các loại còn lại trong registry; test đối chiếu registry ↔ danh sách chọn (thiếu loại nào là đỏ) [K-07]
 - [ ] **M20-08c1** Engine thử trên trang đang mở: dùng lại phiên, giữ biến giữa các lần thử, cờ action chỉ đọc (ADR 0026) [K-07]
 - [ ] **M20-08c2** Thử ngay một kiểm tra, hiện đạt/lỗi + giá trị thực tế; không chạy bước ghi dữ liệu trên môi trường được bảo vệ [K-07, W-10]

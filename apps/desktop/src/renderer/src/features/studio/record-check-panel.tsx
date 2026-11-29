@@ -3,15 +3,22 @@ import { Button } from '@renderer/components/ui/button';
 import { type ActionInfo, useActions } from '@renderer/lib/actions';
 import { errorMessage } from '@renderer/lib/errors';
 import { useTx } from '@renderer/lib/tx';
+import { cn } from '@renderer/lib/utils';
 import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, SquareCheckBig } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { describeTarget } from '../editor/describe';
 import { useEditorStore } from '../editor/editor-store';
-import { type JsonSchema, SchemaForm } from '../editor/schema-form';
 import { useRecordStore } from '../record/record-store';
 import { addRecordedStep } from './add-recorded-step';
-import { draftParams, elementChecks, missingParams, suggestedChecks } from './check-types';
+import { CheckForm } from './check-form';
+import {
+  draftParams,
+  elementChecks,
+  missingParams,
+  observedValue,
+  suggestedChecks,
+} from './check-types';
 
 /**
  * "Thêm kiểm tra" while recording: point at the page, take a check that suits the element, add
@@ -28,6 +35,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     null,
   );
   const [all, setAll] = useState(false);
+  const [mode, setMode] = useState<'hard' | 'soft'>('hard');
 
   const forElement = elementChecks(actions);
   const byType = new Map(forElement.map((a) => [a.type, a]));
@@ -52,7 +60,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
   const missing = info && draft ? missingParams(info, draft.params) : [];
   const add = () => {
     if (!draft) return;
-    addRecordedStep(draft.type, draft.params);
+    addRecordedStep(draft.type, draft.params, { mode });
     toast.success(tx('ui.studio.check.added', { name: label(draft.type) }));
     setDraft(null);
     setPicked(null);
@@ -128,12 +136,12 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               <ChevronLeft className="size-4" /> {tx('ui.studio.check.otherType')}
             </button>
             <h3 className="text-[15px] font-semibold">{label(draft.type)}</h3>
-            <SchemaForm
+            <CheckForm
               key={draft.type}
-              schema={info.schema as JsonSchema}
-              rawParams={info.rawParams}
-              value={draft.params}
+              info={info}
+              params={draft.params}
               elements={elements ?? {}}
+              observed={picked ? observedValue(draft.type, picked) : undefined}
               onChange={(params) => setDraft({ type: draft.type, params })}
             />
           </>
@@ -164,6 +172,25 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               })}
             </p>
           )}
+          <fieldset className="mb-1 flex flex-wrap items-center gap-1">
+            <legend className="sr-only">{tx('ui.props.mode')}</legend>
+            <span className="text-[13px] text-muted-foreground" aria-hidden>
+              {tx('ui.props.mode')}
+            </span>
+            {(['hard', 'soft'] as const).map((m) => (
+              <Button
+                key={m}
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-pressed={mode === m}
+                className={cn(mode === m && 'border-brand bg-accent font-semibold')}
+                onClick={() => setMode(m)}
+              >
+                {tx(`ui.enums.${m}`)}
+              </Button>
+            ))}
+          </fieldset>
           <Button disabled={missing.length > 0} onClick={add}>
             <SquareCheckBig /> {tx('ui.studio.check.add')}
           </Button>

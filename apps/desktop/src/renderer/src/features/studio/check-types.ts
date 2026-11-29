@@ -97,3 +97,38 @@ export function missingParams(info: ActionInfo, params: Record<string, unknown>)
     return v === undefined || v === '' || (Array.isArray(v) && v.length === 0);
   });
 }
+
+/** Params that hold what is expected: typed as plain text, filled from any source [K-07]. */
+const EXPECTED = ['value', 'max', 'formula', 'data'] as const;
+const PLAIN = new Set<string>([...EXPECTED, 'tolerance', 'tolerancePercent']);
+
+type Prop = NonNullable<JsonSchema['properties']>[string];
+const untyped = (s: Prop) => !s.type && !s.enum && !s.anyOf && !s.oneOf;
+
+/**
+ * Splits a check's form: `plain` params get a text box (the generated form would show them as
+ * JSON, quotes and all, or only take digits), `rest` keeps the generated form.
+ */
+export function splitCheckSchema(info: ActionInfo): {
+  plain: { name: string; expected: boolean }[];
+  rest: JsonSchema;
+} {
+  const schema = info.schema as JsonSchema;
+  const plain: { name: string; expected: boolean }[] = [];
+  const rest: Record<string, Prop> = {};
+  for (const [name, prop] of Object.entries(schema.properties ?? {})) {
+    const numeric = prop.type === 'integer' || prop.type === 'number';
+    if (PLAIN.has(name) && (untyped(prop) || (name === 'value' && numeric))) {
+      plain.push({ name, expected: (EXPECTED as readonly string[]).includes(name) });
+    } else rest[name] = prop;
+  }
+  return { plain, rest: { ...schema, properties: rest } };
+}
+
+/** What the pointed element shows, as an expectation for a check of `type`. */
+export function observedValue(type: string, picked: PickedElement): string | undefined {
+  // A count is not something one element shows.
+  if (type === 'assertCount') return undefined;
+  const { value, text } = picked.seen;
+  return type === 'assertText' ? (text ?? value) : (value ?? text);
+}

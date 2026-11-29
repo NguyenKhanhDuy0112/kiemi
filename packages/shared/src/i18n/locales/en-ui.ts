@@ -138,6 +138,9 @@ export const enUi = {
   },
   studio: {
     check: {
+      observed: 'What the page shows',
+      fromVariable: 'Variable / secret',
+      fromColumn: 'Data column',
       intro: 'Point at what to check in the browser. While pointing, clicks do not become steps.',
       point: 'Point at an element',
       pointAgain: 'Point at another element',

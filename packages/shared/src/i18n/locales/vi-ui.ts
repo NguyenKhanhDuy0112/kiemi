@@ -137,6 +137,9 @@ export const viUi = {
   },
   studio: {
     check: {
+      observed: 'Giá trị đang thấy',
+      fromVariable: 'Biến / bí mật',
+      fromColumn: 'Cột dữ liệu',
       intro:
         'Chỉ vào chỗ cần kiểm tra trên trình duyệt. Lúc đang chỉ, bấm trên trang không tạo bước.',
       point: 'Chỉ phần tử trên trang',
