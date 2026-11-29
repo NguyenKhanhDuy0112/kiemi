@@ -85,6 +85,8 @@ describe('HTML report [I-05]', () => {
     expect(html).toContain('src="data:image/png;base64,AAAA"');
     expect(html).toContain('16/11/2026 09:05');
     expect(html).toContain('0 / 1 test đạt');
+    // Brand: Cú Kiemi in the header [U-25].
+    expect(html).toContain('aria-label="Kiemi"');
     // Escaped, and nothing loaded from outside.
     expect(html).not.toContain('<script');
     expect(html).toContain('&#60;script&#62;');

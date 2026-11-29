@@ -12,7 +12,7 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| N-01 | Chạy test đầu tiên ≤ 5 phút | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
+| N-01 | Chạy test đầu tiên ≤ 5 phút | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
 | N-02 | Offline, không cần tài khoản | Không có giao diện | — | — | — | nền |
 | N-03 | Dùng Edge/Chrome, tự tải Chromium (tiến trình) | Màn Chạy | Chạy và sửa lỗi; chạy thử trong Studio | M21-01, M19-05 | có | chưa |
 | N-04 | Windows và macOS | Không có giao diện | — | — | — | nền |
@@ -37,7 +37,7 @@
 | S-05 | Lịch sử chạy, lọc, so sánh | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | có | xong |
 | S-06 | Môi trường và bí mật | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | xong |
 | S-07 | Cài đặt: ngôn ngữ, trình duyệt, timeout, thư mục kết quả | Màn Cài đặt | Cài đặt → Chung | M22-05 | có | xong |
-| S-08 | Onboarding + test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
+| S-08 | Onboarding + test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
 
 ## Trải nghiệm (U)
 
@@ -56,11 +56,11 @@
 | U-11 | Sáng/tối/theo hệ thống | Toàn app | Design token sáng/tối | M18-01 | có | chưa |
 | U-12 | Design token | Toàn app | Design token sáng/tối | M18-01 | có | chưa |
 | U-13 | Khả năng tiếp cận | Toàn app | Toàn app | M23-03 | có | chưa |
-| U-14 | Tooltip, tour | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
-| U-15 | Người mới tự dùng được | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
-| U-16 | Linh vật Cú Kiemi | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | chưa |
-| U-17 | Chuyển động, giảm chuyển động | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | chưa |
-| U-18 | Splash | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | chưa |
+| U-14 | Tooltip, tour | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
+| U-15 | Người mới tự dùng được | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
+| U-16 | Linh vật Cú Kiemi | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | xong |
+| U-17 | Chuyển động, giảm chuyển động | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | xong |
+| U-18 | Splash | Linh vật, splash, chuyển động | Giữ, theo giao diện mới | M23-01 | có | xong |
 
 ## Hành động (A)
 
@@ -160,7 +160,7 @@
 | I-02 | Ảnh chụp khoanh đỏ | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
 | I-03 | Video, trace | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
 | I-04 | Lỗi tiếng Việt + gợi ý | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
-| I-05 | Báo cáo HTML | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | chưa |
+| I-05 | Báo cáo HTML | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | xong |
 
 ## Kho, ghi, mẫu (J, K, M, L)
 
@@ -179,9 +179,9 @@
 | M-01 | Gợi ý kiểm tra khi ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | xong |
 | M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | xong |
-| L-01 | Test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
-| L-02 | Hướng dẫn lần đầu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
-| L-03 | 8 bộ test mẫu theo loại | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
+| L-01 | Test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
+| L-02 | Hướng dẫn lần đầu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
+| L-03 | 8 bộ test mẫu theo loại | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | xong |
 
 ## Dự án, sản phẩm, môi trường (O)
 
@@ -309,7 +309,7 @@
 | T-04 | Yêu cầu/ticket | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
 | T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | T-07 | Xu hướng, chập chờn, chậm nhất | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | xong |
-| X-01 | Báo cáo Excel/PDF | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | chưa |
+| X-01 | Báo cáo Excel/PDF | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | xong |
 | X-02 | Copy báo cáo bug, tạo issue | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
 | X-03 | Thông báo webhook/email | Cài đặt → Thông báo / công cụ lỗi | Cài đặt → Tích hợp | M22-05 | có | xong |
 | X-04 | CLI, lịch chạy, JUnit | Dòng lệnh `kiemi` | Giữ nguyên | — | — | nền |
@@ -417,21 +417,21 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 | `features/environments/popup-rules.tsx` | M22-07 | xong |
 | `features/update/update-notice.tsx` | M22-07 | xong |
 | `features/update/update-section.tsx` | M22-07 | xong |
-| `components/mascot/mascot.tsx` | M23-01 | chưa |
-| `features/onboarding/tour.tsx` | M23-01 | chưa |
-| `features/onboarding/welcome-dialog.tsx` | M23-01 | chưa |
+| `components/mascot/mascot.tsx` | M23-01 | xong |
+| `features/onboarding/tour.tsx` | M23-01 | xong |
+| `features/onboarding/welcome-dialog.tsx` | M23-01 | xong |
 
 ## Ngoài thư mục màn hình
 
 | Phần | File | Task | Code |
 |---|---|---|---|
 | Thanh nổi, menu chỉ phần tử, tô sáng khi ghi | `packages/recorder/src/injected.ts` | M20-07 | xong |
-| Báo cáo HTML một lần chạy | `apps/desktop/src/renderer/src/features/run/report.ts` | M23-01b | chưa |
-| Bảng trong báo cáo (Excel/PDF) | `apps/desktop/src/renderer/src/features/run/report-tables.ts` | M23-01b | chưa |
-| Báo cáo đợt test / release | `apps/desktop/src/renderer/src/features/plans/plan-report.ts` | M23-01b | chưa |
+| Báo cáo HTML một lần chạy | `apps/desktop/src/renderer/src/features/run/report.ts` | M23-01b | xong |
+| Bảng trong báo cáo (Excel/PDF) | `apps/desktop/src/renderer/src/features/run/report-tables.ts` | M23-01b | xong |
+| Báo cáo đợt test / release | `apps/desktop/src/renderer/src/features/plans/plan-report.ts` | M23-01b | xong |
 | Báo cáo bug Markdown (chỉ chữ) | `apps/desktop/src/renderer/src/features/run/bug-report.ts` | M21-04 | chưa |
-| Dựng file Excel/PDF ở main | `apps/desktop/src/main/api/routers/reports.ts` | M23-01b | chưa |
-| Màn khởi động | `apps/desktop/src/renderer/index.html, apps/desktop/src/renderer/public/splash.css` | M23-01 | chưa |
+| Dựng file Excel/PDF ở main | `apps/desktop/src/main/api/routers/reports.ts` | M23-01b | xong |
+| Màn khởi động | `apps/desktop/src/renderer/index.html, apps/desktop/src/renderer/public/splash.css` | M23-01 | xong |
 
 ## Thêm được khi đang ghi [K-07]
 
