@@ -29,8 +29,6 @@ interface AppState {
   openTestId: string | null;
   /** Run / result screen shown over the current view [S-03, S-04]. */
   openRunId: string | null;
-  /** Right detail panel (U-01). */
-  detailOpen: boolean;
   paletteOpen: boolean;
   /** Assistant chat panel [AI-13]. */
   aiOpen: boolean;
@@ -45,7 +43,6 @@ interface AppState {
   setProject(id: string): void;
   openTest(id: string | null): void;
   openRun(id: string | null): void;
-  toggleDetail(): void;
   setPaletteOpen(open: boolean): void;
   setAiOpen(open: boolean): void;
   togglePinProject(id: string): void;
@@ -66,7 +63,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   projectId: null,
   openTestId: null,
   openRunId: null,
-  detailOpen: true,
   paletteOpen: false,
   aiOpen: false,
   projectPrefs: loadPrefs(),
@@ -86,7 +82,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
   openTest: (openTestId) => set({ openTestId, view: 'tests', openRunId: null }),
   openRun: (openRunId) => set({ openRunId }),
-  toggleDetail: () => set({ detailOpen: !get().detailOpen }),
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
   setAiOpen: (aiOpen) => set({ aiOpen }),
   setPendingRecord: (pendingRecord) => set({ pendingRecord }),

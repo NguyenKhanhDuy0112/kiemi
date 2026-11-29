@@ -1,20 +1,21 @@
 import { EmptyState } from '@renderer/components/empty-state';
 import { Button } from '@renderer/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@renderer/components/ui/tabs';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@renderer/components/ui/tooltip';
 import { errorMessage, isConflict } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Circle, CircleCheck, ListChecks, Loader2, Redo2, Undo2 } from 'lucide-react';
+import { Circle, CircleCheck, ListChecks, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { useCurrentEnvironment } from '../environments/current-environment';
 import { EditorTour } from '../onboarding/tour';
 import { EditorMoreMenu } from '../record/more-menu';
 import { RecordButton } from '../record/record-button';
 import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
+import { StudioHeader } from '../studio/studio-header';
 import { duplicateStep, findStep, savedVariables } from './doc-model';
 import { useEditorStore } from './editor-store';
 import { DataTab, EnvironmentsTab, SessionsTab, VariablesTab } from './editor-tabs';
@@ -41,10 +42,7 @@ export function EditorScreen({ testId }: { testId: string }) {
   const tx = useTx();
   const qc = useQueryClient();
   const projectId = useAppStore((s) => s.projectId);
-  const openTest = useAppStore((s) => s.openTest);
-  const detailOpen = useAppStore((s) => s.detailOpen);
-  const store = useEditorStore();
-  const { doc, dirty, version, past, future, selectedId } = store;
+  const { doc, dirty, version, selectedId } = useEditorStore();
   const [focusParam, setFocusParam] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
   /** "Chạy từ bước này" opens the run options preset to that step [H-03]. */
@@ -59,14 +57,10 @@ export function EditorScreen({ testId }: { testId: string }) {
   const test = useQuery(trpc.testCases.get.queryOptions({ id: testId }));
   const settings = useQuery(trpc.system.settings.queryOptions());
   const save = useMutation(trpc.testCases.save.mutationOptions());
-  const envs = useQuery({
-    ...trpc.environments.list.queryOptions({ projectId: projectId ?? '' }),
-    enabled: !!projectId,
-  });
-  const firstEnvId = envs.data?.[0]?.id;
+  const environment = useCurrentEnvironment().current;
   const env = useQuery({
-    ...trpc.environments.get.queryOptions({ id: firstEnvId ?? '' }),
-    enabled: !!firstEnvId,
+    ...trpc.environments.get.queryOptions({ id: environment?.id ?? '' }),
+    enabled: !!environment,
   });
   // Workspace library steps are called by id too [O-07].
   const library = useQuery(trpc.sharedResources.list.queryOptions({ kind: 'shared_step' }));
@@ -269,68 +263,33 @@ export function EditorScreen({ testId }: { testId: string }) {
     <AdvancedModeContext.Provider value={settings.data?.advancedMode === true}>
       <VariableSourcesContext.Provider value={sources}>
         <div className="flex min-h-0 flex-1 flex-col">
-          <header className="flex items-center gap-2 border-b px-3 py-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={tx('ui.editor.back')}
-              onClick={() => openTest(null)}
-            >
-              <ArrowLeft />
-            </Button>
-            <h1 className="min-w-0 truncate text-base font-semibold">{doc.name}</h1>
-            {status}
-            <div className="ml-auto flex items-center gap-1">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx('ui.editor.undo')}
-                    disabled={!past.length}
-                    onClick={store.undo}
-                  >
-                    <Undo2 />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{tx('ui.editor.undo')}</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx('ui.editor.redo')}
-                    disabled={!future.length}
-                    onClick={store.redo}
-                  >
-                    <Redo2 />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>{tx('ui.editor.redo')}</TooltipContent>
-              </Tooltip>
-              <QualityButton doc={doc} />
-              <HistoryButton testId={testId} doc={doc} />
-              <EditorMoreMenu testId={testId} doc={doc} beforeCreate={doSave} />
-              <span data-tour="record" className="inline-flex">
-                <RecordButton
-                  testId={testId}
-                  doc={doc}
-                  selectedId={selectedId}
-                  beforeRecord={doSave}
-                />
-              </span>
-              <span data-tour="run" className="inline-flex">
-                <EditorRunButton
-                  testId={testId}
-                  testCase={doc}
-                  beforeRun={saveForRun}
-                  dialogStartAt={runFrom ?? undefined}
-                  onDialogClose={() => setRunFrom(null)}
-                />
-              </span>
-            </div>
-          </header>
+          <StudioHeader
+            name={doc.name}
+            productId={test.data?.productId ?? null}
+            folderId={test.data?.folderId ?? null}
+            status={status}
+          >
+            <QualityButton doc={doc} />
+            <HistoryButton testId={testId} doc={doc} />
+            <EditorMoreMenu testId={testId} doc={doc} beforeCreate={doSave} />
+            <span data-tour="record" className="inline-flex">
+              <RecordButton
+                testId={testId}
+                doc={doc}
+                selectedId={selectedId}
+                beforeRecord={doSave}
+              />
+            </span>
+            <span data-tour="run" className="inline-flex">
+              <EditorRunButton
+                testId={testId}
+                testCase={doc}
+                beforeRun={saveForRun}
+                dialogStartAt={runFrom ?? undefined}
+                onDialogClose={() => setRunFrom(null)}
+              />
+            </span>
+          </StudioHeader>
           <RecordPanel testId={testId} />
           {lockedBy && (
             <div
@@ -403,14 +362,13 @@ export function EditorScreen({ testId }: { testId: string }) {
                 <EnvironmentsTab />
               </TabsContent>
             </Tabs>
-            {detailOpen && (
-              <aside
-                className="panel-enter w-96 shrink-0 overflow-auto border-l"
-                aria-label={tx('ui.props.title')}
-              >
-                <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />
-              </aside>
-            )}
+            {/* One work panel beside the steps [K-06]; narrower on narrow windows [U-26]. */}
+            <aside
+              className="panel-enter w-[360px] shrink-0 overflow-auto border-l bg-panel min-[1200px]:w-[430px] min-[1440px]:w-[470px]"
+              aria-label={tx('ui.props.title')}
+            >
+              <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />
+            </aside>
           </div>
         </div>
         <span hidden data-version={version} />

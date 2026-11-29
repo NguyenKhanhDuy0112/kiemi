@@ -1,11 +1,8 @@
 import { envColor } from '@renderer/lib/environment';
-import { useAppStore } from '@renderer/lib/store';
-import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import { useQuery } from '@tanstack/react-query';
 import { ShieldAlert } from 'lucide-react';
-import { useRunStore } from '../run/run-store';
+import { useCurrentEnvironment } from './current-environment';
 
 export interface EnvLook {
   name: string;
@@ -45,25 +42,14 @@ export function EnvironmentPill({ env, className }: { env: EnvLook; className?: 
 /** Title bar: the environment the next run will use (run options or the first one). */
 export function CurrentEnvironmentBadge() {
   const tx = useTx();
-  const projectId = useAppStore((s) => s.projectId);
-  const chosen = useRunStore((s) => s.prefs.environmentId);
-  const envs = useQuery({
-    ...trpc.environments.list.queryOptions({ projectId: projectId ?? '' }),
-    enabled: !!projectId,
-  });
-  if (!envs.data) return null;
-  const env =
-    chosen === null
-      ? undefined
-      : chosen === undefined
-        ? envs.data[0]
-        : envs.data.find((e) => e.id === chosen);
-  if (!env) {
+  const { environments, current } = useCurrentEnvironment();
+  if (!environments) return null;
+  if (!current) {
     return <span className="text-xs text-muted-foreground">{tx('ui.environments.noCurrent')}</span>;
   }
   return (
-    <span title={tx('ui.environments.current', { name: env.name })}>
-      <EnvironmentPill env={env} />
+    <span title={tx('ui.environments.current', { name: current.name })}>
+      <EnvironmentPill env={current} />
     </span>
   );
 }

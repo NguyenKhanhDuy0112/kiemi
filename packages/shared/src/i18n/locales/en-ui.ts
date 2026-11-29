@@ -136,6 +136,13 @@ export const enUi = {
     root: 'No folder',
     moveTo: 'Move to folder',
   },
+  studio: {
+    environment: 'Environment: {{name}}',
+    noEnvironment: 'No environment',
+    manageEnvironments: 'Manage environments…',
+    assistant: 'Assistant',
+    overflow: 'More commands',
+  },
   editor: {
     tabs: {
       steps: 'Steps',

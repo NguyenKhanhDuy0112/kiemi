@@ -135,6 +135,13 @@ export const viUi = {
     root: 'Ngoài thư mục',
     moveTo: 'Chuyển vào thư mục',
   },
+  studio: {
+    environment: 'Môi trường: {{name}}',
+    noEnvironment: 'Không dùng môi trường',
+    manageEnvironments: 'Quản lý môi trường…',
+    assistant: 'Trợ lý',
+    overflow: 'Thêm lệnh',
+  },
   editor: {
     tabs: {
       steps: 'Các bước',
