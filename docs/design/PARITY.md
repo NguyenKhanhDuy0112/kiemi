@@ -441,7 +441,7 @@ Mọi loại trong nhóm kiểm tra của registry (35), kèm bước lấy dữ
 |---|---|---|---|---|
 | `assertTabCount` | Trang và thông báo · Số tab đang mở | `RecordChecks` | có | xong |
 | `queryDb` | Request, API, CSDL · Hỏi cơ sở dữ liệu | `RecordChecks` | có | xong |
-| `assertRequest` | Request, API, CSDL · Request trang đã gửi | `RecordChecks` | có | xong |
+| `assertRequest` | Request, API, CSDL · Request trang đã gửi | `RecordChecks` | không | xong |
 | `assertFieldUi` | Biểu mẫu · Giao diện của ô | `RecordChecks` | có | xong |
 | `assertTabOrder` | Biểu mẫu · Thứ tự phím Tab | `RecordChecks` | có | xong |
 | `assertLeaveWarning` | Biểu mẫu · Cảnh báo khi rời trang | `RecordChecks` | không | xong |

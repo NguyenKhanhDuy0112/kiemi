@@ -96,6 +96,7 @@ describe('describeRunError [I-04, N-06]', () => {
       'UNKNOWN_VARIABLE',
       'APP_NOT_AVAILABLE',
       'PROTECTED_ENVIRONMENT',
+      'NOT_TRYABLE',
       'DB_NOT_AVAILABLE',
       'DB_CONNECTION_UNKNOWN',
       'DB_WRITE_BLOCKED',

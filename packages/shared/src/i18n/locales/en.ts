@@ -119,6 +119,10 @@ export const en = {
           'Environment “{{environment}}” is protected, so Kiemi does not run tests with steps that write data (cleanup steps, API calls that add/change/delete).',
         hint: 'Run on another environment, or remove the data-writing steps from this test. Only turn protection off when you are sure.',
       },
+      NOT_TRYABLE: {
+        message: 'This step only runs with the whole test.',
+        hint: 'You can still add it. Run the test after you stop recording.',
+      },
       DB_NOT_AVAILABLE: {
         message: 'The database step cannot run here.',
         hint: 'Run the test from the Kiemi app, or from the kiemi command line with database drivers.',

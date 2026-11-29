@@ -12,6 +12,7 @@ const MAX_ROWS = 5000;
  */
 export const extractTableAction = defineAction({
   type: 'extractTable',
+  readOnly: true,
   params: z
     .object({
       target,

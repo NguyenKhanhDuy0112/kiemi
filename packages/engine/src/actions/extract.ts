@@ -9,6 +9,7 @@ import { target } from './_common';
  */
 export const extractAction = defineAction({
   type: 'extract',
+  readOnly: true,
   params: z
     .object({
       target: target.optional(),

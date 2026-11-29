@@ -129,6 +129,7 @@ export const captureTabAction = defineAction({
 /** Check how many tabs the session has open (waits until it matches) [V-01]. */
 export const assertTabCountAction = defineAction({
   type: 'assertTabCount',
+  readOnly: true,
   params: z.object({ count: z.number().int().nonnegative() }),
   ui: { label: 'actions.assertTabCount', icon: 'app-window', group: 'assert' },
   async execute({ count }, ctx) {

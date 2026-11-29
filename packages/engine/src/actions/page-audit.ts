@@ -15,6 +15,7 @@ function report(stepNo: string, check: string, problems: string[]): void {
 /** SEO / meta of the page: title, description, og:*, canonical, one h1, images with alt [Y-06]. */
 export const assertSeoAction = defineAction({
   type: 'assertSeo',
+  readOnly: true,
   params: z.object({
     title: z.boolean().default(true),
     description: z.boolean().default(true),
@@ -66,6 +67,7 @@ export const assertSeoAction = defineAction({
 /** Text that looks like a missing translation or a leaked template, plus number/date formats of the locale [Y-07]. */
 export const assertI18nAction = defineAction({
   type: 'assertI18n',
+  readOnly: true,
   params: z.object({
     locale: z.enum(['vi', 'en']).default('vi'),
     /** Extra words that must not appear (e.g. English words on the Vietnamese page). */

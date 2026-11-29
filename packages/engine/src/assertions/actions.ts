@@ -42,6 +42,7 @@ function assertionFor(check: CheckDef): ActionDefinition {
     type,
     params: check.params,
     ui: { label: `actions.${type}`, icon: 'circle-check', group: 'assert' },
+    readOnly: true,
     async execute(params, ctx) {
       let last: CheckResult | undefined;
       let lastErr: unknown;

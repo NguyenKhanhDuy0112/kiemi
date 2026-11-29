@@ -122,6 +122,10 @@ export const vi = {
           'Môi trường “{{environment}}” đang được bảo vệ nên Kiemi không chạy test có bước ghi dữ liệu (bước dọn dẹp, gọi API thêm/sửa/xóa).',
         hint: 'Chạy trên môi trường khác, hoặc bỏ các bước ghi dữ liệu khỏi test này. Chỉ tắt bảo vệ khi chắc chắn.',
       },
+      NOT_TRYABLE: {
+        message: 'Bước này chỉ chạy được khi chạy cả test.',
+        hint: 'Vẫn thêm được vào test. Bấm “Chạy thử” sau khi dừng ghi.',
+      },
       DB_NOT_AVAILABLE: {
         message: 'Bước hỏi cơ sở dữ liệu chưa chạy được ở đây.',
         hint: 'Chạy test từ ứng dụng Kiemi hoặc dòng lệnh kiemi có kèm trình điều khiển cơ sở dữ liệu.',

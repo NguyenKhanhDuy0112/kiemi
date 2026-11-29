@@ -41,6 +41,7 @@ export const queryDbAction = defineAction({
     maxRows: z.coerce.number().int().min(1).max(MAX_ROWS).default(MAX_ROWS),
   }),
   writes: (p) => p.write === true,
+  readOnly: (p) => p.write !== true,
   ui: { label: 'actions.queryDb', icon: 'database', group: 'data' },
   async execute(p, ctx) {
     const db = ctx.run.db;
