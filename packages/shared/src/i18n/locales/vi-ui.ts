@@ -136,6 +136,8 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    fixStep: 'Sửa bước lỗi…',
+    openResult: 'Xem đầy đủ',
     otherTests: '{{count}} test khác',
     noFormula: 'Dự án chưa có công thức nào.',
     noLibrary: 'Chưa có phần tử dùng chung nào.',

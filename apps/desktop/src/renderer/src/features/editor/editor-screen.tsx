@@ -13,6 +13,7 @@ import { EditorTour } from '../onboarding/tour';
 import { RecordButton } from '../record/record-button';
 import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
+import { StudioRunBar } from '../studio/run-bar';
 import { AddButtons } from '../studio/step-list-footer';
 import { StudioHeader } from '../studio/studio-header';
 import { WorkPanel } from '../studio/work-panel';
@@ -298,6 +299,7 @@ export function EditorScreen({ testId }: { testId: string }) {
               />
             </span>
           </StudioHeader>
+          <StudioRunBar testId={testId} />
           <RecordPanel testId={testId} />
           {lockedBy && (
             <div

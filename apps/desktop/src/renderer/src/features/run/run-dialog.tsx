@@ -80,7 +80,14 @@ export function useStartRun() {
         if (!(await useProtectedConfirm.getState().ask(name))) return undefined;
         runId = await st.start({ ...input, confirmProtected: true });
       }
-      openRun(runId);
+      // A test run from its own Studio is followed right there [K-06].
+      const app = useAppStore.getState();
+      const inStudio =
+        target.kind === 'test' &&
+        app.view === 'tests' &&
+        app.openTestId === target.testCaseId &&
+        !app.openRunId;
+      if (!inStudio) openRun(runId);
       return runId;
     } catch (err) {
       toast.error(errorMessage(err, tx));

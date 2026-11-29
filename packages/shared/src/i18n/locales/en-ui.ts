@@ -137,6 +137,8 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    fixStep: 'Fix the step…',
+    openResult: 'Full result',
     otherTests: '{{count}} other tests',
     noFormula: 'The project has no formula yet.',
     noLibrary: 'No shared element yet.',

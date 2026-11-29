@@ -128,3 +128,4 @@ M19 trên nhánh `milestone/m19-studio` (đã push, chưa mở PR). Xong M19-00,
 | 2026-11-29 | M19-03c | xong | Bảng Phần tử: phần tử của test (đổi tên, nơi dùng, xóa khi không dùng; sửa qua trình soạn nên hoàn tác được), lấy từ kho dự án cho bước đang chọn, mở Thư viện đầy đủ |
 | 2026-11-29 | M19-04a | xong | Nút ƒx ở mọi ô giá trị: chọn biến/cột/bí mật/giá trị tự sinh/công thức (chọn đầu vào cho từng tham số), app tự thêm dấu ngoặc |
 | 2026-11-29 | M19-04b | xong | Bảng Công thức trong Studio: tạo/sửa (bản nháp giữ khi chuyển bảng), chạy thử từng bước điền sẵn giá trị đang có, nơi dùng (bước của test + test khác) |
+| 2026-11-29 | M19-05a | xong | Chạy thử trong Studio: không chuyển màn; thanh chạy (tiến độ, tạm dừng/bước tiếp, thử lại/bỏ qua khi lỗi, xem đầy đủ); nút chính đổi thành Dừng. App thật: chạy đạt và bỏ qua bước lỗi |
