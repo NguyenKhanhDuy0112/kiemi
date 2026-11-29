@@ -70,12 +70,14 @@ export function FormMatrixView({
         </Button>
       </div>
       <div className="overflow-auto">
-        <table className="text-sm">
+        <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="p-1 text-left font-medium">{tx('ui.forms.matrix.field')}</th>
+              <th className="sticky left-0 h-9 border-b bg-background px-2 text-left font-medium">
+                {tx('ui.forms.matrix.field')}
+              </th>
               {matrix.columns.map((c) => (
-                <th key={c} className="p-1 text-center text-xs font-medium">
+                <th key={c} className="h-9 border-b px-1 text-center text-[13px] font-medium">
                   {rule(c)}
                 </th>
               ))}
@@ -83,14 +85,16 @@ export function FormMatrixView({
           </thead>
           <tbody>
             {matrix.rows.map((r, i) => (
-              <tr key={r.field?.key ?? '_form'}>
-                <td className="p-1 pr-3">{r.field?.label ?? tx('ui.forms.matrix.wholeForm')}</td>
+              <tr key={r.field?.key ?? '_form'} className="h-9 border-b hover:bg-accent/40">
+                <td className="sticky left-0 bg-background px-2 pr-3">
+                  {r.field?.label ?? tx('ui.forms.matrix.wholeForm')}
+                </td>
                 {matrix.columns.map((c) => {
                   const cl = r.cells[c];
                   const status = cl?.status ?? 'none';
                   const Icon = ICON[status];
                   return (
-                    <td key={c} className="p-0.5 text-center">
+                    <td key={c} className="text-center">
                       <button
                         type="button"
                         disabled={status === 'none'}
@@ -98,7 +102,7 @@ export function FormMatrixView({
                         data-status={status}
                         onClick={() => setOpen({ row: i, col: c })}
                         className={cn(
-                          'inline-flex size-8 items-center justify-center rounded-md',
+                          'inline-flex size-7 items-center justify-center rounded-[5px]',
                           TONE[status],
                           open?.row === i && open.col === c && 'ring-2 ring-ring',
                         )}

@@ -291,7 +291,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M21-03a** Hộp thoại chạy mới: trình duyệt, kích thước, console/network, dừng khi lỗi đầu tiên [F-04, G-03, G-05, H-04]
 - [x] **M21-03b** Hộp thoại chạy: môi trường, bộ test, chạy ma trận, xác nhận môi trường được bảo vệ [H-01, H-02, O-09]
 - [x] **M21-04a** Chi tiết kết quả: bước, ảnh, video, trace, lỗi và gợi ý [S-04, I-01..04]
-- [ ] **M21-04b** Chi tiết kết quả: ma trận ô × quy tắc, so bảng [U-24]
+- [x] **M21-04b** Chi tiết kết quả: ma trận ô × quy tắc, so bảng [U-24]
 - [ ] **M21-04c** Sửa dòng dữ liệu, nhật ký sửa, sửa nhanh, chạy lại từ Kết quả [FX-06, FX-09, FX-10]
 - [ ] **M21-04d** Tạo issue, đề xuất sửa [U-24]
 - [ ] **M21-05** Kiểm tra app thật (`_electron.launch`) ở 1440×900 và 960×600, sửa lỗi, mở PR [U-24]
