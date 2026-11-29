@@ -48,6 +48,12 @@ describe('expected value of a check [K-07]', () => {
     expect(splitCheckSchema(count).plain).toEqual([{ name: 'value', expected: true }]);
   });
 
+  it('leaves out the params it is told to', () => {
+    expect(splitCheckSchema(info, new Set(['tolerance'])).plain.map((x) => x.name)).toEqual([
+      'value',
+    ]);
+  });
+
   it('offers variables, secrets and data columns by their template names', () => {
     const choices = variableChoices(sources);
     expect(choices.variables.flatMap((g) => g.names)).toEqual(['gia', 'env.vat', 'secret.pin']);

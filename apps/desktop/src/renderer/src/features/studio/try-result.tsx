@@ -14,7 +14,9 @@ export function TryResult({
 }) {
   const tx = useTx();
   const passed = status === 'passed';
-  const text = error ? describeRunError(error, tx).message : undefined;
+  // The tried step has no number in the test.
+  const { step: _step, stepNo: _no, ...details } = error?.details ?? {};
+  const text = error ? describeRunError({ ...error, details }, tx).message : undefined;
   const actual = error?.details?.actual;
   const Icon = passed ? CircleCheck : CircleX;
   return (

@@ -2,7 +2,6 @@ import { Button } from '@renderer/components/ui/button';
 import { type ActionInfo, useActions } from '@renderer/lib/actions';
 import { errorMessage } from '@renderer/lib/errors';
 import { useTx } from '@renderer/lib/tx';
-import { cn } from '@renderer/lib/utils';
 import {
   ChevronDown,
   ChevronLeft,
@@ -249,43 +248,38 @@ export function RecordCheckPanel({
               })}
             </p>
           )}
-          <fieldset className="mb-1 flex flex-wrap items-center gap-1">
-            <legend className="sr-only">{tx('ui.props.mode')}</legend>
-            <span className="text-[13px] text-muted-foreground" aria-hidden>
-              {tx('ui.props.mode')}
-            </span>
-            {(['hard', 'soft'] as const).map((m) => (
-              <Button
-                key={m}
-                type="button"
-                size="sm"
-                variant="outline"
-                aria-pressed={mode === m}
-                className={cn(mode === m && 'border-brand bg-accent font-semibold')}
-                onClick={() => set({ mode: m })}
-              >
-                {tx(`ui.enums.${m}`)}
-              </Button>
-            ))}
-          </fieldset>
           {tried?.outcome && tried.params === draft.params && (
             <TryResult status={tried.outcome.status} error={tried.outcome.error} />
           )}
-          {info.tryable ? (
-            <Button
-              variant="outline"
-              disabled={missing.length > 0 || trying}
-              onClick={() => void tryIt()}
+          <label className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+            <span className="shrink-0">{tx('ui.props.mode')}</span>
+            <select
+              className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-1.5 text-foreground"
+              value={mode}
+              onChange={(e) => set({ mode: e.target.value === 'soft' ? 'soft' : 'hard' })}
             >
-              {trying ? <Loader2 className="animate-spin" /> : <FlaskConical />}
-              {tx('ui.studio.check.try')}
-            </Button>
-          ) : (
+              <option value="hard">{tx('ui.enums.hard')}</option>
+              <option value="soft">{tx('ui.enums.soft')}</option>
+            </select>
+          </label>
+          {!info.tryable && (
             <p className="text-[13px] text-muted-foreground">{tx('ui.studio.check.notTryable')}</p>
           )}
-          <Button disabled={missing.length > 0} onClick={add}>
-            <SquareCheckBig /> {tx('ui.studio.check.add')}
-          </Button>
+          <div className="flex gap-2">
+            {info.tryable && (
+              <Button
+                variant="outline"
+                disabled={missing.length > 0 || trying}
+                onClick={() => void tryIt()}
+              >
+                {trying ? <Loader2 className="animate-spin" /> : <FlaskConical />}
+                {tx('ui.studio.check.try')}
+              </Button>
+            )}
+            <Button className="min-w-0 flex-1" disabled={missing.length > 0} onClick={add}>
+              <SquareCheckBig /> {tx('ui.studio.check.add')}
+            </Button>
+          </div>
         </div>
       )}
     </div>

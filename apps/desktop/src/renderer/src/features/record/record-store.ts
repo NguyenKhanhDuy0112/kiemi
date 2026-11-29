@@ -168,7 +168,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     set({ state: 'idle', recordingId: null });
   };
 
-  const note = (type: 'started' | 'paused' | 'resumed' | 'stopped') =>
+  const note = (type: 'paused' | 'resumed' | 'stopped') =>
     set({ log: appendLog(get().log, { at: Date.now(), type }) });
 
   const follow = (recordingId: string) => {
@@ -181,7 +181,6 @@ export const useRecordStore = create<RecordStore>((set, get) => {
           switch (e.type) {
             case 'status':
               if (e.state === 'recording') {
-                if (get().mode === 'record') note('started');
                 set({
                   state: 'recording',
                   download: null,
@@ -284,7 +283,12 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         suggestions: [],
         // A Pick-only browser does not wipe the log of the last recording.
         ...(o.mode === 'record'
-          ? { log: [], secretIds: new Set<string>(), values: {}, offers: [] }
+          ? {
+              log: [{ at: Date.now(), type: 'started' as const }],
+              secretIds: new Set<string>(),
+              values: {},
+              offers: [],
+            }
           : {}),
         passwords: [],
         prefixFailed: false,

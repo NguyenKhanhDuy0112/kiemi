@@ -6,7 +6,7 @@ import { Calculator } from 'lucide-react';
 import { SchemaForm } from '../editor/schema-form';
 import type { CalcLine } from './calc';
 import { CalcBuilder } from './calc-builder';
-import { splitCheckSchema } from './check-types';
+import { OPTIONAL_TARGET, splitCheckSchema } from './check-types';
 import { ExpectationField } from './expectation-field';
 
 /** The param "Tính toán" fills, by check. */
@@ -40,7 +40,9 @@ export function CheckForm({
   onChange: (params: Record<string, unknown>) => void;
 }) {
   const tx = useTx();
-  const { plain, rest } = splitCheckSchema(info);
+  // These compare an element or a value such as a variable: ask for the one in use.
+  const hidden = OPTIONAL_TARGET.has(info.type) ? (params.target ? 'actual' : 'target') : null;
+  const { plain, rest } = splitCheckSchema(info, new Set(hidden ? [hidden] : []));
   const set = (name: string, v: string) => {
     const next = { ...params };
     if (v === '') delete next[name];

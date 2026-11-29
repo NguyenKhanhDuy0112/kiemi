@@ -113,7 +113,7 @@ export function missingParams(info: ActionInfo, params: Record<string, unknown>)
 }
 
 /** Checks that compare an element, or a value such as a variable. */
-const OPTIONAL_TARGET = new Set(['assertNumber', 'assertDate', 'assertExpected']);
+export const OPTIONAL_TARGET = new Set(['assertNumber', 'assertDate', 'assertExpected']);
 
 /**
  * What can be added without pointing at the page, as "Thêm kiểm tra" groups it
@@ -150,7 +150,11 @@ const untyped = (s: Prop) => !s.type && !s.enum && !s.anyOf && !s.oneOf;
  * Splits a check's form: `plain` params get a text box (the generated form would show them as
  * JSON, quotes and all, or only take digits), `rest` keeps the generated form.
  */
-export function splitCheckSchema(info: ActionInfo): {
+export function splitCheckSchema(
+  info: ActionInfo,
+  /** Params left out of the form. */
+  hidden: ReadonlySet<string> = new Set(),
+): {
   plain: { name: string; expected: boolean }[];
   rest: JsonSchema;
 } {
@@ -158,6 +162,7 @@ export function splitCheckSchema(info: ActionInfo): {
   const plain: { name: string; expected: boolean }[] = [];
   const rest: Record<string, Prop> = {};
   for (const [name, prop] of Object.entries(schema.properties ?? {})) {
+    if (hidden.has(name)) continue;
     const numeric = prop.type === 'integer' || prop.type === 'number';
     if (PLAIN.has(name) && (untyped(prop) || (name === 'value' && numeric))) {
       plain.push({ name, expected: (EXPECTED as readonly string[]).includes(name) });
