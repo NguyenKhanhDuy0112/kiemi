@@ -277,7 +277,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-03b** Biểu mẫu trong Studio: đọc từ trang/OpenAPI, catalog thông báo, sinh case [K-06, R-02, R-03, R-04, R-10]
 - [x] **M20-04a** Trợ lý AI thành panel `assistant` trong bảng làm việc (bỏ cột AI riêng ở Studio); chưa bật thì thiết lập ngay trong panel [U-22]
 - [x] **M20-04b** Trợ lý tự đính kèm ngữ cảnh trang + bước đang chọn; phím ⌘J và mục trong ⌘K [U-22]
-- [ ] **M20-05a** Lịch sử phiên bản thành panel; nhãn của test trong Studio [K-06, T-05]
+- [x] **M20-05a** Lịch sử phiên bản thành panel; nhãn của test trong Studio [K-06, T-05]
 - [ ] **M20-05b** Chất lượng test (cảnh báo, độ phủ, giới hạn theo môi trường) và xuất test trong Studio [K-06, O-06]
 - [ ] **M20-05c** Kiểm tra app thật ở 960×600 (`_electron.launch`), sửa lỗi tìm được [K-06]
 

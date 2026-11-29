@@ -876,7 +876,14 @@ export const enUi = {
     hint: 'Pick an older version to see what differs from the current one, then restore it if needed. The current version is not lost — it becomes one in the history.',
     empty: 'No older versions yet (each save that changes something keeps the previous version).',
     steps: '{{count}} steps',
-    pick: 'Pick a version on the left.',
+    pick: 'Pick a version in the list.',
+    labels: {
+      title: 'Test labels',
+      hint: 'Labels help filter and group tests (e.g. smoke, leave). Type and press Enter.',
+      add: 'Add label',
+      remove: 'Remove label {{tag}}',
+    },
+
     same: 'Identical to the current version.',
     name: 'Name: “{{before}}” → “{{after}}”',
     other: 'Other parts changed: {{parts}}',

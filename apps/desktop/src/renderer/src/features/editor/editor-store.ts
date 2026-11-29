@@ -18,7 +18,8 @@ export type StudioPanel =
   | 'values'
   | 'quality'
   | 'forms'
-  | 'assistant';
+  | 'assistant'
+  | 'history';
 
 interface EditorState {
   testId: string | null;

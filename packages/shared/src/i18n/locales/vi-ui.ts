@@ -875,7 +875,14 @@ export const viUi = {
     hint: 'Chọn một bản cũ để xem khác gì so với bản hiện tại, rồi khôi phục nếu cần. Bản hiện tại không mất — nó thành một bản trong lịch sử.',
     empty: 'Chưa có bản cũ nào (mỗi lần lưu có thay đổi sẽ giữ lại bản trước).',
     steps: '{{count}} bước',
-    pick: 'Chọn một bản ở bên trái.',
+    pick: 'Chọn một bản trong danh sách.',
+    labels: {
+      title: 'Nhãn của test',
+      hint: 'Nhãn giúp lọc và gom test (vd smoke, nghỉ phép). Gõ rồi nhấn Enter.',
+      add: 'Thêm nhãn',
+      remove: 'Bỏ nhãn {{tag}}',
+    },
+
     same: 'Giống hệt bản hiện tại.',
     name: 'Tên: “{{before}}” → “{{after}}”',
     other: 'Phần khác thay đổi: {{parts}}',

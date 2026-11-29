@@ -35,7 +35,7 @@ import { useState } from 'react';
 import { ChatPanel } from '../ai/chat-panel';
 import { type StudioPanel, useEditorStore } from '../editor/editor-store';
 import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
-import { HistoryDialog } from '../editor/history-dialog';
+import { HistoryPanel } from '../editor/history-panel';
 import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
 import { FormsEditor } from '../forms/forms-editor';
@@ -95,12 +95,13 @@ export function WorkPanel({
   const selectedId = useEditorStore((s) => s.selectedId);
   const warnings = useLintWarnings(doc);
   const recording = useRecordingHere(testId);
-  const [history, setHistory] = useState(false);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
   const title = tx(
     panel === 'add' || panel === 'addCheck'
       ? ADD_TITLES[panel]
-      : (PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title),
+      : panel === 'history'
+        ? 'ui.history2.title'
+        : (PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title),
   );
 
   return (
@@ -146,7 +147,7 @@ export function WorkPanel({
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuLabel>{tx('ui.studio.thisTest')}</DropdownMenuLabel>
-            <DropdownMenuItem data-testid="history-button" onSelect={() => setHistory(true)}>
+            <DropdownMenuItem data-testid="history-button" onSelect={() => openPanel('history')}>
               <History /> {tx('ui.history2.title')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setDialog('data')}>
@@ -187,12 +188,12 @@ export function WorkPanel({
             <ChatPanel embedded />
           </div>
         )}
+        {panel === 'history' && <HistoryPanel testId={testId} doc={doc} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
         {panel === 'recordLog' && <RecordLogPanel doc={doc} />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}
       </div>
-      <HistoryDialog testId={testId} doc={doc} open={history} onOpenChange={setHistory} />
       <EditorDialogs
         testId={testId}
         doc={doc}
