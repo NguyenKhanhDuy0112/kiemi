@@ -7,20 +7,11 @@ import {
   touchRecent,
 } from './recent-projects';
 
-export type View =
-  | 'tests'
-  | 'dashboard'
-  | 'history'
-  | 'environments'
-  | 'forms'
-  | 'coverage'
-  | 'formulas'
-  | 'manual'
-  | 'plans'
-  | 'permissions'
-  | 'elements'
-  | 'library'
-  | 'settings';
+export type View = 'tests' | 'results' | 'planning' | 'permissions' | 'library' | 'settings';
+export type LibraryTabKey = 'elements' | 'steps' | 'formulas' | 'forms' | 'popups';
+export type ResultsTab = 'overview' | 'history' | 'compare';
+export type PlanningTab = 'plans' | 'manual' | 'coverage';
+export type SettingsTab = 'env' | 'project' | 'notify' | 'ai' | 'general' | 'app';
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 interface AppState {
@@ -31,6 +22,14 @@ interface AppState {
   /** Run / result screen shown over the current view [S-03, S-04]. */
   openRunId: string | null;
   paletteOpen: boolean;
+  /** Tab shown on the Library page [U-20]. */
+  libraryTab: LibraryTabKey;
+  /** Tab shown on the Results page [U-20]. */
+  resultsTab: ResultsTab;
+  /** Tab shown on the Planning page [U-20]. */
+  planningTab: PlanningTab;
+  /** Group shown on the Settings page [U-20]. */
+  settingsTab: SettingsTab;
   /** Assistant chat panel [AI-13]. */
   aiOpen: boolean;
   /** Recent and pinned projects [O-08]. */
@@ -45,6 +44,15 @@ interface AppState {
   openTest(id: string | null): void;
   openRun(id: string | null): void;
   setPaletteOpen(open: boolean): void;
+  /** Opens the Library page on a tab. */
+  openSettings(tab: SettingsTab): void;
+  setSettingsTab(tab: SettingsTab): void;
+  openPlanning(tab: PlanningTab): void;
+  setPlanningTab(tab: PlanningTab): void;
+  openResults(tab: ResultsTab): void;
+  setResultsTab(tab: ResultsTab): void;
+  openLibrary(tab: LibraryTabKey): void;
+  setLibraryTab(tab: LibraryTabKey): void;
   setAiOpen(open: boolean): void;
   togglePinProject(id: string): void;
   setPendingRecord(p: { testId: string; url: string } | null): void;
@@ -65,6 +73,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   openTestId: null,
   openRunId: null,
   paletteOpen: false,
+  libraryTab: 'elements',
+  resultsTab: 'overview',
+  planningTab: 'plans',
+  settingsTab: 'general',
   aiOpen: false,
   projectPrefs: loadPrefs(),
   pendingRecord: null,
@@ -84,6 +96,14 @@ export const useAppStore = create<AppState>((set, get) => ({
   openTest: (openTestId) => set({ openTestId, view: 'tests', openRunId: null }),
   openRun: (openRunId) => set({ openRunId }),
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  openSettings: (settingsTab) => set({ settingsTab, view: 'settings', openRunId: null }),
+  setSettingsTab: (settingsTab) => set({ settingsTab }),
+  openPlanning: (planningTab) => set({ planningTab, view: 'planning', openRunId: null }),
+  setPlanningTab: (planningTab) => set({ planningTab }),
+  openResults: (resultsTab) => set({ resultsTab, view: 'results', openRunId: null }),
+  setResultsTab: (resultsTab) => set({ resultsTab }),
+  openLibrary: (libraryTab) => set({ libraryTab, view: 'library', openRunId: null }),
+  setLibraryTab: (libraryTab) => set({ libraryTab }),
   setAiOpen: (aiOpen) => set({ aiOpen }),
   setPendingRecord: (pendingRecord) => set({ pendingRecord }),
   setThemeChoice: (themeChoice) => {

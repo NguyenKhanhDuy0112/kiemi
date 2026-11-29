@@ -188,6 +188,18 @@ export const runsRouter = router({
       }));
     }),
 
+  /** Last finished result per test, for the test table [U-21]. */
+  lastResults: publicProcedure
+    .input(z.object({ projectId: z.string().min(1) }))
+    .query(({ ctx, input }) =>
+      [...ctx.services.runs.lastResults(input.projectId)].map(([testCaseId, r]) => ({
+        testCaseId,
+        status: r.status,
+        at: r.at.toISOString(),
+        runId: r.runId,
+      })),
+    ),
+
   /** Past + live events of one run; ends when the run ends. */
   events: publicProcedure.input(runId).subscription(async function* ({ ctx, input, signal }) {
     yield* ctx.runs.events(input.runId, signal);

@@ -20,7 +20,7 @@ import { errorMessage } from '@renderer/lib/errors';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Play, SlidersHorizontal } from 'lucide-react';
+import { ArrowDown, ArrowUp, Play, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { RunDialog, useStartRun } from '../run/run-dialog';
@@ -46,6 +46,7 @@ export function SuiteDialog({
   const [picked, setPicked] = useState<string[]>([]);
   const [env, setEnv] = useState(FIRST);
   const [options, setOptions] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     if (!suite.data) return;
@@ -76,6 +77,24 @@ export function SuiteDialog({
   const toggle = (id: string) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   const target = { kind: 'suite' as const, suiteId };
+  const shift = (id: string, by: -1 | 1) =>
+    setPicked((p) => {
+      const i = p.indexOf(id);
+      const j = i + by;
+      if (i < 0 || j < 0 || j >= p.length) return p;
+      const n = [...p];
+      [n[i], n[j]] = [n[j] as string, n[i] as string];
+      return n;
+    });
+  const remove = async () => {
+    try {
+      await trpcClient.suites.remove.mutate({ id: suiteId });
+      await qc.invalidateQueries({ queryKey: trpc.suites.list.queryKey({ projectId }) });
+      onClose();
+    } catch (err) {
+      toast.error(errorMessage(err, tx));
+    }
+  };
 
   return (
     <>
@@ -123,9 +142,31 @@ export function SuiteDialog({
                         {t.name}
                       </Label>
                       {order >= 0 && (
-                        <span className="text-xs text-muted-foreground tabular-nums">
-                          #{order + 1}
-                        </span>
+                        <>
+                          <span className="text-xs text-muted-foreground tabular-nums">
+                            #{order + 1}
+                          </span>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="size-6"
+                            disabled={order === 0}
+                            aria-label={tx('ui.suite.moveUp')}
+                            onClick={() => shift(t.id, -1)}
+                          >
+                            <ArrowUp />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="size-6"
+                            disabled={order === picked.length - 1}
+                            aria-label={tx('ui.suite.moveDown')}
+                            onClick={() => shift(t.id, 1)}
+                          >
+                            <ArrowDown />
+                          </Button>
+                        </>
                       )}
                     </li>
                   );
@@ -134,6 +175,14 @@ export function SuiteDialog({
             )}
           </div>
           <DialogFooter className="gap-2">
+            <Button
+              variant="ghost"
+              className="mr-auto text-destructive hover:text-destructive"
+              onClick={() => (confirmDelete ? void remove() : setConfirmDelete(true))}
+              onBlur={() => setConfirmDelete(false)}
+            >
+              <Trash2 /> {confirmDelete ? tx('ui.suite.deleteConfirm') : tx('ui.actions.delete')}
+            </Button>
             <Button
               variant="ghost"
               onClick={async () => {

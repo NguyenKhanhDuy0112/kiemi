@@ -1,5 +1,5 @@
 import { KiemiLogo } from '@renderer/components/kiemi-logo';
-import { NameDialog, type NameDialogState } from '@renderer/components/name-dialog';
+import { SuiteList } from '@renderer/components/suite-list';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,60 +22,41 @@ import {
   SidebarMenuItem,
 } from '@renderer/components/ui/sidebar';
 import { ProjectFolderDialogs } from '@renderer/features/projects/folder-dialogs';
-import { openProjectFolder, useProjectFolder } from '@renderer/features/projects/project-folder';
+import { useProjectActions } from '@renderer/features/projects/project-actions';
+import { useProjectFolder } from '@renderer/features/projects/project-folder';
 import { errorMessage } from '@renderer/lib/errors';
 import { orderProjects } from '@renderer/lib/recent-projects';
 import { useAppStore, type View } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import {
+  BarChart3,
+  CalendarCheck,
   ChevronsUpDown,
-  ClipboardCheck,
-  ClipboardList,
   Copy,
-  Crosshair,
   FileText,
   FolderKanban,
   FolderOpen,
   FolderSearch,
-  Gauge,
-  Globe,
-  History,
-  LayoutDashboard,
   LayoutTemplate,
-  Library,
-  ListChecks,
   Pin,
   PinOff,
   Plus,
   Search,
   Settings,
-  ShieldCheck,
-  Sigma,
 } from 'lucide-react';
-import { useState } from 'react';
 import { toast } from 'sonner';
 
 const NAV: { view: View; icon: typeof FileText }[] = [
   { view: 'tests', icon: FileText },
-  { view: 'dashboard', icon: LayoutDashboard },
-  { view: 'history', icon: History },
-  { view: 'environments', icon: Globe },
-  { view: 'forms', icon: ClipboardList },
-  { view: 'coverage', icon: Gauge },
-  { view: 'formulas', icon: Sigma },
-  { view: 'manual', icon: ListChecks },
-  { view: 'plans', icon: ClipboardCheck },
-  { view: 'permissions', icon: ShieldCheck },
-  { view: 'elements', icon: Crosshair },
-  { view: 'library', icon: Library },
+  { view: 'results', icon: BarChart3 },
+  { view: 'planning', icon: CalendarCheck },
 ];
 
 /** Left sidebar (U-01): project switcher + main sections. */
 export function AppSidebar() {
   const tx = useTx();
-  const qc = useQueryClient();
   const view = useAppStore((s) => s.view);
   const setView = useAppStore((s) => s.setView);
   const projectId = useAppStore((s) => s.projectId);
@@ -84,8 +65,7 @@ export function AppSidebar() {
   const prefs = useAppStore((s) => s.projectPrefs);
   const togglePin = useAppStore((s) => s.togglePinProject);
   const projects = useQuery(trpc.projects.list.queryOptions());
-  const templates = useQuery(trpc.projects.templates.queryOptions());
-  const [dialog, setDialog] = useState<NameDialogState | null>(null);
+  const actions = useProjectActions();
   const info = useQuery(trpc.app.info.queryOptions());
   const current = projects.data?.find((p) => p.id === projectId);
   const folder = useProjectFolder(projectId, tx);
@@ -141,23 +121,7 @@ export function AppSidebar() {
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onSelect={() =>
-                    setDialog({
-                      title: tx('ui.nav.newProject'),
-                      initial: tx('ui.nav.newProject'),
-                      onSubmit: async (name) => {
-                        try {
-                          const p = await trpcClient.projects.create.mutate({ name });
-                          await qc.invalidateQueries({ queryKey: trpc.projects.list.queryKey() });
-                          setProject(p.id);
-                        } catch (err) {
-                          toast.error(errorMessage(err, tx));
-                        }
-                      },
-                    })
-                  }
-                >
+                <DropdownMenuItem onSelect={actions.newProject}>
                   <Plus /> {tx('ui.nav.newProject')}
                 </DropdownMenuItem>
                 <DropdownMenuSub>
@@ -165,61 +129,19 @@ export function AppSidebar() {
                     <LayoutTemplate /> {tx('ui.templates.menu')}
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
-                    {(templates.data ?? []).map((t) => (
-                      <DropdownMenuItem
-                        key={t.key}
-                        onSelect={() => {
-                          const label = tx(`ui.templates.${t.key}`);
-                          setDialog({
-                            title: label,
-                            initial: label,
-                            onSubmit: async (name) => {
-                              try {
-                                const p = await trpcClient.projects.createFromTemplate.mutate({
-                                  key: t.key,
-                                  name,
-                                });
-                                await qc.invalidateQueries({
-                                  queryKey: trpc.projects.list.queryKey(),
-                                });
-                                setProject(p.id);
-                              } catch (err) {
-                                toast.error(errorMessage(err, tx));
-                              }
-                            },
-                          });
-                        }}
-                      >
+                    {actions.templates.map((t) => (
+                      <DropdownMenuItem key={t.key} onSelect={() => actions.fromTemplate(t.key)}>
                         {tx(`ui.templates.${t.key}`)}
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
                 {current ? (
-                  <DropdownMenuItem
-                    onSelect={() =>
-                      setDialog({
-                        title: tx('ui.templates.cloneMenu'),
-                        initial: tx('ui.templates.cloneName', { name: current.name }),
-                        onSubmit: async (name) => {
-                          try {
-                            const p = await trpcClient.projects.clone.mutate({
-                              id: current.id,
-                              name,
-                            });
-                            await qc.invalidateQueries({ queryKey: trpc.projects.list.queryKey() });
-                            setProject(p.id);
-                          } catch (err) {
-                            toast.error(errorMessage(err, tx));
-                          }
-                        },
-                      })
-                    }
-                  >
+                  <DropdownMenuItem onSelect={actions.cloneCurrent}>
                     <Copy /> {tx('ui.templates.cloneMenu')}
                   </DropdownMenuItem>
                 ) : null}
-                <DropdownMenuItem onSelect={() => void openProjectFolder(qc, tx, setProject)}>
+                <DropdownMenuItem onSelect={actions.openFolder}>
                   <FolderSearch /> {tx('ui.projectFolder.open')}
                 </DropdownMenuItem>
                 {current && folder?.path ? (
@@ -274,6 +196,7 @@ export function AppSidebar() {
             ))}
           </SidebarMenu>
         </SidebarGroup>
+        <SuiteList />
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
@@ -295,7 +218,7 @@ export function AppSidebar() {
           {info.data ? tx('app.version', { version: info.data.version }) : tx('common.loading')}
         </p>
       </SidebarFooter>
-      <NameDialog state={dialog} onClose={() => setDialog(null)} />
+      {actions.dialog}
       <ProjectFolderDialogs status={folder} />
     </Sidebar>
   );

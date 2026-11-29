@@ -100,3 +100,25 @@ describe('run history and detail [S-04, S-05]', () => {
     expect(d.cases[0]).toMatchObject({ steps: [], artifacts: [] });
   });
 });
+
+describe('last results per test [U-21]', () => {
+  it('keeps the newest finished result and ignores unfinished runs', () => {
+    const { services: s, defaultProjectId } = createMemoryServices();
+    const t = s.testCases.create({ projectId: defaultProjectId, name: 'A' });
+    const u = s.testCases.create({ projectId: defaultProjectId, name: 'B' });
+    const mk = (status: 'passed' | 'failed', finish: boolean) => {
+      const run = s.runs.create({ projectId: defaultProjectId, artifactDir: '/tmp/x' });
+      s.runs.markRunning(run.id);
+      const c = s.runs.addCase({ runId: run.id, testCaseId: t.id });
+      s.runs.finishCase(c.id, { status, durationMs: 1 });
+      if (finish) s.runs.finish(run.id, status === 'passed' ? 'passed' : 'failed');
+      return run;
+    };
+    mk('failed', true);
+    const newest = mk('passed', true);
+    mk('failed', false);
+    const last = s.runs.lastResults(defaultProjectId);
+    expect(last.get(t.id)).toMatchObject({ status: 'passed', runId: newest.id });
+    expect(last.has(u.id)).toBe(false);
+  });
+});

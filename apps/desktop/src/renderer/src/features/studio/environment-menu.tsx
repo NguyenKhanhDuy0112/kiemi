@@ -22,7 +22,6 @@ const NONE = 'none';
 /** Studio top bar: which environment runs and recordings use; picking one changes it [K-06]. */
 export function EnvironmentMenu() {
   const tx = useTx();
-  const setView = useAppStore((s) => s.setView);
   const { environments, current } = useCurrentEnvironment();
   if (!environments) return null;
   const name = current?.name ?? tx('ui.environments.noCurrent');
@@ -73,7 +72,7 @@ export function EnvironmentMenu() {
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => setView('environments')}>
+        <DropdownMenuItem onSelect={() => useAppStore.getState().openSettings('env')}>
           <Settings2 /> {tx('ui.studio.manageEnvironments')}
         </DropdownMenuItem>
       </DropdownMenuContent>

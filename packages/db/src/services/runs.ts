@@ -225,4 +225,30 @@ export class RunService {
     }
     return out;
   }
+
+  /**
+   * Most recent finished result of each test in the project (the "Lần chạy cuối" /
+   * "Kết quả" columns of the test table) [U-21]. Runs still queued or running are skipped.
+   */
+  lastResults(projectId: string): Map<string, { status: string; at: Date; runId: string }> {
+    const out = new Map<string, { status: string; at: Date; runId: string }>();
+    const all = this.list(projectId).sort((x, y) => (x.id < y.id ? 1 : -1));
+    for (const run of all) {
+      if (run.status === 'queued' || run.status === 'running') continue;
+      const at = run.finishedAt ?? run.startedAt ?? run.createdAt;
+      // Several data rows of one test: any failure makes the test's result failed.
+      const byTest = new Map<string, string>();
+      for (const c of this.listCases(run.id)) {
+        const prev = byTest.get(c.testCaseId);
+        byTest.set(
+          c.testCaseId,
+          prev === undefined || prev === 'passed' || c.status === 'failed' ? c.status : prev,
+        );
+      }
+      for (const [testCaseId, status] of byTest) {
+        if (!out.has(testCaseId)) out.set(testCaseId, { status, at, runId: run.id });
+      }
+    }
+    return out;
+  }
 }

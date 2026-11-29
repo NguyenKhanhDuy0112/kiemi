@@ -4,6 +4,8 @@ import type { viUi } from './vi-ui';
 /** English UI strings. Must have exactly the same keys as `vi-ui.ts`. */
 export const enUi = {
   nav: {
+    planning: 'Planning',
+    results: 'Results',
     tests: 'Tests',
     dashboard: 'Overview',
     history: 'History',
@@ -120,6 +122,24 @@ export const enUi = {
     hint: 'Each product (customer site, admin site, API…) has its own tests, folders and element library.',
   },
   tree: {
+    create: {
+      title: 'New',
+      test: 'Empty test',
+      fromDescription: 'From a description (Assistant)',
+      fromForm: 'From a form',
+      permission: 'Permission test…',
+      importFile: 'Import test file…',
+      imported: 'Imported {{count}} test(s)',
+      missingShared:
+        '{{count}} shared step(s) are not in the project — steps calling them will fail',
+      missingSecrets: 'Enter these secrets again: {{names}}',
+    },
+    col: { name: 'Name', steps: 'Steps', lastRun: 'Last run', result: 'Result' },
+    stepsShort: '{{count}}',
+    neverRun: 'Never run',
+    open: 'Open',
+    runOne: 'Run this test',
+    editTags: 'Edit name and tags…',
     recordTest: 'Record a test',
     newTest: 'New test',
     newFolder: 'New folder',
@@ -446,6 +466,18 @@ export const enUi = {
       close: 'Close',
     },
   },
+  planning: {
+    tabs: 'Planning sections',
+    tab: { plans: 'Test plans', manual: 'Manual cases', coverage: 'Coverage' },
+  },
+  results: {
+    tabs: 'Results sections',
+    tab: { overview: 'Overview', history: 'History', compare: 'Compare' },
+    runA: 'Run A',
+    runB: 'Run B',
+    compareNeedTwo: 'You need at least 2 finished runs to compare.',
+    compareDifferent: 'Pick two different runs.',
+  },
   history: {
     emptyTitle: 'No runs yet',
     emptyText: 'Open a test and click Run — results show up here.',
@@ -458,6 +490,7 @@ export const enUi = {
     result: 'Result',
     duration: 'Duration',
     compare: 'Compare 2 runs',
+    compareTitleHint: 'The older run is on the left.',
     compareHint: 'Select exactly 2 runs to compare',
     select: 'Select to compare',
     compareTitle: 'Compare 2 runs',
@@ -470,6 +503,9 @@ export const enUi = {
     notRun: '—',
   },
   suite: {
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    deleteConfirm: 'Click again to delete',
     title: 'Suite',
     tests: 'Tests in the suite (run in the order selected)',
     environment: 'Default environment',
@@ -1598,6 +1634,19 @@ export const enUi = {
     sshHost: 'bastion.example.com',
   },
   settingsScreen: {
+    exportProject: 'Export project (.zip)',
+    tabs: 'Settings groups',
+    tab: {
+      env: 'Environments',
+      project: 'Project and team',
+      notify: 'Integrations',
+      ai: 'AI assistant',
+      general: 'General',
+      app: 'App',
+    },
+    projectFolder: 'Project folder and team',
+    projectFolderHint:
+      'Share with your team through Git or a network folder. Secrets stay out of the folder.',
     appearance: 'Appearance',
     themeLabel: 'Light / Dark',
     theme: { light: 'Light', dark: 'Dark', system: 'System' },

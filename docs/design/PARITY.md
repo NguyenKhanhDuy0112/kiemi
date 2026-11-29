@@ -20,23 +20,23 @@
 | N-06 | UI vi/en, lỗi dễ hiểu | Khung app (mọi màn) | Khung app mới | M18-02 | có | chưa |
 | N-07 | Bí mật mã hóa, không lộ | Không có giao diện | — | — | — | nền |
 | N-08 | schemaVersion, mở được file cũ | Không có giao diện | — | — | — | nền |
-| N-09 | Tự cập nhật, báo lỗi crash opt-in | Cài đặt, thanh tiêu đề | Cài đặt → Ứng dụng; thông báo cập nhật | M22-07 | có | chưa |
+| N-09 | Tự cập nhật, báo lỗi crash opt-in | Cài đặt, thanh tiêu đề | Cài đặt → Ứng dụng; thông báo cập nhật | M22-07 | có | xong |
 | N-10 | Bản portable Windows | Không có giao diện | — | — | — | nền |
 | N-11 | Phát hành tự động | Không có giao diện | — | — | — | nền |
-| N-12 | Cập nhật ngầm, "Có gì mới" | Cài đặt, thanh tiêu đề | Cài đặt → Ứng dụng; thông báo cập nhật | M22-07 | có | chưa |
+| N-12 | Cập nhật ngầm, "Có gì mới" | Cài đặt, thanh tiêu đề | Cài đặt → Ứng dụng; thông báo cập nhật | M22-07 | có | xong |
 | N-13 | Không cần cài thêm gì | Không có giao diện | — | — | — | nền |
 
 ## Màn hình gốc (S)
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| S-01 | Danh sách dự án/thư mục/test/bộ test, tìm, tag | Màn Test (cây) | Test: bảng cây | M22-01 | có | chưa |
+| S-01 | Danh sách dự án/thư mục/test/bộ test, tìm, tag | Màn Test (cây) | Test: bảng cây | M22-01 | có | xong |
 | S-02 | Soạn test: ghi, bảng bước, thuộc tính, tab | Soạn test → bảng bước | Studio → bảng bước | M19-01 | có | chưa |
 | S-03 | Chạy test: tiến độ, dừng, tạm dừng, bước tiếp | Màn Chạy | Chạy và sửa lỗi; chạy thử trong Studio | M21-01, M19-05 | có | chưa |
 | S-04 | Kết quả từng bước, ảnh, video, trace | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
-| S-05 | Lịch sử chạy, lọc, so sánh | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | có | chưa |
-| S-06 | Môi trường và bí mật | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | chưa |
-| S-07 | Cài đặt: ngôn ngữ, trình duyệt, timeout, thư mục kết quả | Màn Cài đặt | Cài đặt → Chung | M22-05 | có | chưa |
+| S-05 | Lịch sử chạy, lọc, so sánh | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | có | xong |
+| S-06 | Môi trường và bí mật | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | xong |
+| S-07 | Cài đặt: ngôn ngữ, trình duyệt, timeout, thư mục kết quả | Màn Cài đặt | Cài đặt → Chung | M22-05 | có | xong |
 | S-08 | Onboarding + test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
 
 ## Trải nghiệm (U)
@@ -146,12 +146,12 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| G-01 | Chọn trình duyệt | Màn Cài đặt | Cài đặt → Chung | M22-05 | có | chưa |
+| G-01 | Chọn trình duyệt | Màn Cài đặt | Cài đặt → Chung | M22-05 | có | xong |
 | G-03 | Kích thước màn hình, mobile | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
 | G-05 | Hiện/ẩn trình duyệt | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
-| G-06 | Proxy theo môi trường | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
-| G-07 | SSH tunnel | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
-| G-08 | Hướng dẫn VPN → SSH | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
+| G-06 | Proxy theo môi trường | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
+| G-07 | SSH tunnel | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
+| G-08 | Hướng dẫn VPN → SSH | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
 | H-01 | Chạy test, bộ test, tag | Màn Test → bộ test (hộp thoại) | Sidebar bộ test + hộp thoại bộ test | M22-02, M21-03 | có | chưa |
 | H-02 | Chọn môi trường | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
 | H-03 | Từng bước, breakpoint, từ bước X, chạy chậm | Màn Chạy | Chạy và sửa lỗi; chạy thử trong Studio | M21-01, M19-05 | có | chưa |
@@ -168,8 +168,8 @@
 |---|---|---|---|---|---|---|
 | J-01 | Kho phần tử | Màn Phần tử; ô Phần tử trong panel | Studio → tab Phần tử + Thư viện | M19-03, M21-02 | có | chưa |
 | J-02 | Tìm nơi dùng | Màn Phần tử; ô Phần tử trong panel | Studio → tab Phần tử + Thư viện | M19-03, M21-02 | có | chưa |
-| J-03 | Xuất/nhập | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
-| J-04 | Nhân bản test/bước | Màn Test (cây) | Test: bảng cây | M22-01 | có | chưa |
+| J-03 | Xuất/nhập | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | xong |
+| J-04 | Nhân bản test/bước | Màn Test (cây) | Test: bảng cây | M22-01 | có | xong |
 | J-06 | Undo/redo | Soạn test → bảng bước | Studio → bảng bước | M19-01 | có | xong |
 | K-01 | Ghi thao tác | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | K-02 | Gộp thao tác thừa | Không có giao diện | — | — | — | nền |
@@ -187,19 +187,19 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| O-01 | Cấp Sản phẩm | Màn Test (cây) | Test: bảng cây | M22-01 | có | chưa |
-| O-02 | Ma trận Môi trường × Sản phẩm | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | chưa |
-| O-03 | Loại và màu môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | chưa |
+| O-01 | Cấp Sản phẩm | Màn Test (cây) | Test: bảng cây | M22-01 | có | xong |
+| O-02 | Ma trận Môi trường × Sản phẩm | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | xong |
+| O-03 | Loại và màu môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | xong |
 | O-04 | Kế thừa biến, giá trị hiệu lực | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | xong |
 | O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | xong |
 | O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | O-07 | Tài nguyên dùng chung nhiều cấp | Màn Phần tử → thư viện dùng chung | Thư viện (Bước chung, dùng chéo dự án) | M21-02 | có | chưa |
 | O-08 | Chuyển dự án, tìm toàn workspace | Sidebar → chọn dự án, ⌘K | Sidebar → chọn dự án, ⌘K | M18-02, M22-06 | có | chưa |
 | O-09 | Chạy ma trận | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
-| O-10 | Dashboard theo cấp | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
-| O-11 | Mỗi dự án một thư mục | Sidebar → mở thư mục; hộp thoại xung đột, secret thiếu | Cài đặt → Dự án và nhóm; hộp thoại mới | M22-07 | có | chưa |
-| O-12 | Tạo từ mẫu, nhân bản dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
-| O-13 | Phiên bản sản phẩm, báo cáo release | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | có | chưa |
+| O-10 | Dashboard theo cấp | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | xong |
+| O-11 | Mỗi dự án một thư mục | Sidebar → mở thư mục; hộp thoại xung đột, secret thiếu | Cài đặt → Dự án và nhóm; hộp thoại mới | M22-07 | có | xong |
+| O-12 | Tạo từ mẫu, nhân bản dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | xong |
+| O-13 | Phiên bản sản phẩm, báo cáo release | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | có | xong |
 
 ## Sửa khi lỗi (FX)
 
@@ -236,15 +236,15 @@
 | R-12 | Bảo mật cơ bản | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | R-13 | Back/Refresh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | R-14 | Import đặc tả từ Excel | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | có | chưa |
-| R-15 | Mẫu theo loại dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
+| R-15 | Mẫu theo loại dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | xong |
 | CV-01 | Nhãn kỹ thuật, đặc tính | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
-| CV-02 | Độ phủ trang | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
-| CV-03 | Độ phủ phần tử | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
-| CV-04 | Độ phủ checklist | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
-| CV-05 | Độ phủ yêu cầu | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
+| CV-02 | Độ phủ trang | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
+| CV-03 | Độ phủ phần tử | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
+| CV-04 | Độ phủ checklist | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
+| CV-05 | Độ phủ yêu cầu | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
 | CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
 | CV-08 | Nhắc sinh thêm case sau ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
-| CV-09 | Điểm độ phủ, xu hướng | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
+| CV-09 | Điểm độ phủ, xu hướng | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | xong |
 
 ## Dữ liệu và bảng (P, Q)
 
@@ -259,7 +259,7 @@
 | P-07 | Hàm ngày nghiệp vụ | Màn Công thức | Studio → tab Công thức + Thư viện | M19-04 | có | xong |
 | P-08 | Sinh tổ hợp dữ liệu | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | xong |
 | P-09 | Sinh file upload | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| P-10 | Định dạng VN theo môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | chưa |
+| P-10 | Định dạng VN theo môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | có | xong |
 | Q-01 | Mọi dòng thỏa điều kiện | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Q-02 | Bảng được sắp xếp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Q-03 | Duyệt mọi trang, khớp tổng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
@@ -267,7 +267,7 @@
 | Q-05 | Thời gian phản hồi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Q-07 | Đối chiếu UI = API = DB | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Q-08 | Thao tác lặp nhanh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| Q-09 | Ma trận phân quyền | Màn Phân quyền | Test → Tạo mới → Test phân quyền; ma trận ở Cài đặt | M22-02, M22-07 | có | chưa |
+| Q-09 | Ma trận phân quyền | Màn Phân quyền | Test → Tạo mới → Test phân quyền; ma trận ở Cài đặt | M22-02, M22-07 | có | xong |
 | Q-10 | Chuyển trạng thái | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 
 ## Web thực tế (V, Y, W)
@@ -278,7 +278,7 @@
 | V-02 | Phạm vi khi mở tab | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | V-03 | So sánh 2 nơi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | V-04 | Đồng bộ realtime | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| V-06 | So sánh 2 môi trường | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | có | chưa |
+| V-06 | So sánh 2 môi trường | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | có | xong |
 | V-07 | Điểm kiểm tra lan truyền | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Y-01 | Giả lập thời gian | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Y-02 | Giả lập mạng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
@@ -288,44 +288,44 @@
 | Y-06 | SEO/meta | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Y-07 | Đa ngôn ngữ web cần test | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | Y-09 | Vỡ bố cục | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| W-01 | HTTP Basic/NTLM | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
-| W-02 | Client certificate | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
+| W-01 | HTTP Basic/NTLM | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
+| W-02 | Client certificate | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
 | W-03 | Grid phức tạp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | W-04 | Control phức tạp (cả khi ghi) | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | W-05 | Shadow DOM | Không có giao diện | — | — | — | nền |
 | W-06 | Upload input ẩn, kéo thả | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | W-07 | In/PDF | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | W-08 | Session hết hạn | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| W-09 | Popup toàn cục | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
+| W-09 | Popup toàn cục | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
 | W-10 | Môi trường được bảo vệ | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
 
 ## Team và tích hợp (T, X)
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| T-01 | Dự án dạng thư mục, Git, xung đột, khóa mềm | Sidebar → mở thư mục; hộp thoại xung đột, secret thiếu | Cài đặt → Dự án và nhóm; hộp thoại mới | M22-07 | có | chưa |
-| T-02 | Đợt test | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | có | chưa |
-| T-03 | Case thủ công | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | có | chưa |
-| T-04 | Yêu cầu/ticket | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
+| T-01 | Dự án dạng thư mục, Git, xung đột, khóa mềm | Sidebar → mở thư mục; hộp thoại xung đột, secret thiếu | Cài đặt → Dự án và nhóm; hộp thoại mới | M22-07 | có | xong |
+| T-02 | Đợt test | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | có | xong |
+| T-03 | Case thủ công | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | có | xong |
+| T-04 | Yêu cầu/ticket | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | xong |
 | T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | xong |
-| T-07 | Xu hướng, chập chờn, chậm nhất | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
+| T-07 | Xu hướng, chập chờn, chậm nhất | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | xong |
 | X-01 | Báo cáo Excel/PDF | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | có | chưa |
 | X-02 | Copy báo cáo bug, tạo issue | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | có | chưa |
-| X-03 | Thông báo webhook/email | Cài đặt → Thông báo / công cụ lỗi | Cài đặt → Tích hợp | M22-05 | có | chưa |
+| X-03 | Thông báo webhook/email | Cài đặt → Thông báo / công cụ lỗi | Cài đặt → Tích hợp | M22-05 | có | xong |
 | X-04 | CLI, lịch chạy, JUnit | Dòng lệnh `kiemi` | Giữ nguyên | — | — | nền |
-| X-05 | Query DB + kết nối | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | chưa |
+| X-05 | Query DB + kết nối | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | có | xong |
 | X-06 | Email/OTP | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | X-07 | Mock API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
-| X-08 | Nhập case từ Excel | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | có | chưa |
+| X-08 | Nhập case từ Excel | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | có | xong |
 
 ## Trợ lý AI (AI)
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| AI-01 | Cấu hình nhà cung cấp, khóa | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | chưa |
+| AI-01 | Cấu hình nhà cung cấp, khóa | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | xong |
 | AI-02 | Che dữ liệu, xem dữ liệu sẽ gửi | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-03 | Duyệt kết quả AI bằng diff | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
-| AI-04 | Chi phí, giới hạn tháng | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | chưa |
+| AI-04 | Chi phí, giới hạn tháng | Cài đặt → Trợ lý AI | Cài đặt → Trợ lý AI | M22-05 | có | xong |
 | AI-05 | Mô tả → bước | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-06 | Tài liệu → test | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
 | AI-08 | Gợi ý case nghiệp vụ | Panel Trợ lý (icon trên thanh trên) | Studio và mọi màn → "Trợ lý ⌘J" | M20-04 | có | xong |
@@ -394,29 +394,29 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 | `features/run/quick-fixes.tsx` | M21-04 | chưa |
 | `features/run/create-issue-button.tsx` | M21-04 | chưa |
 | `features/ai/suggest-fix-button.tsx` | M21-04 | chưa |
-| `features/tests/tests-screen.tsx` | M22-01, M22-02 | chưa |
-| `features/dashboard/dashboard-screen.tsx` | M22-03 | chưa |
-| `features/history/history-screen.tsx` | M22-03 | chưa |
-| `features/history/compare-dialog.tsx` | M22-03 | chưa |
-| `features/plans/plans-screen.tsx` | M22-04 | chưa |
-| `features/manual/manual-screen.tsx` | M22-04 | chưa |
-| `features/manual/import-panel.tsx` | M22-04 | chưa |
-| `features/test-coverage/coverage-screen.tsx` | M22-04 | chưa |
-| `features/test-coverage/elements-panel.tsx` | M22-04 | chưa |
-| `features/test-coverage/requirements-panel.tsx` | M22-04 | chưa |
-| `features/settings/settings-screen.tsx` | M22-05 | chưa |
-| `features/environments/environments-screen.tsx` | M22-05 | chưa |
-| `features/ai/ai-section.tsx` | M22-05 | chưa |
-| `features/notify/notify-section.tsx` | M22-05 | chưa |
-| `components/command-palette.tsx` | M22-06 | chưa |
-| `features/permissions/permissions-screen.tsx` | M22-07 | chưa |
-| `features/projects/folder-dialogs.tsx` | M22-07 | chưa |
-| `features/environments/client-certs.tsx` | M22-07 | chưa |
-| `features/environments/db-connections.tsx` | M22-07 | chưa |
-| `features/environments/http-auth.tsx` | M22-07 | chưa |
-| `features/environments/popup-rules.tsx` | M22-07 | chưa |
-| `features/update/update-notice.tsx` | M22-07 | chưa |
-| `features/update/update-section.tsx` | M22-07 | chưa |
+| `features/tests/tests-screen.tsx` | M22-01, M22-02 | xong |
+| `features/dashboard/dashboard-screen.tsx` | M22-03 | xong |
+| `features/history/history-screen.tsx` | M22-03 | xong |
+| `features/history/compare-dialog.tsx` | M22-03 | xong |
+| `features/plans/plans-screen.tsx` | M22-04 | xong |
+| `features/manual/manual-screen.tsx` | M22-04 | xong |
+| `features/manual/import-panel.tsx` | M22-04 | xong |
+| `features/test-coverage/coverage-screen.tsx` | M22-04 | xong |
+| `features/test-coverage/elements-panel.tsx` | M22-04 | xong |
+| `features/test-coverage/requirements-panel.tsx` | M22-04 | xong |
+| `features/settings/settings-screen.tsx` | M22-05 | xong |
+| `features/environments/environments-screen.tsx` | M22-05 | xong |
+| `features/ai/ai-section.tsx` | M22-05 | xong |
+| `features/notify/notify-section.tsx` | M22-05 | xong |
+| `components/command-palette.tsx` | M22-06 | xong |
+| `features/permissions/permissions-screen.tsx` | M22-07 | xong |
+| `features/projects/folder-dialogs.tsx` | M22-07 | xong |
+| `features/environments/client-certs.tsx` | M22-07 | xong |
+| `features/environments/db-connections.tsx` | M22-07 | xong |
+| `features/environments/http-auth.tsx` | M22-07 | xong |
+| `features/environments/popup-rules.tsx` | M22-07 | xong |
+| `features/update/update-notice.tsx` | M22-07 | xong |
+| `features/update/update-section.tsx` | M22-07 | xong |
 | `components/mascot/mascot.tsx` | M23-01 | chưa |
 | `features/onboarding/tour.tsx` | M23-01 | chưa |
 | `features/onboarding/welcome-dialog.tsx` | M23-01 | chưa |
