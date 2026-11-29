@@ -137,6 +137,16 @@ export const viUi = {
   },
   studio: {
     check: {
+      noElement: 'Không cần chỉ vào phần tử',
+      groups: {
+        page: 'Trang và thông báo',
+        values: 'Số, ngày, tính toán',
+        network: 'Request, API, cơ sở dữ liệu',
+        files: 'File và email',
+        forms: 'Biểu mẫu',
+        time: 'Thời gian thực',
+        site: 'Cả trang web',
+      },
       observed: 'Giá trị đang thấy',
       fromVariable: 'Biến / bí mật',
       fromColumn: 'Cột dữ liệu',

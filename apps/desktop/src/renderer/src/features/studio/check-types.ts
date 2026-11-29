@@ -81,9 +81,14 @@ export const targetFor = (type: string, picked: PickedElement): Locator =>
     ? (picked.table ?? picked.locator)
     : picked.locator;
 
+/** Inner step lists (timed, propagate): filled in the step list after the check is added. */
+const NESTED = new Set(['steps', 'elseSteps']);
+
 export function draftParams(info: ActionInfo, picked?: PickedElement): Record<string, unknown> {
+  const schema = info.schema as JsonSchema;
   return {
     ...defaultParams(info.schema),
+    ...Object.fromEntries((schema.required ?? []).filter((n) => NESTED.has(n)).map((n) => [n, []])),
     ...(picked ? { target: targetFor(info.type, picked) } : {}),
   };
 }
@@ -91,15 +96,51 @@ export function draftParams(info: ActionInfo, picked?: PickedElement): Record<st
 /** Required params still empty: the check cannot be added yet. */
 export function missingParams(info: ActionInfo, params: Record<string, unknown>): string[] {
   const schema = info.schema as JsonSchema;
-  return (schema.required ?? []).filter((name) => {
-    if (schema.properties?.[name]?.default !== undefined) return false;
+  const empty = (v: unknown) => v === undefined || v === '';
+  const missing = (schema.required ?? []).filter((name) => {
+    if (NESTED.has(name) || schema.properties?.[name]?.default !== undefined) return false;
     const v = params[name];
-    return v === undefined || v === '' || (Array.isArray(v) && v.length === 0);
+    return empty(v) || (Array.isArray(v) && v.length === 0);
   });
+  // Rules the JSON schema cannot say: something to compare, and something to compare it with.
+  if (OPTIONAL_TARGET.has(info.type) && !params.target && empty(params.actual)) {
+    missing.push('actual');
+  }
+  if (info.type === 'assertExpected' && empty(params.data) && empty(params.formula)) {
+    missing.push('formula');
+  }
+  return missing;
 }
 
+/** Checks that compare an element, or a value such as a variable. */
+const OPTIONAL_TARGET = new Set(['assertNumber', 'assertDate', 'assertExpected']);
+
+/**
+ * What can be added without pointing at the page, as "Thêm kiểm tra" groups it
+ * (`docs/design/PARITY.md`). Also the data steps that check what they read. A test compares
+ * this with the registry, so a new check cannot be forgotten [K-07].
+ */
+export const CHECK_GROUPS = {
+  page: [
+    'assertUrl',
+    'assertTitle',
+    'assertToast',
+    'assertTabCount',
+    'assertSeo',
+    'assertI18n',
+    'assertLayout',
+  ],
+  values: ['assertVariable', 'assertNumber', 'assertDate', 'assertExpected', 'assertSame'],
+  network: ['assertRequest', 'api', 'queryDb', 'assertLayers'],
+  files: ['download', 'printToFile', 'readMail'],
+  forms: ['assertTabOrder', 'assertButtons', 'assertLeaveWarning'],
+  time: ['timed', 'propagate'],
+  site: ['crawl', 'securityScan'],
+} as const;
+export type CheckGroup = keyof typeof CHECK_GROUPS;
+
 /** Params that hold what is expected: typed as plain text, filled from any source [K-07]. */
-const EXPECTED = ['value', 'max', 'formula', 'data'] as const;
+const EXPECTED = ['value', 'max', 'formula', 'data', 'actual'] as const;
 const PLAIN = new Set<string>([...EXPECTED, 'tolerance', 'tolerancePercent']);
 
 type Prop = NonNullable<JsonSchema['properties']>[string];

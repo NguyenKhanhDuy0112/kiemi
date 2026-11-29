@@ -4,7 +4,9 @@ import type { Locator } from '@kiemi/schema';
 import type { ActionInfo } from '@renderer/lib/actions';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import type { JsonSchema } from '../editor/schema-form';
 import {
+  CHECK_GROUPS,
   draftParams,
   elementChecks,
   elementKind,
@@ -62,5 +64,42 @@ describe('checks for a pointed element [K-07]', () => {
     expect(draftParams(state, cell).target).toBe(cell.locator);
     expect(missingParams(state, draftParams(state, cell))).toEqual(['state']);
     expect(missingParams(state, { ...draftParams(state, cell), state: 'enabled' })).toEqual([]);
+  });
+});
+
+describe('every check can be added while recording [K-07]', () => {
+  const grouped = new Set<string>(Object.values(CHECK_GROUPS).flat());
+  const asserts = actions.filter((a) => a.group === 'assert');
+  const props = (a: ActionInfo) => (a.schema as JsonSchema).properties ?? {};
+
+  it('is offered by pointing at an element, or in the list that needs no element', () => {
+    const byElement = new Set(elementChecks(actions).map((a) => a.type));
+    const lost = asserts.filter((a) => !byElement.has(a.type) && !grouped.has(a.type));
+    expect(lost.map((a) => a.type)).toEqual([]);
+  });
+
+  it('lists every check that works without an element', () => {
+    const without = asserts.filter(
+      (a) => !('target' in props(a)) || !(a.schema as JsonSchema).required?.includes('target'),
+    );
+    // Checks whose target is optional but still the point of them stay with the element.
+    const elementOnly = ['assertVisible', 'assertState', 'assertText', 'assertValue'];
+    const lost = without.filter((a) => !grouped.has(a.type) && !elementOnly.includes(a.type));
+    expect(lost.map((a) => a.type)).toEqual([]);
+  });
+
+  it('only names actions the registry has, each once', () => {
+    const known = new Set(actions.map((a) => a.type));
+    const all = Object.values(CHECK_GROUPS).flat();
+    expect(all.filter((t) => !known.has(t))).toEqual([]);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it('asks for something to compare when no element is pointed at', () => {
+    const number = actions.find((a) => a.type === 'assertNumber') as ActionInfo;
+    expect(missingParams(number, { ...draftParams(number), value: '1' })).toEqual(['actual']);
+    const timed = actions.find((a) => a.type === 'timed') as ActionInfo;
+    expect(draftParams(timed).steps).toEqual([]);
+    expect(missingParams(timed, { ...draftParams(timed), maxSeconds: 3 })).toEqual([]);
   });
 });

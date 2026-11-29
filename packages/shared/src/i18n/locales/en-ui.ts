@@ -138,6 +138,16 @@ export const enUi = {
   },
   studio: {
     check: {
+      noElement: 'No element needed',
+      groups: {
+        page: 'Page and messages',
+        values: 'Numbers, dates, calculations',
+        network: 'Requests, API, database',
+        files: 'Files and email',
+        forms: 'Forms',
+        time: 'Real time',
+        site: 'Whole website',
+      },
       observed: 'What the page shows',
       fromVariable: 'Variable / secret',
       fromColumn: 'Data column',

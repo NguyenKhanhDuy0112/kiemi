@@ -13,6 +13,7 @@ import { useRecordStore } from '../record/record-store';
 import { addRecordedStep } from './add-recorded-step';
 import { CheckForm } from './check-form';
 import {
+  CHECK_GROUPS,
   draftParams,
   elementChecks,
   missingParams,
@@ -38,7 +39,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
   const [mode, setMode] = useState<'hard' | 'soft'>('hard');
 
   const forElement = elementChecks(actions);
-  const byType = new Map(forElement.map((a) => [a.type, a]));
+  const byType = new Map(actions.map((a) => [a.type, a]));
   const label = (type: string) => tx(`ui.steps.${type}.label`, undefined, type);
 
   const point = async () => {
@@ -53,8 +54,15 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     }
   };
 
-  const choose = (info: ActionInfo) =>
-    setDraft({ type: info.type, params: draftParams(info, picked ?? undefined) });
+  const [withElement, setWithElement] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const choose = (info: ActionInfo, element: boolean) => {
+    setWithElement(element);
+    setDraft({
+      type: info.type,
+      params: draftParams(info, element ? (picked ?? undefined) : undefined),
+    });
+  };
 
   const info = draft ? byType.get(draft.type) : undefined;
   const missing = info && draft ? missingParams(info, draft.params) : [];
@@ -77,7 +85,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     </Button>
   );
 
-  const list = (types: readonly string[]) => (
+  const list = (types: readonly string[], element: boolean) => (
     <ul className="rounded-md border">
       {types.flatMap((type) => {
         const item = byType.get(type);
@@ -88,7 +96,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               type="button"
               data-check={type}
               className="flex min-h-9 w-full items-center gap-2 px-3 text-left hover:bg-accent"
-              onClick={() => choose(item)}
+              onClick={() => choose(item, element)}
             >
               <span className="min-w-0 flex-1 truncate">{label(type)}</span>
               <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -99,33 +107,40 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     </ul>
   );
 
-  if (!picked) {
-    return (
-      <div className="flex flex-col gap-3 p-3 text-sm">
-        <p className="text-muted-foreground">{tx('ui.studio.check.intro')}</p>
-        {pointButton}
-      </div>
-    );
-  }
-
-  const suggested = suggestedChecks(picked);
+  const suggested = picked ? suggestedChecks(picked) : [];
   const others = forElement.map((a) => a.type).filter((t) => !suggested.includes(t));
-  const shown = picked.seen.value ?? picked.seen.text;
+  const shown = picked?.seen.value ?? picked?.seen.text;
+  const target = picked && withElement ? picked : null;
+
+  const withoutElement = (
+    <section aria-label={tx('ui.studio.check.noElement')}>
+      <h3 className="mb-1 font-semibold">{tx('ui.studio.check.noElement')}</h3>
+      {Object.entries(CHECK_GROUPS).map(([group, types]) => {
+        const open = openGroup === group;
+        return (
+          <div key={group} className="border-b">
+            <button
+              type="button"
+              className="flex min-h-9 w-full items-center gap-1.5 text-left"
+              aria-expanded={open}
+              onClick={() => setOpenGroup(open ? null : group)}
+            >
+              {open ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
+              <span className="min-w-0 flex-1 truncate">
+                {tx(`ui.studio.check.groups.${group}`)}
+              </span>
+              <span className="text-[13px] text-muted-foreground">{types.length}</span>
+            </button>
+            {open && <div className="pb-2">{list(types, false)}</div>}
+          </div>
+        );
+      })}
+    </section>
+  );
 
   return (
     <div className="flex min-h-full flex-col text-sm">
       <div className="flex flex-1 flex-col gap-3 p-3">
-        <div className="rounded-md border bg-background p-2">
-          <div className="font-semibold break-words">
-            {describeTarget(picked.locator, elements ?? {}, tx)}
-          </div>
-          {shown !== undefined && (
-            <div className="line-clamp-2 text-[13px] text-muted-foreground">
-              {tx('ui.studio.check.shows', { value: shown })}
-            </div>
-          )}
-        </div>
-        {pointButton}
         {draft && info ? (
           <>
             <button
@@ -141,24 +156,44 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               info={info}
               params={draft.params}
               elements={elements ?? {}}
-              observed={picked ? observedValue(draft.type, picked) : undefined}
+              observed={target ? observedValue(draft.type, target) : undefined}
               onChange={(params) => setDraft({ type: draft.type, params })}
             />
           </>
         ) : (
           <>
-            <h3 className="font-semibold">{tx('ui.studio.check.suited')}</h3>
-            {list(suggested)}
-            <button
-              type="button"
-              className="flex items-center gap-1 self-start font-medium"
-              aria-expanded={all}
-              onClick={() => setAll(!all)}
-            >
-              {all ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
-              {tx('ui.studio.check.others', { count: others.length })}
-            </button>
-            {all && list(others)}
+            {picked ? (
+              <div className="rounded-md border bg-background p-2">
+                <div className="font-semibold break-words">
+                  {describeTarget(picked.locator, elements ?? {}, tx)}
+                </div>
+                {shown !== undefined && (
+                  <div className="line-clamp-2 text-[13px] text-muted-foreground">
+                    {tx('ui.studio.check.shows', { value: shown })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="text-muted-foreground">{tx('ui.studio.check.intro')}</p>
+            )}
+            {pointButton}
+            {picked && (
+              <>
+                <h3 className="font-semibold">{tx('ui.studio.check.suited')}</h3>
+                {list(suggested, true)}
+                <button
+                  type="button"
+                  className="flex items-center gap-1 self-start font-medium"
+                  aria-expanded={all}
+                  onClick={() => setAll(!all)}
+                >
+                  {all ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
+                  {tx('ui.studio.check.others', { count: others.length })}
+                </button>
+                {all && list(others, true)}
+              </>
+            )}
+            {withoutElement}
           </>
         )}
       </div>
