@@ -230,7 +230,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M18-01** Design token sáng/tối + test tương phản [U-12, U-19, U-13]
 - [x] **M18-02** Khung app: logo, sidebar kiểu mới (chưa gỡ mục nào), thanh trên, quy tắc một nút chính [U-25, U-23, U-26]
 - [x] **M18-03** Component trạng thái bước + chuyển động (trượt vào, skeleton, quay, tick, tiến độ), áp vào bảng bước và màn Chạy hiện tại [U-27, U-17]
-- [ ] **M18-04** Cập nhật skill `branding` theo UI-REDESIGN [U-26]
+- [x] **M18-04** Cập nhật skill `branding` theo UI-REDESIGN [U-26]
 - [ ] **M18-05** Cây test: ＋ trên dòng, tự mở thư mục cha khi tạo (sửa nhanh lỗi "không tạo được thư mục lồng") [U-21]
 - [ ] **M18-06** Khuôn chung cho hộp thoại, menu, toast, màn rỗng (`name-dialog`, `empty-state`) [U-26, U-24]
 
