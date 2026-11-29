@@ -6,26 +6,11 @@ import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, Loader2, Send, Sparkles, X } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { fileToBase64 } from '../editor/editor-tabs';
-
-type Chat = Awaited<ReturnType<typeof trpcClient.ai.chat.mutate>>;
-type Proposal = NonNullable<Chat['proposal']>;
-interface CaseRow {
-  id: string;
-  group: string;
-  name: string;
-  expected: string;
-}
-interface Msg {
-  role: 'user' | 'assistant';
-  text: string;
-  proposal?: Proposal | null;
-  problems?: string[];
-  /** Proposal already accepted or dismissed. */
-  done?: boolean;
-}
+import { AiSection } from './ai-section';
+import { type CaseRow, type Chat, type Proposal, useChatStore } from './chat-store';
 
 const stepLabel = (s: Record<string, unknown>): string =>
   `${String(s.action)} ${JSON.stringify(s.params ?? {}).slice(0, 80)}`;
@@ -93,7 +78,7 @@ function CasesCard({
 }
 
 /** Assistant chat in every screen [AI-13]: it only proposes, the person approves each change. */
-export function ChatPanel() {
+export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   const tx = useTx();
   const qc = useQueryClient();
   const projectId = useAppStore((s) => s.projectId) ?? '';
@@ -101,8 +86,8 @@ export function ChatPanel() {
   const openTest = useAppStore((s) => s.openTest);
   const setView = useAppStore((s) => s.setView);
   const settings = useQuery({ ...trpc.ai.get.queryOptions({ projectId }), enabled: !!projectId });
-  const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [cases, setCases] = useState<CaseRow[]>([]);
+  const { msgs, cases, setMsgs, setCases, forProject } = useChatStore();
+  useEffect(() => forProject(projectId), [forProject, projectId]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{
@@ -238,37 +223,34 @@ export function ChatPanel() {
 
   return (
     <aside
-      className="flex w-96 shrink-0 flex-col border-l bg-background"
+      className={
+        embedded
+          ? 'flex min-h-0 flex-1 flex-col'
+          : 'flex w-96 shrink-0 flex-col border-l bg-background'
+      }
       aria-label={tx('ui.ai.chat.title')}
       data-testid="ai-panel"
     >
-      <div className="flex items-center gap-2 border-b px-3 py-2">
-        <Sparkles className="size-4 text-muted-foreground" aria-hidden />
-        <span className="text-sm font-medium">{tx('ui.ai.chat.title')}</span>
-        <Button
-          size="icon"
-          variant="ghost"
-          className="ml-auto"
-          aria-label={tx('ui.actions.close')}
-          onClick={() => setAiOpen(false)}
-        >
-          <X />
-        </Button>
-      </div>
+      {!embedded && (
+        <div className="flex items-center gap-2 border-b px-3 py-2">
+          <Sparkles className="size-4 text-muted-foreground" aria-hidden />
+          <span className="text-sm font-medium">{tx('ui.ai.chat.title')}</span>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="ml-auto"
+            aria-label={tx('ui.actions.close')}
+            onClick={() => setAiOpen(false)}
+          >
+            <X />
+          </Button>
+        </div>
+      )}
 
       {!enabled ? (
-        <div className="flex flex-col gap-2 p-4 text-sm text-muted-foreground">
+        <div className="flex flex-col gap-3 overflow-y-auto p-3 text-sm text-muted-foreground">
           <p>{tx('ui.ai.chat.off')}</p>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              setView('settings');
-              setAiOpen(false);
-            }}
-          >
-            {tx('ui.ai.chat.openSettings')}
-          </Button>
+          <AiSection />
         </div>
       ) : (
         <>

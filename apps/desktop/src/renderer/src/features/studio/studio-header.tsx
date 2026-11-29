@@ -53,8 +53,9 @@ export function StudioHeader({
 }) {
   const tx = useTx();
   const openTest = useAppStore((s) => s.openTest);
-  const aiOpen = useAppStore((s) => s.aiOpen);
-  const setAiOpen = useAppStore((s) => s.setAiOpen);
+  const assistantOpen = useEditorStore((s) => s.panel === 'assistant');
+  const openPanel = useEditorStore((s) => s.openPanel);
+  const toggleAssistant = () => openPanel(assistantOpen ? 'step' : 'assistant');
   const undo = useEditorStore((s) => s.undo);
   const redo = useEditorStore((s) => s.redo);
   const undoable = useEditorStore(canUndo);
@@ -109,9 +110,9 @@ export function StudioHeader({
         <Button
           variant="outline"
           size="sm"
-          aria-pressed={aiOpen}
+          aria-pressed={assistantOpen}
           data-testid="ai-toggle"
-          onClick={() => setAiOpen(!aiOpen)}
+          onClick={toggleAssistant}
         >
           <MessageSquare /> {tx('ui.studio.assistant')}
         </Button>
@@ -133,7 +134,7 @@ export function StudioHeader({
               <Icon /> {tx(`ui.editor.${key}`)}
             </DropdownMenuItem>
           ))}
-          <DropdownMenuItem onSelect={() => setAiOpen(!aiOpen)}>
+          <DropdownMenuItem onSelect={toggleAssistant}>
             <MessageSquare /> {tx('ui.studio.assistant')}
           </DropdownMenuItem>
         </DropdownMenuContent>

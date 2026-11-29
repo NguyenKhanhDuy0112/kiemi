@@ -17,7 +17,8 @@ export type StudioPanel =
   | 'recordLog'
   | 'values'
   | 'quality'
-  | 'forms';
+  | 'forms'
+  | 'assistant';
 
 interface EditorState {
   testId: string | null;

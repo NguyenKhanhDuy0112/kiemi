@@ -24,6 +24,7 @@ import {
   ScrollText,
   ShieldCheck,
   Sigma,
+  Sparkles,
   SquarePen,
   Table2,
   TriangleAlert,
@@ -31,6 +32,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
+import { ChatPanel } from '../ai/chat-panel';
 import { type StudioPanel, useEditorStore } from '../editor/editor-store';
 import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
 import { HistoryDialog } from '../editor/history-dialog';
@@ -59,6 +61,7 @@ const PANELS = [
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
   { panel: 'recordLog', icon: ScrollText, title: 'ui.record.log.title' },
+  { panel: 'assistant', icon: Sparkles, title: 'ui.ai.chat.title' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
 ] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
 
@@ -177,6 +180,11 @@ export function WorkPanel({
         {panel === 'forms' && (
           <div className="p-3">
             <FormsEditor />
+          </div>
+        )}
+        {panel === 'assistant' && (
+          <div className="flex h-full min-h-0 flex-col">
+            <ChatPanel embedded />
           </div>
         )}
         {panel === 'sessions' && <SessionsTab />}

@@ -159,7 +159,7 @@ export function App() {
             ) : null}
           </Suspense>
         </SidebarInset>
-        {projectId && aiOpen && <ChatPanel />}
+        {projectId && aiOpen && !inStudio && <ChatPanel />}
         <CommandPalette />
         <WelcomeDialog />
         <ProtectedConfirmDialog />
