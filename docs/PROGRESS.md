@@ -6,15 +6,10 @@
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
 ## Đang làm dở
-M19 trên nhánh `milestone/m19-studio` (đã push, chưa mở PR). Xong M19-00, 01a–01c. **Chờ chủ dự án chốt cách chia M19-02 → M19-05** (đều vượt ngưỡng CLAUDE.md §2), chốt xong ghi vào ROADMAP:
-- 02a Bảng "Thêm bước ( / )" theo nhóm, có tìm; nút "Thêm kiểm tra" mở cùng bảng, lọc nhóm kiểm tra · 02b Chi tiết bước theo mockup ("Bước N · …", Chạy từ bước này, ⋯, Nâng cao)
-- 03a Biến và bí mật · 03b Dữ liệu · 03c Phần tử
-- 04a ƒx ở ô giá trị, chèn biến/công thức không gõ `{{ }}` · 04b Bảng Công thức: tạo mới, chạy thử từng bước, nơi dùng
-- 05a Chạy thử và xem kết quả ngay trong Studio · 05b Đổi môi trường (cảnh báo/chặn Production), thêm biến/bí mật còn thiếu
-Task cuối milestone: kiểm tra luồng chính trên app thật, cập nhật cột code của `docs/design/PARITY.md`.
+M19 trên nhánh `milestone/m19-studio` (đã push, chưa mở PR). Xong M19-00, 01a–01c. Cách chia M19-02 → 05 đã chốt (ghi trong ROADMAP). Task cuối milestone: kiểm tra luồng chính trên app thật, cập nhật cột code của `docs/design/PARITY.md`.
 
 ## Tiếp theo
-**M19-02** (sau khi chốt cách chia). Đọc `docs/design/UI-REDESIGN.md` trước.
+**M19-02a** → M19-05b. Đọc `docs/design/UI-REDESIGN.md` trước.
 
 ## Lưu ý cho task sau
 - Studio: `features/studio/` + `editor/editor-screen.tsx`; nội dung bảng phải = `editor-store.panel` (thêm loại vào `StudioPanel` + `PANELS` ở `work-panel.tsx`; `select(id)` tự về chi tiết). Lưu: `unversioned`/`keepVersion`, gọi `startSession()` khi Chạy (T-05).
