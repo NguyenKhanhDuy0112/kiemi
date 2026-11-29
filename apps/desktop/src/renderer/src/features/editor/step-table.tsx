@@ -15,6 +15,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Step } from '@kiemi/schema';
+import { describeRunError } from '@kiemi/shared';
 import { PendingStep } from '@renderer/components/pending-step';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
@@ -29,6 +30,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu';
+import { useT } from '@renderer/i18n/use-t';
 import { groupActions, useActions } from '@renderer/lib/actions';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
@@ -43,11 +45,11 @@ import {
   StepForward,
   Trash2,
 } from 'lucide-react';
-import { memo, useMemo } from 'react';
+import { Fragment, memo, useMemo } from 'react';
 import { toast } from 'sonner';
 import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
-import { StepStatusIcon } from '../run/step-status';
+import { StatusIcon, useStepResult } from '../run/step-status';
 import {
   defaultParams,
   duplicateStep,
@@ -156,6 +158,20 @@ interface StepRowProps {
   onRunFrom?: ((stepId: string) => void) | undefined;
 }
 
+function StepDuration({ ms }: { ms: number }) {
+  const tx = useTx();
+  const { language } = useT();
+  const value = (ms / 1000).toLocaleString(language, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return (
+    <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">
+      {tx('ui.studio.seconds', { value })}
+    </span>
+  );
+}
+
 /** Rows only re-render when their own step (or position) changes (N-05: 200 steps stay smooth). */
 export function sameRowProps(a: StepRowProps, b: StepRowProps): boolean {
   return (
@@ -196,17 +212,22 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
     id: row.step.id,
   });
   const { step } = row;
+  const result = useStepResult(testId, step.id);
+  const error = result?.error ? describeRunError(result.error, tx).message : undefined;
+  const note = error ?? step.note;
   return (
     <li
       ref={setNodeRef}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
-        paddingLeft: `${row.depth * 24 + 4}px`,
+        paddingLeft: `${row.depth * 24}px`,
       }}
       className={cn(
-        'group flex items-center gap-2 border-b py-1.5 pr-2 text-sm',
-        selected && 'bg-accent',
+        // The selected step is marked by a pale background and a bar on the left [U-26].
+        'group flex min-h-10 items-center gap-1.5 border-b border-l-[3px] border-l-transparent py-1.5 pr-2 text-sm',
+        selected && 'border-l-brand bg-accent',
+        result?.status === 'running' && 'bg-info-soft',
         !step.enabled && 'opacity-55',
         isDragging && 'relative z-10 bg-background shadow-md',
         fresh && 'step-enter',
@@ -220,17 +241,18 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
     >
       <button
         type="button"
-        className="cursor-grab rounded p-0.5 text-muted-foreground hover:bg-muted"
+        className="cursor-grab rounded p-0.5 text-muted-foreground opacity-0 hover:bg-muted group-hover:opacity-100 focus-visible:opacity-100"
         aria-label={tx('ui.editor.dragHandle')}
         {...attributes}
         {...listeners}
       >
         <GripVertical className="size-4" />
       </button>
+      {/* The number column: the run status takes the number's place; a click sets a breakpoint. */}
       <button
         type="button"
         className={cn(
-          'relative w-9 shrink-0 rounded text-right text-xs tabular-nums text-muted-foreground hover:bg-muted',
+          'relative flex h-6 w-9 shrink-0 items-center justify-center rounded text-[13px] tabular-nums text-muted-foreground hover:bg-muted',
           hasBreakpoint && 'font-semibold text-fail-text',
         )}
         title={tx(hasBreakpoint ? 'ui.run.breakpointRemove' : 'ui.run.breakpointAdd')}
@@ -242,11 +264,10 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
         }}
       >
         {hasBreakpoint && (
-          <span className="absolute top-1/2 left-0.5 size-2 -translate-y-1/2 rounded-full bg-fail" />
+          <span className="absolute top-1/2 left-0 size-2 -translate-y-1/2 rounded-full bg-fail" />
         )}
-        {row.no}
+        {result ? <StatusIcon status={result.status} /> : row.no}
       </button>
-      <StepStatusIcon testId={testId} stepId={step.id} />
       <div className="min-w-0 flex-1">
         {elements && (
           <StepSentence
@@ -255,6 +276,14 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
             sharedNames={sharedNames}
             onChipClick={(p) => onChip(step.id, p)}
           />
+        )}
+        {note && (
+          <p
+            className={cn('truncate text-[13px] text-muted-foreground', error && 'text-fail-text')}
+            title={note}
+          >
+            {note}
+          </p>
         )}
       </div>
       {multiSession && <Badge variant="secondary">{step.session}</Badge>}
@@ -265,6 +294,7 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
           <EyeOff /> {tx('ui.editor.disabled')}
         </Badge>
       )}
+      {result?.durationMs !== undefined && <StepDuration ms={result.durationMs} />}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
@@ -357,14 +387,15 @@ export const StepTable = memo(function StepTable({
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={items} strategy={verticalListSortingStrategy}>
         <ul className="flex flex-col" aria-label={tx('ui.editor.tabs.steps')}>
-          {rows.map((row) => (
-            <StepRow
-              key={row.step.id}
-              row={row}
-              sharedNames={sharedNames}
-              onChip={onChip}
-              onRunFrom={onRunFrom}
-            />
+          {rows.map((row, i) => (
+            <Fragment key={row.step.id}>
+              {row.list.kind === 'cleanup' && rows[i - 1]?.list.kind !== 'cleanup' && (
+                <li className="border-b bg-panel px-3 py-1.5 text-[13px] font-semibold text-muted-foreground">
+                  {tx('ui.studio.cleanup')}
+                </li>
+              )}
+              <StepRow row={row} sharedNames={sharedNames} onChip={onChip} onRunFrom={onRunFrom} />
+            </Fragment>
           ))}
           {waiting && <PendingStep />}
         </ul>

@@ -1,7 +1,7 @@
 import { DrawnCheck } from '@renderer/components/drawn-check';
 import { useTx } from '@renderer/lib/tx';
 import { CircleMinus, CircleX, Loader2 } from 'lucide-react';
-import type { LiveStepStatus } from './run-state';
+import type { LiveStep, LiveStepStatus } from './run-state';
 import { useRunStore } from './run-store';
 
 /** Status icon of a step: colour + icon + label, never colour alone (U-07). */
@@ -18,13 +18,12 @@ export function StatusIcon({ status }: { status: LiveStepStatus | undefined }) {
   return <CircleMinus className={`${cls} text-muted-foreground`} aria-label={label} />;
 }
 
-/** Live status of one step in the editor's step table (latest run of the test). */
-export function StepStatusIcon({ testId, stepId }: { testId: string | null; stepId: string }) {
-  const status = useRunStore((s) => {
+/** One step in the latest run of the test, for the editor's step list. */
+export function useStepResult(testId: string | null, stepId: string): LiveStep | undefined {
+  return useRunStore((s) => {
     const runId = testId ? s.latestByTest[testId] : undefined;
     const run = runId ? s.runs[runId] : undefined;
     const c = run?.cases.filter((x) => x.testCaseId === testId).at(-1);
-    return c?.steps[stepId]?.status;
+    return c?.steps[stepId];
   });
-  return <StatusIcon status={status} />;
 }

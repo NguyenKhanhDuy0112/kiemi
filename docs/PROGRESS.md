@@ -116,3 +116,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M20-01, M18-01 → M18-06 | xong | Spike bộ ghi (ADR 0026, tách M20-02a/b); token sáng/tối, khung app + logo, chuyển động bước, skill branding, ＋ trên cây + tự mở cha, khuôn hộp thoại/menu/toast/bảng/màn rỗng. App thật: thư mục 3 cấp, chạy test mẫu, đang ghi, tối, 960×600 |
 | 2026-11-29 | M19-00 | xong | Sửa T-05: tự lưu chỉ giữ một phiên bản mỗi đợt sửa (rời test hoặc Chạy); sửa luôn lỗi sửa trong lúc đang lưu bị coi là đã lưu |
 | 2026-11-29 | M19-01a | xong | Khung Studio: thanh trên riêng (đường dẫn, tên, trạng thái lưu, chọn môi trường, một nút chính), sidebar thành rail, bảng làm việc 360/430/470px; bỏ nút ẩn/hiện bảng chi tiết. App thật 1440 và 960×600 không tràn |
+| 2026-11-29 | M19-01b | xong | Danh sách bước kiểu mới: trạng thái thay cột số, dòng phụ (ghi chú/lỗi), thời gian, tiêu đề Dọn dẹp, vạch chọn trái, "Thêm bước" dính đáy; test 200 bước vẫn đạt |

@@ -137,6 +137,8 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    seconds: '{{value}} s',
+    cleanup: 'Cleanup',
     environment: 'Environment: {{name}}',
     noEnvironment: 'No environment',
     manageEnvironments: 'Manage environments…',

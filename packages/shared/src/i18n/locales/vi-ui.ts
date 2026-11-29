@@ -136,6 +136,8 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    seconds: '{{value}} giây',
+    cleanup: 'Dọn dẹp',
     environment: 'Môi trường: {{name}}',
     noEnvironment: 'Không dùng môi trường',
     manageEnvironments: 'Quản lý môi trường…',

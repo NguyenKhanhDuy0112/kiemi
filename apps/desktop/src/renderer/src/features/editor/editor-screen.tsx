@@ -328,11 +328,7 @@ export function EditorScreen({ testId }: { testId: string }) {
                 <TabsTrigger value="sessions">{tx('ui.editor.tabs.sessions')}</TabsTrigger>
                 <TabsTrigger value="environments">{tx('ui.editor.tabs.environments')}</TabsTrigger>
               </TabsList>
-              <TabsContent
-                value="steps"
-                data-tour="steps"
-                className="flex min-h-0 flex-1 flex-col overflow-auto"
-              >
+              <TabsContent value="steps" data-tour="steps" className="flex min-h-0 flex-1 flex-col">
                 {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
                   <EmptyState
                     icon={ListChecks}
@@ -342,8 +338,11 @@ export function EditorScreen({ testId }: { testId: string }) {
                   />
                 ) : (
                   <>
-                    <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
-                    <div className="p-3">
+                    <div className="min-h-0 flex-1 overflow-auto border-t">
+                      <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
+                    </div>
+                    {/* Stays in view however long the test is [U-26]. */}
+                    <div className="flex flex-wrap gap-2 border-t bg-panel px-3 py-2.5">
                       <AddStepMenu variant="outline" />
                     </div>
                   </>
