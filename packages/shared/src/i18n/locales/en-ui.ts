@@ -413,6 +413,7 @@ export const enUi = {
         tablet: 'Tablet',
         mobile: 'Phone',
       },
+      protectedNote: '“{{name}}” is protected: Run asks you to confirm twice.',
       failConsole: 'Treat page console errors as failures',
       failHttp: 'Treat network errors (HTTP 4xx, 5xx) as failures',
       slowMo: 'Slow motion',

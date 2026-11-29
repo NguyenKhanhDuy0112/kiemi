@@ -413,6 +413,7 @@ export const viUi = {
         tablet: 'Máy tính bảng',
         mobile: 'Điện thoại',
       },
+      protectedNote: '“{{name}}” được bảo vệ: bấm Chạy sẽ hỏi xác nhận 2 lần.',
       failConsole: 'Coi lỗi console của trang là không đạt',
       failHttp: 'Coi lỗi mạng (HTTP 4xx, 5xx) là không đạt',
       slowMo: 'Chạy chậm',

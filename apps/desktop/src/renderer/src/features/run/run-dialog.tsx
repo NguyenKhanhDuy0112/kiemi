@@ -24,7 +24,7 @@ import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
 import { TRPCClientError } from '@trpc/client';
-import { Grid3x3, Play } from 'lucide-react';
+import { Grid3x3, Play, ShieldAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useProtectedConfirm } from './confirm-protected';
@@ -170,6 +170,12 @@ export function RunDialog({
   }, [open]);
 
   const single = target.kind === 'test';
+  const chosenEnv =
+    env === NO_ENV
+      ? undefined
+      : env === DEFAULT_ENV
+        ? envs.data?.[0]
+        : envs.data?.find((e) => e.id === env);
   const submit = async () => {
     const next: RunPrefs = {
       ...(env === DEFAULT_ENV ? {} : { environmentId: env === NO_ENV ? null : env }),
@@ -211,6 +217,15 @@ export function RunDialog({
             <DialogTitle>{tx('ui.run.dialog.title')}</DialogTitle>
             <DialogDescription>{tx('ui.run.dialog.description')}</DialogDescription>
           </DialogHeader>
+          {chosenEnv?.protected && (
+            <p
+              role="status"
+              className="flex items-center gap-2 rounded-md border border-fail bg-fail-soft px-3 py-2 text-sm font-medium text-fail-text"
+            >
+              <ShieldAlert className="size-4 shrink-0" aria-hidden />
+              {tx('ui.run.dialog.protectedNote', { name: chosenEnv.name })}
+            </p>
+          )}
           <div className="flex flex-col gap-4">
             {row(
               'run-env',
