@@ -18,63 +18,38 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@renderer/components/ui/dialog';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@renderer/components/ui/dropdown-menu';
 import { Input } from '@renderer/components/ui/input';
 import { errorMessage } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQueryClient } from '@tanstack/react-query';
-import { Ellipsis, FlaskConical, Table2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useEditorStore } from '../editor/editor-store';
 
-/** Secondary editor actions (U-02): "Biến thành dữ liệu" [M-02], "Sinh biến thể" [M-03]. */
-export function EditorMoreMenu({
+export type EditorDialog = 'data' | 'variants';
+
+/** Dialogs of "Biến thành dữ liệu" [M-02] and "Sinh biến thể" [M-03], opened from Công cụ. */
+export function EditorDialogs({
   testId,
   doc,
   beforeCreate,
+  dialog,
+  onClose,
 }: {
   testId: string;
   doc: TestCase;
   beforeCreate: () => Promise<void>;
+  dialog: EditorDialog | null;
+  onClose: () => void;
 }) {
-  const tx = useTx();
-  const [dialog, setDialog] = useState<'data' | 'variants' | null>(null);
-  return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label={tx('ui.record.more')}>
-            <Ellipsis />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setDialog('data')}>
-            <Table2 /> {tx('ui.toData.menu')}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setDialog('variants')}>
-            <FlaskConical /> {tx('ui.variants.menu')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      {dialog === 'data' && <ToDataDialog doc={doc} onClose={() => setDialog(null)} />}
-      {dialog === 'variants' && (
-        <VariantsDialog
-          testId={testId}
-          doc={doc}
-          beforeCreate={beforeCreate}
-          onClose={() => setDialog(null)}
-        />
-      )}
-    </>
-  );
+  if (dialog === 'data') return <ToDataDialog doc={doc} onClose={onClose} />;
+  if (dialog === 'variants')
+    return (
+      <VariantsDialog testId={testId} doc={doc} beforeCreate={beforeCreate} onClose={onClose} />
+    );
+  return null;
 }
 
 function ToDataDialog({ doc, onClose }: { doc: TestCase; onClose: () => void }) {

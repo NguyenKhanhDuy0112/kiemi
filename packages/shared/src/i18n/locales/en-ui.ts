@@ -137,6 +137,10 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    workPanel: 'Work panel',
+    tools: 'Tools',
+    thisTest: 'This test',
+    panels: { step: 'Step details' },
     seconds: '{{value}} s',
     cleanup: 'Cleanup',
     environment: 'Environment: {{name}}',

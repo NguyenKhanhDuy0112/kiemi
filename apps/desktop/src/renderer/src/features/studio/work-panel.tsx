@@ -1,0 +1,142 @@
+import type { TestCase } from '@kiemi/schema';
+import { Button } from '@renderer/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@renderer/components/ui/dropdown-menu';
+import { useTx } from '@renderer/lib/tx';
+import { cn } from '@renderer/lib/utils';
+import {
+  ChevronDown,
+  Database,
+  FlaskConical,
+  Globe,
+  History,
+  ListChecks,
+  Monitor,
+  ShieldCheck,
+  SquarePen,
+  Table2,
+  TriangleAlert,
+  Variable,
+  Wrench,
+} from 'lucide-react';
+import { useState } from 'react';
+import { type StudioPanel, useEditorStore } from '../editor/editor-store';
+import { DataTab, EnvironmentsTab, SessionsTab, VariablesTab } from '../editor/editor-tabs';
+import { HistoryDialog } from '../editor/history-dialog';
+import { PropsPanel } from '../editor/props-panel';
+import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
+import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
+
+const PANELS = [
+  { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
+  { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
+  { panel: 'variables', icon: Variable, title: 'ui.editor.tabs.variables' },
+  { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
+  { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
+  { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
+] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
+
+/**
+ * The one work panel beside the steps: it shows one thing at a time, and the "Công cụ" menu holds
+ * everything else about the test [K-06, U-23].
+ */
+export function WorkPanel({
+  testId,
+  doc,
+  focusParam,
+  beforeCreate,
+}: {
+  testId: string;
+  doc: TestCase;
+  focusParam: string | null;
+  beforeCreate: () => Promise<void>;
+}) {
+  const tx = useTx();
+  const panel = useEditorStore((s) => s.panel);
+  const openPanel = useEditorStore((s) => s.openPanel);
+  const selectedId = useEditorStore((s) => s.selectedId);
+  const warnings = useLintWarnings(doc);
+  const [history, setHistory] = useState(false);
+  const [dialog, setDialog] = useState<EditorDialog | null>(null);
+  const title = tx(PANELS.find((p) => p.panel === panel)?.title ?? PANELS[0].title);
+
+  return (
+    <aside
+      className={cn(
+        'panel-enter flex shrink-0 flex-col border-l bg-panel',
+        // Data grids need the room; other contents stay narrow [U-26].
+        panel === 'data'
+          ? 'w-[min(720px,62%)]'
+          : 'w-[360px] min-[1200px]:w-[430px] min-[1440px]:w-[470px]',
+      )}
+      aria-label={tx('ui.studio.workPanel')}
+    >
+      <div className="flex h-11 shrink-0 items-center gap-2 border-b px-3">
+        <h2 className="min-w-0 flex-1 truncate text-[15px] font-semibold">{title}</h2>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" data-testid="studio-tools">
+              <Wrench /> {tx('ui.studio.tools')}
+              {warnings.length > 0 && (
+                <span className="flex items-center gap-0.5 text-warning-text">
+                  <TriangleAlert className="text-warning" />
+                  {warnings.length}
+                </span>
+              )}
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64">
+            {PANELS.map((p) => (
+              <DropdownMenuItem
+                key={p.panel}
+                aria-current={p.panel === panel || undefined}
+                className={cn(p.panel === panel && 'bg-accent')}
+                onSelect={() => openPanel(p.panel)}
+              >
+                {p.panel === 'quality' && warnings.length === 0 ? <ShieldCheck /> : <p.icon />}
+                <span className="flex-1">{tx(p.title)}</span>
+                {p.panel === 'quality' && warnings.length > 0 && (
+                  <span className="text-warning-text">{warnings.length}</span>
+                )}
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>{tx('ui.studio.thisTest')}</DropdownMenuLabel>
+            <DropdownMenuItem data-testid="history-button" onSelect={() => setHistory(true)}>
+              <History /> {tx('ui.history2.title')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setDialog('data')}>
+              <Table2 /> {tx('ui.toData.menu')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setDialog('variants')}>
+              <FlaskConical /> {tx('ui.variants.menu')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <div className="min-h-0 flex-1 overflow-auto">
+        {panel === 'step' && <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />}
+        {panel === 'data' && <DataTab />}
+        {panel === 'variables' && <VariablesTab />}
+        {panel === 'sessions' && <SessionsTab />}
+        {panel === 'environments' && <EnvironmentsTab />}
+        {panel === 'quality' && <QualityPanel warnings={warnings} />}
+      </div>
+      <HistoryDialog testId={testId} doc={doc} open={history} onOpenChange={setHistory} />
+      <EditorDialogs
+        testId={testId}
+        doc={doc}
+        beforeCreate={beforeCreate}
+        dialog={dialog}
+        onClose={() => setDialog(null)}
+      />
+    </aside>
+  );
+}

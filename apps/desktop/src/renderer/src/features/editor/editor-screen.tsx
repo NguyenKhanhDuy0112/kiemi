@@ -1,6 +1,5 @@
 import { EmptyState } from '@renderer/components/empty-state';
 import { Button } from '@renderer/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@renderer/components/ui/tabs';
 import { errorMessage, isConflict } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
@@ -11,17 +10,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useCurrentEnvironment } from '../environments/current-environment';
 import { EditorTour } from '../onboarding/tour';
-import { EditorMoreMenu } from '../record/more-menu';
 import { RecordButton } from '../record/record-button';
 import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
 import { StudioHeader } from '../studio/studio-header';
+import { WorkPanel } from '../studio/work-panel';
 import { duplicateStep, findStep, savedVariables } from './doc-model';
 import { useEditorStore } from './editor-store';
-import { DataTab, EnvironmentsTab, SessionsTab, VariablesTab } from './editor-tabs';
-import { HistoryButton } from './history-dialog';
-import { PropsPanel } from './props-panel';
-import { QualityButton } from './quality-button';
 import { AddStepMenu, StepTable, useDeleteStep } from './step-table';
 import { AdvancedModeContext } from './strategies';
 import { VariableSourcesContext } from './variable-input';
@@ -269,9 +264,6 @@ export function EditorScreen({ testId }: { testId: string }) {
             folderId={test.data?.folderId ?? null}
             status={status}
           >
-            <QualityButton doc={doc} />
-            <HistoryButton testId={testId} doc={doc} />
-            <EditorMoreMenu testId={testId} doc={doc} beforeCreate={doSave} />
             <span data-tour="record" className="inline-flex">
               <RecordButton
                 testId={testId}
@@ -320,54 +312,31 @@ export function EditorScreen({ testId }: { testId: string }) {
             </div>
           )}
           <div className="flex min-h-0 flex-1">
-            <Tabs defaultValue="steps" className="flex min-w-0 flex-1 flex-col gap-0">
-              <TabsList className="mx-3 mt-2">
-                <TabsTrigger value="steps">{tx('ui.editor.tabs.steps')}</TabsTrigger>
-                <TabsTrigger value="data">{tx('ui.editor.tabs.data')}</TabsTrigger>
-                <TabsTrigger value="variables">{tx('ui.editor.tabs.variables')}</TabsTrigger>
-                <TabsTrigger value="sessions">{tx('ui.editor.tabs.sessions')}</TabsTrigger>
-                <TabsTrigger value="environments">{tx('ui.editor.tabs.environments')}</TabsTrigger>
-              </TabsList>
-              <TabsContent value="steps" data-tour="steps" className="flex min-h-0 flex-1 flex-col">
-                {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
-                  <EmptyState
-                    icon={ListChecks}
-                    title={tx('ui.editor.emptyTitle')}
-                    text={tx('ui.editor.emptyText')}
-                    action={<AddStepMenu />}
-                  />
-                ) : (
-                  <>
-                    <div className="min-h-0 flex-1 overflow-auto border-t">
-                      <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
-                    </div>
-                    {/* Stays in view however long the test is [U-26]. */}
-                    <div className="flex flex-wrap gap-2 border-t bg-panel px-3 py-2.5">
-                      <AddStepMenu variant="outline" />
-                    </div>
-                  </>
-                )}
-              </TabsContent>
-              <TabsContent value="data" className="overflow-auto">
-                <DataTab />
-              </TabsContent>
-              <TabsContent value="variables" className="overflow-auto">
-                <VariablesTab />
-              </TabsContent>
-              <TabsContent value="sessions" className="overflow-auto">
-                <SessionsTab />
-              </TabsContent>
-              <TabsContent value="environments" className="overflow-auto">
-                <EnvironmentsTab />
-              </TabsContent>
-            </Tabs>
-            {/* One work panel beside the steps [K-06]; narrower on narrow windows [U-26]. */}
-            <aside
-              className="panel-enter w-[360px] shrink-0 overflow-auto border-l bg-panel min-[1200px]:w-[430px] min-[1440px]:w-[470px]"
-              aria-label={tx('ui.props.title')}
+            <section
+              data-tour="steps"
+              className="flex min-w-0 flex-1 flex-col"
+              aria-label={tx('ui.editor.tabs.steps')}
             >
-              <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />
-            </aside>
+              {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
+                <EmptyState
+                  icon={ListChecks}
+                  title={tx('ui.editor.emptyTitle')}
+                  text={tx('ui.editor.emptyText')}
+                  action={<AddStepMenu />}
+                />
+              ) : (
+                <>
+                  <div className="min-h-0 flex-1 overflow-auto">
+                    <StepTable sharedNames={sharedNames} onRunFrom={setRunFrom} onChip={onChip} />
+                  </div>
+                  {/* Stays in view however long the test is [U-26]. */}
+                  <div className="flex flex-wrap gap-2 border-t bg-panel px-3 py-2.5">
+                    <AddStepMenu variant="outline" />
+                  </div>
+                </>
+              )}
+            </section>
+            <WorkPanel testId={testId} doc={doc} focusParam={focusParam} beforeCreate={doSave} />
           </div>
         </div>
         <span hidden data-version={version} />

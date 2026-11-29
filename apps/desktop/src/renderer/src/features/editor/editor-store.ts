@@ -3,6 +3,9 @@ import { create } from 'zustand';
 
 const MAX_HISTORY = 100;
 
+/** What the Studio's work panel shows: one thing at a time [K-06]. */
+export type StudioPanel = 'step' | 'data' | 'variables' | 'sessions' | 'environments' | 'quality';
+
 interface EditorState {
   testId: string | null;
   doc: TestCase | null;
@@ -11,6 +14,8 @@ interface EditorState {
   past: TestCase[];
   future: TestCase[];
   selectedId: string | null;
+  panel: StudioPanel;
+  openPanel(panel: StudioPanel): void;
   dirty: boolean;
   /**
    * The doc as it was when this editing session began, while no history version holds it yet:
@@ -41,6 +46,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   past: [],
   future: [],
   selectedId: null,
+  panel: 'step',
+  openPanel: (panel) => set({ panel }),
   dirty: false,
   unversioned: null,
   startSession: () => set({ unversioned: get().doc }),
@@ -52,6 +59,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       past: [],
       future: [],
       selectedId: null,
+      // A reload of the same test keeps what the tester has open.
+      panel: get().testId === testId ? get().panel : 'step',
       dirty: false,
       unversioned: doc,
     }),
@@ -84,7 +93,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     if (!doc || !next) return;
     set({ doc: next, past: [...past, doc], future: rest, dirty: true });
   },
-  select: (selectedId) => set({ selectedId }),
+  // Picking a step brings its details forward.
+  select: (selectedId) => set(selectedId ? { selectedId, panel: 'step' } : { selectedId }),
   markSaved: (version, saved) => {
     const { doc, unversioned } = get();
     set({ version, dirty: doc !== saved, unversioned: saved === unversioned ? unversioned : null });

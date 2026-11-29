@@ -307,3 +307,24 @@ describe('nextEnvLimit [O-06]', () => {
     expect(nextEnvLimit(picked, { mode: 'all' })).toBeUndefined();
   });
 });
+
+describe('studio work panel [K-06]', () => {
+  beforeEach(() => useEditorStore.getState().load('panel', doc(), 1));
+  const s = () => useEditorStore.getState();
+
+  it('shows one thing at a time and returns to the details when a step is picked', () => {
+    s().openPanel('data');
+    s().select(null);
+    expect(s().panel).toBe('data');
+    s().select('s1');
+    expect(s().panel).toBe('step');
+  });
+
+  it('keeps the open panel when the same test is reloaded', () => {
+    s().openPanel('variables');
+    s().load('panel', doc(), 2);
+    expect(s().panel).toBe('variables');
+    s().load('other', doc(), 1);
+    expect(s().panel).toBe('step');
+  });
+});
