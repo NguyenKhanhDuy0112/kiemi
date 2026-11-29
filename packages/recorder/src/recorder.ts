@@ -5,8 +5,8 @@ import type { BrowserContext, Disposable, Frame, Page } from 'playwright-core';
 import { type CollectorOptions, type StepChange, StepCollector } from './collector';
 import {
   PageEventSchema,
+  type PickedElement,
   type RecordedEvent,
-  type RecordedTarget,
   type TabRef,
   UiEventSchema,
 } from './events';
@@ -22,6 +22,11 @@ export interface RecorderOptions extends CollectorOptions {
   onChange?: (changes: StepChange[], steps: Step[]) => void;
   /** The tester pressed "Dừng" on the in-page toolbar [K-03]. */
   onStopRequest?: () => void;
+  /**
+   * "Tạm dừng" / "Ghi tiếp" on the toolbar [K-06]. Without a handler the recorder applies it
+   * itself; with one, the handler decides and calls `setPaused`.
+   */
+  onPauseRequest?: (paused: boolean) => void;
   /** The list of suggested checks changed [M-01]. */
   onSuggestions?: (list: Suggestion[]) => void;
   /** The tester saved the login session from the toolbar [F-02]. */
@@ -67,12 +72,29 @@ export interface Recorder {
   activePage(): Page | undefined;
   /** Lets the tester click an element; resolves with its locator, or null on Esc [C-06]. */
   pick(): Promise<Locator | null>;
+  /** Like `pick`, with what the element shows and the table around it [K-07]. */
+  pickElement(): Promise<PickedElement | null>;
+  /** Leaves pick mode: the waiting `pick()` resolves with null [K-06]. */
+  cancelPick(): void;
   /** Shows where a locator points on the active tab and how many elements match [C-06]. */
   highlight(locator: Locator, label?: string): Promise<HighlightResult>;
   /** Suggested checks waiting for ✓ [M-01]. */
   suggestions(): Suggestion[];
   /** ✓ adds the check after its action; ✕ drops it [M-01]. */
   resolveSuggestion(id: string, accept: boolean): void;
+  /**
+   * While paused, what the tester does on the page and where it navigates is not recorded;
+   * tabs are still followed, and Pick, Highlight and checks added on purpose still work
+   * (ADR 0026) [K-06].
+   */
+  setPaused(paused: boolean): void;
+  /**
+   * Runs `fn` on the pages without recording what it does there, with the recorder's own
+   * UI hidden — to try a check (ADR 0026) [K-07].
+   */
+  quiet<T>(fn: () => Promise<T>): Promise<T>;
+  /** The tester edited, moved or deleted this step: leave it alone from now on [K-06]. */
+  seal(stepId: string): void;
   /** Stops listening; already-open pages keep working normally. */
   stop(): Promise<Step[]>;
 }
@@ -88,9 +110,13 @@ interface TabState {
   lastNavigatedAt: number;
 }
 
+type PickPurpose = 'pick' | 'assert' | 'extract';
+
 type PageApi = {
-  setPick(purpose: 'pick' | 'assert' | 'extract' | null): void;
+  setPick(purpose: PickPurpose | null): void;
   setSteps(count: number): void;
+  setPaused(paused: boolean): void;
+  setHidden(hidden: boolean): void;
   askLogin(): void;
   showSuggestions(list: { id: string; kind: string; text: string }[]): void;
   highlight(els: Element[] | null, label?: string): void;
@@ -100,6 +126,8 @@ type PageApi = {
 type W = { __kiemiRecorder?: PageApi };
 
 const DEFAULT_GRACE_MS = 1500;
+/** Events the tester asks for from the toolbar: recorded even while paused. */
+const ADDED_ON_PURPOSE = new Set<RecordedEvent['kind']>(['assert', 'extract', 'saveSession']);
 /** Suggestions kept at most (older ones drop off). */
 const MAX_SUGGESTIONS = 5;
 
@@ -126,9 +154,12 @@ export async function startRecorder(
   let nextTab = 1;
   let nextFrame = 1;
   let stopped = false;
+  let paused = false;
+  /** Checks being tried right now. */
+  let trying = 0;
   let startPage: Page | undefined;
   let lastPage: Page | undefined;
-  let pending: ((t: RecordedTarget | null) => void) | undefined;
+  let pending: ((t: PickedElement | null) => void) | undefined;
   let suggestions: Suggestion[] = [];
   /** Step of the last action the page watches for changes (click, Enter, choice, tick). */
   let lastTrigger: string | undefined;
@@ -138,13 +169,26 @@ export async function startRecorder(
   const eachFrame = async (fn: (f: Frame) => Promise<unknown>, pages = livePages()) => {
     await Promise.all(pages.flatMap((p) => p.frames().map((f) => fn(f).catch(() => undefined))));
   };
-  const setPick = (purpose: 'pick' | 'assert' | 'extract' | null) =>
-    eachFrame((f) =>
-      f.evaluate((p) => (window as unknown as W).__kiemiRecorder?.setPick(p), purpose),
-    );
+  /** What the tester is pointing for; while set, nothing done on the page becomes a step. */
+  let picking: PickPurpose | null = null;
+  const applyPick = (f: Frame) =>
+    f.evaluate((p) => (window as unknown as W).__kiemiRecorder?.setPick(p), picking);
+  const setPick = (purpose: PickPurpose | null) => {
+    picking = purpose;
+    return eachFrame(applyPick);
+  };
+  const cancelPick = () => {
+    pending?.(null);
+    pending = undefined;
+    void setPick(null);
+  };
 
   const emit = (event: RecordedEvent) => {
-    if (stopped || !config.capture) return;
+    if (stopped || !config.capture || trying) return;
+    // Checked here, not in the page: a flag in the document is lost on reload (ADR 0026).
+    // While pointing, a click chooses an element. A frame that loaded just now may not know
+    // yet, so this is checked here too [K-07].
+    if ((paused || picking) && !ADDED_ON_PURPOSE.has(event.kind)) return;
     const changes = collector.push(event);
     if (!changes.length) return;
     options.onChange?.(changes, collector.steps);
@@ -154,6 +198,28 @@ export async function startRecorder(
         p.mainFrame().evaluate((n) => (window as unknown as W).__kiemiRecorder?.setSteps(n), count),
       ),
     ).catch(() => undefined);
+  };
+
+  /** A new document starts with an empty bar: give it the current state. */
+  const paintToolbar = (page: Page) =>
+    page
+      .mainFrame()
+      .evaluate(
+        (state) => {
+          const api = (window as unknown as W).__kiemiRecorder;
+          api?.setSteps(state.count);
+          api?.setPaused(state.paused);
+        },
+        { count: collector.steps.length, paused },
+      )
+      .catch(() => undefined);
+
+  const applyPaused = (next: boolean) => {
+    if (next === paused) return;
+    paused = next;
+    // What was typed while paused must not overwrite the step recorded before it.
+    if (next) collector.seal();
+    for (const page of livePages()) void paintToolbar(page);
   };
 
   const publishSuggestions = () => {
@@ -169,7 +235,7 @@ export async function startRecorder(
   };
   const suggest = (items: Omit<Suggestion, 'id' | 'afterStepId'>[]) => {
     const after = lastTrigger ?? collector.steps.at(-1)?.id;
-    if (stopped || !config.capture || !after || !items.length) return;
+    if (stopped || paused || trying || !config.capture || !after || !items.length) return;
     for (const item of items) {
       const key = JSON.stringify(item.step);
       if (suggestions.some((x) => JSON.stringify(x.step) === key)) continue;
@@ -254,6 +320,12 @@ export async function startRecorder(
     });
     lastPage = page;
     page.on('framenavigated', (frame) => onNavigated(page, frame));
+    page.on('domcontentloaded', () => {
+      if (stopped) return;
+      void paintToolbar(page);
+      // A page that loads while the tester is pointing is in pick mode too.
+      if (picking) void eachFrame(applyPick, [page]);
+    });
     page.on('close', () => tabs.delete(page));
   };
 
@@ -277,7 +349,11 @@ export async function startRecorder(
     switch (e.kind) {
       case 'command':
         if (e.command === 'stop') options.onStopRequest?.();
-        else if (e.command === 'saveLogin')
+        else if (e.command === 'pause' || e.command === 'resume') {
+          const next = e.command === 'pause';
+          if (options.onPauseRequest) options.onPauseRequest(next);
+          else applyPaused(next);
+        } else if (e.command === 'saveLogin')
           await page
             .mainFrame()
             .evaluate(() => (window as unknown as W).__kiemiRecorder?.askLogin());
@@ -292,7 +368,11 @@ export async function startRecorder(
         return true;
       case 'picked':
         await setPick(null);
-        pending?.(e.target);
+        pending?.({
+          locator: e.target.locator,
+          seen: e.seen,
+          ...(e.table ? { table: e.table.locator } : {}),
+        });
         pending = undefined;
         return true;
       case 'suggest':
@@ -340,10 +420,11 @@ export async function startRecorder(
       emit({ ...parsed.data, tab, frame: frameId(source.frame) });
       const k = parsed.data.kind;
       if (
-        k === 'click' ||
-        k === 'select' ||
-        k === 'check' ||
-        (k === 'press' && parsed.data.keys === 'Enter')
+        !paused &&
+        (k === 'click' ||
+          k === 'select' ||
+          k === 'check' ||
+          (k === 'press' && parsed.data.keys === 'Enter'))
       )
         lastTrigger = collector.steps.at(-1)?.id;
     }),
@@ -371,6 +452,18 @@ export async function startRecorder(
     return livePages().at(-1);
   };
 
+  const pickElement = async () => {
+    pending?.(null);
+    const picked = new Promise<PickedElement | null>((resolve) => {
+      pending = resolve;
+    });
+    await active()
+      ?.bringToFront()
+      .catch(() => undefined);
+    await setPick('pick');
+    return picked;
+  };
+
   return {
     get steps() {
       return collector.steps;
@@ -381,17 +474,27 @@ export async function startRecorder(
     activePage: active,
     suggestions: () => [...suggestions],
     resolveSuggestion,
-    async pick() {
-      pending?.(null);
-      const picked = new Promise<RecordedTarget | null>((resolve) => {
-        pending = resolve;
-      });
-      await active()
-        ?.bringToFront()
-        .catch(() => undefined);
-      await setPick('pick');
-      return (await picked)?.locator ?? null;
+    setPaused: applyPaused,
+    async quiet(fn) {
+      const hide = (hidden: boolean) =>
+        eachFrame((f) =>
+          f.evaluate((h) => (window as unknown as W).__kiemiRecorder?.setHidden(h), hidden),
+        );
+      trying++;
+      try {
+        await hide(true);
+        return await fn();
+      } finally {
+        trying--;
+        if (!trying) await hide(false);
+      }
     },
+    seal: (stepId) => collector.seal(stepId),
+    cancelPick,
+    async pick() {
+      return (await pickElement())?.locator ?? null;
+    },
+    pickElement,
     async highlight(locator, label = strings.picked ?? '') {
       const page = active();
       if (!page) return { count: 0 };

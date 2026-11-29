@@ -1,6 +1,12 @@
 import { FIELD_SPEC_TEMPLATE, formFromTable, readExcel, writeExcel } from '@kiemi/db';
 import { formSpecsFromSchema, inferForm, pageContextText } from '@kiemi/engine';
-import { elementCoverage, LocatorSchema, usedStrategies } from '@kiemi/schema';
+import {
+  ElementSchema,
+  elementCoverage,
+  LocatorSchema,
+  StepSchema,
+  usedStrategies,
+} from '@kiemi/schema';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { generateFormTests } from '../../forms/generate-tests';
@@ -24,13 +30,55 @@ export const recorderRouter = router({
     .input(recordingId)
     .mutation(({ ctx, input }) => ({ stopped: manager(ctx).stop(input.recordingId) })),
 
+  pause: publicProcedure
+    .input(recordingId.extend({ paused: z.boolean() }))
+    .mutation(({ ctx, input }) => ({
+      ok: manager(ctx).setPaused(input.recordingId, input.paused),
+    })),
+
+  /** A recorded step was changed in the app (ADR 0026). */
+  seal: publicProcedure
+    .input(recordingId.extend({ stepId: z.string().min(1) }))
+    .mutation(({ ctx, input }) => ({ ok: manager(ctx).seal(input.recordingId, input.stepId) })),
+
   /** The recording / inspect session in progress, if any. */
   current: publicProcedure.query(({ ctx }) => ctx.recorder?.current() ?? null),
 
   /** Waits for the tester to click an element; null if cancelled [C-06]. */
-  pick: publicProcedure
+  pick: publicProcedure.input(recordingId).mutation(async ({ ctx, input }) => {
+    const element = await manager(ctx).pick(input.recordingId);
+    return { locator: element?.locator ?? null, element };
+  }),
+
+  /** "Thử ngay": one read-only step on the open page [K-07]. */
+  try: publicProcedure
+    .input(
+      recordingId.extend({
+        step: StepSchema,
+        elements: z.record(z.string(), ElementSchema),
+        testVariables: z.record(z.string(), z.string()),
+      }),
+    )
+    .mutation(({ ctx, input }) => {
+      const { recordingId: id, ...what } = input;
+      return manager(ctx).tryStep(id, what);
+    }),
+
+  /** A value read when an action happened, kept by the tester [K-07]. */
+  setValue: publicProcedure
+    .input(
+      recordingId.extend({
+        name: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+        value: z.string().max(10_000),
+      }),
+    )
+    .mutation(({ ctx, input }) => ({
+      ok: manager(ctx).setValue(input.recordingId, input.name, input.value),
+    })),
+
+  cancelPick: publicProcedure
     .input(recordingId)
-    .mutation(async ({ ctx, input }) => ({ locator: await manager(ctx).pick(input.recordingId) })),
+    .mutation(({ ctx, input }) => ({ ok: manager(ctx).cancelPick(input.recordingId) })),
 
   highlight: publicProcedure
     .input(recordingId.extend({ locator: LocatorSchema }))

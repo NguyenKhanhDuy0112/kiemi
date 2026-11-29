@@ -9,7 +9,7 @@ import type {
   ScannedForm,
   SimilarCandidate,
 } from '@kiemi/engine';
-import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
+import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
 import type {
   Env,
   Locator,
@@ -51,17 +51,45 @@ export interface RecordStart {
   strings: Record<string, string>;
   /** false = Pick / Highlight only. */
   capture: boolean;
+  /** What a tried step runs with (the test without its steps) [K-07]. */
+  tryRequest?: RunRequest | undefined;
 }
 
 /** What the tester or the app asks of a running recording. */
 export type RecordCommand =
   | { kind: 'stop' }
   | { kind: 'pick'; requestId: string }
+  | { kind: 'cancelPick' }
+  /** A value read at the time of an action that the tester decided to keep [K-07]. */
+  | { kind: 'setValue'; name: string; value: string }
+  /** Try one read-only step on the page now open [K-07]. */
+  | {
+      kind: 'try';
+      requestId: string;
+      step: Step;
+      /** From the test as the app holds it now (it may not be saved yet). */
+      elements: TestCase['elements'];
+      testVariables: TestCase['variables'];
+      /** The project's formulas now: one may have been saved during the recording. */
+      formulas?: RunRequest['formulas'];
+    }
   | { kind: 'highlight'; requestId: string; locator: Locator }
   | { kind: 'scanForms'; requestId: string }
   | { kind: 'scanElements'; requestId: string }
   | { kind: 'pageContext'; requestId: string }
-  | { kind: 'suggestion'; id: string; accept: boolean };
+  | { kind: 'suggestion'; id: string; accept: boolean }
+  /** Stop / resume turning page actions into steps [K-06]. */
+  | { kind: 'pause'; paused: boolean }
+  /** The tester changed this step in the app (ADR 0026). */
+  | { kind: 'seal'; stepId: string };
+
+/** How trying a step went. */
+export interface TryOutcome {
+  status: 'passed' | 'failed';
+  error?: RunError | undefined;
+  /** Values saved while recording, after this try. */
+  variables: Record<string, unknown>;
+}
 
 /**
  * Messages between the main process and the engine utility process [N-05].
@@ -128,11 +156,13 @@ export type WorkerToHost =
   | { type: 'recordSuggestions'; list: Suggestion[] }
   /** "Dừng" pressed on the in-page toolbar. */
   | { type: 'recordStopRequest' }
+  | { type: 'tryResult'; requestId: string; outcome: TryOutcome }
+  | { type: 'recordPauseRequest'; paused: boolean }
   /** Saved from the toolbar or by a prefix step — cookies: main stores them, never the UI [F-02]. */
   | { type: 'loginSaved'; name: string; login: SavedLogin }
   | { type: 'liveRecorded'; requestId: string; steps: Step[] }
   | { type: 'similarResult'; requestId: string; candidates: SimilarCandidate[] }
-  | { type: 'pickResult'; requestId: string; locator: Locator | null }
+  | { type: 'pickResult'; requestId: string; element: PickedElement | null }
   | { type: 'highlightResult'; requestId: string; result: HighlightResult }
   | { type: 'scanResult'; requestId: string; forms: ScannedForm[] }
   | { type: 'pageContextResult'; requestId: string; context: PageContext | null }

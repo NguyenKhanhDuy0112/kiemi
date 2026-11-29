@@ -10,10 +10,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useCurrentEnvironment } from '../environments/current-environment';
 import { EditorTour } from '../onboarding/tour';
-import { RecordButton } from '../record/record-button';
-import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
 import { EnvironmentNotices } from '../studio/environment-notices';
+import { RecordControls, useRecordingHere } from '../studio/record-controls';
+import { RecordStartButton } from '../studio/record-start-button';
 import { StudioRunBar } from '../studio/run-bar';
 import { AddButtons } from '../studio/step-list-footer';
 import { StudioHeader } from '../studio/studio-header';
@@ -57,6 +57,7 @@ export function EditorScreen({ testId }: { testId: string }) {
     setFocusParam(param);
   }, []);
   const del = useDeleteStep();
+  const recording = useRecordingHere(testId);
 
   const test = useQuery(trpc.testCases.get.queryOptions({ id: testId }));
   const settings = useQuery(trpc.system.settings.queryOptions());
@@ -282,27 +283,32 @@ export function EditorScreen({ testId }: { testId: string }) {
             folderId={test.data?.folderId ?? null}
             status={status}
           >
-            <span data-tour="record" className="inline-flex">
-              <RecordButton
-                testId={testId}
-                doc={doc}
-                selectedId={selectedId}
-                beforeRecord={doSave}
-              />
-            </span>
-            <span data-tour="run" className="inline-flex">
-              <EditorRunButton
-                testId={testId}
-                testCase={doc}
-                beforeRun={saveForRun}
-                dialogStartAt={runFrom ?? undefined}
-                onDialogClose={() => setRunFrom(null)}
-              />
-            </span>
+            {recording ? (
+              <RecordControls />
+            ) : (
+              <>
+                <span data-tour="record" className="inline-flex">
+                  <RecordStartButton
+                    testId={testId}
+                    doc={doc}
+                    selectedId={selectedId}
+                    beforeRecord={doSave}
+                  />
+                </span>
+                <span data-tour="run" className="inline-flex">
+                  <EditorRunButton
+                    testId={testId}
+                    testCase={doc}
+                    beforeRun={saveForRun}
+                    dialogStartAt={runFrom ?? undefined}
+                    onDialogClose={() => setRunFrom(null)}
+                  />
+                </span>
+              </>
+            )}
           </StudioHeader>
           <EnvironmentNotices doc={doc} />
           <StudioRunBar testId={testId} />
-          <RecordPanel testId={testId} />
           {lockedBy && (
             <div
               role="status"
@@ -337,7 +343,7 @@ export function EditorScreen({ testId }: { testId: string }) {
               className="flex min-w-0 flex-1 flex-col"
               aria-label={tx('ui.editor.tabs.steps')}
             >
-              {doc.steps.length === 0 && doc.cleanup.length === 0 ? (
+              {doc.steps.length === 0 && doc.cleanup.length === 0 && !recording ? (
                 <EmptyState
                   icon={ListChecks}
                   title={tx('ui.editor.emptyTitle')}
@@ -351,7 +357,7 @@ export function EditorScreen({ testId }: { testId: string }) {
                   </div>
                   {/* Stays in view however long the test is [U-26]. */}
                   <div className="flex border-t bg-panel px-3 py-2.5">
-                    <AddButtons />
+                    <AddButtons recording={recording} />
                   </div>
                 </>
               )}

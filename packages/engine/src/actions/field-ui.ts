@@ -37,6 +37,7 @@ export const stripClientValidationAction = defineAction({
 /** Label, placeholder, default value, required mark, read-only / disabled state of one field [R-08]. */
 export const assertFieldUiAction = defineAction({
   type: 'assertFieldUi',
+  readOnly: true,
   params: z.object({
     target,
     label: text.optional(),
@@ -94,6 +95,7 @@ export const assertFieldUiAction = defineAction({
 /** Pressing Tab moves through the fields in this order [R-08]. */
 export const assertTabOrderAction = defineAction({
   type: 'assertTabOrder',
+  readOnly: true,
   params: z.object({ fields: z.array(target).min(2).max(50) }),
   ui: { label: 'actions.assertTabOrder', icon: 'arrow-right-to-line', group: 'assert' },
   async execute({ fields }, ctx) {

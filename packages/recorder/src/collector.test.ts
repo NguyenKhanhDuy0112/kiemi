@@ -240,3 +240,52 @@ describe('custom dropdowns become one step [W-04]', () => {
     expect(steps.map((s) => s.action)).toEqual(['click']);
   });
 });
+
+describe('sealed steps (ADR 0026) [K-06]', () => {
+  const make = () => {
+    let n = 0;
+    return new StepCollector({ newId: () => `s${++n}` });
+  };
+
+  it('starts a new step when typing goes on in a sealed field', () => {
+    const c = make();
+    c.push(fill('name', 'An'));
+    c.seal('s1');
+    const changes = c.push(fill('name', 'An B'));
+    expect(changes).toMatchObject([{ type: 'add', index: 1, step: { id: 's2' } }]);
+    expect(c.steps.map((s) => s.params.value)).toEqual(['An', 'An B']);
+    // The new step merges as usual.
+    expect(c.push(fill('name', 'An Bi'))).toMatchObject([{ type: 'update', index: 1 }]);
+  });
+
+  it('keeps a sealed click when a double click or a dropdown choice follows', () => {
+    const c = make();
+    c.push(click('row'));
+    c.seal();
+    const dbl = c.push({ kind: 'dblclick', target: el('row'), tab: tab1, frame: 1 });
+    expect(dbl.map((x) => x.type)).toEqual(['add']);
+    c.seal();
+    const chosen = c.push(pick('Huế'));
+    expect(chosen.map((x) => x.type)).toEqual(['add']);
+    expect(c.steps.map((s) => s.action)).toEqual(['click', 'click', 'click']);
+  });
+
+  it('merges only the unsealed part of a dropdown choice', () => {
+    const c = make();
+    c.push(click('box'));
+    c.seal('s1');
+    c.push(fill('search', 'Hu'));
+    const changes = c.push(pick('Huế'));
+    expect(changes.map((x) => x.type)).toEqual(['remove', 'add']);
+    expect(c.steps.map((s) => s.action)).toEqual(['click', 'pickOption']);
+  });
+
+  it('records the same address again after the step was sealed', () => {
+    const c = make();
+    const go: RecordedEvent = { kind: 'goto', tab: tab1, url: '/a' };
+    c.push(go);
+    expect(c.push(go)).toEqual([]);
+    c.seal('s1');
+    expect(c.push(go)).toMatchObject([{ type: 'add', index: 1 }]);
+  });
+});

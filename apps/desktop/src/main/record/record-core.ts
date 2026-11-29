@@ -1,6 +1,7 @@
 import {
   type ActionRegistry,
   capturePageContext,
+  EngineError,
   type InteractiveScan,
   type LaunchBrowserOptions,
   type LaunchedBrowser,
@@ -15,11 +16,12 @@ import {
   scanForms,
   scanInteractive,
   toRunError,
+  tryStep,
 } from '@kiemi/engine';
 import { type Recorder, type RecorderOptions, startRecorder } from '@kiemi/recorder';
 import type { RunResult } from '@kiemi/schema';
 import type { BrowserContext, Page } from 'playwright-core';
-import type { RecordCommand, RecordStart, WorkerToHost } from '../run/protocol';
+import type { RecordCommand, RecordStart, TryOutcome, WorkerToHost } from '../run/protocol';
 
 /** How long a login saved from the toolbar can be reused (same default as the step) [F-02]. */
 export const TOOLBAR_LOGIN_TTL_MS = 8 * 3_600_000;
@@ -29,6 +31,7 @@ export interface RecordDeps {
   run?: (request: RunRequest, options: RunOptions) => Promise<RunResult>;
   registry: ActionRegistry;
   start?: (context: BrowserContext, options: RecorderOptions) => Promise<Recorder>;
+  db?: RunOptions['db'];
 }
 
 /**
@@ -42,12 +45,59 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
   const start = deps.start ?? startRecorder;
   let recorder: Recorder | undefined;
   let livePage: (() => Promise<Page>) | undefined;
+  let open: { pages: SessionPages; tryRequest: RunRequest } | undefined;
+  /** Values saved while recording and by earlier tries. */
+  let variables: Record<string, unknown> = {};
+  /** Tries run one at a time: they share the page. */
+  let queueOfTries: Promise<void> = Promise.resolve();
   let finish: (() => void) | undefined;
   const stopped = new Promise<void>((resolve) => {
     finish = resolve;
   });
   /** Commands that arrive before the recorder is ready wait for it. */
   const queue: RecordCommand[] = [];
+
+  async function tryOne(
+    r: Recorder,
+    c: Extract<RecordCommand, { kind: 'try' }>,
+  ): Promise<TryOutcome> {
+    try {
+      if (!open) throw new EngineError('NO_BROWSER', 'No page to try on');
+      const { pages, tryRequest } = open;
+      // The tab the tester is looking at.
+      const active = r.activePage();
+      if (active) await pages.setActivePage(c.step.session, active);
+      const { tab: _, ...step } = c.step;
+      const out = await r.quiet(() =>
+        tryStep(
+          {
+            ...tryRequest,
+            ...(c.formulas ? { formulas: c.formulas } : {}),
+            testCase: {
+              ...tryRequest.testCase,
+              elements: c.elements,
+              variables: c.testVariables,
+            },
+          },
+          step,
+          {
+            registry: deps.registry,
+            sessions: pages,
+            variables,
+            ...(deps.db ? { db: deps.db } : {}),
+          },
+        ),
+      );
+      variables = out.variables;
+      return {
+        status: out.result.status === 'passed' ? 'passed' : 'failed',
+        ...(out.result.error ? { error: out.result.error } : {}),
+        variables,
+      };
+    } catch (err) {
+      return { status: 'failed', error: toRunError(err, 'ENGINE_ERROR'), variables };
+    }
+  }
 
   function command(c: RecordCommand): void {
     if (c.kind === 'stop') {
@@ -61,9 +111,9 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
     const r = recorder;
     if (c.kind === 'pick') {
       void r
-        .pick()
+        .pickElement()
         .catch(() => null)
-        .then((locator) => post({ type: 'pickResult', requestId: c.requestId, locator }));
+        .then((element) => post({ type: 'pickResult', requestId: c.requestId, element }));
     } else if (c.kind === 'highlight') {
       void r
         .highlight(c.locator)
@@ -105,6 +155,22 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
         }
         post({ type: 'scanResult', requestId, forms });
       })();
+    } else if (c.kind === 'try') {
+      queueOfTries = queueOfTries.then(async () => {
+        post({ type: 'tryResult', requestId: c.requestId, outcome: await tryOne(r, c) });
+      });
+    } else if (c.kind === 'setValue') {
+      const { name, value } = c;
+      // After the tries already asked for, so none of them drops it again.
+      queueOfTries = queueOfTries.then(() => {
+        variables = { ...variables, [name]: value };
+      });
+    } else if (c.kind === 'cancelPick') {
+      r.cancelPick();
+    } else if (c.kind === 'pause') {
+      r.setPaused(c.paused);
+    } else if (c.kind === 'seal') {
+      r.seal(c.stepId);
     } else {
       r.resolveSuggestion(c.id, c.accept);
     }
@@ -151,6 +217,7 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
         onChange: (changes) => post({ type: 'recordChanges', changes }),
         onSuggestions: (list) => post({ type: 'recordSuggestions', list }),
         onStopRequest: () => post({ type: 'recordStopRequest' }),
+        onPauseRequest: (paused) => post({ type: 'recordPauseRequest', paused }),
         onSaveLogin: (name, state) =>
           post({
             type: 'loginSaved',
@@ -160,6 +227,7 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
       });
       const sessionPages = pages;
       livePage = () => sessionPages.page(msg.session);
+      if (msg.tryRequest) open = { pages: sessionPages, tryRequest: msg.tryRequest };
       const page = await sessionPages.page(msg.session);
       if (msg.url) await page.goto(msg.url).catch(() => undefined);
       await page.bringToFront().catch(() => undefined);

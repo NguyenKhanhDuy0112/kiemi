@@ -21,7 +21,7 @@ import { useT } from '@renderer/i18n/use-t';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import { EyeOff, GripVertical } from 'lucide-react';
-import { Fragment, memo, useMemo } from 'react';
+import { Fragment, memo, useEffect, useMemo, useRef } from 'react';
 import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { StatusIcon, useStepResult } from '../run/step-status';
@@ -35,6 +35,8 @@ interface StepRowProps {
   sharedNames: ReadonlyMap<string, string>;
   onChip: (id: string, param: string) => void;
   onRunFrom?: ((stepId: string) => void) | undefined;
+  /** After the place being recorded at. */
+  later?: boolean;
 }
 
 function StepDuration({ ms }: { ms: number }) {
@@ -61,11 +63,18 @@ export function sameRowProps(a: StepRowProps, b: StepRowProps): boolean {
     sameList(a.row.list, b.row.list) &&
     a.sharedNames === b.sharedNames &&
     a.onChip === b.onChip &&
-    a.onRunFrom === b.onRunFrom
+    a.onRunFrom === b.onRunFrom &&
+    a.later === b.later
   );
 }
 
-const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: StepRowProps) {
+const StepRow = memo(function StepRow({
+  row,
+  sharedNames,
+  onChip,
+  onRunFrom,
+  later,
+}: StepRowProps) {
   const tx = useTx();
   // Narrow subscriptions: editing one step must not re-render the other rows (N-05).
   const elements = useEditorStore((s) => s.doc?.elements);
@@ -82,7 +91,7 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
     (s) =>
       s.state === 'recording' &&
       s.testId === testId &&
-      s.recorded.some((r) => r.id === row.step.id),
+      s.track.recorded.some((r) => r.id === row.step.id),
   );
   const select = useEditorStore((s) => s.select);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -105,7 +114,7 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
         'group flex min-h-10 items-center gap-1.5 border-b border-l-[3px] border-l-transparent py-1.5 pr-2 text-sm',
         selected && 'border-l-brand bg-accent',
         result?.status === 'running' && 'bg-info-soft',
-        !step.enabled && 'opacity-55',
+        (!step.enabled || later) && 'opacity-55',
         isDragging && 'relative z-10 bg-background shadow-md',
         fresh && 'step-enter',
       )}
@@ -185,6 +194,19 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
 const POINTER_OPTIONS = { activationConstraint: { distance: 4 } };
 const KEYBOARD_OPTIONS = { coordinateGetter: sortableKeyboardCoordinates };
 
+/** Position of the row being recorded: after the cursor and its inner steps. */
+export function insertionIndex(rows: readonly Row[], cursor: string | null): number {
+  if (cursor === null) return 0;
+  const at = rows.findIndex((r) => r.step.id === cursor);
+  if (at < 0) {
+    const cleanup = rows.findIndex((r) => r.list.kind === 'cleanup');
+    return cleanup < 0 ? rows.length : cleanup;
+  }
+  let end = at + 1;
+  while ((rows[end]?.depth ?? 0) > (rows[at] as Row).depth) end++;
+  return end;
+}
+
 /** The step table (S-02): sentences, drag & drop, enable/disable, duplicate, delete. */
 export const StepTable = memo(function StepTable({
   sharedNames,
@@ -207,11 +229,22 @@ export const StepTable = memo(function StepTable({
   const waiting = useRecordStore(
     (s) => s.state === 'recording' && s.mode === 'record' && s.testId === testId,
   );
+  const paused = useRecordStore((s) => s.paused);
+  const cursor = useRecordStore((s) => s.track.cursor);
+  // Keeps the row being recorded in view in a long test.
+  const list = useRef<HTMLUListElement>(null);
+  const recordedCount = useRecordStore((s) => s.track.recorded.length);
+  useEffect(() => {
+    if (!waiting || recordedCount === 0) return;
+    list.current?.querySelector('[data-testid$="-step"]')?.scrollIntoView?.({ block: 'nearest' });
+  }, [waiting, recordedCount]);
   // Same ids → same array, so the sortable context does not re-render every row.
   const idKey = rows.map((r) => r.step.id).join('\n');
   // biome-ignore lint/correctness/useExhaustiveDependencies: `idKey` stands for the ids in order.
   const items = useMemo(() => rows.map((r) => r.step.id), [idKey]);
   if (!doc) return null;
+  // Where the next recorded step will appear; the steps after it are dimmed [K-06].
+  const insertAt = waiting ? insertionIndex(rows, cursor) : -1;
   const onDragEnd = (e: DragEndEvent) => {
     if (!e.over || e.active.id === e.over.id) return;
     const from = rows.find((r) => r.step.id === e.active.id);
@@ -222,18 +255,25 @@ export const StepTable = memo(function StepTable({
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={items} strategy={verticalListSortingStrategy}>
-        <ul className="flex flex-col" aria-label={tx('ui.editor.tabs.steps')}>
+        <ul ref={list} className="flex flex-col" aria-label={tx('ui.editor.tabs.steps')}>
           {rows.map((row, i) => (
             <Fragment key={row.step.id}>
+              {i === insertAt && <PendingStep paused={paused} />}
               {row.list.kind === 'cleanup' && rows[i - 1]?.list.kind !== 'cleanup' && (
                 <li className="border-b bg-panel px-3 py-1.5 text-[13px] font-semibold text-muted-foreground">
                   {tx('ui.studio.cleanup')}
                 </li>
               )}
-              <StepRow row={row} sharedNames={sharedNames} onChip={onChip} onRunFrom={onRunFrom} />
+              <StepRow
+                row={row}
+                sharedNames={sharedNames}
+                onChip={onChip}
+                onRunFrom={onRunFrom}
+                later={insertAt >= 0 && i >= insertAt && row.list.kind !== 'cleanup'}
+              />
             </Fragment>
           ))}
-          {waiting && <PendingStep />}
+          {insertAt === rows.length && <PendingStep paused={paused} />}
         </ul>
       </SortableContext>
     </DndContext>

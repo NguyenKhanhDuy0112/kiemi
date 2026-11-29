@@ -45,6 +45,7 @@ import {
   Search,
   Tag,
   Trash2,
+  Video,
 } from 'lucide-react';
 import { Fragment, type ReactNode, useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -160,6 +161,20 @@ export function TestTree() {
         run(async () => {
           const t = await createTest.mutateAsync({ projectId, productId, folderId, name });
           reveal(folderId, productId);
+          openTest(t.id);
+        }),
+    });
+  /** "Ghi test": name it, and the recording starts as soon as the Studio opens [K-06]. */
+  const recordTest = (folderId: string | null = null, productId = firstProductId) =>
+    setDialog({
+      title: tx('ui.tree.recordTest'),
+      initial: tx('ui.tree.defaultTestName'),
+      onSubmit: (name) =>
+        run(async () => {
+          const t = await createTest.mutateAsync({ projectId, productId, folderId, name });
+          reveal(folderId, productId);
+          // An empty address = the environment's own.
+          useAppStore.getState().setPendingRecord({ testId: t.id, url: '' });
           openTest(t.id);
         }),
     });
@@ -562,9 +577,12 @@ export function TestTree() {
           <Button variant="outline" size="sm" onClick={newSuite}>
             <Layers /> {tx('ui.tree.newSuite')}
           </Button>
-          {/* The empty state has its own main button [U-23]. */}
-          <Button size="sm" variant={empty ? 'outline' : 'default'} onClick={() => newTest()}>
+          <Button size="sm" variant="outline" onClick={() => newTest()}>
             <FilePlus2 /> {tx('ui.tree.newTest')}
+          </Button>
+          {/* The empty state has its own main button [U-23]. */}
+          <Button size="sm" variant={empty ? 'outline' : 'default'} onClick={() => recordTest()}>
+            <Video /> {tx('ui.tree.recordTest')}
           </Button>
         </div>
       </header>
@@ -575,7 +593,10 @@ export function TestTree() {
           text={tx('ui.tree.emptyText')}
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button onClick={() => newTest()}>
+              <Button onClick={() => recordTest()}>
+                <Video /> {tx('ui.tree.recordTest')}
+              </Button>
+              <Button variant="outline" onClick={() => newTest()}>
                 <FilePlus2 /> {tx('ui.tree.emptyAction')}
               </Button>
               <Button variant="outline" onClick={() => void run(openSamples)}>

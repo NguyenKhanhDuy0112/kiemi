@@ -9,6 +9,7 @@ import { flatten } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
 import { FormulaCard } from '../formulas/formula-card';
 import { useFormulaDraft } from '../formulas/use-formula-draft';
+import { useRecordStore } from '../record/record-store';
 import { valuesAtHand } from './values-at-hand';
 
 /**
@@ -33,7 +34,8 @@ export function FormulasPanel({
     enabled: !!projectId,
     staleTime: 10_000,
   });
-  const defaults = valuesAtHand(doc, environment);
+  const recorded = useRecordStore((s) => s.values);
+  const defaults = valuesAtHand(doc, environment, recorded);
   const steps = flatten(doc);
 
   const usage = (name: string) => {

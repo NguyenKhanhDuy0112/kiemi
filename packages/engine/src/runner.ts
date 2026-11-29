@@ -121,6 +121,15 @@ export interface RunOptions {
    * closes them) instead of closing them — e.g. to record from step X [K-04].
    */
   keepSessions?: (pages: SessionPages) => void;
+  /**
+   * Run in these open sessions: nothing is closed and no cleanup runs, they belong to the
+   * caller — e.g. to try a step on the page being recorded (ADR 0026).
+   */
+  sessions?: SessionPages;
+  /** Values saved by earlier steps, visible from the start. */
+  variables?: Readonly<Record<string, unknown>>;
+  /** Receives the values saved during the run, including those passed in. */
+  keepVariables?: (variables: Record<string, unknown>) => void;
   /** Database driver for `queryDb` [X-05]. */
   db?: DbClient;
 }
@@ -212,6 +221,9 @@ class Run {
       },
       this.#now,
     );
+    for (const [name, value] of Object.entries(options.variables ?? {})) {
+      this.#vars.set(name, value);
+    }
   }
 
   #emit(event: EngineEvent): void {
@@ -361,23 +373,25 @@ class Run {
           );
         }
       }
-      this.#pages = new SessionPages(this.#opts.browser, {
-        ...(this.#req.options?.viewport ? { viewport: this.#req.options.viewport } : {}),
-        proxy: proxyFor(this.#req.env, this.#req.secrets),
-        httpCredentials: httpAuthFor(this.#req.env, this.#req.secrets),
-        clientCertificates: clientCertsFor(this.#req.env, this.#req.secrets),
-        videoDir: video && artifactsOpt ? join(artifactsOpt.dir, 'video') : undefined,
-        traceDir: artifactsOpt?.trace ? artifactsOpt.dir : undefined,
-        onPage: (session, page) => this.#onPage(session, page),
-        ...(this.#opts.launchBrowser ? { launchBrowser: this.#opts.launchBrowser } : {}),
-      });
+      this.#pages =
+        this.#opts.sessions ??
+        new SessionPages(this.#opts.browser, {
+          ...(this.#req.options?.viewport ? { viewport: this.#req.options.viewport } : {}),
+          proxy: proxyFor(this.#req.env, this.#req.secrets),
+          httpCredentials: httpAuthFor(this.#req.env, this.#req.secrets),
+          clientCertificates: clientCertsFor(this.#req.env, this.#req.secrets),
+          videoDir: video && artifactsOpt ? join(artifactsOpt.dir, 'video') : undefined,
+          traceDir: artifactsOpt?.trace ? artifactsOpt.dir : undefined,
+          onPage: (session, page) => this.#onPage(session, page),
+          ...(this.#opts.launchBrowser ? { launchBrowser: this.#opts.launchBrowser } : {}),
+        });
       this.#services = this.#makeServices();
 
       await this.#runList(testCase.steps, 'steps', runSignal, undefined, steps);
 
       // Cleanup always runs [D-05], even after a failure or cancel, with its own signal —
       // except when stopping early to keep the pages as they are [K-04].
-      if (!this.#req.options?.stopAfterStepId)
+      if (!this.#req.options?.stopAfterStepId && !this.#opts.sessions)
         await this.#runList(
           testCase.cleanup,
           'cleanup',
@@ -394,7 +408,10 @@ class Run {
       runError = this.#maskError(toRunError(err, 'ENGINE_ERROR'));
       this.#log('error', runError.message);
     } finally {
+      this.#opts.keepVariables?.(this.#vars.runtime());
       const keep = this.#opts.keepSessions;
+      // Borrowed sessions stay open for their owner.
+      const leaveOpen = keep !== undefined || this.#opts.sessions !== undefined;
       if (keep) {
         try {
           keep(this.#pages);
@@ -402,7 +419,7 @@ class Run {
           // The caller's problem; the run result still comes back.
         }
       }
-      for (const a of keep ? [] : await this.#pages.closeAll()) {
+      for (const a of leaveOpen ? [] : await this.#pages.closeAll()) {
         if (!artifactsOpt) continue;
         const ref: ArtifactRef = { kind: a.kind, path: relative(artifactsOpt.dir, a.path) };
         runArtifacts.push(ref);

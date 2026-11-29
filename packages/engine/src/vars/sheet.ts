@@ -97,6 +97,18 @@ export const SHEET_FUNCTIONS: Record<string, Fn> = {
     if (n.length === 0) throw bad('MAX: no numbers', { function: 'MAX' });
     return Math.max(...n);
   },
+  /** SUMPRODUCT(list, column, column…) → each row's columns multiplied, then added [K-07]. */
+  sumproduct: ([list, ...columns]) => {
+    const rows = listArg(list, 'SUMPRODUCT');
+    if (columns.length === 0) throw bad('SUMPRODUCT: name the columns', { function: 'SUMPRODUCT' });
+    return rows.reduce((total, row) => {
+      const factors = columns.map((c) => numbersOf([[row], c], 'SUMPRODUCT'));
+      // A blank cell leaves the row out, as in SUM.
+      return factors.some((f) => f.length === 0)
+        ? total
+        : total + factors.reduce((p, f) => p * (f[0] as number), 1);
+    }, 0);
+  },
   /** FILTER(list, column, criteria) → rows whose column matches. */
   filter: ([list, column, criteria]) =>
     listArg(list, 'FILTER').filter((r) => matchesCriteria(r[stringify(column)], criteria)),

@@ -65,7 +65,7 @@ export const switchTabAction = defineAction({
 /** Close the active tab (or the N-th); the previous tab becomes active [A-13]. */
 export const closeTabAction = defineAction({
   type: 'closeTab',
-  params: z.object({ index: z.number().int().positive().optional(), name: text.optional() }),
+  params: z.object({ index: z.coerce.number().int().positive().optional(), name: text.optional() }),
   ui: { label: 'actions.closeTab', icon: 'x', group: 'tabs' },
   async execute({ index, name }, ctx) {
     const pages = await ctx.run.pages.pages(ctx.session);
@@ -129,7 +129,8 @@ export const captureTabAction = defineAction({
 /** Check how many tabs the session has open (waits until it matches) [V-01]. */
 export const assertTabCountAction = defineAction({
   type: 'assertTabCount',
-  params: z.object({ count: z.number().int().nonnegative() }),
+  readOnly: true,
+  params: z.object({ count: z.coerce.number().int().nonnegative() }),
   ui: { label: 'actions.assertTabCount', icon: 'app-window', group: 'assert' },
   async execute({ count }, ctx) {
     await ctx.page();

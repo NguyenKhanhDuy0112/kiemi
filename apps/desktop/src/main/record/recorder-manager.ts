@@ -7,7 +7,7 @@ import {
   type SavedLogin,
   type ScannedForm,
 } from '@kiemi/engine';
-import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
+import type { HighlightResult, PickedElement, StepChange, Suggestion } from '@kiemi/recorder';
 import {
   CURRENT_SCHEMA_VERSION,
   DEFAULT_SESSION,
@@ -23,8 +23,8 @@ import {
 import { translations } from '@kiemi/shared';
 import { v7 as uuidv7 } from 'uuid';
 import { z } from 'zod';
-import type { RecordCommand, RecordStart, WorkerToHost } from '../run/protocol';
-import type { WorkerHandle } from '../run/run-manager';
+import type { RecordCommand, RecordStart, TryOutcome, WorkerToHost } from '../run/protocol';
+import { datasetOf, type WorkerHandle } from '../run/run-manager';
 import { type OpenTunnel, prepareNetwork, type TunnelLike, usedProducts } from '../tunnel/network';
 
 const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -61,6 +61,7 @@ export type RecordFeedEvent =
       prefixStatus?: RunStatus;
     }
   | { type: 'download'; recordingId: string; percent: number }
+  | { type: 'paused'; recordingId: string; paused: boolean }
   | { type: 'changes'; recordingId: string; changes: StepChange[] }
   | { type: 'suggestions'; recordingId: string; list: Suggestion[] }
   /** "Dừng" on the in-page toolbar. */
@@ -86,6 +87,7 @@ interface Active {
   history: RecordFeedEvent[];
   listeners: Set<() => void>;
   finished: boolean;
+  paused: boolean;
   worker?: WorkerHandle;
   tunnel?: TunnelLike;
   waiting: Map<string, (value: unknown) => void>;
@@ -98,6 +100,7 @@ export interface RecordingInfo {
   session: string;
   afterStepId: string | null;
   environmentId: string | null;
+  paused: boolean;
 }
 
 const resolveUrl = (url: string, base: string | undefined) => {
@@ -128,6 +131,7 @@ export class RecorderManager {
       session: a.session,
       afterStepId: a.afterStepId ?? null,
       environmentId: a.environmentId,
+      paused: a.paused,
     };
   }
 
@@ -202,6 +206,24 @@ export class RecorderManager {
         options: { stopAfterStepId: 'login' },
       };
     }
+    // What a check tried while recording runs with [K-07]: same variables as a real run,
+    // and the first data row.
+    const dataset = row ? datasetOf(tc, s, null, environmentId) : undefined;
+    const formulas = s.projects.formulas(projectId);
+    const tryRequest: RunRequest = {
+      ...base,
+      runId: `try-${id}`,
+      testCase: { ...tc, steps: [], cleanup: [] },
+      ...(dataset?.rows.length ? { dataset, rowIndex: 0 } : {}),
+      ...(Object.keys(formulas).length ? { formulas } : {}),
+      variables: {
+        workspace: settings.workspaceVariables,
+        project: s.projects.get(projectId).variables ?? {},
+        product:
+          s.products.list(projectId).find((p) => p.key === (tc.product ?? env?.defaultProduct))
+            ?.variables ?? {},
+      },
+    };
     const lang = settings.language;
     const msg: RecordStart = {
       type: 'record',
@@ -218,6 +240,7 @@ export class RecorderManager {
       ...(prefix ? { prefix } : {}),
       strings: { ...translations[lang].recorder },
       capture: input.mode === 'record',
+      tryRequest,
     };
 
     const active: Active = {
@@ -231,6 +254,7 @@ export class RecorderManager {
       history: [],
       listeners: new Set(),
       finished: false,
+      paused: false,
       waiting: new Map(),
     };
     this.#active = active;
@@ -259,15 +283,23 @@ export class RecorderManager {
   }
 
   /** Lets the tester click an element in the recording browser [C-06]. */
-  pick(recordingId: string): Promise<Locator | null> {
+  pick(recordingId: string): Promise<PickedElement | null> {
     const a = this.#get(recordingId);
     if (!a) return Promise.resolve(null);
     const requestId = uuidv7();
-    const done = new Promise<Locator | null>((resolve) =>
-      a.waiting.set(requestId, (v) => resolve(v as Locator | null)),
+    const done = new Promise<PickedElement | null>((resolve) =>
+      a.waiting.set(requestId, (v) => resolve(v as PickedElement | null)),
     );
     this.#send(a, { kind: 'pick', requestId });
     return done;
+  }
+
+  /** The tester gave up pointing from the app: the waiting `pick` answers null [K-06]. */
+  cancelPick(recordingId: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'cancelPick' });
+    return true;
   }
 
   /** Shows a locator in the recording browser; 0 / 1 / several matches [C-06]. */
@@ -323,6 +355,49 @@ export class RecorderManager {
     const a = this.#get(recordingId);
     if (!a) return false;
     this.#send(a, { kind: 'suggestion', id, accept });
+    return true;
+  }
+
+  /** Makes a value kept from an earlier moment usable by later tries [K-07]. */
+  setValue(recordingId: string, name: string, value: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'setValue', name, value });
+    return true;
+  }
+
+  /** Tries one read-only step on the page open in the browser [K-07]. */
+  tryStep(
+    recordingId: string,
+    input: Omit<Extract<RecordCommand, { kind: 'try' }>, 'kind' | 'requestId'>,
+  ): Promise<TryOutcome | null> {
+    const a = this.#get(recordingId);
+    if (!a) return Promise.resolve(null);
+    const requestId = uuidv7();
+    const done = new Promise<TryOutcome | null>((resolve) =>
+      a.waiting.set(requestId, (v) => resolve(v as TryOutcome | null)),
+    );
+    const formulas = this.#d.services.projects.formulas(a.projectId);
+    this.#send(a, { kind: 'try', requestId, ...input, formulas });
+    return done;
+  }
+
+  /** Pause / resume recording; the browser stays open [K-06]. */
+  setPaused(recordingId: string, paused: boolean): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    if (a.paused === paused) return true;
+    a.paused = paused;
+    this.#send(a, { kind: 'pause', paused });
+    this.#publish(a, { type: 'paused', recordingId, paused });
+    return true;
+  }
+
+  /** The tester edited, moved or deleted a recorded step: the recorder leaves it alone [K-06]. */
+  seal(recordingId: string, stepId: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'seal', stepId });
     return true;
   }
 
@@ -388,6 +463,7 @@ export class RecorderManager {
           ...start,
           env: proxied,
           ...(start.prefix ? { prefix: { ...start.prefix, env: proxied } } : {}),
+          ...(start.tryRequest ? { tryRequest: { ...start.tryRequest, env: proxied } } : {}),
         };
       } catch (err) {
         this.#finish(a, 'error', {
@@ -419,6 +495,8 @@ export class RecorderManager {
       });
     });
     worker.send(msg);
+    // A pause asked while the network was still being prepared.
+    if (a.paused) this.#send(a, { kind: 'pause', paused: true });
   }
 
   #onMessage(a: Active, m: WorkerToHost): void {
@@ -445,6 +523,10 @@ export class RecorderManager {
       case 'recordStopRequest':
         this.#publish(a, { type: 'stopRequest', recordingId });
         return;
+      case 'recordPauseRequest':
+        // Main owns the state, so the app and the toolbar cannot disagree.
+        this.setPaused(recordingId, m.paused);
+        return;
       case 'loginSaved':
         // Cookies: stored encrypted, never sent to the UI [F-02, N-07].
         try {
@@ -460,11 +542,15 @@ export class RecorderManager {
         }
         return;
       case 'pickResult':
-        a.waiting.get(m.requestId)?.(m.locator);
+        a.waiting.get(m.requestId)?.(m.element);
         a.waiting.delete(m.requestId);
         return;
       case 'scanResult':
         a.waiting.get(m.requestId)?.(m.forms);
+        a.waiting.delete(m.requestId);
+        return;
+      case 'tryResult':
+        a.waiting.get(m.requestId)?.(m.outcome);
         a.waiting.delete(m.requestId);
         return;
       case 'pageContextResult':

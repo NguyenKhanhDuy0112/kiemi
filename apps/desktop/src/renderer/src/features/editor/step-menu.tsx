@@ -8,7 +8,16 @@ import {
 } from '@renderer/components/ui/dropdown-menu';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import { Copy, MoreHorizontal, OctagonPause, Power, StepForward, Trash2 } from 'lucide-react';
+import {
+  Copy,
+  CornerDownRight,
+  MoreHorizontal,
+  OctagonPause,
+  Power,
+  StepForward,
+  Trash2,
+} from 'lucide-react';
+import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { duplicateStep, type Row, toggleStep } from './doc-model';
 import { useEditorStore } from './editor-store';
@@ -35,6 +44,14 @@ export function StepMenu({
     (s) => !!testId && (s.breakpoints[testId] ?? []).includes(step.id),
   );
   const toggleBreakpoint = useRunStore((s) => s.toggleBreakpoint);
+  const recordAfter = useRecordStore((s) => s.recordAfter);
+  const canRecordHere = useRecordStore(
+    (s) =>
+      s.mode === 'record' &&
+      s.recordingId !== null &&
+      s.testId === testId &&
+      s.track.cursor !== step.id,
+  );
   const latestRunId = useRunStore((s) => (testId ? s.latestByTest[testId] : undefined));
 
   return (
@@ -73,6 +90,11 @@ export function StepMenu({
         {row.list.kind === 'root' && onRunFrom && (
           <DropdownMenuItem onSelect={() => onRunFrom(step.id)}>
             <StepForward /> {tx('ui.run.runFromHere')}
+          </DropdownMenuItem>
+        )}
+        {row.list.kind === 'root' && canRecordHere && (
+          <DropdownMenuItem onSelect={() => recordAfter(step.id)}>
+            <CornerDownRight /> {tx('ui.record.recordAfterHere')}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />

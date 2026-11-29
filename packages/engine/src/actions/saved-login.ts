@@ -13,7 +13,7 @@ export const saveSessionAction = defineAction({
   params: z.object({
     name: loginName,
     /** How long the saved login can be reused. */
-    ttlHours: z.number().positive().max(8760).default(8),
+    ttlHours: z.coerce.number().positive().max(8760).default(8),
   }),
   ui: { label: 'actions.saveSession', icon: 'key-round', group: 'tabs' },
   async execute({ name, ttlHours }, ctx) {

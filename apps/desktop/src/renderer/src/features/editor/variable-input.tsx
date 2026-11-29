@@ -28,6 +28,7 @@ export function VariableInput({
   className,
   label,
   describedBy,
+  autoFocus,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -38,6 +39,7 @@ export function VariableInput({
   /** Accessible name when there is no visible <label>. */
   label?: string;
   describedBy?: string;
+  autoFocus?: boolean;
 }) {
   const tx = useTx();
   const sources = useContext(VariableSourcesContext);
@@ -71,6 +73,7 @@ export function VariableInput({
         id={id}
         value={value}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         aria-invalid={invalid || undefined}
         aria-label={label}
         aria-describedby={describedBy}

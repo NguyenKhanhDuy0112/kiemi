@@ -1,7 +1,14 @@
 import type { StepChange } from '@kiemi/recorder';
 import { type Step, type TestCase, TestCaseSchema } from '@kiemi/schema';
 import { describe, expect, it } from 'vitest';
-import { applyRecordChanges, toLocator } from './apply-changes';
+import { moveStep, removeStep, updateStep } from '../editor/doc-model';
+import {
+  applyRecordChanges,
+  followEdit,
+  newTrack,
+  type RecordTrack,
+  toLocator,
+} from './apply-changes';
 
 const s = (id: string, value = ''): Step => ({
   id,
@@ -20,32 +27,86 @@ const doc = (ids: string[]): TestCase =>
   });
 const ids = (d: TestCase) => d.steps.map((x) => x.id);
 
+const add = (index: number, id: string, value = ''): StepChange => ({
+  type: 'add',
+  index,
+  step: s(id, value),
+});
+const run = (d: TestCase, track: RecordTrack, ...changes: StepChange[]) =>
+  applyRecordChanges(d, track, changes);
+
 describe('applyRecordChanges [K-01, K-04]', () => {
   it('inserts recorded steps after the anchor, in order, and follows updates / removals', () => {
-    const changes: StepChange[] = [
-      { type: 'add', index: 0, step: s('r1') },
-      { type: 'add', index: 1, step: s('r2', 'a') },
+    const out = run(
+      doc(['a', 'b', 'c']),
+      newTrack('a'),
+      add(0, 'r1'),
+      add(1, 'r2', 'a'),
       { type: 'update', index: 1, step: s('r2', 'ab') },
-      { type: 'add', index: 2, step: s('r3') },
+      add(2, 'r3'),
       { type: 'remove', index: 2, step: s('r3') },
-      { type: 'add', index: 1, step: s('r4') },
-    ];
-    const out = applyRecordChanges(doc(['a', 'b', 'c']), [], changes, 'a');
-    expect(ids(out.doc)).toEqual(['a', 'r1', 'r4', 'r2', 'b', 'c']);
+      // An accepted check goes right after its own action [M-01].
+      add(1, 'r4'),
+      add(3, 'r5'),
+    );
+    expect(ids(out.doc)).toEqual(['a', 'r1', 'r4', 'r2', 'r5', 'b', 'c']);
     expect(out.doc.steps[3]?.params.value).toBe('ab');
-    expect(out.recorded.map((x) => x.id)).toEqual(['r1', 'r4', 'r2']);
+    expect(out.track.recorded.map((x) => x.id)).toEqual(['r1', 'r4', 'r2', 'r5']);
+    expect(out.track.cursor).toBe('r5');
   });
 
   it('records into an empty test, and at the very start when there is no anchor', () => {
-    const empty = applyRecordChanges(doc([]), [], [{ type: 'add', index: 0, step: s('r1') }], null);
-    expect(ids(empty.doc)).toEqual(['r1']);
-    const first = applyRecordChanges(
-      doc(['a']),
-      [],
-      [{ type: 'add', index: 0, step: s('r1') }],
-      null,
+    expect(ids(run(doc([]), newTrack(null), add(0, 'r1')).doc)).toEqual(['r1']);
+    expect(ids(run(doc(['a']), newTrack(null), add(0, 'r1'), add(1, 'r2')).doc)).toEqual([
+      'r1',
+      'r2',
+      'a',
+    ]);
+  });
+});
+
+describe('editing while recording (ADR 0026) [K-06]', () => {
+  const recorded = () =>
+    run(doc(['a', 'z']), newTrack('a'), add(0, 'r1', 'one'), add(1, 'r2', 'two'));
+
+  it('keeps an edited step as the tester left it, even if the recorder still updates it', () => {
+    const start = recorded();
+    const edited = updateStep(start.doc, 'r2', { params: { value: 'mine' } });
+    const followed = followEdit(start.doc, edited, start.track);
+    expect(followed.seal).toEqual(['r2']);
+    const out = run(edited, followed.track, { type: 'update', index: 1, step: s('r2', 'late') });
+    expect(out.doc.steps[2]?.params.value).toBe('mine');
+    // Asked once only.
+    expect(followEdit(edited, removeStep(edited, 'r2'), followed.track).seal).toEqual([]);
+  });
+
+  it('does not bring back a deleted step, and records on from the one before it', () => {
+    const start = recorded();
+    const deleted = removeStep(start.doc, 'r2');
+    const followed = followEdit(start.doc, deleted, start.track);
+    expect(followed).toMatchObject({ seal: ['r2'], track: { cursor: 'r1' } });
+    const out = run(
+      deleted,
+      followed.track,
+      { type: 'update', index: 1, step: s('r2', 'late') },
+      add(2, 'r3'),
     );
-    expect(ids(first.doc)).toEqual(['r1', 'a']);
+    expect(ids(out.doc)).toEqual(['a', 'r1', 'r3', 'z']);
+  });
+
+  it('records where the last step was after the tester moves it away', () => {
+    const start = recorded();
+    const moved = moveStep(start.doc, 'r2', 0);
+    const followed = followEdit(start.doc, moved, start.track);
+    expect(followed.track.cursor).toBe('r1');
+    expect(followed.seal).toContain('r2');
+    expect(ids(run(moved, followed.track, add(2, 'r3')).doc)).toEqual(['r2', 'a', 'r1', 'r3', 'z']);
+  });
+
+  it('keeps the insertion point when another step is deleted', () => {
+    const start = recorded();
+    const deleted = removeStep(start.doc, 'r1');
+    expect(followEdit(start.doc, deleted, start.track).track.cursor).toBe('r2');
   });
 });
 

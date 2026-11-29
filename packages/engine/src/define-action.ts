@@ -77,6 +77,11 @@ export interface ActionDefinition<P extends z.ZodType = z.ZodType> {
    * Refused on protected environments such as Production [W-10].
    */
   writes?: (params: Record<string, unknown>) => boolean;
+  /**
+   * Only reads the page (or data) as it is now: safe to try on the page a tester is recording
+   * on, and means something there (ADR 0026) [K-07]. Off unless declared.
+   */
+  readOnly?: boolean | ((params: Record<string, unknown>) => boolean);
   execute(params: z.output<P>, ctx: ActionContext): Promise<void> | void;
 }
 

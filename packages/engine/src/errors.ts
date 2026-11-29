@@ -36,6 +36,8 @@ export const ENGINE_ERROR_CODES = [
   'UNKNOWN_SHARED_STEP',
   /** A step may write data and the environment is protected (Production) [W-10]. */
   'PROTECTED_ENVIRONMENT',
+  /** "Thử ngay": the step does more than read the page, so it only runs with the whole test. */
+  'NOT_TRYABLE',
   /** `queryDb` has no database driver here (host did not provide one) [X-05]. */
   'DB_NOT_AVAILABLE',
   'DB_CONNECTION_UNKNOWN',

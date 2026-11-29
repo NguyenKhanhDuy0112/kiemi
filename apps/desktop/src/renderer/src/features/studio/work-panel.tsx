@@ -11,6 +11,7 @@ import {
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
+  BookmarkCheck,
   ChevronDown,
   Crosshair,
   Database,
@@ -19,6 +20,7 @@ import {
   History,
   ListChecks,
   Monitor,
+  ScrollText,
   ShieldCheck,
   Sigma,
   SquarePen,
@@ -37,16 +39,23 @@ import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
 import { FormulasPanel } from './formulas-panel';
+import { RecordCheckPanel } from './record-check-panel';
+import { useRecordingHere } from './record-controls';
+import { RecordLogPanel } from './record-log-panel';
+import { RecordNotices } from './record-notices';
+import { ValuesPanel } from './values-panel';
 import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
   { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
+  { panel: 'values', icon: BookmarkCheck, title: 'ui.studio.values.title' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
   { panel: 'formulas', icon: Sigma, title: 'ui.formulas.title' },
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
+  { panel: 'recordLog', icon: ScrollText, title: 'ui.record.log.title' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
 ] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
 
@@ -79,6 +88,7 @@ export function WorkPanel({
   const openPanel = useEditorStore((s) => s.openPanel);
   const selectedId = useEditorStore((s) => s.selectedId);
   const warnings = useLintWarnings(doc);
+  const recording = useRecordingHere(testId);
   const [history, setHistory] = useState(false);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
   const title = tx(
@@ -142,14 +152,20 @@ export function WorkPanel({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      <RecordNotices testId={testId} />
       <div className="min-h-0 flex-1 overflow-auto">
         {panel === 'step' && (
           <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} onRunFrom={onRunFrom} />
         )}
-        {(panel === 'add' || panel === 'addCheck') && (
-          <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
+        {panel === 'addCheck' && recording ? (
+          <RecordCheckPanel testId={testId} environment={environment} />
+        ) : (
+          (panel === 'add' || panel === 'addCheck') && (
+            <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
+          )
         )}
         {panel === 'data' && <DataTab />}
+        {panel === 'values' && <ValuesPanel testId={testId} doc={doc} />}
         {panel === 'variables' && <VariablesPanel />}
         {panel === 'formulas' && (
           <FormulasPanel testId={testId} doc={doc} environment={environment} />
@@ -157,6 +173,7 @@ export function WorkPanel({
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
+        {panel === 'recordLog' && <RecordLogPanel doc={doc} />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}
       </div>
       <HistoryDialog testId={testId} doc={doc} open={history} onOpenChange={setHistory} />

@@ -63,6 +63,7 @@ const layer = z.unknown().optional();
  */
 export const assertLayersAction = defineAction({
   type: 'assertLayers',
+  readOnly: true,
   params: z
     .object({
       ui: layer,
@@ -189,6 +190,7 @@ function cssOf(t: unknown): string {
  */
 export const assertButtonsAction = defineAction({
   type: 'assertButtons',
+  readOnly: true,
   params: z.object({
     enabled: z.array(target).default([]),
     disabled: z.array(target).default([]),

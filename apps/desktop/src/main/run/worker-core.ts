@@ -146,6 +146,7 @@ export function createEngineWorker(post: (msg: WorkerToHost) => void, deps: Work
   // One process = one run or one recording.
   const recording = createRecordSession(post, {
     registry,
+    db,
     ...(deps.launch ? { launch: deps.launch } : {}),
     ...(deps.run ? { run: deps.run } : {}),
     ...(deps.startRecorder ? { start: deps.startRecorder } : {}),
@@ -221,7 +222,13 @@ export function createEngineWorker(post: (msg: WorkerToHost) => void, deps: Work
           void liveRecorder(msg.strings)
             .then((r) => r?.pick() ?? null)
             .catch(() => null)
-            .then((locator) => post({ type: 'pickResult', requestId: msg.requestId, locator }));
+            .then((locator) =>
+              post({
+                type: 'pickResult',
+                requestId: msg.requestId,
+                element: locator ? { locator, seen: {} } : null,
+              }),
+            );
           return;
         case 'liveHighlight':
           void liveRecorder(msg.strings)

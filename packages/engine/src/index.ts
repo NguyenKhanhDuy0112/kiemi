@@ -17,5 +17,6 @@ export * from './run/env-limit';
 export * from './run/protection';
 export * from './run/services';
 export * from './run/target';
+export * from './run/try-step';
 export * from './runner';
 export * from './vars';

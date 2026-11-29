@@ -363,6 +363,104 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
 
   const target = (el: Element) => ({ key: keyOf(el), locator: locatorOf(el) });
 
+  // ---- values next to a click, e.g. the price beside "Thêm vào giỏ" [K-07] -----
+  const CONTAINER =
+    'tr, [role="row"], li, [role="listitem"], article, [class*="card"], [class*="product"], [class*="item"]';
+  const CONTROL = 'button, a, [role="button"], input[type="button"], input[type="submit"]';
+  /** An amount, a quantity or a percentage: digits, with a currency or unit at most. */
+  const AMOUNT = /^[-+−]?\s*(?:[$€£¥₫]\s*)?\d[\d.,\s]*\s*(?:₫|đ|VND|VNĐ|USD|EUR|[$€£¥%])?$/i;
+
+  const quote = (s: string): string => JSON.stringify(s);
+  const ownCss = (el: Element): string => {
+    const testId = el.getAttribute('data-testid');
+    if (testId) return `[data-testid=${quote(testId)}]`;
+    const tag = el.tagName.toLowerCase();
+    const first = el.classList[0];
+    if (first) return `${tag}.${cssEscape(first)}`;
+    const same = Array.from(el.parentElement?.children ?? []).filter(
+      (c) => c.tagName === el.tagName,
+    );
+    return same.length > 1 ? `${tag}:nth-of-type(${same.indexOf(el) + 1})` : tag;
+  };
+  const shownValue = (el: Element): string =>
+    isInput(el) ? (el.type === 'password' ? '' : el.value.trim()) : visibleText(el);
+
+  const relatedTo = (clicked: Element) => {
+    const control = clicked.closest(CONTROL);
+    if (!control || control.closest('nav, header, footer, [role="navigation"]')) return undefined;
+    const box = control.parentElement?.closest(CONTAINER);
+    if (!box) return undefined;
+    const isRow = box.matches('tr, [role="row"]');
+    const leaves = (
+      isRow
+        ? Array.from(box.children)
+        : Array.from(box.querySelectorAll('*')).filter(
+            (x) => !Array.from(x.children).some((c) => shownValue(c) !== ''),
+          )
+    ).filter(
+      // A <dt> is the name of the value after it, not a value.
+      (x) => x.tagName !== 'DT' && !x.closest(CONTROL) && !x.querySelector(CONTROL),
+    );
+    const found = leaves
+      .map((el) => {
+        // A quantity box inside a cell counts as the cell's value.
+        const field = isRow ? el.querySelector('input:not([type="password"])') : null;
+        const source = field ?? el;
+        return { el, source, text: shownValue(source).slice(0, 200) };
+      })
+      .filter((x) => x.text !== '');
+    // More than a handful means the "row" is really a whole section.
+    if (found.length < 2 || found.length > 12) return undefined;
+    if (!found.some((x) => AMOUNT.test(x.text))) return undefined;
+    const key = found
+      .filter((x) => !AMOUNT.test(x.text) && !isInput(x.source))
+      .reduce((best, x) => (x.text.length > best.length ? x.text : best), '');
+    if (!key || key.length > MAX_TEXT) return undefined;
+
+    const headers = isRow
+      ? Array.from(
+          box
+            .closest('table, [role="table"], [role="grid"]')
+            ?.querySelectorAll('tr, [role="row"]') ?? [],
+        ).find((r) => !r.querySelector('td, [role="cell"], [role="gridcell"]'))?.children
+      : undefined;
+    // The same product may be in two tables (catalog and cart): stay in this one.
+    const table = isRow ? box.closest('table, [role="table"], [role="grid"]') : null;
+    const within = table ? [{ kind: 'within', strategies: locatorOf(table).strategies }] : [];
+    const boxCss =
+      box.tagName.toLowerCase() + (box.classList[0] ? `.${cssEscape(box.classList[0])}` : '');
+    return {
+      key,
+      values: found.slice(0, 10).map(({ el, source, text }) => {
+        const index = Array.from(box.children).indexOf(el);
+        const heading = headers?.[index];
+        const term = el.previousElementSibling;
+        const label = isRow
+          ? heading
+            ? visibleText(heading)
+            : ''
+          : (el.getAttribute('aria-label') ??
+            (term && term.tagName === 'DT' ? visibleText(term) : undefined) ??
+            el.getAttribute('data-testid') ??
+            el.classList[0] ??
+            '');
+        const inner = source === el ? '' : ' input';
+        const strategy = isRow
+          ? `${el.tagName.toLowerCase()}:nth-child(${index + 1})${inner}`
+          : `${boxCss}:has-text(${quote(key)}) ${ownCss(el)}`;
+        return {
+          label: label.slice(0, 100),
+          text,
+          locator: {
+            strategies: [{ kind: 'css', value: strategy }],
+            ...(isRow ? { scope: [...within, { kind: 'row', text: key }] } : {}),
+            fingerprint: fingerprintOf(source),
+          },
+        };
+      }),
+    };
+  };
+
   const modifiersOf = (e: MouseEvent | KeyboardEvent): string[] => {
     const m: string[] = [];
     if (e.altKey) m.push('Alt');
@@ -471,7 +569,15 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       if (!raw || isQuietClick(raw)) return;
       const el = clickTarget(raw);
       if (isQuietClick(el)) return;
-      send({ kind: 'click', target: target(el), button: 'left', modifiers: modifiersOf(e) });
+      // Read now, before the page reacts to the click.
+      const related = relatedTo(el);
+      send({
+        kind: 'click',
+        target: target(el),
+        button: 'left',
+        modifiers: modifiersOf(e),
+        ...(related ? { related } : {}),
+      });
       watchAfterAction();
     },
     opts,
@@ -611,20 +717,33 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
   const T = (key: string, vars: Record<string, string | number> = {}): string =>
     (config.strings[key] ?? key).replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));
   const INDIGO = '#1F2A5C';
-  const GREEN = '#3DDC84';
   const RED = '#E5484D';
+  // The bar is always light: it sits on a page Kiemi does not own [U-19].
+  const INK = '#1A2046';
+  const LINE = '#C5CAE8';
   const STYLE = `
     :host { all: initial; }
     * { box-sizing: border-box; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
     .bar { position: fixed; z-index: 2147483647; left: 50%; bottom: 16px; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px;
-      background: ${INDIGO}; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: ${RED}; }
-    .count { opacity: .8; margin-right: 4px; }
-    button { cursor: pointer; border: 1px solid rgba(255,255,255,.35); background: transparent; color: inherit;
-      border-radius: 8px; padding: 4px 10px; }
-    button:hover, button:focus-visible { background: rgba(255,255,255,.15); outline: none; }
-    button.stop { background: ${RED}; border-color: ${RED}; }
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
+      width: max-content; max-width: calc(100vw - 24px); padding: 6px 8px; border-radius: 8px;
+      background: #fff; color: ${INK}; border: 1px solid ${LINE}; box-shadow: 0 4px 16px rgba(26,32,70,.22); }
+    .bar .state { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #9B2C34; }
+    .bar.paused .state { color: #5F4500; }
+    .bar.paused { background: #FFF6D9; border-color: #E4CF8E; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: ${RED}; animation: kiemi-rec 1.2s ease-in-out infinite; }
+    .bar.paused .dot { animation: none; background: #B58A00; border-radius: 2px; }
+    @keyframes kiemi-rec { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    .count { color: #4A5178; margin-right: 4px; }
+    button { cursor: pointer; border: 1px solid ${LINE}; background: #fff; color: ${INK};
+      border-radius: 6px; padding: 4px 10px; }
+    button:hover { background: #EFF1FC; }
+    button:focus-visible { outline: 2px solid #3F4FB0; outline-offset: 1px; }
+    .bar button.main { background: #CBD2F8; border-color: #8E9AE3; font-weight: 600; }
+    .bar button.stop::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+      border-radius: 2px; background: ${RED}; }
+    .bar.mini > :not(.state):not(.toggle) { display: none; }
     .hint { position: fixed; z-index: 2147483647; left: 50%; top: 12px; transform: translateX(-50%);
       padding: 6px 12px; border-radius: 8px; background: ${INDIGO}; color: #fff; }
     .box { position: fixed; z-index: 2147483646; pointer-events: none; border: 2px solid ${INDIGO};
@@ -642,14 +761,14 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
     .menu input { border: 1px solid #c3c8dc; border-radius: 8px; padding: 4px 8px; color: #111; background: #fff; }
     .menu label { color: #444; font-size: 12px; }
     .err { color: ${RED}; font-size: 12px; }
-    .sugs { position: fixed; z-index: 2147483647; left: 50%; bottom: 64px; transform: translateX(-50%);
+    .sugs { position: fixed; z-index: 2147483647; left: 50%; bottom: 72px; transform: translateX(-50%);
       display: flex; flex-direction: column; gap: 4px; min-width: 280px; max-width: 480px; padding: 8px 10px;
       border-radius: 12px; background: #fff; color: #111; border: 1px solid #d0d4e4; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
     .sugs strong { color: ${INDIGO}; }
     .sug { display: flex; align-items: center; gap: 6px; }
     .sug span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sug button { color: ${INDIGO}; border-color: #c3c8dc; padding: 2px 8px; }
-    .sug button.ok { border-color: ${GREEN}; }
+    .sug button.ok { border-color: #3DDC84; }
     .sug button.ok::before { content: "✓ "; color: #1a7f4b; }
     .sug button:hover { background: #eef0f8; }
   `;
@@ -680,29 +799,57 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
     for (const n of Array.from(root?.querySelectorAll(selector) ?? [])) n.remove();
   };
 
-  // Toolbar (top frame only).
-  let stepCount: HTMLElement | undefined;
+  // Toolbar (top frame only). What it shows comes from the recorder, also after a reload.
+  const shown = { count: 0, paused: false, mini: false };
+  let paintBar: (() => void) | undefined;
   const showToolbar = () => {
     if (!config.toolbar || window.top !== window || root?.querySelector('.bar')) return;
     const bar = el('div', { className: 'bar' });
     bar.setAttribute('role', 'toolbar');
-    bar.append(el('span', { className: 'dot' }), el('strong', { text: T('recording') }));
-    stepCount = el('span', { className: 'count', text: '' });
-    bar.append(stepCount);
-    const cmd = (key: string, command: string, className = '') => {
-      const b = el('button', { className, text: T(key) });
+    const status = el('span', { className: 'state' });
+    const label = el('span');
+    status.setAttribute('role', 'status');
+    status.append(el('span', { className: 'dot' }), label);
+    const count = el('span', { className: 'count' });
+    bar.append(status, count);
+    const button = (className: string, onClick: () => void) => {
+      const b = el('button', { className });
       b.type = 'button';
-      b.dataset.command = command;
       b.addEventListener('click', (e) => {
         e.preventDefault();
-        send({ kind: 'command', command });
+        onClick();
       });
       bar.append(b);
+      return b;
     };
-    cmd('addCheck', 'assert');
+    const cmd = (key: string, command: string, className = '') => {
+      const b = button(className, () => send({ kind: 'command', command }));
+      b.textContent = T(key);
+      b.dataset.command = command;
+      return b;
+    };
+    const pause = button('', () =>
+      send({ kind: 'command', command: shown.paused ? 'resume' : 'pause' }),
+    );
+    cmd('addCheck', 'assert', 'main');
     cmd('saveValue', 'extract');
     cmd('saveLogin', 'saveLogin');
     cmd('stop', 'stop', 'stop');
+    const toggle = button('toggle', () => {
+      shown.mini = !shown.mini;
+      paintBar?.();
+    });
+    paintBar = () => {
+      bar.classList.toggle('paused', shown.paused);
+      bar.classList.toggle('mini', shown.mini);
+      label.textContent = T(shown.paused ? 'paused' : 'recording');
+      count.textContent = shown.count ? T('steps', { count: shown.count }) : '';
+      pause.textContent = T(shown.paused ? 'resume' : 'pause');
+      pause.dataset.command = shown.paused ? 'resume' : 'pause';
+      toggle.textContent = shown.mini ? T('expand') : '–';
+      toggle.setAttribute('aria-label', T(shown.mini ? 'expand' : 'minimize'));
+    };
+    paintBar();
     ui().append(bar);
   };
   if (document.readyState === 'loading')
@@ -914,7 +1061,20 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       if (!t) return;
       const purpose = state.pick;
       if (purpose === 'pick') {
-        send({ kind: 'picked', target: target(t) });
+        const secret = isInput(t) && (t as HTMLInputElement).type === 'password';
+        const value = secret ? undefined : fieldValue(t);
+        const text = value === undefined && !secret ? visibleText(t) : '';
+        const table = t.closest('table, [role="table"], [role="grid"], [role="treegrid"]');
+        send({
+          kind: 'picked',
+          target: target(t),
+          seen: {
+            ...(value === undefined ? {} : { value: value.slice(0, 1000) }),
+            ...(text ? { text: text.slice(0, 1000) } : {}),
+            ...(isCheckable(t) ? { checked: t.checked } : {}),
+          },
+          ...(table ? { table: target(table) } : {}),
+        });
         stopPick();
         return;
       }
@@ -995,7 +1155,17 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       state.capture = on;
     },
     setSteps: (count: number) => {
-      if (stepCount) stepCount.textContent = T('steps', { count });
+      shown.count = count;
+      paintBar?.();
+    },
+    setPaused: (paused: boolean) => {
+      shown.paused = paused;
+      paintBar?.();
+    },
+    /** Hidden while a check is tried, so it is not part of what the check sees. */
+    setHidden: (hidden: boolean) => {
+      const host = root?.host as HTMLElement | undefined;
+      if (host) host.style.display = hidden ? 'none' : '';
     },
     showSuggestions,
     askLogin: () => {

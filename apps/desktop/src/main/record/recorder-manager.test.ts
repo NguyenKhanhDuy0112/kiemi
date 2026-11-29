@@ -33,7 +33,13 @@ function setup() {
       { id: 's2', action: 'click', params: { target: { css: '#a' } }, session: 'admin' },
     ],
   });
-  const calls: { options?: RecorderOptions; resolved: [string, boolean][]; started: string[] } = {
+  const calls: {
+    options?: RecorderOptions;
+    resolved: [string, boolean][];
+    started: string[];
+    control: string[];
+  } = {
+    control: [],
     resolved: [],
     started: [],
   };
@@ -65,9 +71,17 @@ function setup() {
       page: undefined,
       activePage: () => undefined,
       pick: async () => picked,
+      pickElement: async () => ({ locator: picked, seen: { text: 'Lưu' } }),
+      cancelPick: () => calls.control.push('cancelPick'),
       highlight: async () => ({ count: 2 }),
       suggestions: () => [],
       resolveSuggestion: (id, accept) => calls.resolved.push([id, accept]),
+      quiet: (fn) => {
+        calls.control.push('quiet');
+        return fn();
+      },
+      setPaused: (paused) => calls.control.push(`pause:${paused}`),
+      seal: (stepId) => calls.control.push(`seal:${stepId}`),
       stop: async () => steps,
     };
   };
@@ -195,10 +209,13 @@ describe('RecorderManager [M5]', () => {
 
     expect(await caller.recorder.pick({ recordingId: info.recordingId })).toEqual({
       locator: picked,
+      element: { locator: picked, seen: { text: 'Lưu' } },
     });
     expect(
       await caller.recorder.highlight({ recordingId: info.recordingId, locator: picked }),
     ).toEqual({ count: 2 });
+    await caller.recorder.cancelPick({ recordingId: info.recordingId });
+    await expect.poll(() => calls.control).toEqual(['cancelPick']);
     await caller.recorder.suggestion({ recordingId: info.recordingId, id: 'sg1', accept: true });
     await new Promise((r) => setTimeout(r, 20));
     expect(calls.resolved).toEqual([['sg1', true]]);
@@ -231,6 +248,68 @@ describe('RecorderManager [M5]', () => {
       maxLength: 100,
     });
     await caller.recorder.stop({ recordingId: info.recordingId });
+  });
+
+  it('pauses, resumes and seals steps in the recording browser [K-06]', async () => {
+    const { recorder, caller, testId, calls } = setup();
+    const { recordingId } = await caller.recorder.start({ testCaseId: testId });
+    // Asked before the browser is ready: still applied once it is.
+    expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: true });
+    expect(await caller.recorder.current()).toMatchObject({ paused: true });
+    const events = await until(recorder, recordingId, (e) => e.type === 'changes');
+    expect(events).toContainEqual({ type: 'paused', recordingId, paused: true });
+    // "Ghi tiếp" then "Tạm dừng" pressed on the toolbar in the browser.
+    calls.options?.onPauseRequest?.(false);
+    await expect.poll(() => caller.recorder.current()).toMatchObject({ paused: false });
+    calls.options?.onPauseRequest?.(true);
+    await expect.poll(() => caller.recorder.current()).toMatchObject({ paused: true });
+    await caller.recorder.seal({ recordingId, stepId: 'r1' });
+    await caller.recorder.pause({ recordingId, paused: false });
+    await expect
+      .poll(() => calls.control)
+      .toEqual(['pause:true', 'pause:false', 'pause:true', 'seal:r1', 'pause:false']);
+    await caller.recorder.stop({ recordingId });
+    await until(recorder, recordingId, () => false);
+    expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: false });
+  });
+
+  it('tries a read-only step on the open page and refuses the others [K-07]', async () => {
+    const { recorder, caller, testId, calls, services, projectId } = setup();
+    const { recordingId } = await caller.recorder.start({ testCaseId: testId });
+    await until(recorder, recordingId, (e) => e.type === 'changes');
+    const tryIt = (action: string, params: Record<string, unknown>) =>
+      caller.recorder.try({
+        recordingId,
+        step: { id: 'k1', action, params },
+        elements: {},
+        testVariables: { ten: 'An' },
+      });
+    // A check on a value needs no page content: the engine really runs it.
+    expect(await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'An' })).toMatchObject(
+      { status: 'passed' },
+    );
+    expect(
+      await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'Bình' }),
+    ).toMatchObject({ status: 'failed', error: { code: 'ASSERTION_FAILED' } });
+    expect(await tryIt('click', { target: { css: '#a' } })).toMatchObject({
+      status: 'failed',
+      error: { code: 'NOT_TRYABLE' },
+    });
+    expect(calls.control).toContain('quiet');
+    // A formula saved after the recording started is known to the next try.
+    services.projects.setFormulas(projectId, { Gap: { params: ['x'], expression: 'x * 2' } });
+    expect(await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'An' })).toMatchObject(
+      { status: 'passed' },
+    );
+    expect(await tryIt('assertNumber', { actual: '{{Gap(3)}}', value: '6' })).toMatchObject({
+      status: 'passed',
+    });
+    // A value read earlier and kept by the tester is there for the next try.
+    await caller.recorder.setValue({ recordingId, name: 'donGia', value: '129.000' });
+    expect(
+      await tryIt('assertVariable', { name: 'donGia', op: 'equals', value: '129.000' }),
+    ).toMatchObject({ status: 'passed', variables: { donGia: '129.000' } });
+    await caller.recorder.stop({ recordingId });
   });
 
   it('records from step X in its session, after running the steps up to X [K-04]', async () => {

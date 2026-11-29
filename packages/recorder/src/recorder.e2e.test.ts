@@ -372,7 +372,7 @@ describe('floating toolbar [K-03]', () => {
     // Only the top frame shows the toolbar.
     await expect.poll(() => page.locator('kiemi-recorder .bar').count()).toBe(1);
     expect(await page.frameLocator('#outer-frame').locator('kiemi-recorder .bar').count()).toBe(0);
-    await page.getByRole('button', { name: 'Dừng' }).click();
+    await page.getByRole('button', { name: 'Dừng', exact: true }).click();
     await expect.poll(() => stopAsked).toBe(1);
     await rec.stop();
     expect(await page.locator('kiemi-recorder').count()).toBe(0);
@@ -576,5 +576,208 @@ describe('recorder: custom dropdown [W-04]', () => {
       'goto {"url":"/dd.html"}',
       'pickOption {"search":"hà","option":"Hà Nội"}',
     ]);
+  });
+});
+
+describe('recorder while paused (ADR 0026) [K-06]', () => {
+  it('records nothing while paused, even after a reload, and leaves sealed steps alone', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    await page.locator('#username').pressSequentially('nhan');
+    await steps(rec, 2);
+
+    rec.setPaused(true);
+    await page.locator('#username').pressSequentially('vien');
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    await page.locator('#username').pressSequentially('tam');
+    await page.locator('#password').pressSequentially('x');
+    await steps(rec, 2);
+    expect(rec.steps[1]?.params.value).toBe('nhan');
+
+    rec.setPaused(false);
+    await page.locator('#password').pressSequentially('y');
+    const list = await steps(rec, 3);
+    expect(list[2]?.params.value).toBe('xy');
+
+    // The tester edits that step in the app: typing on makes a new one.
+    rec.seal(list[2]?.id ?? '');
+    await page.locator('#password').pressSequentially('z');
+    const after = await steps(rec, 4);
+    expect(after.map((s) => s.params.value)).toEqual([undefined, 'nhan', 'xy', 'xyz']);
+  });
+});
+
+describe('floating toolbar [K-06]', () => {
+  it('pauses from the page, keeps its state after a reload and can be collapsed', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const bar = page.getByRole('toolbar');
+    await bar.getByRole('button', { name: 'Tạm dừng' }).click();
+    await bar.getByRole('button', { name: 'Ghi tiếp' }).waitFor();
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    // The new document gets the state back.
+    await expect.poll(() => bar.getByRole('status').textContent()).toContain('Đã tạm dừng');
+    await expect.poll(() => bar.textContent()).toContain('1 bước');
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 1);
+
+    await bar.getByRole('button', { name: 'Thu gọn thanh ghi' }).click();
+    expect(await bar.getByRole('button', { name: 'Ghi tiếp' }).isVisible()).toBe(false);
+    await bar.getByRole('button', { name: 'Mở thanh ghi' }).click();
+    await bar.getByRole('button', { name: 'Ghi tiếp' }).click();
+    await bar.getByRole('button', { name: 'Tạm dừng' }).waitFor();
+    await page.locator('#password').pressSequentially('1');
+    await steps(rec, 2);
+  });
+});
+
+describe('pointing from the app while recording [K-06, K-07]', () => {
+  it('turns no click into a step, also after a reload, until pick ends', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const first = rec.pick();
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    await page.waitForLoadState('domcontentloaded');
+    await new Promise((r) => setTimeout(r, 300));
+    await page.locator('#username').click();
+    expect((await first)?.strategies.length).toBeGreaterThan(0);
+    await steps(rec, 1);
+
+    const second = rec.pick();
+    await new Promise((r) => setTimeout(r, 200));
+    rec.cancelPick();
+    expect(await second).toBeNull();
+    await new Promise((r) => setTimeout(r, 200));
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 2);
+  });
+});
+
+describe('what a pointed element shows [K-07]', () => {
+  it('reports the text, the value and the table around it, never a password', async () => {
+    const rec = await record('/p.html', 300, {
+      '/p.html': `<table id="cart"><tr><th>Tên</th></tr><tr><td id="c">Áo thun</td></tr></table>
+        <input id="n" value="12"><input id="p" type="password" value="bimat">`,
+    });
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const point = async (selector: string) => {
+      const picked = rec.pickElement();
+      await new Promise((r) => setTimeout(r, 300));
+      await page.locator(selector).click();
+      return picked;
+    };
+    const cell = await point('#c');
+    expect(cell?.seen).toEqual({ text: 'Áo thun' });
+    expect(cell?.table?.fingerprint?.tag).toBe('table');
+    expect((await point('#n'))?.seen).toEqual({ value: '12' });
+    const secret = await point('#p');
+    expect(secret?.seen).toEqual({});
+    expect(JSON.stringify(secret)).not.toContain('bimat');
+    await steps(rec, 1);
+  });
+});
+
+describe('trying a check while recording (ADR 0026) [K-07]', () => {
+  it('records nothing done during the try and hides the toolbar meanwhile', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const bar = page.getByRole('toolbar');
+    await bar.waitFor();
+    await rec.quiet(async () => {
+      expect(await bar.isVisible()).toBe(false);
+      await page.locator('#username').focus();
+      await page.keyboard.press('Enter');
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(await bar.isVisible()).toBe(true);
+    await steps(rec, 1);
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 2);
+  });
+});
+
+describe('values next to a click [K-07]', () => {
+  /** Clicks, then reads the offered values back with the engine, on the page as it was. */
+  async function relatedOf(
+    path: string,
+    html: Record<string, string> | undefined,
+    selector: string,
+  ) {
+    const changes: StepChange[] = [];
+    await fetch(`${site.url}/api/reset`, { method: 'POST' });
+    context = await browser.newContext();
+    for (const [route, body] of Object.entries(html ?? {})) {
+      await context.route(`${site.url}${route}`, (r) =>
+        r.fulfill({ contentType: 'text/html; charset=utf-8', body }),
+      );
+    }
+    const rec = await startRecorder(context, {
+      startUrl: `${site.url}${path}`,
+      baseUrl: site.url,
+      onChange: (c) => changes.push(...c),
+    });
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    await page.locator(selector).click();
+    await steps(rec, 2);
+    const related = changes.flatMap((c) => (c.type === 'add' && c.related ? [c.related] : []))[0];
+    const read = [];
+    for (const v of related?.values ?? []) {
+      const found = await resolveLocator(page, v.locator, { timeoutMs: 2000 });
+      const text = await found.locator.evaluate((el) =>
+        el instanceof HTMLInputElement ? el.value : (el as HTMLElement).innerText.trim(),
+      );
+      read.push(text);
+    }
+    return { related, read };
+  }
+
+  it('takes the cells of the table row, named by their headings', async () => {
+    const { related, read } = await relatedOf(
+      '/shop.html',
+      undefined,
+      '#catalog tbody tr:nth-child(2) button',
+    );
+    expect(related?.values.map((v) => v.label)).toEqual(['Mã', 'Sản phẩm', 'Đơn giá']);
+    expect(related?.key).toBe(related?.values[1]?.text);
+    expect(related?.values[2]?.text).toMatch(/₫/);
+    expect(read).toEqual(related?.values.map((v) => v.text));
+  });
+
+  it('takes the values of a product card, where there is no table', async () => {
+    const card = (name: string, price: string) => `<div class="product-card">
+      <h3 class="title">${name}</h3><span class="price">${price}</span>
+      <dl><dt>Còn lại</dt><dd class="stock">7</dd></dl>
+      <input class="qty" aria-label="Số lượng ${name}" value="2">
+      <button type="button">Mua ${name}</button></div>`;
+    const { related, read } = await relatedOf(
+      '/cards.html',
+      { '/cards.html': card('Áo thun cổ tròn', '129.000 ₫') + card('Tất thể thao', '59.000 ₫') },
+      'button >> text=Mua Tất thể thao',
+    );
+    expect(related?.key).toBe('Tất thể thao');
+    expect(related?.values.map((v) => v.text)).toEqual(['Tất thể thao', '59.000 ₫', '7', '2']);
+    expect(related?.values[2]?.label).toBe('Còn lại');
+    expect(read).toEqual(related?.values.map((v) => v.text));
+  });
+
+  it('offers nothing for a menu link or a block without numbers', async () => {
+    const { related } = await relatedOf(
+      '/plain.html',
+      {
+        '/plain.html':
+          '<ul><li><span>Trang chủ</span><span>Mới</span><button id="go">Mở</button></li></ul>',
+      },
+      '#go',
+    );
+    expect(related).toBeUndefined();
   });
 });

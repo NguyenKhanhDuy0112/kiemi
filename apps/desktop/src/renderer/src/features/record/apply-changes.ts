@@ -1,37 +1,108 @@
 import type { StepChange } from '@kiemi/recorder';
 import type { Step, TestCase } from '@kiemi/schema';
-import { insertStep, removeStep, updateStep } from '../editor/doc-model';
+import { findStep, flatten, insertStep, removeStep, updateStep } from '../editor/doc-model';
+
+/** What the app knows about a recording in progress. */
+export interface RecordTrack {
+  /** Mirror of the recorder's own list, in its order. */
+  recorded: readonly Step[];
+  /** Step the next recorded one goes after (null = first). */
+  cursor: string | null;
+  /** Steps the tester changed: the recorder may not touch them any more (ADR 0026). */
+  sealed: ReadonlySet<string>;
+}
+
+export const newTrack = (cursor: string | null): RecordTrack => ({
+  recorded: [],
+  cursor,
+  sealed: new Set(),
+});
+
+const order = (doc: TestCase) => flatten(doc).map((r) => r.step.id);
+
+/** The step before `id` that is still in `doc`, following the order of `ids`. */
+function previousIn(doc: TestCase, ids: readonly string[], id: string): string | null {
+  for (let i = ids.indexOf(id) - 1; i >= 0; i--) {
+    const before = ids[i] as string;
+    if (findStep(doc, before)) return before;
+  }
+  return null;
+}
 
 /**
- * Applies live recorder changes to the open test [K-01, K-04]. `recorded` mirrors
- * the recorder's own list; its first step goes after `anchorId` (top-level step
- * recorded from, or the last step when recording started), or first if null.
+ * Applies live recorder changes to the open test by step id [K-01, K-04, K-06]: the document
+ * is the master copy, so steps the tester edited, moved or deleted stay as they left them.
  */
 export function applyRecordChanges(
   doc: TestCase,
-  recorded: readonly Step[],
+  track: RecordTrack,
   changes: readonly StepChange[],
-  anchorId: string | null,
-): { doc: TestCase; recorded: Step[] } {
+): { doc: TestCase; track: RecordTrack } {
   let next = doc;
-  const list = [...recorded];
+  let cursor = track.cursor;
+  const list = [...track.recorded];
   for (const c of changes) {
+    const at = list.findIndex((s) => s.id === c.step.id);
     if (c.type === 'add') {
-      const prev = c.index === 0 ? anchorId : (list[c.index - 1]?.id ?? anchorId);
+      // A new action goes where recording is; an accepted check follows its own action [M-01].
+      const append = c.index >= list.length;
+      const own = append ? undefined : list[c.index - 1]?.id;
+      const after = own && findStep(next, own) ? own : cursor;
       list.splice(c.index, 0, c.step);
-      if (prev) next = insertStep(next, c.step, { afterId: prev });
-      else next = { ...next, steps: [c.step, ...next.steps] };
+      next = after
+        ? insertStep(next, c.step, { afterId: after })
+        : { ...next, steps: [c.step, ...next.steps] };
+      if (append || after === cursor) cursor = c.step.id;
     } else if (c.type === 'update') {
-      const old = list[c.index];
-      list[c.index] = c.step;
-      if (old) next = updateStep(next, old.id, { params: c.step.params });
+      if (at >= 0) list[at] = c.step;
+      if (!track.sealed.has(c.step.id)) {
+        next = updateStep(next, c.step.id, { params: c.step.params });
+      }
     } else {
-      const old = list[c.index];
-      list.splice(c.index, 1);
-      if (old) next = removeStep(next, old.id);
+      if (at >= 0) list.splice(at, 1);
+      if (!track.sealed.has(c.step.id)) {
+        if (cursor === c.step.id) cursor = previousIn(next, order(next), cursor);
+        next = removeStep(next, c.step.id);
+      }
     }
   }
-  return { doc: next, recorded: list };
+  return { doc: next, track: { ...track, recorded: list, cursor } };
+}
+
+/**
+ * The tester changed the document while recording: which recorded steps must the recorder
+ * leave alone from now on, and where do the next ones go? Sealing too much is harmless.
+ */
+export function followEdit(
+  before: TestCase,
+  after: TestCase,
+  track: RecordTrack,
+): { track: RecordTrack; seal: string[] } {
+  const was = order(before);
+  const now = order(after);
+  const seal = track.recorded
+    .map((s) => s.id)
+    .filter((id) => {
+      if (track.sealed.has(id)) return false;
+      const old = findStep(before, id);
+      if (!old) return false;
+      const step = findStep(after, id);
+      return (
+        !step ||
+        was[was.indexOf(id) - 1] !== now[now.indexOf(id) - 1] ||
+        JSON.stringify(step) !== JSON.stringify(old)
+      );
+    });
+  let cursor = track.cursor;
+  if (cursor) {
+    const rest = (ids: string[]) => ids.filter((id) => id !== cursor).join();
+    const removed = !now.includes(cursor);
+    // Moved on its own: recording stays where the step was.
+    const moved = was.join() !== now.join() && rest(was) === rest(now);
+    if (removed || moved) cursor = previousIn(after, was, cursor);
+  }
+  const sealed = seal.length ? new Set([...track.sealed, ...seal]) : track.sealed;
+  return { track: { ...track, cursor, sealed }, seal };
 }
 
 /** Shorthand target (`{ text }`, `{ role, name }`…) or saved element → full locator, for Highlight [C-06]. */
