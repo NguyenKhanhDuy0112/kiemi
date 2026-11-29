@@ -7,7 +7,7 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17-02** 🔒 (nhánh `milestone/m17-ui-design`): **hỏi chủ dự án duyệt phong cách `Main`/`Studio`** (và 2 câu ở `UI-REDESIGN.md` §7) trước khi vẽ lại Chạy, Kết quả, Kế hoạch, Thư viện, Cài đặt. **Đọc `docs/design/UI-REDESIGN.md` trước.** M17 chỉ làm tài liệu + mockup.
+**M17-02** 🔒 (nhánh `milestone/m17-ui-design`): chờ chủ dự án duyệt mockup **`StudioCart`** (xanh lá, màn ghi ca giỏ hàng; `UI-REDESIGN.md` §1 mục 7, §2) và chốt đề xuất **K-07** (kiểm tra, biến, công thức đầy đủ khi đang ghi). Duyệt xong → cập nhật SPEC/ROADMAP (CLAUDE.md §2b) rồi mới vẽ các màn còn lại. Câu tự lưu vẫn chưa trả lời.
 
 ## Lưu ý cho task sau
 - `docs/design/PARITY.md` (M17-01): cột Mockup còn `chưa` là danh sách phải vẽ ở M17-02/03; M17-03 cập nhật cột này. Từ M18 mỗi task đổi cột Code → `xong`.

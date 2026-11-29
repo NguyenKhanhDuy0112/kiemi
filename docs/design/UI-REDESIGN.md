@@ -10,6 +10,7 @@
 4. Mockup nền chàm + gradient: "màu xấu, gradient làm gì" → **xanh pastel, nhẹ nhàng**; thiết kế phải đủ tính năng M1–M16.
 5. Đồng ý lên roadmap/plan để tài khoản hoặc chat mới làm tiếp.
 6. Bản pastel bo tròn + kính: "**quá AI**, muốn giống người làm hơn"; **bắt buộc có logo Kiemi**; **bước test có loading/animation mượt**; **giao diện record đầy đủ tính năng (công thức…)**; **mọi thứ M1–M16 phải có trong bản giao diện mới**.
+7. Xem mockup (2026-11-29): giao diện và các tab **còn sơ sài**; theme là **xanh lá pastel** ("xanh pastel" trước đây bị hiểu nhầm là xanh dương); kiểu chữ và bố cục **rối mắt khi test**; màn ghi phải **đủ tính năng test**, vd đang ghi thêm giỏ hàng, sang giỏ hàng phải **tính được tổng mong đợi**.
 
 **Chưa được duyệt:** phong cách mới nhất (sau phản hồi 6) — hỏi chủ dự án ở M17-02.
 
@@ -20,6 +21,8 @@ Nguyên nhân đã xác minh trong code: thư mục lồng có hỗ trợ nhưng
 - **Phong cách mới (chuẩn tham chiếu):** `Main.dc.html`, `Studio.dc.html`.
 - **Phong cách cũ** (chỉ tham khảo nội dung, phải vẽ lại ở M17-02): `Run`, `Results`, `Plans`, `Library`, `Settings`. `FeatureMap` là bản gộp tính năng theo nhóm, viết trước khi Studio đổi bố cục.
 - Số liệu và tên trong mockup là minh họa.
+
+**Bản đang chờ duyệt (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Khác §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. Nếu được duyệt → sửa SPEC U-12/U-19 và §3, §5.
 
 ## 3. Phong cách [U-12, U-19, U-25, U-26]
 **Giống công cụ desktop do người thiết kế, không giống "giao diện AI".**
