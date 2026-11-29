@@ -1,9 +1,9 @@
 import type { HighlightResult, StepChange, Suggestion } from '@kiemi/recorder';
-import type { Locator, RunError, Step } from '@kiemi/schema';
+import type { Locator, RunError, TestCase } from '@kiemi/schema';
 import { trpcClient } from '@renderer/lib/trpc';
 import { create } from 'zustand';
 import { useEditorStore } from '../editor/editor-store';
-import { applyRecordChanges } from './apply-changes';
+import { applyRecordChanges, followEdit, newTrack, type RecordTrack } from './apply-changes';
 
 export type RecordState = 'idle' | 'starting' | 'recording' | 'error';
 
@@ -29,10 +29,9 @@ interface RecordStore {
   state: RecordState;
   error: RunError | null;
   environmentId: string | null;
-  /** Mirror of the recorder's list (for applying changes in order). */
-  recorded: Step[];
-  /** Step the first recorded step goes after (null = first). */
-  anchorId: string | null;
+  /** The recorder's steps and where the next one goes. */
+  track: RecordTrack;
+  paused: boolean;
   suggestions: Suggestion[];
   passwords: PasswordPrompt[];
   prefixFailed: boolean;
@@ -41,12 +40,27 @@ interface RecordStore {
   onNotice?: (n: { kind: 'loginSaved'; name: string } | { kind: 'stopped'; count: number }) => void;
   start(o: StartOptions): Promise<void>;
   stop(): Promise<void>;
+  setPaused(paused: boolean): Promise<void>;
   /** Pick an element in the browser; opens a Pick-only browser if none is open [C-06]. */
   pick(testId: string): Promise<Locator | null>;
   highlight(testId: string, locator: Locator): Promise<HighlightResult>;
   resolveSuggestion(id: string, accept: boolean): Promise<void>;
   dropPassword(stepId: string): void;
 }
+
+/** True while the recorder's own changes are being written into the editor. */
+let fromRecorder = false;
+const EMPTY_DOC = {
+  schemaVersion: 2,
+  id: 'x',
+  name: 'x',
+  tags: [],
+  sessions: [],
+  elements: {},
+  variables: {},
+  steps: [],
+  cleanup: [],
+} as unknown as TestCase;
 
 let unsubscribe: (() => void) | undefined;
 let ready: { promise: Promise<void>; resolve: () => void } | undefined;
@@ -63,31 +77,18 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     const s = get();
     if (s.mode !== 'record') return;
     const editor = useEditorStore.getState();
-    let recorded = s.recorded;
+    let track = s.track;
     if (editor.testId === s.testId) {
+      fromRecorder = true;
       editor.patch((doc) => {
-        const out = applyRecordChanges(doc, recorded, changes, s.anchorId);
-        recorded = out.recorded;
+        const out = applyRecordChanges(doc, track, changes);
+        track = out.track;
         return out.doc;
       });
+      fromRecorder = false;
     } else {
       // The editor is closed: keep the mirror in sync anyway.
-      recorded = applyRecordChanges(
-        {
-          schemaVersion: 2,
-          id: 'x',
-          name: 'x',
-          tags: [],
-          sessions: [],
-          elements: {},
-          variables: {},
-          steps: [],
-          cleanup: [],
-        } as never,
-        recorded,
-        changes,
-        null,
-      ).recorded;
+      track = applyRecordChanges(EMPTY_DOC, track, changes).track;
     }
     const passwords = [...s.passwords];
     for (const c of changes) {
@@ -103,8 +104,21 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         else passwords.push(p);
       }
     }
-    set({ recorded, passwords });
+    set({ track, passwords });
   };
+
+  // Anything else that changes the open test is the tester: those steps are theirs now.
+  useEditorStore.subscribe((editor, prev) => {
+    const s = get();
+    if (fromRecorder || !s.recordingId || s.mode !== 'record') return;
+    if (editor.testId !== s.testId || prev.testId !== s.testId) return;
+    if (!editor.doc || !prev.doc || editor.doc === prev.doc) return;
+    const { track, seal } = followEdit(prev.doc, editor.doc, s.track);
+    set({ track });
+    for (const stepId of seal) {
+      void trpcClient.recorder.seal.mutate({ recordingId: s.recordingId, stepId });
+    }
+  });
 
   const follow = (recordingId: string) => {
     unsubscribe?.();
@@ -126,11 +140,14 @@ export const useRecordStore = create<RecordStore>((set, get) => {
                 set({ state: 'error', error: e.error ?? null, recordingId: null });
                 ready?.resolve();
               } else if (e.state === 'stopped') {
-                const count = get().recorded.length;
+                const count = get().track.recorded.length;
                 if (get().mode === 'record') get().onNotice?.({ kind: 'stopped', count });
                 set({ state: 'idle', recordingId: null, suggestions: [] });
                 ready?.resolve();
               }
+              return;
+            case 'paused':
+              set({ paused: e.paused });
               return;
             case 'download':
               set({ download: e.percent });
@@ -187,8 +204,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     state: 'idle',
     error: null,
     environmentId: null,
-    recorded: [],
-    anchorId: null,
+    track: newTrack(null),
+    paused: false,
     suggestions: [],
     passwords: [],
     prefixFailed: false,
@@ -204,8 +221,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         error: null,
         testId: o.testId,
         mode: o.mode,
-        recorded: [],
-        anchorId,
+        track: newTrack(anchorId),
+        paused: false,
         suggestions: [],
         passwords: [],
         prefixFailed: false,
@@ -233,6 +250,11 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     async stop() {
       const id = get().recordingId;
       if (id) await trpcClient.recorder.stop.mutate({ recordingId: id });
+    },
+
+    async setPaused(paused) {
+      const id = get().recordingId;
+      if (id) await trpcClient.recorder.pause.mutate({ recordingId: id, paused });
     },
 
     async pick(testId) {

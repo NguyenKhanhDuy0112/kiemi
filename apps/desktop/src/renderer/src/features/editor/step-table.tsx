@@ -82,7 +82,7 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
     (s) =>
       s.state === 'recording' &&
       s.testId === testId &&
-      s.recorded.some((r) => r.id === row.step.id),
+      s.track.recorded.some((r) => r.id === row.step.id),
   );
   const select = useEditorStore((s) => s.select);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
