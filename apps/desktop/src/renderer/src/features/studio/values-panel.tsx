@@ -15,6 +15,7 @@ import { flatten, savedVariables } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
 import { useRecordStore } from '../record/record-store';
 import { addRecordedStep, tryDraft } from './add-recorded-step';
+import { OfferedValues } from './offered-values';
 import { useRecordingHere } from './record-controls';
 import {
   previewValue,
@@ -43,6 +44,7 @@ export function ValuesPanel({ testId, doc }: { testId: string; doc: TestCase }) 
   return (
     <div className="flex flex-col gap-3 p-3 text-sm">
       {recording && <SaveValueForm testId={testId} />}
+      {recording && <OfferedValues doc={doc} />}
       {saved.length === 0 ? (
         <p className="text-muted-foreground">{tx('ui.studio.values.empty')}</p>
       ) : (

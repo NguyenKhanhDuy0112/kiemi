@@ -64,6 +64,18 @@ export const recorderRouter = router({
       return manager(ctx).tryStep(id, what);
     }),
 
+  /** A value read when an action happened, kept by the tester [K-07]. */
+  setValue: publicProcedure
+    .input(
+      recordingId.extend({
+        name: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+        value: z.string().max(10_000),
+      }),
+    )
+    .mutation(({ ctx, input }) => ({
+      ok: manager(ctx).setValue(input.recordingId, input.name, input.value),
+    })),
+
   cancelPick: publicProcedure
     .input(recordingId)
     .mutation(({ ctx, input }) => ({ ok: manager(ctx).cancelPick(input.recordingId) })),

@@ -137,6 +137,11 @@ export const viUi = {
   },
   studio: {
     values: {
+      offered: 'Lấy tự động quanh thao tác',
+      offeredHint: 'Giữ giá trị nào cần để tính kết quả mong đợi. Giá trị là lúc thao tác diễn ra.',
+      at: 'Bước {{no}} · {{key}}',
+      keep: 'Giữ',
+      waiting: '{{count}} đề xuất',
       title: 'Giá trị đã lưu',
       empty: 'Chưa lưu giá trị nào.',
       notRead: 'Chưa đọc — có khi chạy test',

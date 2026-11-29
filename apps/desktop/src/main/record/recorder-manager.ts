@@ -358,6 +358,14 @@ export class RecorderManager {
     return true;
   }
 
+  /** Makes a value kept from an earlier moment usable by later tries [K-07]. */
+  setValue(recordingId: string, name: string, value: string): boolean {
+    const a = this.#get(recordingId);
+    if (!a) return false;
+    this.#send(a, { kind: 'setValue', name, value });
+    return true;
+  }
+
   /** Tries one read-only step on the page open in the browser [K-07]. */
   tryStep(
     recordingId: string,

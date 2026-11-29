@@ -138,6 +138,12 @@ export const enUi = {
   },
   studio: {
     values: {
+      offered: 'Read around your actions',
+      offeredHint:
+        'Keep what you need to work out the expected result. Values are as they were at that moment.',
+      at: 'Step {{no}} · {{key}}',
+      keep: 'Keep',
+      waiting: '{{count}} offered',
       title: 'Saved values',
       empty: 'No saved value yet.',
       notRead: 'Not read yet — filled when the test runs',

@@ -158,6 +158,12 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
       queueOfTries = queueOfTries.then(async () => {
         post({ type: 'tryResult', requestId: c.requestId, outcome: await tryOne(r, c) });
       });
+    } else if (c.kind === 'setValue') {
+      const { name, value } = c;
+      // After the tries already asked for, so none of them drops it again.
+      queueOfTries = queueOfTries.then(() => {
+        variables = { ...variables, [name]: value };
+      });
     } else if (c.kind === 'cancelPick') {
       r.cancelPick();
     } else if (c.kind === 'pause') {

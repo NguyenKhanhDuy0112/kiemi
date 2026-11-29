@@ -296,6 +296,11 @@ describe('RecorderManager [M5]', () => {
       error: { code: 'NOT_TRYABLE' },
     });
     expect(calls.control).toContain('quiet');
+    // A value read earlier and kept by the tester is there for the next try.
+    await caller.recorder.setValue({ recordingId, name: 'donGia', value: '129.000' });
+    expect(
+      await tryIt('assertVariable', { name: 'donGia', op: 'equals', value: '129.000' }),
+    ).toMatchObject({ status: 'passed', variables: { donGia: '129.000' } });
     await caller.recorder.stop({ recordingId });
   });
 

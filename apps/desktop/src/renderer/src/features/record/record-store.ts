@@ -5,6 +5,7 @@ import { trpcClient } from '@renderer/lib/trpc';
 import { create } from 'zustand';
 import { useEditorStore } from '../editor/editor-store';
 import { applyRecordChanges, followEdit, newTrack, type RecordTrack } from './apply-changes';
+import { addOffers, dropOffered, keepOffered, type Offer } from './offers';
 import { appendLog, type LogEntry, logChanges } from './record-log';
 
 export type RecordState = 'idle' | 'starting' | 'recording' | 'error';
@@ -42,6 +43,10 @@ interface RecordStore {
    * values it saves. Null when nothing is being recorded [K-07].
    */
   tryStep(step: Step): Promise<TryOutcome | null>;
+  /** Values read next to recorded actions, not kept or dropped yet [K-07]. */
+  offers: Offer[];
+  keepValue(stepId: string, index: number, name: string): Promise<void>;
+  dropValue(stepId: string, index: number): void;
   /** "Nhật ký ghi": kept after stopping, until the next recording. */
   log: LogEntry[];
   /** Steps typed into password fields: masked in the log. */
@@ -137,6 +142,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
       }
     }
     const secretIds = new Set([...s.secretIds, ...passwords.map((p) => p.stepId)]);
+    set({ offers: addOffers(s.offers, changes, useEditorStore.getState().doc) });
     set({ track, passwords, secretIds, log: logChanges(s.log, changes, secretIds, Date.now()) });
   };
 
@@ -254,6 +260,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     picking: false,
     suggestions: [],
     values: {},
+    offers: [],
     log: [],
     secretIds: new Set(),
     passwords: [],
@@ -274,7 +281,9 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         paused: false,
         suggestions: [],
         // A Pick-only browser does not wipe the log of the last recording.
-        ...(o.mode === 'record' ? { log: [], secretIds: new Set<string>(), values: {} } : {}),
+        ...(o.mode === 'record'
+          ? { log: [], secretIds: new Set<string>(), values: {}, offers: [] }
+          : {}),
         passwords: [],
         prefixFailed: false,
         download: null,
@@ -336,6 +345,25 @@ export const useRecordStore = create<RecordStore>((set, get) => {
       });
       if (outcome && get().recordingId === recordingId) set({ values: outcome.variables });
       return outcome;
+    },
+
+    async keepValue(stepId, index, name) {
+      const value = get().offers.find((o) => o.stepId === stepId)?.values[index];
+      const { doc } = useEditorStore.getState();
+      if (!value || !doc || !keepOffered(doc, stepId, value, name)) return;
+      useEditorStore.getState().apply((d) => keepOffered(d, stepId, value, name) ?? d);
+      set({
+        offers: dropOffered(get().offers, stepId, index),
+        // Read then, so it is what the page showed then.
+        values: { ...get().values, [name]: value.text },
+      });
+      const id = get().recordingId;
+      if (id)
+        await trpcClient.recorder.setValue.mutate({ recordingId: id, name, value: value.text });
+    },
+
+    dropValue(stepId, index) {
+      set({ offers: dropOffered(get().offers, stepId, index) });
     },
 
     async pick(testId) {

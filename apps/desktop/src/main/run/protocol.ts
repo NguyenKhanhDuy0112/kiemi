@@ -60,6 +60,8 @@ export type RecordCommand =
   | { kind: 'stop' }
   | { kind: 'pick'; requestId: string }
   | { kind: 'cancelPick' }
+  /** A value read at the time of an action that the tester decided to keep [K-07]. */
+  | { kind: 'setValue'; name: string; value: string }
   /** Try one read-only step on the page now open [K-07]. */
   | {
       kind: 'try';
