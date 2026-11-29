@@ -136,6 +136,8 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    secretsOf: 'Bí mật của “{{name}}”',
+    secretsNeedEnvironment: 'Chọn một môi trường ở thanh trên để thêm bí mật.',
     stepNo: 'Bước {{no}}',
     add: {
       button: 'Thêm bước ( / )',
@@ -150,7 +152,7 @@ export const viUi = {
     workPanel: 'Bảng làm việc',
     tools: 'Công cụ',
     thisTest: 'Test này',
-    panels: { step: 'Chi tiết bước' },
+    panels: { variables: 'Biến và bí mật', step: 'Chi tiết bước' },
     seconds: '{{value}} giây',
     cleanup: 'Dọn dẹp',
     environment: 'Môi trường: {{name}}',

@@ -27,17 +27,18 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { type StudioPanel, useEditorStore } from '../editor/editor-store';
-import { DataTab, EnvironmentsTab, SessionsTab, VariablesTab } from '../editor/editor-tabs';
+import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
 import { HistoryDialog } from '../editor/history-dialog';
 import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
+import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
   { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
-  { panel: 'variables', icon: Variable, title: 'ui.editor.tabs.variables' },
+  { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
@@ -139,7 +140,7 @@ export function WorkPanel({
           <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
         )}
         {panel === 'data' && <DataTab />}
-        {panel === 'variables' && <VariablesTab />}
+        {panel === 'variables' && <VariablesPanel />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}

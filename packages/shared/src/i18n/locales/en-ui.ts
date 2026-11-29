@@ -137,6 +137,8 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    secretsOf: 'Secrets of “{{name}}”',
+    secretsNeedEnvironment: 'Pick an environment on the top bar to add secrets.',
     stepNo: 'Step {{no}}',
     add: {
       button: 'Add step ( / )',
@@ -151,7 +153,7 @@ export const enUi = {
     workPanel: 'Work panel',
     tools: 'Tools',
     thisTest: 'This test',
-    panels: { step: 'Step details' },
+    panels: { variables: 'Variables and secrets', step: 'Step details' },
     seconds: '{{value}} s',
     cleanup: 'Cleanup',
     environment: 'Environment: {{name}}',

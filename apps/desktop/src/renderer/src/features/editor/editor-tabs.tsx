@@ -22,7 +22,6 @@ import { CombinationsDialog } from './combinations-dialog';
 import { DatasetTree } from './dataset-tree-view';
 import { childLists, type EnvMode, nextEnvLimit, sessionUsage } from './doc-model';
 import { useEditorStore } from './editor-store';
-import { EffectiveVariables } from './effective-variables';
 import { EnvironmentRows } from './environment-rows';
 
 const VAR_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -276,13 +275,16 @@ export function VariablesTab() {
   const setVars = (variables: Record<string, string>) => setDoc((d) => ({ ...d, variables }));
   const bad = draft !== '' && !VAR_NAME.test(draft);
   return (
-    <div className="flex flex-col gap-3 p-4">
+    <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
         {tx('ui.variables.hint', { example: '{{tenBien}}' })}
       </p>
       {entries.map(([name, value]) => (
         <div key={name} className="flex items-center gap-2">
-          <code className="w-48 truncate rounded bg-muted px-2 py-1.5 text-xs">{`{{${name}}}`}</code>
+          <code
+            className="w-36 shrink-0 truncate rounded bg-muted px-2 py-1.5 text-xs"
+            title={`{{${name}}}`}
+          >{`{{${name}}}`}</code>
           <Input
             aria-label={tx('ui.variables.value')}
             value={value}
@@ -316,7 +318,7 @@ export function VariablesTab() {
           </Label>
           <Input
             id="new-var"
-            className="w-48"
+            className="w-36"
             placeholder={tx('ui.variables.name')}
             value={draft}
             aria-invalid={bad || undefined}
@@ -328,7 +330,6 @@ export function VariablesTab() {
           <Plus /> {tx('ui.variables.add')}
         </Button>
       </form>
-      <EffectiveVariables testCaseId={doc.id} />
     </div>
   );
 }

@@ -69,6 +69,7 @@ import { DbConnectionsForm } from './db-connections';
 import { EnvironmentPill } from './environment-badge';
 import { HttpAuthForm } from './http-auth';
 import { PopupRulesEditor } from './popup-rules';
+import { SecretsEditor } from './secrets-editor';
 
 const NONE = '__none__';
 
@@ -717,8 +718,6 @@ function EnvironmentDetails({ id, onChanged }: { id: string; onChanged: () => vo
   const tx = useTx();
   const qc = useQueryClient();
   const env = useQuery(trpc.environments.get.queryOptions({ id }));
-  const [secretName, setSecretName] = useState('');
-  const [secretValue, setSecretValue] = useState('');
   const reload = async () => {
     await qc.invalidateQueries({ queryKey: trpc.environments.get.queryKey({ id }) });
     onChanged();
@@ -860,63 +859,7 @@ function EnvironmentDetails({ id, onChanged }: { id: string; onChanged: () => vo
         title={tx('ui.environments.secrets')}
         hint={tx('ui.environments.secretsHint')}
       >
-        {e.secrets.map((s) => (
-          <div key={s.id} className="flex items-center gap-2">
-            <code className="w-56 truncate rounded bg-muted px-2 py-1.5 text-xs">{`{{secret.${s.name}}}`}</code>
-            <span className="flex-1 font-mono text-sm tracking-widest text-muted-foreground">
-              ••••••••
-            </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={tx('ui.actions.delete')}
-              onClick={async () => {
-                await trpcClient.environments.removeSecret.mutate({ id, name: s.name });
-                await reload();
-              }}
-            >
-              <Trash2 />
-            </Button>
-          </div>
-        ))}
-        <form
-          className="flex gap-2"
-          onSubmit={async (ev) => {
-            ev.preventDefault();
-            try {
-              await trpcClient.environments.setSecret.mutate({
-                id,
-                name: secretName.trim(),
-                value: secretValue,
-              });
-              toast.success(tx('ui.environments.secretSaved', { name: secretName.trim() }));
-              setSecretName('');
-              setSecretValue('');
-              await reload();
-            } catch (err) {
-              toast.error(errorMessage(err, tx));
-            }
-          }}
-        >
-          <Input
-            className="w-56"
-            placeholder={tx('ui.environments.secretName')}
-            aria-label={tx('ui.environments.secretName')}
-            value={secretName}
-            onChange={(ev) => setSecretName(ev.target.value)}
-          />
-          <Input
-            type="password"
-            autoComplete="new-password"
-            placeholder={tx('ui.environments.secretValue')}
-            aria-label={tx('ui.environments.secretValue')}
-            value={secretValue}
-            onChange={(ev) => setSecretValue(ev.target.value)}
-          />
-          <Button type="submit" variant="outline" disabled={!secretName.trim() || !secretValue}>
-            {tx('common.save')}
-          </Button>
-        </form>
+        <SecretsEditor environmentId={id} secrets={e.secrets} onChanged={reload} />
       </Section>
     </div>
   );
