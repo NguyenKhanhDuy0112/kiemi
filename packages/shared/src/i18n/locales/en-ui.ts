@@ -388,6 +388,7 @@ export const enUi = {
     trace: 'Replay every action (trace)',
     traceHint: 'Opens a window to replay each action: the page at that moment, network, logs.',
     openFolder: 'Open results folder',
+    moreActions: 'More actions',
     exportReport: 'Export report',
     exportExcel: 'Export Excel',
     exportPdf: 'Export PDF',

@@ -3,10 +3,18 @@ import { describeRunError } from '@kiemi/shared';
 import { artifactUrl } from '@main/results/artifact-url';
 import { Mascot } from '@renderer/components/mascot/mascot';
 import { moodForStatus } from '@renderer/components/mascot/mood';
+import { PendingStep } from '@renderer/components/pending-step';
 import { ProgressLine } from '@renderer/components/progress-line';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@renderer/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@renderer/components/ui/dropdown-menu';
 import { downloadBase64, reportFileName } from '@renderer/lib/download';
 import { envColor } from '@renderer/lib/environment';
 import { errorMessage } from '@renderer/lib/errors';
@@ -20,6 +28,7 @@ import {
   Bug,
   CircleAlert,
   Download,
+  Ellipsis,
   FileSearch,
   FileSpreadsheet,
   FileText,
@@ -366,22 +375,35 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           ) : (
             <>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => void trpcClient.runs.openFolder.mutate({ runId })}
-              >
-                <FolderOpen /> {tx('ui.run.openFolder')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportReport()}>
-                <Download /> {tx('ui.run.exportReport')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportFile('xlsx')}>
-                <FileSpreadsheet /> {tx('ui.run.exportExcel')}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => void exportFile('pdf')}>
-                <FileText /> {tx('ui.run.exportPdf')}
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    aria-label={tx('ui.run.moreActions')}
+                    title={tx('ui.run.moreActions')}
+                  >
+                    <Ellipsis />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onSelect={() => void trpcClient.runs.openFolder.mutate({ runId })}
+                  >
+                    <FolderOpen /> {tx('ui.run.openFolder')}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => void exportReport()}>
+                    <Download /> {tx('ui.run.exportReport')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => void exportFile('xlsx')}>
+                    <FileSpreadsheet /> {tx('ui.run.exportExcel')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => void exportFile('pdf')}>
+                    <FileText /> {tx('ui.run.exportPdf')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               {canFix && (
                 <Button size="sm" variant="outline" onClick={() => void fixAndRerun()}>
                   <Wrench /> {tx('ui.run.fixAndRerun')}
@@ -686,10 +708,11 @@ function CaseView({
               data-step={step.id}
               data-status={r?.status ?? 'none'}
               className={cn(
-                'flex flex-col border-b py-1.5 pr-4 text-sm',
+                'flex min-h-9 flex-col justify-center border-b border-l-[3px] border-l-transparent py-1.5 pr-4 text-sm',
                 paused === step.id && 'bg-warning/10 ring-1 ring-inset ring-warning/40',
-                fixStepId === step.id && paused !== step.id && 'bg-info-soft',
-                r?.status === 'running' && 'bg-info-soft',
+                fixStepId === step.id && paused !== step.id && 'border-l-brand bg-info-soft',
+                r?.status === 'running' && 'border-l-brand bg-info-soft',
+                r?.status === 'failed' && 'border-l-fail bg-fail-soft',
               )}
               style={{ paddingLeft: `${depth * 24 + 8}px` }}
             >
@@ -799,6 +822,10 @@ function CaseView({
             </li>
           );
         })}
+        {c.status === 'running' &&
+          !paused &&
+          rows.length > 0 &&
+          !Object.values(c.steps).some((s) => s.status === 'running') && <PendingStep />}
       </ul>
       {(videos.length > 0 || traces.length > 0) && (
         <div className="flex flex-col gap-3 p-4">

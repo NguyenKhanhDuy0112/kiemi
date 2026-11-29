@@ -282,7 +282,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-05c** Kiểm tra app thật ở 960×600 (`_electron.launch`), sửa lỗi tìm được [K-06]
 
 ## M21 — Chạy & sửa lỗi, Thư viện
-- [ ] **M21-01a** Khung màn Chạy: tiến độ, danh sách bước có chuyển động, dừng/tạm dừng/bước tiếp [S-03, H-03, U-27]
+- [x] **M21-01a** Khung màn Chạy: tiến độ, danh sách bước có chuyển động, dừng/tạm dừng/bước tiếp [S-03, H-03, U-27]
 - [ ] **M21-01b** Bảng sửa lỗi khi tạm dừng: sửa bước tại chỗ, chọn lại phần tử, chèn bước [FX-01..04]
 - [ ] **M21-01c** Thử lại/tiếp tục/bỏ qua/chạy đến bước; cập nhật kỳ vọng, báo bug; phạm vi sửa [FX-05, FX-07, FX-08]
 - [ ] **M21-02a** Trang Thư viện: khung, điều hướng, tab Phần tử [J-01, J-02, C-01, U-20]
