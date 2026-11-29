@@ -4,6 +4,7 @@ import type { viUi } from './vi-ui';
 /** English UI strings. Must have exactly the same keys as `vi-ui.ts`. */
 export const enUi = {
   nav: {
+    results: 'Results',
     tests: 'Tests',
     dashboard: 'Overview',
     history: 'History',
@@ -464,6 +465,14 @@ export const enUi = {
       close: 'Close',
     },
   },
+  results: {
+    tabs: 'Results sections',
+    tab: { overview: 'Overview', history: 'History', compare: 'Compare' },
+    runA: 'Run A',
+    runB: 'Run B',
+    compareNeedTwo: 'You need at least 2 finished runs to compare.',
+    compareDifferent: 'Pick two different runs.',
+  },
   history: {
     emptyTitle: 'No runs yet',
     emptyText: 'Open a test and click Run — results show up here.',
@@ -476,6 +485,7 @@ export const enUi = {
     result: 'Result',
     duration: 'Duration',
     compare: 'Compare 2 runs',
+    compareTitleHint: 'The older run is on the left.',
     compareHint: 'Select exactly 2 runs to compare',
     select: 'Select to compare',
     compareTitle: 'Compare 2 runs',

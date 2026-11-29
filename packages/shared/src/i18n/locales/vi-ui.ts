@@ -4,6 +4,7 @@
  */
 export const viUi = {
   nav: {
+    results: 'Kết quả',
     tests: 'Test',
     dashboard: 'Tổng quan',
     history: 'Lịch sử',
@@ -463,6 +464,14 @@ export const viUi = {
       close: 'Đóng',
     },
   },
+  results: {
+    tabs: 'Các mục của Kết quả',
+    tab: { overview: 'Tổng quan', history: 'Lịch sử', compare: 'So sánh' },
+    runA: 'Lần chạy A',
+    runB: 'Lần chạy B',
+    compareNeedTwo: 'Cần ít nhất 2 lần chạy đã xong để so sánh.',
+    compareDifferent: 'Chọn hai lần chạy khác nhau.',
+  },
   history: {
     emptyTitle: 'Chưa có lần chạy nào',
     emptyText: 'Mở một test và bấm Chạy — kết quả sẽ hiện ở đây.',
@@ -475,6 +484,7 @@ export const viUi = {
     result: 'Kết quả',
     duration: 'Thời lượng',
     compare: 'So sánh 2 lần chạy',
+    compareTitleHint: 'Bên trái là lần chạy cũ hơn.',
     compareHint: 'Chọn đúng 2 lần chạy để so sánh',
     select: 'Chọn để so sánh',
     compareTitle: 'So sánh 2 lần chạy',
