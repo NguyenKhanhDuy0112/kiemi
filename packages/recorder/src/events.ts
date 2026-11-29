@@ -11,6 +11,27 @@ export const RecordedTargetSchema = z.object({
 });
 export type RecordedTarget = z.infer<typeof RecordedTargetSchema>;
 
+/**
+ * Values next to what was clicked (the price in the row of "Thêm vào giỏ"), read at that
+ * moment. Only proposals: the tester decides what to keep (ADR 0026) [K-07].
+ */
+export const RelatedSchema = z.object({
+  /** Text that tells the row or card apart, e.g. the product name. */
+  key: z.string().min(1).max(200),
+  values: z
+    .array(
+      z.object({
+        /** Column heading or the like; may be empty. */
+        label: z.string().max(100),
+        text: z.string().min(1).max(200),
+        locator: LocatorSchema,
+      }),
+    )
+    .min(1)
+    .max(10),
+});
+export type Related = z.infer<typeof RelatedSchema>;
+
 const MODIFIERS = ['Alt', 'Control', 'Meta', 'Shift'] as const;
 
 /**
@@ -23,6 +44,7 @@ export const PageEventSchema = z.discriminatedUnion('kind', [
     target: RecordedTargetSchema,
     button: z.enum(['left', 'right']).default('left'),
     modifiers: z.array(z.enum(MODIFIERS)).max(4).default([]),
+    related: RelatedSchema.optional(),
   }),
   z.object({ kind: z.literal('dblclick'), target: RecordedTargetSchema }),
   z.object({

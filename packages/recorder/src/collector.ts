@@ -1,10 +1,10 @@
 import { DEFAULT_SESSION, type Locator, type Step } from '@kiemi/schema';
 import { v7 as uuidv7 } from 'uuid';
-import type { RecordedEvent, RecordedTarget } from './events';
+import type { RecordedEvent, RecordedTarget, Related } from './events';
 
 /** How the step list changed after one event; `index` is the position in the list. */
 export type StepChange =
-  | { type: 'add'; index: number; step: Step; password?: boolean }
+  | { type: 'add'; index: number; step: Step; password?: boolean; related?: Related }
   | { type: 'update'; index: number; step: Step; password?: boolean }
   | { type: 'remove'; index: number; step: Step };
 
@@ -129,17 +129,16 @@ export class StepCollector {
           }
         }
         const variant = event.button === 'right' ? 'right' : 'single';
-        changes.push(
-          this.add(
-            'click',
-            {
-              target: targetParam(event.target),
-              variant,
-              ...(event.modifiers.length ? { modifiers: event.modifiers } : {}),
-            },
-            elementId(event),
-          ),
+        const added = this.add(
+          'click',
+          {
+            target: targetParam(event.target),
+            variant,
+            ...(event.modifiers.length ? { modifiers: event.modifiers } : {}),
+          },
+          elementId(event),
         );
+        changes.push(event.related ? { ...added, related: event.related } : added);
         break;
       }
       case 'dblclick': {

@@ -363,6 +363,104 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
 
   const target = (el: Element) => ({ key: keyOf(el), locator: locatorOf(el) });
 
+  // ---- values next to a click, e.g. the price beside "Thêm vào giỏ" [K-07] -----
+  const CONTAINER =
+    'tr, [role="row"], li, [role="listitem"], article, [class*="card"], [class*="product"], [class*="item"]';
+  const CONTROL = 'button, a, [role="button"], input[type="button"], input[type="submit"]';
+  /** An amount, a quantity or a percentage: digits, with a currency or unit at most. */
+  const AMOUNT = /^[-+−]?\s*(?:[$€£¥₫]\s*)?\d[\d.,\s]*\s*(?:₫|đ|VND|VNĐ|USD|EUR|[$€£¥%])?$/i;
+
+  const quote = (s: string): string => JSON.stringify(s);
+  const ownCss = (el: Element): string => {
+    const testId = el.getAttribute('data-testid');
+    if (testId) return `[data-testid=${quote(testId)}]`;
+    const tag = el.tagName.toLowerCase();
+    const first = el.classList[0];
+    if (first) return `${tag}.${cssEscape(first)}`;
+    const same = Array.from(el.parentElement?.children ?? []).filter(
+      (c) => c.tagName === el.tagName,
+    );
+    return same.length > 1 ? `${tag}:nth-of-type(${same.indexOf(el) + 1})` : tag;
+  };
+  const shownValue = (el: Element): string =>
+    isInput(el) ? (el.type === 'password' ? '' : el.value.trim()) : visibleText(el);
+
+  const relatedTo = (clicked: Element) => {
+    const control = clicked.closest(CONTROL);
+    if (!control || control.closest('nav, header, footer, [role="navigation"]')) return undefined;
+    const box = control.parentElement?.closest(CONTAINER);
+    if (!box) return undefined;
+    const isRow = box.matches('tr, [role="row"]');
+    const leaves = (
+      isRow
+        ? Array.from(box.children)
+        : Array.from(box.querySelectorAll('*')).filter(
+            (x) => !Array.from(x.children).some((c) => shownValue(c) !== ''),
+          )
+    ).filter(
+      // A <dt> is the name of the value after it, not a value.
+      (x) => x.tagName !== 'DT' && !x.closest(CONTROL) && !x.querySelector(CONTROL),
+    );
+    const found = leaves
+      .map((el) => {
+        // A quantity box inside a cell counts as the cell's value.
+        const field = isRow ? el.querySelector('input:not([type="password"])') : null;
+        const source = field ?? el;
+        return { el, source, text: shownValue(source).slice(0, 200) };
+      })
+      .filter((x) => x.text !== '');
+    // More than a handful means the "row" is really a whole section.
+    if (found.length < 2 || found.length > 12) return undefined;
+    if (!found.some((x) => AMOUNT.test(x.text))) return undefined;
+    const key = found
+      .filter((x) => !AMOUNT.test(x.text) && !isInput(x.source))
+      .reduce((best, x) => (x.text.length > best.length ? x.text : best), '');
+    if (!key || key.length > MAX_TEXT) return undefined;
+
+    const headers = isRow
+      ? Array.from(
+          box
+            .closest('table, [role="table"], [role="grid"]')
+            ?.querySelectorAll('tr, [role="row"]') ?? [],
+        ).find((r) => !r.querySelector('td, [role="cell"], [role="gridcell"]'))?.children
+      : undefined;
+    // The same product may be in two tables (catalog and cart): stay in this one.
+    const table = isRow ? box.closest('table, [role="table"], [role="grid"]') : null;
+    const within = table ? [{ kind: 'within', strategies: locatorOf(table).strategies }] : [];
+    const boxCss =
+      box.tagName.toLowerCase() + (box.classList[0] ? `.${cssEscape(box.classList[0])}` : '');
+    return {
+      key,
+      values: found.slice(0, 10).map(({ el, source, text }) => {
+        const index = Array.from(box.children).indexOf(el);
+        const heading = headers?.[index];
+        const term = el.previousElementSibling;
+        const label = isRow
+          ? heading
+            ? visibleText(heading)
+            : ''
+          : (el.getAttribute('aria-label') ??
+            (term && term.tagName === 'DT' ? visibleText(term) : undefined) ??
+            el.getAttribute('data-testid') ??
+            el.classList[0] ??
+            '');
+        const inner = source === el ? '' : ' input';
+        const strategy = isRow
+          ? `${el.tagName.toLowerCase()}:nth-child(${index + 1})${inner}`
+          : `${boxCss}:has-text(${quote(key)}) ${ownCss(el)}`;
+        return {
+          label: label.slice(0, 100),
+          text,
+          locator: {
+            strategies: [{ kind: 'css', value: strategy }],
+            ...(isRow ? { scope: [...within, { kind: 'row', text: key }] } : {}),
+            fingerprint: fingerprintOf(source),
+          },
+        };
+      }),
+    };
+  };
+
   const modifiersOf = (e: MouseEvent | KeyboardEvent): string[] => {
     const m: string[] = [];
     if (e.altKey) m.push('Alt');
@@ -471,7 +569,15 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       if (!raw || isQuietClick(raw)) return;
       const el = clickTarget(raw);
       if (isQuietClick(el)) return;
-      send({ kind: 'click', target: target(el), button: 'left', modifiers: modifiersOf(e) });
+      // Read now, before the page reacts to the click.
+      const related = relatedTo(el);
+      send({
+        kind: 'click',
+        target: target(el),
+        button: 'left',
+        modifiers: modifiersOf(e),
+        ...(related ? { related } : {}),
+      });
       watchAfterAction();
     },
     opts,

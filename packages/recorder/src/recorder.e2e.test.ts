@@ -703,3 +703,81 @@ describe('trying a check while recording (ADR 0026) [K-07]', () => {
     await steps(rec, 2);
   });
 });
+
+describe('values next to a click [K-07]', () => {
+  /** Clicks, then reads the offered values back with the engine, on the page as it was. */
+  async function relatedOf(
+    path: string,
+    html: Record<string, string> | undefined,
+    selector: string,
+  ) {
+    const changes: StepChange[] = [];
+    await fetch(`${site.url}/api/reset`, { method: 'POST' });
+    context = await browser.newContext();
+    for (const [route, body] of Object.entries(html ?? {})) {
+      await context.route(`${site.url}${route}`, (r) =>
+        r.fulfill({ contentType: 'text/html; charset=utf-8', body }),
+      );
+    }
+    const rec = await startRecorder(context, {
+      startUrl: `${site.url}${path}`,
+      baseUrl: site.url,
+      onChange: (c) => changes.push(...c),
+    });
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    await page.locator(selector).click();
+    await steps(rec, 2);
+    const related = changes.flatMap((c) => (c.type === 'add' && c.related ? [c.related] : []))[0];
+    const read = [];
+    for (const v of related?.values ?? []) {
+      const found = await resolveLocator(page, v.locator, { timeoutMs: 2000 });
+      const text = await found.locator.evaluate((el) =>
+        el instanceof HTMLInputElement ? el.value : (el as HTMLElement).innerText.trim(),
+      );
+      read.push(text);
+    }
+    return { related, read };
+  }
+
+  it('takes the cells of the table row, named by their headings', async () => {
+    const { related, read } = await relatedOf(
+      '/shop.html',
+      undefined,
+      '#catalog tbody tr:nth-child(2) button',
+    );
+    expect(related?.values.map((v) => v.label)).toEqual(['Mã', 'Sản phẩm', 'Đơn giá']);
+    expect(related?.key).toBe(related?.values[1]?.text);
+    expect(related?.values[2]?.text).toMatch(/₫/);
+    expect(read).toEqual(related?.values.map((v) => v.text));
+  });
+
+  it('takes the values of a product card, where there is no table', async () => {
+    const card = (name: string, price: string) => `<div class="product-card">
+      <h3 class="title">${name}</h3><span class="price">${price}</span>
+      <dl><dt>Còn lại</dt><dd class="stock">7</dd></dl>
+      <input class="qty" aria-label="Số lượng ${name}" value="2">
+      <button type="button">Mua ${name}</button></div>`;
+    const { related, read } = await relatedOf(
+      '/cards.html',
+      { '/cards.html': card('Áo thun cổ tròn', '129.000 ₫') + card('Tất thể thao', '59.000 ₫') },
+      'button >> text=Mua Tất thể thao',
+    );
+    expect(related?.key).toBe('Tất thể thao');
+    expect(related?.values.map((v) => v.text)).toEqual(['Tất thể thao', '59.000 ₫', '7', '2']);
+    expect(related?.values[2]?.label).toBe('Còn lại');
+    expect(read).toEqual(related?.values.map((v) => v.text));
+  });
+
+  it('offers nothing for a menu link or a block without numbers', async () => {
+    const { related } = await relatedOf(
+      '/plain.html',
+      {
+        '/plain.html':
+          '<ul><li><span>Trang chủ</span><span>Mới</span><button id="go">Mở</button></li></ul>',
+      },
+      '#go',
+    );
+    expect(related).toBeUndefined();
+  });
+});
