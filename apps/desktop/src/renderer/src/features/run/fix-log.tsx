@@ -25,10 +25,10 @@ export function FixLog({ runId, className }: { runId: string; className?: string
   };
   return (
     <section className={className} aria-label={tx('ui.run.fixLog')}>
-      <p className="mb-1 text-xs font-medium">{tx('ui.run.fixLog')}</p>
-      <ol className="flex flex-col gap-1 text-xs">
+      <p className="mb-1 text-sm font-semibold">{tx('ui.run.fixLog')}</p>
+      <ol className="flex flex-col text-[13px]">
         {entries.map((e, i) => (
-          <li key={e.id} className="flex items-center gap-2">
+          <li key={e.id} className="flex min-h-8 items-center gap-2 border-b last:border-b-0">
             <span className="text-muted-foreground tabular-nums">
               {new Date(e.at).toLocaleTimeString('vi-VN')}
             </span>
