@@ -1,23 +1,21 @@
 # PROGRESS
 
 ## Trạng thái hiện tại
-**v1.3 làm lại UI:** M17 (thiết kế) và M18 (nền giao diện + spike bộ ghi) **xong**; tiếp theo M19. Trạng thái các milestone trước: đoạn dưới và nhật ký.
+**v1.3 làm lại UI:** M17–M20 **xong** (thiết kế, nền giao diện, Studio soạn, ghi và kiểm tra khi ghi); tiếp theo M20B. Trạng thái các milestone trước: đoạn dưới và nhật ký.
 
 M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-15). M2 — Lưu trữ **xong** (M2-01 → M2-05, `@kiemi/db`). M3 — UI soạn test **xong** (M3-01 → M3-08). M4 — Chạy & Kết quả **xong** (M4-01 → M4-06). M5 — Recorder & Pick **xong** (M5-01 → M5-09). M6 — Hoàn thiện sản phẩm **xong** (M6-01 → M6-04). M7 — Đóng gói & Phát hành **xong** (M7-01 → M7-05; M7-02 chốt phát hành chưa ký, ký thật = N-14 v1.x). **Đã phát hành v0.1.0** trên GitHub Releases (repo đổi tên thành `kiemi`). M8 — Giao diện thân thiện **xong** (Cú Kiemi, splash, chuyển động, token mềm), phát hành **v0.2.0**. M9 — Dự án · Sản phẩm · Môi trường **đang làm** (xong M9-01 → M9-08a). Đã có monorepo (pnpm workspaces + Turborepo + TypeScript strict + Biome + Vitest), package khung `@kiemi/shared`, và `apps/desktop` (Electron 45 + electron-vite 6 + React 19 + Tailwind 4 + shadcn/ui) mở được cửa sổ "Hello Kiemi", IPC renderer ↔ main qua electron-trpc (ADR 0002), i18n vi/en (bản dịch ở `@kiemi/shared`, hook `useT`), `apps/demo-site` (web mục tiêu cho e2e engine, cổng 5180), và CI GitHub Actions (lint + typecheck + test trên Windows & macOS).
 
-## Đang làm dở
-M19 xong trên nhánh `milestone/m19-studio` (đã push). Kiểm tra trước khi làm M20: nếu `git log origin/main` chưa có commit M19-05b thì PR chưa merge (máy không có `gh`, chủ dự án mở/merge trên GitHub). Khi đã merge: cập nhật `main` cục bộ, xóa nhánh đó, xóa đoạn này.
-
 ## Tiếp theo
-**M20 — Studio: ghi và kiểm tra khi ghi** (M20-02a trước, theo thứ tự trong ROADMAP). Nhánh `milestone/m20-record` từ `main`. Đọc `docs/design/UI-REDESIGN.md` và ADR 0026 trước. Task lớn hơn ngưỡng CLAUDE.md §2: đề xuất chia cho cả milestone một lần.
+**M20B — Studio: công cụ còn lại** (M20-03 → M20-05). Nhánh `milestone/m20b-studio-tools` từ `main`. Đọc `docs/design/UI-REDESIGN.md` trước. Task lớn hơn ngưỡng CLAUDE.md §2: đề xuất chia cho cả milestone một lần.
 
 ## Lưu ý cho task sau
-- Studio: `features/studio/` + `editor/editor-screen.tsx`; nội dung bảng phải = `editor-store.panel` (thêm vào `StudioPanel` + `PANELS` ở `work-panel.tsx`; `select(id)` tự về chi tiết). Chạy từ Studio không mở màn Chạy (`useStartRun`). Lưu: `unversioned`/`keepVersion` (T-05).
-- Bộ ghi: ADR 0026. M20 phải đưa `RecordButton`/`RecordPanel` cũ vào Studio mới; khi đang ghi còn nút "Dừng ghi" kiểu cũ và nút "Chạy" kiểu chính.
-- Kiểm tra app thật: `_electron.launch({ args: [appDir, '--user-data-dir=<tạm>'] })` + `KIEMI_PROJECTS_DIR=<tạm>`, bỏ `ELECTRON_RUN_AS_NODE`; "Mở test mẫu" mở thẳng editor kèm hướng dẫn (bấm "Bỏ qua"). Test component không được nạp `lib/trpc` (mock store). Còn chờ chốt: K-08, K-09.
+- Đang ghi: `record/record-store.ts` (`tryStep`, `values`, `offers`; mọi sửa tài liệu ngoài bộ ghi tự niêm bước qua `followEdit`), `studio/{record-check-panel,check-types,calc*,values-panel,add-recorded-step}`; bản nháp kiểm tra ở `check-draft.ts`.
+- Action chỉ đọc khai `readOnly` mới "Thử ngay" được; thêm action `assert` không có `target` bắt buộc phải thêm vào `CHECK_GROUPS` (test đỏ nếu thiếu).
+- Test sửa file dịch/giao diện: chạy cả bộ; `cross-check.e2e` "logs in again" và test mẫu có thể đỏ khi máy tải nặng (chạy riêng để xác nhận). Còn chờ chốt: K-08, K-09.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
-- **Còn lại sau M19:** (1) sửa bước lỗi vẫn mở màn Chạy (M21); (2) ô `expected` của kiểm tra là ô JSON, chữ hiện trong dấu ngoặc kép; ƒx ở ô này thay cả giá trị; (3) mockup có ô đổi "Thao tác" của một bước, chưa làm (chưa có trong SPEC, cần chốt nếu muốn); (4) cảnh báo giá trị thiếu chỉ xét tham chiếu đơn (`{{ten}}`, `{{env.x}}`, `{{secret.x}}`), không xét trong biểu thức hay bước chung.
+- **Còn lại sau M20:** (1) "Lưu danh sách" chỉ đọc được bảng/lưới, chưa đọc `ul/li`; (2) giá trị liên quan chỉ là đề xuất (ADR 0026), chưa thử trong iframe và nhiều tab; (3) khi ghi không chèn, phiên trình duyệt chưa mang đăng nhập HTTP/chứng chỉ của môi trường nên "Thử ngay" cũng vậy (có từ trước M20); (4) chưa có trong SPEC, cần chốt nếu muốn: hỏi "luôn tự đóng popup" lúc ghi, chọn nguyên nhân khi thử ngay lỗi; (5) thao tác bên trong trình duyệt đang ghi chưa kiểm được trên app thật bằng script (chỉ e2e của recorder + `main/record/cart.e2e.test.ts`).
+- **Còn lại sau M19:** (1) sửa bước lỗi vẫn mở màn Chạy (M21); (2) *(đã sửa ở M20-09a2)*; (3) mockup có ô đổi "Thao tác" của một bước, chưa làm (chưa có trong SPEC, cần chốt nếu muốn); (4) cảnh báo giá trị thiếu chỉ xét tham chiếu đơn (`{{ten}}`, `{{env.x}}`, `{{secret.x}}`), không xét trong biểu thức hay bước chung.
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
 - **M-03 cũ → mô hình mới** (M11-04): `formVariants` (recorder) chưa dựng từ `FormSpec`; giữ đường cũ cho tới khi có bước "suy FormSpec từ test đã ghi". Giá trị min/max cho **ngày** và quy tắc trim chưa có trong `FieldSpec`.
 - **Quy tắc & catalog thông báo dùng chung giữa dự án** (R-10) chưa làm: hiện chỉ quy tắc có sẵn + catalog theo dự án. Cân nhắc thêm loại `field_rule`/`message_catalog` vào `shared_resources` (kho workspace, O-07) sau M11.
@@ -72,6 +70,7 @@ M19 xong trên nhánh `milestone/m19-studio` (đã push). Kiểm tra trước kh
 - Ngôn ngữ đang lưu tạm ở `localStorage` (`kiemi.language`) — chuyển sang Cài đặt trong DB ở M3-07 (S-07).
 
 ## Nhật ký
+- 2026-11-29 · **M20 xong** (20 task con, M20-02a1 → M20-06): ghi trong Studio (tạm dừng, sửa khi đang ghi, ghi chèn, nhật ký), thanh nổi mới, thêm mọi loại kiểm tra + Thử ngay, lưu giá trị/giá trị liên quan, "Tính toán" không cần cú pháp (`SUMPRODUCT`), e2e giỏ hàng tính sai VAT lệch đúng 3.040 ₫, nút "Ghi test". Sửa kèm: hoàn tác khi đang ghi làm mất bước; ghi không theo môi trường đã chọn; ô trong bảng chỉ có ô nhập đọc ra rỗng; bảng thêm kiểm tra che form ở 960×600. Đã chạy app thật.
 
 ## Nhật ký
 *(Nhật ký M0 → M8 đã chuyển sang `docs/progress-archive.md`)*

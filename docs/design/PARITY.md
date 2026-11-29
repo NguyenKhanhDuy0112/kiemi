@@ -138,7 +138,7 @@
 | E-07 | Biểu thức | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | xong |
 | E-08 | Bí mật được che | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | xong |
 | F-01 | Nhiều phiên | Soạn test → tab Phiên, nhãn phiên trên bước | Studio → cột Phiên, chi tiết bước | M19-03 | có | xong |
-| F-02 | Lưu và dùng lại đăng nhập | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
+| F-02 | Lưu và dùng lại đăng nhập | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | F-03 | Gọi API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | xong |
 | F-04 | Lỗi console/network | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | có | chưa |
 
@@ -171,12 +171,12 @@
 | J-03 | Xuất/nhập | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
 | J-04 | Nhân bản test/bước | Màn Test (cây) | Test: bảng cây | M22-01 | có | chưa |
 | J-06 | Undo/redo | Soạn test → bảng bước | Studio → bảng bước | M19-01 | có | xong |
-| K-01 | Ghi thao tác | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
+| K-01 | Ghi thao tác | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | K-02 | Gộp thao tác thừa | Không có giao diện | — | — | — | nền |
-| K-03 | Thanh công cụ nổi | Thanh nổi trên trình duyệt đang ghi | Thanh nổi giao diện mới | M20-07 | có | chưa |
-| K-04 | Ghi chèn | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
-| K-05 | Mật khẩu → bí mật | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
-| M-01 | Gợi ý kiểm tra khi ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
+| K-03 | Thanh công cụ nổi | Thanh nổi trên trình duyệt đang ghi | Thanh nổi giao diện mới | M20-07 | có | xong |
+| K-04 | Ghi chèn | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
+| K-05 | Mật khẩu → bí mật | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
+| M-01 | Gợi ý kiểm tra khi ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
 | M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
 | L-01 | Test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | có | chưa |
@@ -243,7 +243,7 @@
 | CV-04 | Độ phủ checklist | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
 | CV-05 | Độ phủ yêu cầu | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | có | chưa |
 | CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
-| CV-08 | Nhắc sinh thêm case sau ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
+| CV-08 | Nhắc sinh thêm case sau ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | xong |
 | CV-09 | Điểm độ phủ, xu hướng | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | có | chưa |
 
 ## Dữ liệu và bảng (P, Q)
@@ -368,9 +368,9 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 | `features/editor/environment-rows.tsx` | M19-03 | chưa |
 | `features/formulas/formulas-screen.tsx` | M19-04 | chưa |
 | `features/run/editor-run-button.tsx` | M19-05 | chưa |
-| `features/record/record-button.tsx` | M20-02 | chưa |
-| `features/record/record-panel.tsx` | M20-02 | chưa |
-| `features/record/more-menu.tsx` | M20-02 | chưa |
+| `features/record/record-button.tsx` | M20-02 | xong |
+| `features/record/record-panel.tsx` | M20-02 | xong |
+| `features/record/more-menu.tsx` | M20-02 | xong |
 | `features/forms/forms-screen.tsx` | M20-03 | chưa |
 | `features/forms/field-row.tsx` | M20-03 | chưa |
 | `features/forms/generate-dialog.tsx` | M20-03 | chưa |
@@ -425,7 +425,7 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 
 | Phần | File | Task | Code |
 |---|---|---|---|
-| Thanh nổi, menu chỉ phần tử, tô sáng khi ghi | `packages/recorder/src/injected.ts` | M20-07 | chưa |
+| Thanh nổi, menu chỉ phần tử, tô sáng khi ghi | `packages/recorder/src/injected.ts` | M20-07 | xong |
 | Báo cáo HTML một lần chạy | `apps/desktop/src/renderer/src/features/run/report.ts` | M23-01b | chưa |
 | Bảng trong báo cáo (Excel/PDF) | `apps/desktop/src/renderer/src/features/run/report-tables.ts` | M23-01b | chưa |
 | Báo cáo đợt test / release | `apps/desktop/src/renderer/src/features/plans/plan-report.ts` | M23-01b | chưa |

@@ -8,7 +8,7 @@
 - `api/routers/data.ts` → projects, products, folders, testCases, suites, sharedSteps, elements, environments, datasets, io
 - `api/routers/{runs,recorder,system,samples,updates,app}.ts` → chạy test, ghi, cài đặt/SSH test, test mẫu, cập nhật
 - `run/` → `run-manager.ts` (lập kế hoạch chạy, môi trường, biến các cấp), `worker-core.ts`/`engine-worker.ts` (utility process), `protocol.ts`, `start-input.ts`, `testing.ts` (`createTestRunManager`)
-- `record/` → `recorder-manager.ts` + `record-core.ts` (ghi trong engine process)
+- `record/` → `recorder-manager.ts` + `record-core.ts` (ghi trong engine process; tạm dừng, niêm bước, "Thử ngay"), `cart.e2e.test.ts` (K-07)
 - `tunnel/` → `ssh-tunnel.ts` (SSH → SOCKS), `network.ts` (tunnel/proxy theo ô sản phẩm×môi trường), `router.ts` (SOCKS định tuyến theo host)
 - `projects/` → `folder-manager.ts` (đồng bộ thư mục dự án, watcher), `locks.ts` (khóa mềm)
 - `results/` → `kiemi-artifact://`, trace server · `samples/` → dự án mẫu · `update/`, `crash/`
@@ -54,7 +54,9 @@
 - `features/plans/` → màn Đợt test (T-02): `plans-screen.tsx`, `plan-edit.ts` · logic tổng hợp ở `schema/src/test-plan.ts`
 - `features/forms/` → màn Biểu mẫu: đặc tả field (R-01), suy từ trang/OpenAPI (`infer-panel.tsx`, R-02)
 - `features/elements/` → kho phần tử + `shared-library.tsx` (thư viện workspace, O-07)
-- `features/{record,history,elements,settings,onboarding,projects,update}/`
+- `features/record/` → `record-store.ts` (phiên ghi, `tryStep`, `values`, `offers`), `apply-changes.ts` (áp theo id, `followEdit`), `record-log.ts`, `offers.ts`, `editor-dialogs.tsx`
+- Studio khi đang ghi (M20, ADR 0026): `studio/` → `record-start-button.tsx`, `record-controls.tsx`, `record-notices.tsx`, `record-log-panel.tsx`, `record-check-panel.tsx` + `check-{form,types,draft}.ts(x)`, `expectation-field.tsx`, `try-result.tsx`, `values-panel.tsx` + `saved-values.ts`, `offered-values.tsx`, `calc{,-options,-builder}.ts(x)`; engine `run/try-step.ts` (cờ `readOnly`)
+- `features/{history,elements,settings,onboarding,projects,update}/`
 - `components/ui/` → shadcn (đã chỉnh theo U-26: dialog, button, bảng… — giữ chỉnh sửa khi thêm lại) · `components/mascot/` → Cú Kiemi
 - Khung v1.3: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`, `hooks/use-sidebar-open.ts`; chuyển động bước ở `motion.css`; cây test `features/tests/{add-menu.tsx,tree-reveal.ts}`
 ## apps/demo-site
