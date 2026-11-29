@@ -26,6 +26,7 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
   Bug,
+  ChevronRight,
   CircleAlert,
   Download,
   Ellipsis,
@@ -54,6 +55,7 @@ import { FixLog } from './fix-log';
 import { FixStepPanel } from './fix-step-panel';
 import { FormMatrixView } from './form-matrix';
 import { outcomesOf } from './form-outcomes';
+import { passedGroups } from './passed-groups';
 import { buildHtmlReport } from './report';
 import { buildReportSheets } from './report-tables';
 import { useStartRun } from './run-dialog';
@@ -612,6 +614,7 @@ export function RunScreen({ runId }: { runId: string }) {
                   : undefined
               }
               onShot={setShot}
+              foldPassed={!running}
             />
           ) : null}
         </div>
@@ -662,6 +665,7 @@ function CaseView({
   fixStepId,
   onSelectStep,
   onShot,
+  foldPassed,
 }: {
   runId: string;
   c: LiveCase;
@@ -680,9 +684,22 @@ function CaseView({
   fixStepId: string | undefined;
   onSelectStep: ((stepId: string) => void) | undefined;
   onShot: (s: { src: string; title: string }) => void;
+  /** Finished run: fold long runs of passed steps into one line. */
+  foldPassed: boolean;
 }) {
   const tx = useTx();
   const rows = doc ? [...walk(doc.steps, '', 0), ...walk(doc.cleanup, 'C', 0)] : [];
+  const [openGroups, setOpenGroups] = useState<ReadonlySet<number>>(new Set());
+  const groups = foldPassed
+    ? passedGroups(rows.length, (i) => {
+        const r = c.steps[rows[i]?.step.id ?? ''];
+        return (
+          r?.status === 'passed' &&
+          !r.artifacts.some((a) => a.kind === 'screenshot') &&
+          !breakpoints?.includes(rows[i]?.step.id ?? '')
+        );
+      })
+    : [];
   const videos = c.artifacts.filter((a) => a.kind === 'video');
   const traces = c.artifacts.filter((a) => a.kind === 'trace');
   return (
@@ -710,10 +727,43 @@ function CaseView({
         {rows.length === 0 && Object.keys(c.steps).length === 0 && (
           <li className="px-4 py-3 text-sm text-muted-foreground">{tx('ui.run.noSteps')}</li>
         )}
-        {rows.map(({ step, no, depth, top }) => {
+        {rows.map(({ step, no, depth, top }, idx) => {
           const r = c.steps[step.id];
           const bp = breakpoints?.includes(step.id) ?? false;
-          return (
+          const group = groups.find((g) => idx >= g.start && idx <= g.end);
+          const folded = group !== undefined && !openGroups.has(group.start);
+          if (folded && group && idx !== group.start) return null;
+          const summary =
+            group && idx === group.start ? (
+              <li key={`fold-${group.start}`} className="border-b">
+                <button
+                  type="button"
+                  aria-expanded={!folded}
+                  onClick={() =>
+                    setOpenGroups((o) => {
+                      const next = new Set(o);
+                      if (next.has(group.start)) next.delete(group.start);
+                      else next.add(group.start);
+                      return next;
+                    })
+                  }
+                  className="flex min-h-9 w-full items-center gap-2 border-l-[3px] border-l-transparent px-3 text-left text-sm text-pass-text hover:bg-accent/60"
+                >
+                  <ChevronRight
+                    className={cn('size-4 transition-transform', !folded && 'rotate-90')}
+                  />
+                  <span className="font-medium">
+                    {tx('ui.run.passedGroup', {
+                      from: rows[group.start]?.no,
+                      to: rows[group.end]?.no,
+                      count: group.end - group.start + 1,
+                    })}
+                  </span>
+                </button>
+              </li>
+            ) : null;
+          if (folded) return summary;
+          const item = (
             <li
               key={step.id}
               data-step={step.id}
@@ -832,6 +882,7 @@ function CaseView({
               )}
             </li>
           );
+          return summary ? [summary, item] : item;
         })}
         {c.status === 'running' &&
           !paused &&

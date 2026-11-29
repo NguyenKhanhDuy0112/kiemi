@@ -390,6 +390,7 @@ export const enUi = {
     trace: 'Replay every action (trace)',
     traceHint: 'Opens a window to replay each action: the page at that moment, network, logs.',
     openFolder: 'Open results folder',
+    passedGroup: '✓ Steps {{from}}–{{to}} · {{count}} passed',
     fixPanelTitle: 'Fix step {{step}}',
     moreActions: 'More actions',
     exportReport: 'Export report',
