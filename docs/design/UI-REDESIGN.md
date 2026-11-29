@@ -84,7 +84,9 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 - **Trình duyệt đang ghi là cửa sổ riêng** đặt cạnh app; cột trình duyệt trong mockup chỉ để minh họa. App không nhúng trình duyệt.
 - **Thêm kiểm tra** [K-07]: chỉ phần tử (hoặc chọn loại không cần phần tử) → loại phù hợp → kỳ vọng từ: tính toán · nhập tay · biến · cột dữ liệu · công thức → sai lệch, cứng/mềm → thử ngay → thêm. "Tính toán" là các dòng phép tính không cần gõ cú pháp, có "Xem dạng công thức", lưu thành công thức dùng chung.
 - **Kỳ vọng độc lập:** tính từ giá trị lưu lúc thao tác và quy tắc tester nhập; app không tự điền quy tắc theo số trên trang đang kiểm tra.
-- M17-02b/c phải vẽ thêm: loại không cần phần tử, lưu bảng, chèn biến/công thức, tạo công thức, dữ liệu dạng lưới, lịch sử + nhãn + chất lượng, popup, bước lỗi, chạy thử.
+- **Mockup luồng ghi (M17-02b, chờ duyệt):** `RecordChecks` (mọi loại kiểm tra, form theo tham số thật, thử ngay), `RecordValues` (lưu giá trị/bảng, ƒx, tạo công thức, nơi dùng, biến/bí mật, thành dữ liệu), `RecordStates` (tạm dừng, ghi chèn, mật khẩu, popup, hộp thoại/tab, gợi ý, lỗi, mất trình duyệt, dừng ghi), `RecorderBar` (thanh nổi). Dải tối trên cùng chỉ để chọn tình huống, không thuộc app. Form trong `RecordChecks` là rút gọn: app thật tự sinh đủ tham số từ registry.
+- Mockup đề xuất 2 điều **chưa có trong SPEC**, phải chốt trước khi code: hỏi "luôn tự đóng popup" ngay lúc ghi (nối W-09 vào bộ ghi); khi thử ngay lỗi, cho chọn "web sai / kỳ vọng sai / trang chưa xong".
+- M17-02c phải vẽ thêm: chi tiết bước, dữ liệu dạng lưới, phần tử, biểu mẫu, trợ lý, nhật ký ghi, thêm bước, lịch sử + nhãn + chất lượng, chạy thử và bước lỗi.
 - M20-01 khảo sát bộ ghi (làm sớm, đầu M18).
 
 Các màn Chạy và sửa lỗi, Kết quả, Thư viện, Kế hoạch, Cài đặt (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng): nội dung theo mockup cũ, vẽ lại theo mục 3.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Thanh nổi trên trình duyệt đang ghi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#256B43}a:hover{color:#1C2B22}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:#1C2B22}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offset:1px}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+
+</style>
+</helmet>
+<div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div role="group" aria-label="Chỉ có trong mockup: chọn tình huống" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 12px;background:#2B332F;color:#fff;overflow:auto;font-family:'Be Vietnam Pro',system-ui,sans-serif">
+  <span style="font-size:13px;white-space:nowrap">Chỉ có trong mockup · chọn tình huống:</span>
+  <sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 10px;border:1px solid #8FA398;border-radius:6px;background:{{ sc.bg }};color:{{ sc.fg }};font-size:13px;white-space:nowrap">{{ sc.label }}</button></sc-for>
+</div>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden">
+<div style="display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #E3E8E5;background:#FAFBFA;color:#55625B;font-size:13px">uat.shop.example/gio-hang</div>
+<div style="width:640px;margin:0 auto;padding:24px 0;display:flex;flex-direction:column;gap:12px">
+  <strong style="font-size:16px">Giỏ hàng</strong>
+  <div style="display:flex;padding:8px 0;border-top:1px solid #EDF0EE"><span style="flex-grow:1">Áo thun cổ tròn × 2</span><span>258.000 ₫</span></div>
+  <div style="display:flex;padding:8px 0;border-top:1px solid #EDF0EE"><span style="flex-grow:1">Tất thể thao × 1</span><span>59.000 ₫</span></div>
+  <div style="padding:8px 10px;border:1px solid #CBD3CF;border-radius:6px">GIAM10</div>
+  <div style="display:flex;justify-content:space-between"><span>Giảm giá</span><span>− 31.700 ₫</span></div>
+  <div style="display:flex;justify-content:space-between"><span>VAT 8%</span><span>22.824 ₫</span></div>
+  <div style="display:flex;justify-content:space-between"><span>Phí giao hàng</span><span>25.000 ₫</span></div>
+  <div style="display:flex;justify-content:space-between;padding:8px;border:{{ outline }};border-radius:6px;font-weight:700;font-size:16px"><span>Tổng thanh toán</span><span>333.124 ₫</span></div>
+</div>
+<sc-if value="{{ isPick }}"><div style="position:absolute;left:50%;top:56px;margin-left:-220px;width:440px;padding:8px 14px;border-radius:7px;background:#1C2B22;color:#fff;text-align:center">Bấm vào phần tử trên trang. Esc để hủy. Lúc này bấm không tạo bước.</div><div style="position:absolute;left:700px;top:414px;padding:2px 8px;border-radius:4px;background:#2F7A4F;color:#fff;font-size:13px">Số tiền “Tổng thanh toán” · 1 phần tử khớp</div></sc-if><sc-if value="{{ isCheck }}"><div role="menu" aria-label="Thêm kiểm tra" style="position:absolute;width:330px;padding:6px;border:1px solid #C3DACB;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,40,30,.22);display:flex;flex-direction:column;left:760px;top:470px"><div style="padding:4px 10px;font-size:13px;color:#4D6356">Tổng thanh toán · đang là 333.124 ₫</div><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left">Số bằng 333.124</button><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left">Bằng kết quả tính toán hoặc công thức…</button><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left">Có chữ “333.124 ₫”</button><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left">Đang hiển thị</button><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left;color:#256B43">Thử ngay trước khi thêm</button><button type="button" style="padding:8px 10px;border:0;border-radius:6px;background:transparent;text-align:left;border-top:1px solid #E8F1EB;border-radius:0;font-weight:600">Loại kiểm tra khác: mở trong Kiemi ›</button></div></sc-if><sc-if value="{{ isSave }}"><div style="position:absolute;width:330px;padding:6px;border:1px solid #C3DACB;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,40,30,.22);display:flex;flex-direction:column;left:760px;top:470px;padding:12px;gap:8px"><strong>Lưu giá trị</strong><div style="font-size:13px;color:#4D6356">Chữ đang thấy: 333.124 ₫</div><label style="display:flex;flex-direction:column;gap:4px">Tên<input value="tổng trên trang" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><div style="display:flex;gap:8px"><button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;background:#BDE3CA;border-color:#86C29D;font-weight:600">Lưu</button><button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">Hủy</button></div><button type="button" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline;text-align:left">Chỉ vào bảng để lưu cả bảng</button></div></sc-if><sc-if value="{{ isLogin }}"><div style="position:absolute;width:330px;padding:6px;border:1px solid #C3DACB;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,40,30,.22);display:flex;flex-direction:column;left:640px;bottom:96px;padding:12px;gap:8px"><strong>Lưu đăng nhập</strong><label style="display:flex;flex-direction:column;gap:4px">Tên phiên<input value="khachMua" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;background:#BDE3CA;border-color:#86C29D;font-weight:600">Lưu đăng nhập</button></div></sc-if><sc-if value="{{ isSuggest }}"><div style="position:absolute;width:330px;padding:6px;border:1px solid #C3DACB;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,40,30,.22);display:flex;flex-direction:column;left:430px;bottom:96px;width:580px;padding:10px 12px;gap:6px"><strong>Gợi ý kiểm tra</strong><div style="display:flex;gap:8px;align-items:center"><span style="flex-grow:1">Có thông báo “Đã áp dụng mã GIAM10”</span><button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">✓ Thêm</button><button type="button" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline">Bỏ qua</button></div><div style="display:flex;gap:8px;align-items:center"><span style="flex-grow:1">Hiện dòng “Giảm giá”</span><button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">✓ Thêm</button><button type="button" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline">Bỏ qua</button></div></div></sc-if><sc-if value="{{ isPassword }}"><div role="status" style="position:absolute;width:330px;padding:6px;border:1px solid #C3DACB;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,40,30,.22);display:flex;flex-direction:column;left:560px;top:240px;padding:12px;gap:8px"><strong>Đã nhận ra ô mật khẩu</strong><span>Chữ bạn gõ không được lưu. Đặt tên bí mật trong Kiemi.</span></div></sc-if>
+<sc-if value="{{ showBar }}"><div role="toolbar" aria-label="Thanh ghi của Kiemi" style="position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #86C29D;border-radius:8px;background:#EEF7F0;box-shadow:0 8px 24px rgba(20,40,30,.22);white-space:nowrap">
+  <svg width="26" height="26" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
+  <span style="width:9px;height:9px;border-radius:5px;background:{{ rec.color }};animation:{{ rec.anim }}"></span><strong style="color:{{ rec.color }}">{{ rec.text }}</strong><span style="font-size:13px;color:#4D6356">5 bước</span>
+  <button type="button" onClick="{{ goPause }}" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">{{ pauseLabel }}</button>
+  <button type="button" onClick="{{ goPick }}" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;background:#BDE3CA;border-color:#86C29D;font-weight:600">Thêm kiểm tra</button>
+  <button type="button" onClick="{{ goSave }}" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">Lưu giá trị</button>
+  <button type="button" onClick="{{ goLogin }}" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">Lưu đăng nhập</button>
+  <button type="button" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;color:#9B2C34;font-weight:600">Dừng</button>
+  <button type="button" onClick="{{ goMini }}" aria-label="Thu gọn thanh ghi" style="height:34px;padding:0 12px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;padding:0 10px">–</button>
+</div></sc-if>
+<sc-if value="{{ isMini }}"><button type="button" onClick="{{ goBar }}" style="position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid #86C29D;border-radius:8px;background:#EEF7F0;box-shadow:0 8px 24px rgba(20,40,30,.22)"><svg width="26" height="26" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg><span style="width:9px;height:9px;border-radius:5px;background:#C2414B"></span>Mở thanh ghi</button></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":948}}'>
+const sceneList = (self, list) => list.map((x) => { const on = self.state.scene === x[0]; return { label: x[1], on: on, bg: on ? '#BDE3CA' : 'transparent', fg: on ? '#1C2B22' : '#FFFFFF', pick: () => self.setState({ scene: x[0] }) }; });
+class Component extends DCLogic {
+  state = { scene: 'bar' };
+  renderVals() {
+    const k = this.state.scene; const go = (scene) => () => this.setState({ scene: scene });
+    const paused = k === 'paused';
+    return { scenes: sceneList(this, [['bar','Thanh nổi'],['paused','Tạm dừng'],['pick','Chỉ phần tử'],['check','Menu kiểm tra'],['save','Lưu giá trị'],['suggest','Gợi ý'],['password','Mật khẩu'],['login','Lưu đăng nhập'],['mini','Thu gọn']]),
+      isPick: k === 'pick', isCheck: k === 'check', isSave: k === 'save', isLogin: k === 'login', isSuggest: k === 'suggest', isPassword: k === 'password', isMini: k === 'mini', showBar: k !== 'mini',
+      outline: ['pick','check','save'].indexOf(k) >= 0 ? '2px solid #2F7A4F' : '2px solid transparent',
+      rec: paused ? { text: 'Đã tạm dừng', color: '#5F4500', anim: 'none' } : { text: 'Đang ghi', color: '#9B2C34', anim: 'pulse 1.2s infinite' },
+      pauseLabel: paused ? 'Ghi tiếp' : 'Tạm dừng', goPause: go(paused ? 'bar' : 'paused'), goPick: go('pick'), goSave: go('save'), goLogin: go('login'), goMini: go('mini'), goBar: go('bar') };
+  }
+}
+</script>
+</body>
+</html>

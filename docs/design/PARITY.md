@@ -432,3 +432,53 @@ Mọi `*.tsx` trong `apps/desktop/src/renderer/src` (trừ `components/ui/` và 
 | Báo cáo bug Markdown (chỉ chữ) | `apps/desktop/src/renderer/src/features/run/bug-report.ts` | M21-04 | chưa |
 | Dựng file Excel/PDF ở main | `apps/desktop/src/main/api/routers/reports.ts` | M23-01b | chưa |
 | Màn khởi động | `apps/desktop/src/renderer/index.html, apps/desktop/src/renderer/public/splash.css` | M23-01 | chưa |
+
+## Thêm được khi đang ghi [K-07]
+
+Mọi loại trong nhóm kiểm tra của registry (35), kèm bước lấy dữ liệu. **Mockup** = tên khung trong `docs/design/mockup/`. **Thử ngay** `không` = cần cả một lượt chạy (rời trang, tải file, đợi email, quét nhiều trang), mockup ghi rõ lý do; M20-01 phải xác nhận.
+
+| Action | Nhóm trong "Thêm kiểm tra" | Mockup | Thử ngay | Code |
+|---|---|---|---|---|
+| `assertTabCount` | Trang và thông báo · Số tab đang mở | `RecordChecks` | có | chưa |
+| `queryDb` | Request, API, CSDL · Hỏi cơ sở dữ liệu | `RecordChecks` | có | chưa |
+| `assertRequest` | Request, API, CSDL · Request trang đã gửi | `RecordChecks` | có | chưa |
+| `assertFieldUi` | Biểu mẫu · Giao diện của ô | `RecordChecks` | có | chưa |
+| `assertTabOrder` | Biểu mẫu · Thứ tự phím Tab | `RecordChecks` | có | chưa |
+| `assertLeaveWarning` | Biểu mẫu · Cảnh báo khi rời trang | `RecordChecks` | không | chưa |
+| `timed` | Thời gian thực · Thời gian phản hồi | `RecordChecks` | không | chưa |
+| `assertLayers` | Request, API, CSDL · Đối chiếu UI = API = DB | `RecordChecks` | có | chưa |
+| `assertButtons` | Biểu mẫu · Nút theo trạng thái | `RecordChecks` | có | chưa |
+| `crawl` | Cả trang web · Quét toàn site tìm lỗi | `RecordChecks` | không | chưa |
+| `securityScan` | Cả trang web · Bảo mật cơ bản | `RecordChecks` | không | chưa |
+| `assertSeo` | Trang và thông báo · SEO và thẻ meta | `RecordChecks` | có | chưa |
+| `assertI18n` | Trang và thông báo · Bản dịch của trang | `RecordChecks` | có | chưa |
+| `assertLayout` | Trang và thông báo · Vỡ bố cục | `RecordChecks` | không | chưa |
+| `propagate` | Thời gian thực · Thay đổi lan tới nhiều nơi | `RecordChecks` | không | chưa |
+| `download` | File và email · File tải về | `RecordChecks` | không | chưa |
+| `printToFile` | File và email · In ra PDF | `RecordChecks` | không | chưa |
+| `readMail` | File và email · Email và mã OTP | `RecordChecks` | không | chưa |
+| `api` | Request, API, CSDL · Gọi API và kiểm tra | `RecordChecks` | có | chưa |
+| `assertVisible` | Phần tử và chữ · Hiển thị | `RecordChecks` | có | chưa |
+| `assertState` | Phần tử và chữ · Trạng thái | `RecordChecks` | có | chưa |
+| `assertText` | Phần tử và chữ · Chữ | `RecordChecks` | có | chưa |
+| `assertValue` | Phần tử và chữ · Giá trị ô nhập | `RecordChecks` | có | chưa |
+| `assertNumber` | Số, ngày, tính toán · Số | `RecordChecks` | có | chưa |
+| `assertDate` | Số, ngày, tính toán · Ngày | `RecordChecks` | có | chưa |
+| `assertCount` | Phần tử và chữ · Số lượng phần tử | `RecordChecks` | có | chưa |
+| `assertTable` | Bảng và danh sách · Một ô theo dòng | `RecordChecks` | có | chưa |
+| `assertUrl` | Trang và thông báo · Địa chỉ trang | `RecordChecks` | có | chưa |
+| `assertTitle` | Trang và thông báo · Tiêu đề trang | `RecordChecks` | có | chưa |
+| `assertToast` | Trang và thông báo · Thông báo hiện ra | `RecordChecks` | có | chưa |
+| `assertFieldError` | Biểu mẫu · Lỗi của ô nhập | `RecordChecks` | có | chưa |
+| `assertFocus` | Phần tử và chữ · Con trỏ đang ở ô | `RecordChecks` | có | chưa |
+| `assertVariable` | Số, ngày, tính toán · Giá trị biến | `RecordChecks` | có | chưa |
+| `assertTableCompare` | Bảng và danh sách · Bảng khớp danh sách kỳ vọng | `RecordChecks` | có | chưa |
+| `assertAllRows` | Bảng và danh sách · Mọi dòng thỏa điều kiện | `RecordChecks` | có | chưa |
+| `assertSorted` | Bảng và danh sách · Đã sắp xếp | `RecordChecks` | có | chưa |
+| `assertRowTotal` | Bảng và danh sách · Số dòng khớp tổng ghi trên trang | `RecordChecks` | có | chưa |
+| `assertExpected` | Số, ngày, tính toán · Theo công thức hoặc Excel | `RecordChecks` | có | chưa |
+| `assertSame` | Số, ngày, tính toán · So sánh giữa 2 nơi | `RecordChecks` | có | chưa |
+| `assertLive` | Thời gian thực · Cập nhật tức thì | `RecordChecks` | không | chưa |
+| `extract` | Lưu một giá trị | `RecordValues` | có | chưa |
+| `extractTable` | Lưu danh sách / bảng | `RecordValues` | có | chưa |
+| `generateFile` | Dữ liệu → tạo file tải lên (form chi tiết thuộc "Thêm bước", M17-02c) | `RecordValues` (nút) | không | chưa |
