@@ -131,15 +131,18 @@ export function App() {
         onOpenChange={inStudio ? () => undefined : setSidebarOpen}
       >
         <AppSidebar />
-        <SidebarInset className="flex min-h-0 flex-col">
+        <SidebarInset className="flex min-h-0 min-w-0 flex-col">
           {!inStudio && <TopBar />}
           <Suspense fallback={<ScreenSkeleton />}>
             {projectId && openRunId ? (
-              <main key={`run-${openRunId}`} className="screen-enter flex min-h-0 flex-1 flex-col">
+              <main
+                key={`run-${openRunId}`}
+                className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col"
+              >
                 <RunScreen key={openRunId} runId={openRunId} />
               </main>
             ) : projectId ? (
-              <main key={view} className="screen-enter flex min-h-0 flex-1 flex-col">
+              <main key={view} className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col">
                 {view === 'tests' && <TestsScreen />}
                 {view === 'environments' && <EnvironmentsScreen />}
                 {view === 'forms' && <FormsScreen />}

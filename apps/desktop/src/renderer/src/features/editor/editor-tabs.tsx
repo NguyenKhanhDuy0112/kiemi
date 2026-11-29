@@ -88,7 +88,7 @@ export function DataTab() {
     set({ source: 'table', columns, rows });
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-3 p-3">
       <p className="text-sm text-muted-foreground">
         {tx('ui.data.hint', { example: '{{row.tenCot}}' })}
       </p>
@@ -129,7 +129,7 @@ export function DataTab() {
       />
 
       {mode === 'saved' && source?.source === 'saved' && (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Select
             value={source.datasetId}
             onValueChange={(datasetId) => set({ source: 'saved', datasetId })}
@@ -166,12 +166,16 @@ export function DataTab() {
       )}
 
       {mode === 'table' && (
-        <div className="overflow-auto rounded-md border">
+        // Wide tables scroll inside their own frame [U-26].
+        <div className="shrink-0 overflow-x-auto rounded-md border bg-background">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-muted">
+                <th className="w-8 px-2 text-right text-[13px] font-medium text-muted-foreground">
+                  #
+                </th>
                 {table.columns.map((c, ci) => (
-                  <th key={c} className="p-1">
+                  <th key={c} className="min-w-36 p-1">
                     <Input
                       aria-label={tx('ui.data.columnName')}
                       defaultValue={c}
@@ -210,6 +214,9 @@ export function DataTab() {
               {table.rows.map((r, ri) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: rows are positional.
                 <tr key={ri} className="border-t">
+                  <td className="px-2 text-right text-[13px] tabular-nums text-muted-foreground">
+                    {ri + 1}
+                  </td>
                   {table.columns.map((c) => (
                     <td key={c} className="p-1">
                       <Input
@@ -245,7 +252,10 @@ export function DataTab() {
               ))}
             </tbody>
           </table>
-          <div className="border-t p-2">
+          <div className="sticky left-0 flex items-center gap-3 border-t p-2">
+            <span className="order-last text-[13px] text-muted-foreground">
+              {tx('ui.data.rows', { count: table.rows.length })}
+            </span>
             <Button
               variant="outline"
               size="sm"

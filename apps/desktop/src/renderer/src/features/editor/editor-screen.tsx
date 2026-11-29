@@ -265,7 +265,7 @@ export function EditorScreen({ testId }: { testId: string }) {
   return (
     <AdvancedModeContext.Provider value={settings.data?.advancedMode === true}>
       <VariableSourcesContext.Provider value={sources}>
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <StudioHeader
             name={doc.name}
             productId={test.data?.productId ?? null}
