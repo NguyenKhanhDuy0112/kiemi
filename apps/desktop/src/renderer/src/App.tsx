@@ -1,16 +1,15 @@
 import { AppSidebar } from '@renderer/components/app-sidebar';
 import { CommandPalette } from '@renderer/components/command-palette';
-import { Button } from '@renderer/components/ui/button';
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '@renderer/components/ui/sidebar';
+import { TopBar } from '@renderer/components/top-bar';
+import { SidebarInset, SidebarProvider } from '@renderer/components/ui/sidebar';
 import { Skeleton } from '@renderer/components/ui/skeleton';
 import { Toaster } from '@renderer/components/ui/sonner';
 import { TooltipProvider } from '@renderer/components/ui/tooltip';
 import { ChatPanel } from '@renderer/features/ai/chat-panel';
-import { CurrentEnvironmentBadge } from '@renderer/features/environments/environment-badge';
 import { WelcomeDialog } from '@renderer/features/onboarding/welcome-dialog';
 import { ProtectedConfirmDialog } from '@renderer/features/run/confirm-protected';
 import { TestsScreen } from '@renderer/features/tests/tests-screen';
-import { UpdateNotice } from '@renderer/features/update/update-notice';
+import { useSidebarOpen } from '@renderer/hooks/use-sidebar-open';
 import { useT } from '@renderer/i18n/use-t';
 import { applyReduceMotion } from '@renderer/lib/motion';
 import { hideSplash } from '@renderer/lib/splash';
@@ -18,7 +17,6 @@ import { useAppStore, watchSystemTheme } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
-import { PanelRight, Sparkles } from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 
 /** Secondary screens load on first use: less code to parse at start-up (N-05). */
@@ -97,9 +95,8 @@ export function App() {
   const openRunId = useAppStore((s) => s.openRunId);
   const projectId = useAppStore((s) => s.projectId);
   const setProject = useAppStore((s) => s.setProject);
-  const toggleDetail = useAppStore((s) => s.toggleDetail);
   const aiOpen = useAppStore((s) => s.aiOpen);
-  const setAiOpen = useAppStore((s) => s.setAiOpen);
+  const [sidebarOpen, setSidebarOpen] = useSidebarOpen();
 
   useEffect(() => watchSystemTheme(), []);
   const reduceMotion = settings.data?.reduceMotion;
@@ -125,40 +122,10 @@ export function App() {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <SidebarProvider className="h-screen">
+      <SidebarProvider className="h-screen" open={sidebarOpen} onOpenChange={setSidebarOpen}>
         <AppSidebar />
         <SidebarInset className="flex min-h-0 flex-col">
-          <div className="flex items-center gap-1 border-b px-2 py-1">
-            <SidebarTrigger />
-            <span className="text-sm font-medium">{tx(`ui.nav.${view}`)}</span>
-            <span className="ml-auto" />
-            {projectId && !openRunId && <CurrentEnvironmentBadge />}
-            <UpdateNotice />
-            <span data-testid="app-version" className="text-xs text-muted-foreground">
-              {info.data ? tx('app.version', { version: info.data.version }) : tx('common.loading')}
-            </span>
-            {projectId && (
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={tx('ui.ai.chat.open')}
-                data-testid="ai-toggle"
-                onClick={() => setAiOpen(!aiOpen)}
-              >
-                <Sparkles />
-              </Button>
-            )}
-            {view === 'tests' && !openRunId && (
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={tx('ui.nav.toggleDetail')}
-                onClick={toggleDetail}
-              >
-                <PanelRight />
-              </Button>
-            )}
-          </div>
+          <TopBar />
           <Suspense fallback={<ScreenSkeleton />}>
             {projectId && openRunId ? (
               <main key={`run-${openRunId}`} className="screen-enter flex min-h-0 flex-1 flex-col">

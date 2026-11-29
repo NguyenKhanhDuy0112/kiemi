@@ -540,7 +540,8 @@ export function TestTree() {
           <Button variant="outline" size="sm" onClick={newSuite}>
             <Layers /> {tx('ui.tree.newSuite')}
           </Button>
-          <Button size="sm" onClick={() => newTest()}>
+          {/* The empty state has its own main button [U-23]. */}
+          <Button size="sm" variant={empty ? 'outline' : 'default'} onClick={() => newTest()}>
             <FilePlus2 /> {tx('ui.tree.newTest')}
           </Button>
         </div>

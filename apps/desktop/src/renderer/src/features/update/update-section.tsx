@@ -28,7 +28,7 @@ export function UpdateSection() {
           </p>
         </div>
         {hasUpdate(state) ? (
-          <Button onClick={() => useUpdateStore.getState().setDialogOpen(true)}>
+          <Button variant="outline" onClick={() => useUpdateStore.getState().setDialogOpen(true)}>
             <Sparkles /> {tx('ui.update.whatsNew')}
           </Button>
         ) : (

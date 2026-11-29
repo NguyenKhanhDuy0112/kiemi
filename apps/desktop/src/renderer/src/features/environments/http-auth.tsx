@@ -77,6 +77,7 @@ export function HttpAuthForm({
       </div>
       <div className="flex gap-2">
         <Button
+          variant="outline"
           size="sm"
           disabled={!ready}
           onClick={() =>

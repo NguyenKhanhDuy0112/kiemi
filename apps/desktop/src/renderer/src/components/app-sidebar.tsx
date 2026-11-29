@@ -1,4 +1,4 @@
-import { Mascot } from '@renderer/components/mascot/mascot';
+import { KiemiLogo } from '@renderer/components/kiemi-logo';
 import { NameDialog, type NameDialogState } from '@renderer/components/name-dialog';
 import {
   DropdownMenu,
@@ -36,6 +36,7 @@ import {
   Copy,
   Crosshair,
   FileText,
+  FolderKanban,
   FolderOpen,
   FolderSearch,
   Gauge,
@@ -67,7 +68,6 @@ const NAV: { view: View; icon: typeof FileText }[] = [
   { view: 'plans', icon: ClipboardCheck },
   { view: 'permissions', icon: ShieldCheck },
   { view: 'elements', icon: Crosshair },
-  { view: 'settings', icon: Settings },
 ];
 
 /** Left sidebar (U-01): project switcher + main sections. */
@@ -84,27 +84,33 @@ export function AppSidebar() {
   const projects = useQuery(trpc.projects.list.queryOptions());
   const templates = useQuery(trpc.projects.templates.queryOptions());
   const [dialog, setDialog] = useState<NameDialogState | null>(null);
+  const info = useQuery(trpc.app.info.queryOptions());
   const current = projects.data?.find((p) => p.id === projectId);
   const folder = useProjectFolder(projectId, tx);
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader className="gap-2">
+        {/* The logo stays on every screen, as the mark alone in the icon rail [U-25]. */}
+        <KiemiLogo wordmark className="px-0.5 group-data-[collapsible=icon]:hidden" />
+        <KiemiLogo className="hidden justify-center group-data-[collapsible=icon]:flex" />
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <SidebarMenuButton size="lg" aria-label={tx('ui.nav.switchProject')}>
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-secondary">
-                    <Mascot size={26} />
-                  </div>
-                  <div className="grid flex-1 text-left leading-tight">
+                <SidebarMenuButton
+                  size="lg"
+                  className="border border-input bg-background group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent"
+                  aria-label={tx('ui.nav.switchProject')}
+                >
+                  <FolderKanban className="hidden group-data-[collapsible=icon]:block" />
+                  <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
                     <span className="truncate text-xs text-muted-foreground">
                       {tx('ui.nav.project')}
                     </span>
                     <span className="truncate font-semibold">{current?.name ?? '…'}</span>
                   </div>
-                  <ChevronsUpDown className="ml-auto" />
+                  <ChevronsUpDown className="ml-auto group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-60">
@@ -268,8 +274,23 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <p className="truncate px-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-          {tx('app.slogan')}
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              isActive={view === 'settings'}
+              tooltip={tx('ui.nav.settings')}
+              onClick={() => setView('settings')}
+            >
+              <Settings />
+              <span>{tx('ui.nav.settings')}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        <p
+          data-testid="app-version"
+          className="truncate px-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden"
+        >
+          {info.data ? tx('app.version', { version: info.data.version }) : tx('common.loading')}
         </p>
       </SidebarFooter>
       <NameDialog state={dialog} onClose={() => setDialog(null)} />

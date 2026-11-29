@@ -167,7 +167,7 @@ export function PopupRulesEditor({ projectId }: { projectId: string }) {
           >
             <Plus /> {tx('ui.popups.add')}
           </Button>
-          <Button size="sm" disabled={!complete} onClick={() => void save()}>
+          <Button variant="outline" size="sm" disabled={!complete} onClick={() => void save()}>
             {tx('common.save')}
           </Button>
         </div>
