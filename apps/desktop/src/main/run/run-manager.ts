@@ -24,6 +24,7 @@ import { translations } from '@kiemi/shared';
 import { v7 as uuidv7 } from 'uuid';
 import { type OpenTunnel, prepareNetwork, type TunnelLike, usedProducts } from '../tunnel/network';
 import type { EditCommand, HostToWorker, WorkerToHost } from './protocol';
+import { viewportFor } from './screen-preset';
 import {
   type StartMatrixInput,
   StartMatrixInputSchema,
@@ -175,6 +176,7 @@ export class RunManager {
     const input = StartRunInputSchema.parse(raw);
     const s = this.#d.services;
     const opts = input.options;
+    const screen = viewportFor(opts.screen);
 
     // What to run [H-01].
     let projectId: string;
@@ -335,6 +337,9 @@ export class RunManager {
         ...(suiteVariables ? { suiteVariables } : {}),
         options: {
           defaultStepTimeoutMs: settings.defaultTimeoutSec * 1000,
+          ...(screen ? { viewport: screen } : {}),
+          ...(opts.failOnConsoleError ? { failOnConsoleError: true } : {}),
+          ...(opts.failOnHttpError ? { failOnHttpError: true } : {}),
           ...(opts.startAtStepId && t.kind === 'test' ? { startAtStepId: opts.startAtStepId } : {}),
           artifacts: {
             dir: dir ? join(artifactDir, dir) : artifactDir,
