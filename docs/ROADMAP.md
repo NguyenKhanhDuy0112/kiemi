@@ -213,6 +213,73 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M16-05b** Nút 'Đề xuất sửa' trên màn kết quả/bước lỗi: giải thích + diff + 1 nút áp dụng [FX-12]
 - [x] **M16-06** Mô tả tiếng Việt → step, tài liệu → test, viết bug & tóm tắt lần chạy [AI-05, AI-06, AI-11]
 
+# Phần 3 — Làm lại UI/UX (v1.3)
+> **Đọc `docs/design/UI-REDESIGN.md` trước mọi task M17–M23.** 🔒 = dừng, chờ chủ dự án duyệt. Task > ~400 dòng hoặc > 8 file → chia nhỏ (CLAUDE.md §2). Không gỡ màn cũ khi PARITY chưa xong.
+> **Mockup chỉ để duyệt thiết kế, không phải sản phẩm.** Từ M18, mỗi task làm trên app thật với dữ liệu và logic thật (không dữ liệu giả, không nút chỉ để xem). Task cuối mỗi milestone: build, chạy `_electron.launch` qua các luồng của milestone, chụp màn hình gửi chủ dự án xem; còn nút chưa hoạt động = chưa xong milestone.
+
+## M17 — Thiết kế & chuẩn nghiệm thu (chỉ tài liệu và mockup, chưa sửa app)
+- [x] **M17-01** `docs/design/PARITY.md`: mỗi ID SPEC của M1–M16 → chỗ hiện tại, chỗ mới, mockup, code; **và mỗi file `*.tsx` trong `renderer/src/{features,components}` (trừ `ui/`, test), thanh nổi của bộ ghi, báo cáo xuất ra** → task nào làm lại [U-24]
+- [x] **M17-02a** Duyệt phong cách: mockup `StudioCart` (xanh lá, bảng làm việc theo ngữ cảnh), cập nhật SPEC/UI-REDESIGN [U-07, U-12, U-19, K-06] *(duyệt 2026-11-29)*
+- [x] **M17-02b** 🔒 Mockup luồng ghi đủ K-07: mọi nhóm kiểm tra (có và không cần phần tử), lưu giá trị/danh sách/bảng, chèn biến/công thức, tạo công thức, thử ngay đạt/lỗi, tạm dừng, ghi chèn, popup, mật khẩu → bí mật, thanh nổi trên trình duyệt [K-07, P-11] *(duyệt 2026-11-29)*
+- [x] **M17-02c** 🔒 Mockup Studio còn lại: chi tiết bước, dữ liệu dạng lưới, phần tử, biểu mẫu, trợ lý, lịch sử/nhãn/chất lượng, chạy thử và bước lỗi [K-06] *(duyệt 2026-11-29)*
+- [x] **M17-02d** 🔒 Vẽ lại theo phong cách đã duyệt: Test, Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt [U-26, U-21, U-20] *(duyệt 2026-11-29)*
+- [x] **M17-03** 🔒 Mockup hộp thoại, trạng thái rỗng/lỗi, chào mừng/splash/linh vật, giao diện tối; cập nhật PARITY cột mockup đến khi đủ [U-24, U-11, U-18] *(duyệt 2026-11-29, kèm đổi theme chàm theo logo [U-07, U-12, U-19])*
+
+## M18 — Nền giao diện
+- [ ] **M20-01** *(chuyển lên đầu M18 để biết sớm rủi ro của K-07)* Spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi đang ghi; thử kiểm tra và lấy giá trị/bảng thật trên trang đang ghi; tìm giá trị liên quan quanh phần tử được bấm. Kết quả: ADR + ước lượng lại M20; phần nào không khả thi → báo chủ dự án trước khi đi tiếp [K-06, K-07]
+- [ ] **M18-01** Design token sáng/tối + test tương phản [U-12, U-19, U-13]
+- [ ] **M18-02** Khung app: logo, sidebar kiểu mới (chưa gỡ mục nào), thanh trên, quy tắc một nút chính [U-25, U-23, U-26]
+- [ ] **M18-03** Component trạng thái bước + chuyển động (trượt vào, skeleton, quay, tick, tiến độ), áp vào bảng bước và màn Chạy hiện tại [U-27, U-17]
+- [ ] **M18-04** Cập nhật skill `branding` theo UI-REDESIGN [U-26]
+- [ ] **M18-05** Cây test: ＋ trên dòng, tự mở thư mục cha khi tạo (sửa nhanh lỗi "không tạo được thư mục lồng") [U-21]
+- [ ] **M18-06** Khuôn chung cho hộp thoại, menu, toast, màn rỗng (`name-dialog`, `empty-state`) [U-26, U-24]
+
+## M19 — Studio: soạn và chạy thử
+- [ ] **M19-01** Khung Studio: thanh trên (dự án/sản phẩm/thư mục, môi trường), danh sách bước mới, khung bảng làm việc theo ngữ cảnh + menu Công cụ (hỏi câu tự lưu, UI-REDESIGN §7) [K-06]
+- [ ] **M19-02** Chi tiết bước + Thêm bước ( / ) theo nhóm [K-06]
+- [ ] **M19-03** Bảng làm việc: Biến và bí mật, Dữ liệu, Phần tử (dùng lại component hiện có) [K-06]
+- [ ] **M19-04** Công thức tại chỗ: ƒx, bảng Công thức, chạy thử từng bước, tạo mới, nơi dùng [P-11]
+- [ ] **M19-05** Chạy thử ngay trong Studio + đổi môi trường (cảnh báo/chặn Production), thêm biến/bí mật còn thiếu [K-06, O-03, W-10]
+
+## M20 — Studio: ghi và kiểm tra khi ghi (K-07)
+> Thứ tự theo phụ thuộc, làm từ trên xuống. M20-01 đã chuyển lên M18; task 08/09 chỉnh lại theo kết quả spike. Hết M20 = ghi được một test thật có đủ kiểm tra và công thức trên app mới.
+- [ ] **M20-02** Ghi trực tiếp trong Studio: bước hiện ngay, tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự, ghi chèn, gợi ý kiểm tra, mật khẩu → bí mật, nhật ký [K-06, U-27]
+- [ ] **M20-07** Thanh nổi, chỉ phần tử, tô sáng trên trình duyệt khi ghi (`recorder/src/injected.ts`); khi đang chỉ, bấm trên trang không tạo bước [K-06, K-07, U-24]
+- [ ] **M20-08a** Thêm kiểm tra theo phần tử khi đang ghi: loại lọc theo phần tử (hiển thị, trạng thái, chữ, giá trị, số, ngày, đếm, bảng, sắp xếp, tổng, so danh sách…), kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
+- [ ] **M20-08b** Kiểm tra không cần phần tử khi đang ghi: URL, tiêu đề, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục và các loại còn lại trong registry; test đối chiếu registry ↔ danh sách chọn (thiếu loại nào là đỏ) [K-07]
+- [ ] **M20-08c** Thử ngay một kiểm tra trên trang đang mở, hiện đạt/lỗi + giá trị thực tế; không chạy bước ghi dữ liệu trên môi trường được bảo vệ [K-07, W-10]
+- [ ] **M20-09a** Lưu giá trị/danh sách/bảng thành biến khi đang ghi, dùng được ngay; chèn biến/bí mật vào mọi ô giá trị [K-07, P-02]
+- [ ] **M20-09b** Tự lưu giá trị liên quan khi thao tác (vd giá, số lượng khi thêm vào giỏ); tester xem, sửa tên, bỏ [K-07]
+- [ ] **M20-09c** Tính kỳ vọng không cần gõ cú pháp, xem dạng công thức, tạo/lưu công thức dùng chung, xem từng bước tính; e2e ca giỏ hàng trên demo-site (web tính sai VAT → báo lỗi đúng số lệch) [K-07, P-11]
+- [ ] **M20-06** Nút "Ghi test" ở màn Test (tạo test và ghi luôn) [K-06]
+
+## M20B — Studio: công cụ còn lại
+- [ ] **M20-03** Biểu mẫu trong Studio (quét, quy tắc, sinh case) [K-06]
+- [ ] **M20-04** Trợ lý AI trong Studio, tự đính kèm ngữ cảnh trang, nút có chữ + ⌘J [U-22]
+- [ ] **M20-05** Lịch sử phiên bản, nhãn, chất lượng test, xuất trong Studio [K-06]
+
+## M21 — Chạy & sửa lỗi, Thư viện
+- [ ] **M21-01** Màn Chạy và sửa lỗi theo giao diện mới [U-26, U-27]
+- [ ] **M21-02** Thư viện: Phần tử, Công thức, Biểu mẫu, Bước chung, Popup [U-20]
+- [ ] **M21-03** Hộp thoại chạy: tùy chọn chạy, bộ test, chạy ma trận, xác nhận môi trường được bảo vệ [U-24]
+- [ ] **M21-04** Chi tiết kết quả: ma trận ô × quy tắc, so bảng, sửa dòng dữ liệu, nhật ký sửa, sửa nhanh, tạo issue, đề xuất sửa [U-24]
+
+## M22 — Gọn toàn app
+- [ ] **M22-01** Cây test dạng bảng: chuột phải, kéo thả, đổi tên tại chỗ (xác định có cần cột thứ tự trong DB) [U-21]
+- [ ] **M22-02** Màn Test: Tạo mới ▾, bộ test, trạng thái dùng chung, Phân quyền [U-20, U-23]
+- [ ] **M22-03** Kết quả (Tổng quan, Lịch sử, So sánh) [U-20]
+- [ ] **M22-04** Kế hoạch (Đợt test, Case thủ công, Độ phủ) [U-20]
+- [ ] **M22-05** Cài đặt 6 nhóm (gồm Môi trường) [U-20]
+- [ ] **M22-06** Gỡ mục sidebar và màn cũ đã có chỗ thay thế; ⌘K tới mọi màn [U-01, U-20]
+- [ ] **M22-07** Màn và hộp thoại còn lại: ma trận phân quyền, xung đột thư mục dự án + nhập secret thiếu, mở/nhập/xuất dự án, thông báo cập nhật, cấu hình môi trường (HTTP auth, chứng chỉ, CSDL, popup) [U-24]
+
+## M23 — Nghiệm thu & phát hành v1.3
+- [ ] **M23-01** Chào mừng, tour, splash, màn rỗng, linh vật theo giao diện mới [U-18, U-06]
+- [ ] **M23-01b** Báo cáo xuất ra (HTML, Excel, PDF) đồng bộ logo và màu [U-25, U-24]
+- [ ] **M23-02** Soát PARITY 100% trên app thật, sửa phần thiếu [U-24]
+- [ ] **M23-03** Tương phản, bàn phím, giảm chuyển động, 200 bước [U-13, U-27]
+- [ ] **M23-04** 🔒 Hướng dẫn sử dụng, changeset, chủ dự án dùng thử (U-15) [U-15]
+
 ## Sau v1.2 (v1.x)
 N-14 (ký code Windows + notarize macOS, khi có chứng chỉ).
 M-07 (import Playwright codegen / Selenium IDE), A-19, B-14, D-08, F-09, G-02, G-04, H-05, H-06, I-08.

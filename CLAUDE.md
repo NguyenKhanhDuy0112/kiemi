@@ -5,7 +5,7 @@
 
 ## 1. Sản phẩm
 Desktop app (Windows + macOS) cho **tester không biết code**: ghi thao tác hoặc soạn bảng step → bấm Chạy → xem kết quả. Offline, không cần tài khoản.
-Docs: `docs/SPEC.md` (yêu cầu + ID), `docs/ROADMAP.md` (task), `docs/PROGRESS.md` (tiến độ), `docs/ARCHITECTURE.md`, `docs/adr/`.
+Docs: `docs/SPEC.md` (yêu cầu + ID), `docs/ROADMAP.md` (task), `docs/PROGRESS.md` (tiến độ), `docs/ARCHITECTURE.md`, `docs/adr/`. Làm lại UI v1.3 (M17–M23): đọc `docs/design/UI-REDESIGN.md` trước.
 
 ## 2. Quy trình mỗi phiên (BẮT BUỘC)
 1. Đọc `docs/PROGRESS.md` → mục **"Tiếp theo"**, **"Lưu ý cho task sau"**, **"Vấn đề tồn đọng"**. Tra các ID SPEC của task bằng `node scripts/spec-lookup.mjs <ID>...` (xem §8).

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Chạy và sửa lỗi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer;color:#17324D}
+button:focus-visible,a:focus-visible{outline:2px solid #2F6F9F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:12px;background:#E6F1FA;color:#17324D;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px">
+  <header style="height:60px;flex-shrink:0;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,0.7);border:1px solid #fff;backdrop-filter:blur(20px)">
+    <a href="Studio.dc.html" aria-label="Về studio" style="width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center">←</a>
+    <h1 style="margin:0;font-size:17px;font-weight:700">Thanh toán khi nhận hàng</h1>
+    <span style="border-radius:20px;padding:5px 12px;background:#FFF1CF;color:#6E4F00;font-size:12px;font-weight:600">UAT</span>
+    <span style="font-size:13px;color:#4A6580">Tạm dừng ở bước 5 · 4 đạt · 1 lỗi · trình duyệt còn mở</span>
+    <span style="flex-grow:1"></span>
+    <button type="button" aria-label="Dừng chạy" style="height:38px;padding:0 14px;border-radius:12px;border:1px solid #B9D6EE;background:#fff">■ Dừng</button>
+    <button type="button" onClick="{{ retry }}" style="height:38px;padding:0 20px;border:0;border-radius:12px;background:#A9D4F5;font-weight:700;font-size:14px">↻ Thử lại bước 5</button>
+  </header>
+  <div style="flex-grow:1;min-height:0;display:flex;gap:12px">
+    <section aria-label="Tiến độ từng bước" style="flex-grow:1;min-width:0;background:#fff;border:1px solid #D6E6F4;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:8px;font-size:12px"><span style="padding:5px 12px;border-radius:20px;background:#CDE5F8">Dòng 1/3</span><span style="padding:5px 12px;border-radius:20px;background:#EDF1F5">Dòng 2</span><span style="padding:5px 12px;border-radius:20px;background:#EDF1F5">Dòng 3</span><span style="margin-left:auto;color:#4A6580;align-self:center">Tốc độ chậm · breakpoint · chạy từ bước bất kỳ · chạy đến đây</span></div>
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;gap:12px;height:44px;flex-shrink:0;padding:0 12px;border-radius:10px;border:1px solid {{ s.line }};background:{{ s.bg }}">
+          <span style="width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:12px;background:{{ s.ib }};color:{{ s.if }}">{{ s.icon }}</span>
+          <span style="flex-grow:1">{{ s.text }}</span><span style="font-size:12px;color:#4A6580">{{ s.time }}</span>
+        </div>
+      </sc-for>
+      <sc-if value="{{ failed }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid #EFC3C6;background:#FDF1F2;border-radius:12px;padding:12px 14px;display:flex;gap:14px">
+          <div style="flex-grow:1;display:flex;flex-direction:column;gap:5px"><div style="font-weight:700;color:#9B2C34">Không tìm thấy nút “Xác nhận” sau 10 giây</div><div style="font-size:13px">Mong đợi: nút hiển thị · Thực tế: trang có nút “Xác nhận đơn”</div><div style="font-size:13px;color:#4A6580">Ảnh khoanh đỏ · video · trace · lỗi console và mạng · bí mật đã che</div></div>
+          <div aria-label="Ảnh chụp lúc lỗi" role="img" style="width:180px;height:90px;border:2px dashed #C2414B;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4A6580">Ảnh chụp lúc lỗi</div>
+        </div>
+      </sc-if>
+    </section>
+    <aside aria-label="Sửa tại chỗ" style="width:384px;flex-shrink:0;box-sizing:border-box;padding:16px;border-radius:16px;background:rgba(255,255,255,0.74);border:1px solid #fff;backdrop-filter:blur(20px);display:flex;flex-direction:column;gap:8px;font-size:13px">
+      <div style="font-size:15px;font-weight:700">Sửa tại chỗ, không chạy lại từ đầu</div>
+      <div style="background:#fff;border:1px solid #B9D6EE;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px"><div style="font-weight:600">✦ Đề xuất sửa · Giao diện đã đổi</div><div>Nút “Xác nhận” → “Xác nhận đơn”</div><button type="button" onClick="{{ retry }}" style="border:0;border-radius:8px;padding:7px;background:#A9D4F5;font-weight:600">Áp dụng và thử lại</button></div>
+      <sc-for list="{{ fixes }}" as="f"><button type="button" style="text-align:left;padding:8px 12px;border:1px solid #D6E6F4;border-radius:10px;background:#fff;font-size:13px">{{ f }}</button></sc-for>
+      <div style="color:#4A6580">Phạm vi sửa: chỉ test này · mọi nơi dùng phần tử · bước chung (xem test bị ảnh hưởng). Có nhật ký sửa và Hoàn tác.</div>
+      <div style="flex-grow:1"></div>
+      <div style="display:flex;gap:8px"><button type="button" style="flex-grow:1;padding:8px;border:1px solid #D6E6F4;border-radius:10px;background:#fff">Copy báo cáo bug</button><button type="button" style="flex-grow:1;padding:8px;border:1px solid #D6E6F4;border-radius:10px;background:#fff">Tạo issue ▾</button></div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  state = { fixed: false };
+  renderVals() {
+    const ok = this.state.fixed;
+    const texts = ['Đăng nhập (bước chung)', 'Mở trang /dat-hang', 'Thêm 3 sản phẩm vào giỏ', 'Chọn “Thanh toán khi nhận hàng”', 'Bấm [Xác nhận]', 'Kiểm tra thông báo “Thành công”'];
+    const steps = texts.map((t, i) => {
+      const kind = i < 4 || ok ? 'ok' : (i === 4 ? 'bad' : 'wait');
+      const map = { ok: ['✓', '#DDF3E4', '#1E6B43', '#fff', '#E2EEF8'], bad: ['✕', '#FBE3E4', '#9B2C34', '#FDF1F2', '#E7A9AE'], wait: ['·', '#EDF1F5', '#44586C', '#fff', '#E2EEF8'] }[kind];
+      return { text: (i + 1) + '. ' + t, icon: map[0], ib: map[1], if: map[2], bg: map[3], line: map[4], time: kind === 'wait' ? 'chưa chạy' : (kind === 'bad' ? '10,0 giây' : '0,' + (i + 3) + ' giây') };
+    });
+    return {
+      steps: steps, failed: !ok, retry: () => this.setState({ fixed: !ok }),
+      fixes: ['Chọn lại phần tử trên trang ⌖ hoặc phần tử tương tự', 'Sửa bước · cập nhật kỳ vọng bằng giá trị thực tế', 'Chờ lâu hơn · tự đóng popup đang che', 'Chèn bước trước/sau: thêm tay hoặc ghi tiếp', 'Bỏ qua bước · tiếp tục từ đây · sửa dòng dữ liệu', 'Chạy lại từ đầu để xác nhận']
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Studio: công cụ, lịch sử, nhãn, chất lượng, xuất</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+:root,[data-site],[data-mockbar]{--k-ffffff:#FFFFFF;--k-f8f9fe:#F8F9FE;--k-eff1fc:#EFF1FC;--k-e9ecfb:#E9ECFB;--k-e9ebf6:#E9EBF6;--k-edeef6:#EDEEF6;--k-dadef1:#DADEF1;--k-c5cae8:#C5CAE8;--k-cbcfdf:#CBCFDF;--k-1a2046:#1A2046;--k-4a5178:#4A5178;--k-3f4fb0:#3F4FB0;--k-cbd2f8:#CBD2F8;--k-8e9ae3:#8E9AE3;--k-dee2fb:#DEE2FB;--k-a3ace4:#A3ACE4;--k-5b6cd6:#5B6CD6;--k-ddf3e4:#DDF3E4;--k-1e6b43:#1E6B43;--k-9fd3b0:#9FD3B0;--k-fbe3e4:#FBE3E4;--k-9b2c34:#9B2C34;--k-e7aeb3:#E7AEB3;--k-c2414b:#C2414B;--k-fff6d9:#FFF6D9;--k-e4cf8e:#E4CF8E;--k-5f4500:#5F4500;--k-f2f3f8:#F2F3F8;--k-fafbfd:#FAFBFD;--k-e3e5ef:#E3E5EF;--k-eaf0fb:#EAF0FB;--k-b9c9ea:#B9C9EA;--k-25407a:#25407A}
+[data-theme="dark"]{--k-ffffff:#12152A;--k-f8f9fe:#171B33;--k-eff1fc:#1A1F3A;--k-e9ecfb:#1F2547;--k-e9ebf6:#262C4A;--k-edeef6:#262C4A;--k-dadef1:#2F365A;--k-c5cae8:#414A7A;--k-cbcfdf:#414A7A;--k-1a2046:#E8EAF8;--k-4a5178:#AEB4D6;--k-3f4fb0:#9AA6F2;--k-cbd2f8:#36408A;--k-8e9ae3:#6672C4;--k-dee2fb:#2C3466;--k-a3ace4:#525C9A;--k-5b6cd6:#6F7FE0;--k-ddf3e4:#1C3627;--k-1e6b43:#8BDCA9;--k-9fd3b0:#3D7A56;--k-fbe3e4:#3B2024;--k-9b2c34:#F2A7AD;--k-e7aeb3:#7E454B;--k-c2414b:#E0636D;--k-fff6d9:#372E14;--k-e4cf8e:#6E5C23;--k-5f4500:#F0D488;--k-f2f3f8:#0E1122;--k-fafbfd:#171B33;--k-e3e5ef:#2F365A;--k-eaf0fb:#202B44;--k-b9c9ea:#41558A;--k-25407a:#B8CBF7;color-scheme:dark}
+[data-theme="dark"] [data-site],[data-theme="dark"] [data-mockbar]{color-scheme:light}
+[data-site]{background:var(--k-ffffff);color:var(--k-1a2046)}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background-color:#12152A;color:#E8EAF8}
+body{margin:0}
+a{color:var(--k-3f4fb0)}a:hover{color:var(--k-1a2046)}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:var(--k-1a2046)}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--k-3f4fb0);outline-offset:1px}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column;background:#7C8780">
+<div data-mockbar="1" role="group" aria-label="Chỉ có trong mockup" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2B332F;color:var(--k-ffffff);font-family:'Be Vietnam Pro',system-ui,sans-serif">
+  <span style="font-size:13px;white-space:nowrap">Mockup</span>
+  <div style="display:flex;gap:6px;min-width:0;flex-grow:1;overflow-x:auto"><sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ sc.bg }};color:{{ sc.fg }}">{{ sc.label }}</button></sc-for></div>
+  <button type="button" onClick="{{ themeBtn.toggle }}" aria-pressed="{{ themeBtn.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:transparent;color:var(--k-ffffff)">{{ themeBtn.label }}</button>
+  <span style="font-size:13px;white-space:nowrap;padding-left:8px;border-left:1px solid #8FA398">Cỡ cửa sổ</span>
+  <sc-for list="{{ sizes }}" as="z"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ z.bg }};color:{{ z.fg }}">{{ z.label }}</button></sc-for>
+</div>
+<div data-theme="{{ theme }}" style="width:{{ win.w }};height:{{ win.h }};flex-shrink:0;box-sizing:border-box;overflow:hidden;display:flex;background:var(--k-ffffff);color:var(--k-1a2046);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
+  <nav aria-label="Điều hướng" style="width:68px;flex-shrink:0;box-sizing:border-box;background:var(--k-eff1fc);border-right:1px solid var(--k-dadef1);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
+    <svg width="36" height="36" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
+    <div style="margin-top:10px;width:62px;padding:8px 0;border-radius:8px;background:var(--k-dee2fb);font-size:13px;font-weight:600;text-align:center">Test</div>
+    <div style="font-size:13px;padding:8px 0">Kết quả</div>
+    <div style="font-size:13px;padding:8px 0">Kế hoạch</div>
+    <div style="flex-grow:1"></div>
+    <div style="font-size:13px">Cài đặt</div>
+  </nav>
+  <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
+    <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--k-dadef1)">
+      <div style="min-width:0;flex-shrink:1;overflow:hidden"><div style="font-size:13px;color:var(--k-4a5178);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Giỏ hàng và mã giảm giá</h1></div>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);border-color:{{ env.line }};background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">{{ win.envPrefix }}{{ env.name }} ▾</button>
+      <span style="flex-grow:1"></span>
+      <sc-if value="{{ win.roomy }}"><button type="button" aria-label="Hoàn tác (⌘Z)" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);height:30px;padding:0 10px;white-space:nowrap">↶</button><button type="button" aria-label="Làm lại (⌘⇧Z)" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);height:30px;padding:0 10px;white-space:nowrap">↷</button></sc-if>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff)">Lưu</button>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff)"><span style="color:var(--k-9b2c34)">●</span> Ghi</button>
+      <sc-if value="{{ win.roomy }}"><button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);white-space:nowrap">Trợ lý ⌘J</button></sc-if><sc-if value="{{ win.tight }}"><button type="button" aria-label="Thêm lệnh: hoàn tác, làm lại, trợ lý" style="height:34px;padding:0 12px;flex-shrink:0;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff)">⋯</button></sc-if>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);white-space:nowrap;background:{{ run.bg }};border-color:{{ run.line }};font-weight:600">▶ Chạy thử ▾</button>
+    </header>
+    <div style="height:2px;flex-shrink:0;background:var(--k-e9ebf6)"><div style="height:2px;width:{{ progress }};background:var(--k-3f4fb0);transition:width .5s"></div></div>
+    
+    <div style="flex-grow:1;min-height:0;display:flex">
+      
+      <section aria-label="Các bước" style="flex-grow:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--k-dadef1)">
+        <div style="padding:12px 16px 8px;font-size:15px;font-weight:600">Các bước</div>
+        
+        <div style="flex-grow:1;min-height:0;overflow:auto"><sc-for list="{{ steps }}" as="s">
+  <sc-if value="{{ s.section }}"><div style="padding:10px 16px 4px;border-top:1px solid var(--k-dadef1);font-weight:600;color:var(--k-4a5178)">{{ s.section }}</div></sc-if>
+  <button type="button" onClick="{{ s.pick }}" style="display:flex;gap:10px;width:100%;padding:9px 16px 9px 13px;text-align:left;border:0;border-top:1px solid var(--k-e9ebf6);border-left:3px solid {{ s.bar }};background:{{ s.bg }};opacity:{{ s.opacity }}">
+    <span style="width:22px;flex-shrink:0;margin-left:{{ s.indent }};color:var(--k-4a5178)">
+      <sc-if value="{{ s.isNum }}">{{ s.no }}</sc-if>
+      <sc-if value="{{ s.isRun }}"><span role="img" aria-label="Đang chạy" style="display:inline-block;width:13px;height:13px;border:2px solid var(--k-c5cae8);border-top-color:var(--k-3f4fb0);border-radius:50%;animation:spin .7s linear infinite"></span></sc-if>
+      <sc-if value="{{ s.isPass }}"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Đạt"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="var(--k-1e6b43)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="20" style="animation:draw .35s ease-out"></path></svg></sc-if>
+      <sc-if value="{{ s.isFail }}"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Lỗi"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="var(--k-9b2c34)" stroke-width="2.2" stroke-linecap="round"></path></svg></sc-if>
+      <sc-if value="{{ s.isSkip }}"><span aria-label="Bỏ qua">–</span></sc-if>
+    </span>
+    <span style="min-width:0;flex-grow:1"><span style="display:block">{{ s.text }}</span><sc-if value="{{ s.note }}"><span style="display:block;font-size:13px;color:{{ s.noteColor }}">{{ s.note }}</span></sc-if></span>
+    <sc-if value="{{ s.brk }}"><span style="flex-shrink:0;font-size:13px;color:var(--k-9b2c34)">● Điểm dừng</span></sc-if>
+    <sc-if value="{{ s.session }}"><span style="flex-shrink:0;align-self:flex-start;padding:0 6px;border:1px solid var(--k-c5cae8);border-radius:5px;font-size:13px">{{ s.session }}</span></sc-if>
+    <sc-if value="{{ s.time }}"><span style="flex-shrink:0;font-size:13px;color:var(--k-4a5178)">{{ s.time }}</span></sc-if>
+  </button>
+</sc-for></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--k-dadef1);background:var(--k-f8f9fe)">
+  <button type="button" onClick="{{ goAdd }}" style="flex-grow:1;min-height:40px;padding:6px 14px;border:1px solid var(--k-c5cae8);border-radius:8px;background:var(--k-ffffff);font-weight:600">Thêm bước ( / )</button>
+  <button type="button" style="min-height:40px;padding:6px 14px;border:1px solid var(--k-c5cae8);border-radius:8px;background:var(--k-ffffff)">Thêm kiểm tra</button>
+  <button type="button" style="min-height:40px;padding:6px 14px;border:1px solid var(--k-c5cae8);border-radius:8px;background:var(--k-ffffff)">Giá trị đã lưu</button>
+</div>
+      </section>
+      <aside aria-label="Bảng làm việc" style="width:{{ panelW }};flex-shrink:0;box-sizing:border-box;overflow:auto;padding:16px;background:var(--k-f8f9fe);display:flex;flex-direction:column;gap:12px">
+        <sc-if value="{{ is_history }}">
+<h2 style="margin:0;font-size:15px">Lịch sử phiên bản</h2><div style="font-size:13px;color:var(--k-4a5178)">Chọn bản cũ để xem khác gì so với bản hiện tại. Khi khôi phục, bản hiện tại thành một bản trong lịch sử.</div>
+<div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ versions }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid var(--k-c5cae8);border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
+<div style="border:1px solid var(--k-dadef1);border-radius:8px;background:var(--k-ffffff)"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0"><span style="color:var(--k-1e6b43)">Thêm</span> bước 8: Kiểm tra “Tổng thanh toán”</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0"><span style="color:var(--k-5f4500)">Sửa</span> bước 5: giá trị “GIAM10” → ‹mã giảm giá›</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0"><span style="color:var(--k-9b2c34)">Xóa</span> bước: Chờ cố định 3 giây</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0"><span style="color:var(--k-3f4fb0)">Đổi chỗ</span> bước 6 và 7</span><span style="text-align:right"></span></div></div>
+<button type="button" style="min-height:40px;padding:6px 16px;border:1px solid var(--k-8e9ae3);border-radius:8px;background:var(--k-cbd2f8);font-weight:600;position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 4px var(--k-f8f9fe);flex-shrink:0">Khôi phục bản này</button><div style="font-size:13px;color:var(--k-4a5178)">Giữ tối đa 30 bản.</div>
+</sc-if>
+<sc-if value="{{ is_nohistory }}">
+<h2 style="margin:0;font-size:15px">Lịch sử phiên bản</h2><div>Chưa có bản cũ nào. Mỗi lần lưu có thay đổi sẽ giữ lại bản trước.</div>
+</sc-if>
+<sc-if value="{{ is_labels }}">
+<h2 style="margin:0;font-size:15px">Thông tin test</h2><label style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">Tên<input value="Giỏ hàng và mã giảm giá" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid var(--k-c5cae8);border-radius:6px;background:var(--k-ffffff);min-width:0"></label><label style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">Tag (cách nhau bằng dấu phẩy)<input value="giỏ-hàng, hồi-quy" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid var(--k-c5cae8);border-radius:6px;background:var(--k-ffffff);min-width:0"></label>
+<div>Kỹ thuật thiết kế</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ techniques }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid var(--k-c5cae8);border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div><div>Đặc tính chất lượng</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ qualities }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid var(--k-c5cae8);border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
+<label style="display:flex;flex-direction:column;gap:4px">Chuyển vào thư mục<select style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid var(--k-c5cae8);border-radius:6px;background:var(--k-ffffff);min-width:0"><option>Đặt hàng</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px">Yêu cầu liên quan<select style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid var(--k-c5cae8);border-radius:6px;background:var(--k-ffffff);min-width:0"><option>YC-12 Tính tổng đơn có mã giảm giá</option></select></label>
+</sc-if>
+<sc-if value="{{ is_lint }}">
+<h2 style="margin:0;font-size:15px">Chất lượng test · 4 cảnh báo</h2>
+<div style="border:1px solid var(--k-dadef1);border-radius:8px;background:var(--k-ffffff)"><div style="padding:9px 12px;border-bottom:1px solid var(--k-e9ebf6)"><strong>Chờ cố định 3 giây</strong><div style="font-size:13px;color:var(--k-4a5178)">Làm test chậm và vẫn dễ lỗi. Nếu cần chờ điều kiện, dùng “Chờ đến khi”.</div><button type="button" style="border:0;background:transparent;padding:0;color:var(--k-3f4fb0);text-decoration:underline">Xóa bước chờ này</button></div><div style="padding:9px 12px;border-bottom:1px solid var(--k-e9ebf6)"><strong>Cách tìm phần tử dễ hỏng</strong><div style="font-size:13px;color:var(--k-4a5178)">“Tổng thanh toán” chỉ được tìm theo đường dẫn dài.</div><button type="button" style="border:0;background:transparent;padding:0;color:var(--k-3f4fb0);text-decoration:underline">Chỉ lại phần tử</button></div><div style="padding:9px 12px;border-bottom:1px solid var(--k-e9ebf6)"><strong>Dữ liệu viết cứng: mua@thu.example</strong><div style="font-size:13px;color:var(--k-4a5178)">Nên là biến hoặc cột dữ liệu để đổi theo môi trường.</div><button type="button" style="border:0;background:transparent;padding:0;color:var(--k-3f4fb0);text-decoration:underline">Đổi thành biến</button></div><div style="padding:9px 12px;border-bottom:1px solid var(--k-e9ebf6)"><strong>Ghi dữ liệu nhưng không dọn</strong><div style="font-size:13px;color:var(--k-4a5178)">Lần chạy sau có thể bị trùng.</div><button type="button" style="border:0;background:transparent;padding:0;color:var(--k-3f4fb0);text-decoration:underline">Thêm bước dọn</button></div></div>
+<div style="font-size:13px;color:var(--k-4a5178)">Cũng cảnh báo: chưa có bước kiểm tra, test quá dài, trùng với test khác.</div>
+</sc-if>
+<sc-if value="{{ is_clean }}">
+<h2 style="margin:0;font-size:15px">Chất lượng test</h2><div style="padding:10px 12px;border:1px solid var(--k-9fd3b0);border-radius:8px;background:var(--k-ddf3e4);color:var(--k-1e6b43);flex-shrink:0">✓ Không có cảnh báo, test này ổn.</div>
+</sc-if>
+<sc-if value="{{ is_export }}">
+<h2 style="margin:0;font-size:15px">Xuất và chia sẻ</h2><div style="border:1px solid var(--k-dadef1);border-radius:8px;background:var(--k-ffffff)"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">File test (.kiemi.json)<span style="display:block;font-size:13px;color:var(--k-4a5178)">Không kèm giá trị bí mật</span></span><span style="text-align:right"><button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);height:30px;padding:0 10px;white-space:nowrap">Xuất</button></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Kèm phần tử, bước chung, dữ liệu (.zip)</span><span style="text-align:right"><button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);height:30px;padding:0 10px;white-space:nowrap">Xuất</button></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Nhân bản test này</span><span style="text-align:right"><button type="button" style="height:34px;padding:0 14px;border:1px solid var(--k-c5cae8);border-radius:7px;background:var(--k-ffffff);height:30px;padding:0 10px;white-space:nowrap">Nhân bản</button></span></div></div>
+</sc-if>
+<sc-if value="{{ is_tools }}">
+<h2 style="margin:0;font-size:15px">Công cụ</h2><div style="font-size:13px;color:var(--k-4a5178)">Menu ở đầu bảng làm việc; ⌘K cũng mở được từng mục.</div>
+<div style="border:1px solid var(--k-dadef1);border-radius:8px;background:var(--k-ffffff)"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Biến và bí mật<span style="display:block;font-size:13px;color:var(--k-4a5178)">Giá trị đang hiệu lực</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Công thức<span style="display:block;font-size:13px;color:var(--k-4a5178)">Tạo, chạy thử, nơi dùng</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Dữ liệu<span style="display:block;font-size:13px;color:var(--k-4a5178)">Lưới, cây, tổ hợp, theo môi trường</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Phần tử<span style="display:block;font-size:13px;color:var(--k-4a5178)">Trong test và dùng chung</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Phiên, tab, đăng nhập đã lưu<span style="display:block;font-size:13px;color:var(--k-4a5178)">Nhiều người dùng</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Biểu mẫu<span style="display:block;font-size:13px;color:var(--k-4a5178)">Đặc tả và sinh test</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Thông tin test<span style="display:block;font-size:13px;color:var(--k-4a5178)">Tag, nhãn, yêu cầu, môi trường được chạy</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Chất lượng<span style="display:block;font-size:13px;color:var(--k-4a5178)">4 cảnh báo</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Lịch sử phiên bản<span style="display:block;font-size:13px;color:var(--k-4a5178)">So sánh và khôi phục</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-e9ebf6)"><span style="flex-grow:1;min-width:0">Xuất và chia sẻ</span><span style="text-align:right"></span></div></div>
+</sc-if>
+
+      </aside>
+    </div>
+  </div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":948}}'>
+const sceneList = (self, list) => list.map((x) => { const on = self.state.scene === x[0]; return { label: x[1], on: on, bg: on ? 'var(--k-cbd2f8)' : 'transparent', fg: on ? 'var(--k-1a2046)' : 'var(--k-ffffff)', pick: () => self.setState({ scene: x[0] }) }; });
+const chipList = (self, key, labels, dflt) => labels.map((label, i) => { const cur = self.state[key] === undefined ? (dflt || 0) : self.state[key]; const on = cur === i; return { label: label, on: on, bg: on ? 'var(--k-dee2fb)' : 'var(--k-ffffff)', weight: on ? 600 : 400, pick: () => self.setState({ [key]: i }) }; });
+const st = (no, text, o) => { const x = o || {}; return { no: no, text: text, note: x.note || '', noteColor: x.noteColor || 'var(--k-4a5178)', session: x.session || '', time: x.time || '', indent: x.indent ? '28px' : '0px', section: x.section || '', bg: x.sel ? 'var(--k-dee2fb)' : (x.run ? 'var(--k-e9ecfb)' : (x.fail ? 'var(--k-fbe3e4)' : (x.check ? 'var(--k-eff1fc)' : 'var(--k-ffffff)'))), bar: x.sel || x.run ? 'var(--k-3f4fb0)' : (x.fail ? 'var(--k-9b2c34)' : 'transparent'), opacity: x.off ? '.5' : '1', isNum: !x.state || x.state === 'queued', isRun: x.state === 'running', isPass: x.state === 'passed', isFail: x.state === 'failed', isSkip: x.state === 'skipped', brk: !!x.brk, pick: x.pick || (() => {}) }; };
+const flags = (k, names) => { const f = {}; names.forEach((n) => { f['is_' + n] = k === n; }); return f; };
+const UAT = { name: 'UAT', bg: 'var(--k-fff6d9)', line: 'var(--k-e4cf8e)', fg: 'var(--k-5f4500)' }; const PROD = { name: 'Production', bg: 'var(--k-fbe3e4)', line: 'var(--k-e7aeb3)', fg: 'var(--k-9b2c34)' };
+const BASE = ['Mở trang /san-pham của ‹địa chỉ ứng dụng›','Bấm vào “Thêm vào giỏ” của Áo thun (2 lần)','Bấm vào “Thêm vào giỏ” của Tất','Bấm vào “Giỏ hàng”','Nhập “Mã giảm giá” = ‹mã giảm giá›','Bấm vào “Áp dụng”','Kiểm tra bảng “Giỏ hàng” khớp danh sách kỳ vọng','Kiểm tra số ở “Tổng thanh toán” bằng ‹Tổng đơn hàng›'];
+
+class Component extends DCLogic {
+  state = { scene: 'tools' };
+  renderVals() {
+    const s = this.state; const k = s.scene; const go = (scene) => () => this.setState({ scene: scene });
+    const NAMES = ['tools', 'history', 'nohistory', 'labels', 'lint', 'clean', 'export'];
+    const common = Object.assign({ scenes: sceneList(this, [['tools', 'Menu Công cụ'], ['history', 'Lịch sử'], ['nohistory', 'Chưa có lịch sử'], ['labels', 'Tag và nhãn'], ['lint', 'Chất lượng'], ['clean', 'Không cảnh báo'], ['export', 'Xuất']]), run: ['history'].indexOf(k) >= 0 ? { bg: 'var(--k-ffffff)', line: 'var(--k-c5cae8)' } : { bg: 'var(--k-cbd2f8)', line: 'var(--k-8e9ae3)' }, env: UAT, progress: '0%', panelW: '520px', goAdd: go('add'), showBrowser: false }, flags(k, NAMES));
+    return Object.assign(common, { steps: BASE.map((t, i) => st(i + 1, t, { check: i >= 6 })),
+      versions: chipList(this, 'ver', ['Hôm nay 14:05 · 7 bước', 'Hôm qua 09:12 · 6 bước', '25/11 · 5 bước']), techniques: chipList(this, 'tech', ['Chưa gắn', 'Phân vùng', 'Giá trị biên', 'Bảng quyết định', 'Chuyển trạng thái', 'Use case', 'Pairwise', 'Đoán lỗi', 'Khám phá']), qualities: chipList(this, 'qual', ['Chưa gắn', 'Chức năng', 'Bảo mật', 'Tương tác', 'Tin cậy', 'Tương thích', 'Hiệu năng'], 1) });
+  }
+}
+const SIZES = [['1440 × 900', 1440, 900], ['1280 × 800', 1280, 800], ['960 × 600 (nhỏ nhất)', 960, 600]];
+const baseVals = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const v = baseVals.call(this); const i = this.state.win || 0; const W = SIZES[i][1];
+  v.win = { w: W + 'px', h: SIZES[i][2] + 'px', wide: W >= 1440, roomy: W >= 1200, tight: W < 1200, envPrefix: W >= 1200 ? 'Môi trường: ' : '', panel: W >= 1440 ? '470px' : (W >= 1200 ? '430px' : '360px') };
+  if (v.panelW && W < 1440) v.panelW = v.panelW === '720px' ? (W >= 1200 ? '640px' : '560px') : (W >= 1200 ? '440px' : '370px');
+  if (v.showBrowser !== undefined) v.showBrowser = v.showBrowser && v.win.wide;
+  const dark = !!this.state.dark; v.theme = dark ? 'dark' : 'light';
+  v.themeBtn = { label: dark ? '☾ Tối' : '☀ Sáng', on: dark, toggle: () => this.setState({ dark: !dark }) };
+  v.sizes = SIZES.map((z, j) => ({ label: z[0], on: i === j, bg: i === j ? 'var(--k-cbd2f8)' : 'transparent', fg: i === j ? 'var(--k-1a2046)' : 'var(--k-ffffff)', pick: () => this.setState({ win: j }) }));
+  return v;
+};
+</script>
+</body>
+</html>

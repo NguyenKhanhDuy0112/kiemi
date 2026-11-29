@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Bản đồ tính năng</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1280px;height:1500px;box-sizing:border-box;overflow:hidden;padding:28px;background:#E6F1FA;color:#17324D;font-family:'Be Vietnam Pro',system-ui,sans-serif">
+  <h1 style="margin:0 0 4px;font-size:22px">Tính năng M1–M16 nằm ở đâu</h1>
+  <p style="margin:0 0 16px;font-size:13px;color:#3E5871">Soát theo ROADMAP, gộp theo nhóm. Nhiều tính năng mới có lối vào trong mockup, chưa vẽ chi tiết hộp thoại. “Nền” = không có màn riêng.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="16">
+      <section style="background:#fff;border:1px solid #D6E6F4;border-radius:14px;padding:12px 16px">
+        <h2 style="margin:0 0 4px;font-size:14px">{{ b.title }}</h2>
+        <sc-for list="{{ b.rows }}" as="r"><div style="display:flex;gap:10px;padding:4px 0;border-bottom:1px solid #EEF5FB;font-size:13px"><span style="flex-grow:1">{{ r.f }}</span><span style="flex-shrink:0;color:#14486E;font-weight:600">{{ r.w }}</span></div></sc-for>
+      </section>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      ['M1 · Engine lõi', ['Mọi hành động, kiểm tra, luồng, API, console/mạng|2 Studio: Thêm bước', 'Biến, nhiều phiên, trình duyệt, proxy|2 · 7', 'Ảnh, video, trace, che bí mật, lỗi tiếng Việt|3 Chạy', 'Schema, bộ chạy|Nền']],
+      ['M2 · Lưu trữ', ['Dự án, test, bộ test, phần tử|1 · 6', 'Môi trường, bí mật|7', 'Excel/CSV, nhập xuất|2 Dữ liệu · 1 Tạo mới', 'SQLite|Nền']],
+      ['M3 · Soạn test', ['Bảng bước, kéo thả, hoàn tác, form thuộc tính|2', 'Gợi ý biến, Dữ liệu, Biến, Phiên|2', 'Kho phần tử, nơi dùng|2 → 6', 'Môi trường, cài đặt, SSH|7']],
+      ['M4 · Chạy và kết quả', ['Dừng, từng bước, breakpoint, chạy từ bước, chạy chậm|3', 'Chạy bộ test, tag|1', 'Kết quả, lịch sử, báo cáo HTML|4', 'Tiến trình chạy riêng|Nền']],
+      ['M5 · Ghi và chỉ phần tử', ['Ghi, tạm dừng, ghi chèn, gợi ý kiểm tra|2', 'Thanh nổi trên trình duyệt|Giữ như hiện tại', 'Chỉ và tô sáng, mật khẩu → bí mật, lưu đăng nhập|2', 'Giá trị → dữ liệu, sinh biến thể|2 Dữ liệu · Biểu mẫu']],
+      ['M6, M7 · Hoàn thiện, phát hành', ['Chào mừng, tour, test mẫu|1 Tạo mới · 7', 'Chế độ Nâng cao, ngôn ngữ|2 · 7', 'Tự cập nhật, báo lỗi ẩn danh|7 Ứng dụng', 'Đóng gói, CI, hiệu năng|Nền']],
+      ['M8 · Linh vật và chuyển động', ['Cú Kiemi ở màn trống, chạy, kết quả; splash|Chưa vẽ, giữ lại', 'Giảm chuyển động|7 Chung']],
+      ['M9 · Dự án, sản phẩm, môi trường', ['Chuyển dự án, tìm toàn bộ ⌘K, sản phẩm|1', 'Thư mục Git, xung đột, khóa mềm|1 · 7', 'Ma trận môi trường, bảo vệ Production, biến các cấp|7 · 2', 'Giới hạn môi trường, dùng chung chéo dự án|2 · 6']],
+      ['M10 · Sửa khi lỗi', ['Tạm dừng, thử lại, bỏ qua, sửa và chọn lại phần tử|3', 'Chèn bước, sửa nhanh, cập nhật kỳ vọng, báo bug|3', 'Phạm vi sửa, nhật ký, hoàn tác, sửa và chạy lại|3 · 4', 'Popup toàn dự án|6 Popup']],
+      ['M11 · Biểu mẫu và độ phủ', ['Đặc tả ô, suy ra, quy tắc VN, nhập Excel|2 · 6 Biểu mẫu', 'Sinh case, dữ liệu xấu, kiểm tra lỗi theo ô|2 Biểu mẫu', 'Ma trận ô × quy tắc|4', 'Nhãn, chất lượng test, độ phủ trang|2 Lịch sử · 5']],
+      ['M12 · Dữ liệu và tính toán', ['Danh sách, bảng con, công thức|2 · 6', 'Sai lệch số, kỳ vọng 2 nguồn, kiểm tra bảng|2', 'Đọc file tải về, sinh file upload|2']],
+      ['M13 · Web thực tế', ['Tab có tên, phạm vi tab, so 2 nơi|2', 'Giả lập giờ, HTTP/NTLM|2 · 7', 'Grid, control phức tạp, upload|2: Thêm bước']],
+      ['M14 · Nhóm và QA', ['Case thủ công, đợt test, nhập case|5', 'Phân quyền|1 Tạo mới · 7', 'Excel/PDF, thông báo, CLI và lịch|4 · 7', 'Truy vấn cơ sở dữ liệu|2 · 7']],
+      ['M15 · v1.2 (chạy, báo cáo)', ['Ma trận chạy, dashboard, so sánh|1 · 4', 'Mẫu, nhân bản dự án, báo cáo theo release|1 · 5', 'Sửa dữ liệu khi chờ, kiểm tra chéo|2 · 3', 'Yêu cầu, xu hướng, độ phủ phần tử|4 · 5', 'Lịch sử phiên bản|2 Lịch sử']],
+      ['M15 · v1.2 (web, tích hợp)', ['Mạng, quyền, clipboard, SEO, đa ngôn ngữ, bố cục|2', 'Field nâng cao, quét site, bảo mật|2', 'Hàm ngày, pairwise, kiểm tra nâng cao|2', 'Chứng chỉ, Shadow DOM, PDF, hết phiên|2 · 7', 'Issue, email/OTP, giả API|3 · 2 · 7']],
+      ['M16 · Trợ lý AI', ['Cấu hình, che dữ liệu, giới hạn, nhật ký|7 Trợ lý AI', 'Chat, đề xuất duyệt từng phần, gợi ý case|2 Trợ lý', 'Mô tả → bước, tài liệu → case|2 · 1', 'Đề xuất sửa, viết bug|3', 'Tóm tắt lần chạy|4']]
+    ];
+    return { blocks: data.map((d) => ({ title: d[0], rows: d[1].map((x) => { const p = x.split('|'); return { f: p[0], w: p[1] }; }) })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 ---
 
+> **Đang làm lại UI (M17–M23):** đọc `docs/design/UI-REDESIGN.md`. Khi khác nhau (màu, bo góc, bố cục), **file đó thắng** skill này cho tới khi M18-04 cập nhật skill.
+
 ## Thương hiệu
 - Tên: **Kiemi** (từ "kiểm"). Package scope: `@kiemi/*`. File test: `.kiemi.json`. App ID: `app.kiemi.desktop`.
 - Slogan (tiếng Anh, dùng mọi ngôn ngữ): *"Let Kiemi do the checking."*
