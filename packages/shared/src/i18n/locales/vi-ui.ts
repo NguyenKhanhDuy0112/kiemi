@@ -1629,6 +1629,7 @@ export const viUi = {
     sshHost: 'bastion.congty.vn',
   },
   settingsScreen: {
+    exportProject: 'Xuất dự án (.zip)',
     tabs: 'Các nhóm cài đặt',
     tab: {
       env: 'Môi trường',

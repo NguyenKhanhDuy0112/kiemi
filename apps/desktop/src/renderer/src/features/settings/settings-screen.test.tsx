@@ -17,6 +17,9 @@ vi.mock('../ai/ai-section', () => ({ AiSection: () => <div data-testid="ai-tab" 
 vi.mock('../update/update-section', () => ({
   UpdateSection: () => <div data-testid="update-tab" />,
 }));
+vi.mock('../permissions/permissions-screen', () => ({
+  PermissionsScreen: () => <div data-testid="perm-tab" />,
+}));
 vi.mock('../projects/project-actions', () => ({
   useProjectActions: () => ({ openFolder: () => undefined, dialog: null }),
 }));
@@ -70,6 +73,13 @@ describe('Settings page [U-20]', () => {
     expect(screen.getByTestId('notify-tab')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: 'Trợ lý AI' }));
     expect(screen.getByTestId('ai-tab')).toBeTruthy();
+  });
+
+  it('has the permission matrix and export under Project and team', () => {
+    renderScreen();
+    fireEvent.click(screen.getByRole('tab', { name: 'Dự án và nhóm' }));
+    expect(screen.getByTestId('perm-tab')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Xuất dự án/ })).toBeTruthy();
   });
 
   it('opens on the group the store asks for', () => {

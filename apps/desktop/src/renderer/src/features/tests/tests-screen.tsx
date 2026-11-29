@@ -457,7 +457,7 @@ export function TestTree() {
               newSuite,
               fromDescription: () => useAppStore.getState().setAiOpen(true),
               fromForm: () => useAppStore.getState().openLibrary('forms'),
-              permissionTest: () => useAppStore.getState().setView('permissions'),
+              permissionTest: () => useAppStore.getState().openSettings('project'),
               importFile: importer.pick,
               templates: projectActions.templates,
               fromTemplate: projectActions.fromTemplate,

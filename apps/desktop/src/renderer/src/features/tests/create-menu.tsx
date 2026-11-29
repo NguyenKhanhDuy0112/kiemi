@@ -99,7 +99,7 @@ export function CreateMenu({ a }: { a: CreateMenuActions }) {
           <Copy /> {tx('ui.templates.cloneMenu')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={a.openFolder}>
-          <FolderSearch /> {tx('ui.projectFolder.open')}…
+          <FolderSearch /> {tx('ui.projectFolder.open')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={a.openSamples}>
           <BookOpen /> {tx('ui.onboarding.sampleAction')}

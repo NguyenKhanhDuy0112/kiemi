@@ -22,11 +22,6 @@ import { useQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect } from 'react';
 
 /** Secondary screens load on first use: less code to parse at start-up (N-05). */
-const PermissionsScreen = lazy(() =>
-  import('@renderer/features/permissions/permissions-screen').then((m) => ({
-    default: m.PermissionsScreen,
-  })),
-);
 const ResultsScreen = lazy(() =>
   import('./features/results/results-screen').then((m) => ({ default: m.ResultsScreen })),
 );
@@ -125,7 +120,6 @@ export function App() {
             ) : projectId ? (
               <main key={view} className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col">
                 {view === 'tests' && <TestsScreen />}
-                {view === 'permissions' && <PermissionsScreen />}
                 {view === 'library' && <LibraryScreen />}
                 {view === 'settings' && <SettingsScreen />}
                 {view === 'results' && <ResultsScreen />}

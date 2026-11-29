@@ -1634,6 +1634,7 @@ export const enUi = {
     sshHost: 'bastion.example.com',
   },
   settingsScreen: {
+    exportProject: 'Export project (.zip)',
     tabs: 'Settings groups',
     tab: {
       env: 'Environments',

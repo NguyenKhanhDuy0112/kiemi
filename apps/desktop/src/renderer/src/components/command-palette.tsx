@@ -83,7 +83,7 @@ export function CommandPalette() {
       key: 'permissions',
       label: tx('ui.nav.permissions'),
       icon: ShieldCheck,
-      open: () => st().setView('permissions'),
+      open: () => st().openSettings('project'),
     },
   ];
   const where = (name: string | null) => (name ? <CommandShortcut>{name}</CommandShortcut> : null);

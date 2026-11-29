@@ -303,7 +303,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M22-04** Kế hoạch (Đợt test, Case thủ công, Độ phủ) [U-20]
 - [x] **M22-05** Cài đặt 6 nhóm (gồm Môi trường) [U-20]
 - [x] **M22-06** Gỡ mục sidebar và màn cũ đã có chỗ thay thế; ⌘K tới mọi màn [U-01, U-20]
-- [ ] **M22-07** Màn và hộp thoại còn lại: ma trận phân quyền, xung đột thư mục dự án + nhập secret thiếu, mở/nhập/xuất dự án, thông báo cập nhật, cấu hình môi trường (HTTP auth, chứng chỉ, CSDL, popup) [U-24]
+- [x] **M22-07** Màn và hộp thoại còn lại: ma trận phân quyền, xung đột thư mục dự án + nhập secret thiếu, mở/nhập/xuất dự án, thông báo cập nhật, cấu hình môi trường (HTTP auth, chứng chỉ, CSDL, popup) [U-24]
 
 ## M23 — Nghiệm thu & phát hành v1.3
 - [ ] **M23-01** Chào mừng, tour, splash, màn rỗng, linh vật theo giao diện mới [U-18, U-06]

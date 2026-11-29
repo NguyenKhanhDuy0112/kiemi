@@ -12,18 +12,20 @@ import {
 } from '@renderer/components/ui/select';
 import { Switch } from '@renderer/components/ui/switch';
 import { useT } from '@renderer/i18n/use-t';
+import { downloadBase64 } from '@renderer/lib/download';
 import { errorMessage } from '@renderer/lib/errors';
 import { type ThemeChoice, useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, FolderOpen, FolderSearch, GraduationCap, Loader2 } from 'lucide-react';
+import { BookOpen, Download, FolderOpen, FolderSearch, GraduationCap, Loader2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { toast } from 'sonner';
 import { AiSection } from '../ai/ai-section';
 import { EnvironmentsScreen } from '../environments/environments-screen';
 import { NotifySection } from '../notify/notify-section';
 import { useOpenSamples, useSaveSettings } from '../onboarding/onboarding';
+import { PermissionsScreen } from '../permissions/permissions-screen';
 import { useProjectActions } from '../projects/project-actions';
 import { UpdateSection } from '../update/update-section';
 import { SETTINGS_TABS } from './settings-tabs';
@@ -46,9 +48,14 @@ export function SettingsScreen() {
     >
       {tab === 'env' && <EnvironmentsScreen />}
       {tab === 'project' && (
-        <Page>
-          <ProjectSection />
-        </Page>
+        <div className="flex min-h-0 flex-1 flex-col overflow-auto">
+          <Page>
+            <ProjectSection />
+          </Page>
+          <div className="flex min-h-[36rem] flex-col border-t" data-testid="permissions-section">
+            <PermissionsScreen />
+          </div>
+        </div>
       )}
       {tab === 'notify' && (
         <Page>
@@ -297,6 +304,18 @@ function ProjectSection() {
         </Button>
         <Button variant="outline" onClick={actions.openFolder}>
           <FolderSearch /> {tx('ui.projectFolder.open')}
+        </Button>
+        <Button
+          variant="outline"
+          disabled={!projectId}
+          onClick={() =>
+            void trpcClient.io.exportBundle
+              .query({ projectId })
+              .then((out) => downloadBase64(out.data, out.fileName, 'application/zip'))
+              .catch((err: unknown) => toast.error(errorMessage(err, tx)))
+          }
+        >
+          <Download /> {tx('ui.settingsScreen.exportProject')}
         </Button>
       </div>
       {actions.dialog}
