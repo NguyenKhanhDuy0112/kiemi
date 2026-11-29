@@ -42,7 +42,7 @@ Mỗi yêu cầu có ID để ROADMAP, commit và test tham chiếu.
 ## U. Nguyên tắc giao diện (áp dụng cho MỌI màn hình)
 | ID | Nguyên tắc | Ưu tiên |
 |---|---|---|
-| U-01 | **Bố cục 3 vùng**: sidebar trái (Test, Lịch sử, Môi trường, Phần tử, Cài đặt) · vùng chính · panel chi tiết bên phải (ẩn/hiện được) | v1 |
+| U-01 | **Bố cục**: sidebar trái (logo, dự án, Test · Kết quả · Kế hoạch, bộ test, Cài đặt — xem U-20) · vùng chính · panel chi tiết phải (ẩn/hiện được). *Sửa 2026-11-29; áp dụng khi xong M22* | v1.3 |
 | U-02 | **Mỗi màn hình 1 hành động chính** nổi bật (Ghi lại / Chạy / Lưu), các hành động phụ nhẹ hơn hoặc nằm trong menu "…" | v1 |
 | U-03 | **Step đọc như câu tiếng Việt**: `Bấm vào [nút Lưu]`, `Nhập [Mã NV] = 003609`, `Kiểm tra [thông báo] chứa "Thành công"` — phần tử và giá trị hiển thị dạng chip bấm được | v1 |
 | U-04 | **Ẩn dần độ phức tạp**: mặc định chỉ hiện ô cần thiết; tùy chọn nâng cao (timeout, selector, retry) nằm trong mục "Nâng cao" thu gọn | v1 |
@@ -53,13 +53,22 @@ Mỗi yêu cầu có ID để ROADMAP, commit và test tham chiếu.
 | U-09 | **Phản hồi tức thì**: mọi thao tác có phản hồi < 100ms (loading skeleton, trạng thái nút); không màn hình đứng | v1 |
 | U-10 | **Phím tắt + Command palette** (Ctrl/Cmd+K): tìm test, chạy, tạo mới; phím tắt hiện trong tooltip | v1 |
 | U-11 | **Sáng / Tối / Theo hệ thống** | v1 |
-| U-12 | **Design tokens**: font *Be Vietnam Pro* (hiển thị dấu tiếng Việt đẹp), lưới 8px, bo góc **10px (control) / 16px (card)**, nút chính bo tròn hơn, nền trạng thái **pastel nhạt** (chữ/icon trạng thái vẫn đạt AA, U-13), viền mảnh, không gradient/bóng đổ nặng; icon Lucide (đi kèm shadcn/ui) | v1 |
+| U-12 | **Design tokens**: font *Be Vietnam Pro*, lưới 8px, **bo góc 5–8px**, bảng dày (hàng 34–36px) kẻ mảnh, chữ 13px; nền trắng + **xanh pastel** để nhấn; **không gradient** (trừ vệt skeleton), bóng đổ chỉ ở lớp nổi; icon Lucide; trạng thái đạt AA (U-13). Bảng màu: `docs/design/UI-REDESIGN.md` §3. *Sửa 2026-11-29* | v1.3 |
 | U-13 | **Khả năng tiếp cận**: tương phản WCAG AA, điều khiển được bằng bàn phím, focus ring rõ, cỡ chữ tối thiểu 13px | v1 |
 | U-14 | **Hướng dẫn tại chỗ**: tooltip giải thích ngắn cho từng hành động; tour 3 bước ở lần đầu | v1 |
 | U-16 | **Linh vật "Cú Kiemi"**: cú tròn màu chàm, mắt to, bụng/mỏ là dấu tick xanh lá. Xuất hiện ở: icon app, hộp thoại chào mừng, màn hình trống, kết quả chạy (biểu cảm **vui** khi Đạt, **lo lắng** khi Không đạt, **chăm chú** khi đang chạy, **bình thường**). **Không** đặt trong bảng bước / form. Tiêu chí: icon nhận diện được ở 16px; 4 biểu cảm; đẹp ở cả sáng/tối; minh họa không thay chữ (luôn có câu giải thích, `aria-hidden`); vẽ SVG nội tuyến, không làm chậm khởi động (N-05) | v1.x |
 | U-17 | **Chuyển động mượt**: chuyển màn (mờ + trượt nhẹ), thêm/xóa bước, mở/đóng panel, bước đang chạy có viền "thở", icon Đạt/Không đạt nảy nhẹ, thanh tiến độ mượt, nút lún khi bấm, skeleton lấp lánh; linh vật chớp mắt / nhún (Đạt) / lắc đầu (Không đạt) / nghiêng đầu (đang chạy). Tiêu chí: 150–300ms (linh vật ≤ 600ms), chỉ `transform`/`opacity` (60 khung hình/giây, kể cả test 200 bước — N-05); tôn trọng "Giảm chuyển động" của hệ điều hành + công tắc **Giảm chuyển động** trong Cài đặt; không chuyển động nào bắt người dùng chờ. Chỉ CSS + `tw-animate-css` + View Transitions API, không thêm thư viện | v1.x |
 | U-18 | **Màn hình khởi động (splash)** mỗi lần mở app: nền chàm, Cú Kiemi mở mắt + vẫy cánh, dấu tick tự vẽ, slogan, thanh tiến độ mảnh; mờ dần vào màn hình chính. **Lần mở đầu tiên**: cú bay vào chào rồi nối sang hộp thoại chào mừng. Tiêu chí: hiện < 300ms (HTML/CSS thuần, nạp trước React); tắt khi app sẵn sàng nhưng hiện **tối thiểu ~1,8s** để xem trọn hiệu ứng mở đầu, không làm chậm khởi động (N-05); bản tĩnh khi Giảm chuyển động; đẹp ở sáng/tối | v1.x |
 | U-15 | **Kiểm tra cảm nhận**: người chưa từng dùng phải tạo + chạy được test đầu tiên mà không cần hỏi ai (đo bằng N-01) | v1 |
+| U-19 | **Chủ đề xanh pastel nhẹ**, đủ sáng và tối; không dùng gradient hay kính trang trí | v1.3 |
+| U-20 | **Sidebar 3 mục + Cài đặt**: Test, Kết quả (Tổng quan, Lịch sử, So sánh), Kế hoạch (Đợt test, Case thủ công, Độ phủ). Phần tử/Công thức/Biểu mẫu vào Studio và Thư viện; Môi trường vào ô chọn + Cài đặt; Phân quyền vào Tạo mới. Mọi màn tới được trong ≤ 2 lần bấm hoặc ⌘K | v1.3 |
+| U-21 | **Cây test kiểu Explorer**: lồng nhiều cấp, ＋/… trên dòng, chuột phải, kéo thả thư mục và test, đổi tên tại chỗ. Tiêu chí: tạo 3 cấp và chuyển nhánh bằng chuột; mục mới luôn hiện ra | v1.3 |
+| U-22 | **Trợ lý AI dễ tìm**: nút có chữ + phím tắt + trong ⌘K; chưa bật thì thiết lập ngay trong panel | v1.3 |
+| U-23 | **Một nút chính mỗi màn**; lệnh ít dùng vào menu, chuột phải hoặc dòng đang chọn | v1.3 |
+| U-24 | **Không mất tính năng M1–M16**: mọi tính năng đã có phải có chỗ trên giao diện mới, theo dõi ở `docs/design/PARITY.md`; không gỡ màn cũ khi chưa có chỗ thay thế. Tiêu chí: PARITY không còn dòng chưa xong | v1.3 |
+| U-25 | **Logo Kiemi** (Cú Kiemi, `apps/desktop/build/icon.svg`) thấy được ở mọi màn chính, kể cả Studio | v1.3 |
+| U-26 | **Giống công cụ do người thiết kế**: tránh lưới thẻ bo tròn lặp lại, nút viên thuốc phát sáng, ký hiệu ✦/emoji, chú thích giải thích rải trên màn. Tiêu chí: chủ dự án duyệt mockup từng màn trước khi code | v1.3 |
+| U-27 | **Chuyển động của bước test**: bước mới trượt vào khi ghi, skeleton khi chờ thao tác, vòng quay khi đang chạy, tick tự vẽ khi đạt, thanh tiến độ mượt; tôn trọng Giảm chuyển động; 200 bước không giật | v1.3 |
 
 ---
 
@@ -208,6 +217,7 @@ Mỗi yêu cầu có ID để ROADMAP, commit và test tham chiếu.
 | K-03 | Thanh công cụ nổi khi ghi: Thêm kiểm tra (bấm phần tử → chọn loại kiểm tra), Lưu giá trị, Dừng | v1 |
 | K-04 | Ghi chèn vào giữa test có sẵn (từ step X) | v1 |
 | K-05 | Tự nhận ô password → đề nghị chuyển thành Secret | v1 |
+| K-06 | **Studio test**: một màn để soạn, ghi và chạy thử: bước hiện trực tiếp (sửa/xóa/đổi thứ tự, tạm dừng/ghi tiếp), thanh công cụ ghi, chi tiết bước, bảng công cụ (công thức, biến/bí mật, dữ liệu, phần tử, biểu mẫu, thêm bước, nhật ký), trợ lý, đổi môi trường; có nút Ghi test ở màn Test. Tiêu chí: ghi, thêm kiểm tra, dùng công thức, gắn dữ liệu, chạy và sửa mà không rời Studio | v1.3 |
 
 ## M. Tạo test nhanh
 | ID | Yêu cầu | Ưu tiên |
@@ -343,6 +353,7 @@ Phủ theo chuẩn (ISO/IEC 25010, kỹ thuật thiết kế ISTQB) và **đo** 
 | P-08 | **Sinh tổ hợp bộ test** (đầy đủ hoặc pairwise) → sheet dataset | v1.2 | 4 × 3 × 2 tham số: pairwise ≤ 12 bộ, phủ mọi cặp |
 | P-09 | **Sinh file để upload**: từ dataset + file mẫu tạo Excel/CSV mới rồi upload (test import) | v1.1 | Sinh file 200 dòng có `{{random}}`, upload, kiểm tra kết quả import |
 | P-10 | **Định dạng VN**: parse/format số, tiền, ngày theo locale (`1.250.000 ₫`, `1,250,000`, `25/12/2026`), chọn theo môi trường | v1.1 | So sánh đúng giữa `1.250.000 ₫` và `1250000` |
+| P-11 | **Công thức dùng ngay tại chỗ** trong Studio (cả khi ghi): chèn biến/công thức từ ô giá trị, tạo mới, chạy thử từng bước bằng dữ liệu hiện có, xem nơi dùng; không phải gõ `{{ }}` | v1.3 |
 
 ## Q. Kiểm tra nâng cao
 | ID | Yêu cầu | Ưu tiên | Tiêu chí chấp nhận |
@@ -483,6 +494,7 @@ Load testing · Pentest · App mobile native · App desktop · Vượt captcha �
 | 2026-11-16 | U-16, U-12, U-06 | Thêm linh vật Cú Kiemi (icon, chào mừng, màn trống, kết quả chạy); bo góc 10/16px, nền trạng thái pastel | Giao diện thân thiện, "cute" hơn — người dùng chốt phương án A |
 | 2026-11-16 | N-11, N-12, N-14 | v1 phát hành **chưa ký code**; mac chưa ký chỉ thông báo bản mới; ký code tách thành N-14 (v1.x) | Chưa có chứng chỉ; người dùng chốt phát hành không ký |
 | 2026-11-23 | O, FX, R, CV, P, Q, V, Y, W, T, X, AI, L-03 | Thêm **Phần 2 — Sẵn sàng cho dự án thật** (v1.1 → v1.2) từ đề xuất 0001; thay thế A-20, B-12, B-13, C-08, F-05 → F-08, H-07, H-08, I-06, I-07, J-05, M-04 → M-06; E-02 mở rộng bởi O-04, M-03 mở rộng bởi R-03; V-05 bỏ (thay O-02) | Dùng được cho QC ở mọi dự án web thật — người dùng chốt |
+| 2026-11-29 | U-01, U-12, U-19 → U-27, K-06, P-11 | Làm lại UI/UX: xanh pastel kiểu công cụ desktop, sidebar 3 mục, Studio test gom công thức/dữ liệu/phần tử/biểu mẫu, logo, chuyển động bước, giữ đủ M1–M16 | Phản hồi người dùng trên v0.2.0 và 3 vòng mockup; bỏ yêu cầu liquid glass ban đầu |
 
 ---
 

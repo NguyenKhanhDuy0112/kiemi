@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Kế hoạch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer;color:#17324D}
+button:focus-visible,a:focus-visible{outline:2px solid #2F6F9F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;gap:12px;padding:12px;background:#E6F1FA;color:#17324D;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px">
+  <nav aria-label="Điều hướng" style="width:184px;flex-shrink:0;box-sizing:border-box;padding:18px 10px;border-radius:20px;background:rgba(255,255,255,0.6);border:1px solid #fff;display:flex;flex-direction:column;gap:4px">
+    <div style="padding:0 12px 16px;font-size:19px;font-weight:700">Kiemi</div>
+    <a href="Main.dc.html" style="padding:11px 12px;border-radius:12px">Test</a>
+    <a href="Results.dc.html" style="padding:11px 12px;border-radius:12px">Kết quả</a>
+    <a href="Plans.dc.html" aria-current="page" style="padding:11px 12px;border-radius:12px;background:#CDE5F8;font-weight:600">Kế hoạch</a>
+    <div style="flex-grow:1"></div>
+    <a href="Settings.dc.html" style="padding:11px 12px;border-radius:12px">Cài đặt</a>
+  </nav>
+  <main style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+    <header style="display:flex;align-items:center;gap:6px;height:60px">
+      <h1 style="margin:0 12px 0 4px;font-size:22px">Kế hoạch</h1>
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" style="height:36px;padding:0 16px;border:0;border-radius:10px;background:{{ t.bg }};font-size:14px;font-weight:{{ t.weight }}">{{ t.label }}</button></sc-for>
+      <span style="flex-grow:1"></span>
+      <button type="button" style="height:40px;padding:0 18px;border:0;border-radius:12px;background:#A9D4F5;font-weight:700;font-size:14px">{{ action }}</button>
+    </header>
+    <div style="flex-grow:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+        <section style="background:#fff;border:1px solid #D6E6F4;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+          <h2 style="margin:0 0 4px;font-size:15px">{{ c.title }}</h2>
+          <sc-for list="{{ c.rows }}" as="r"><div style="display:flex;align-items:center;gap:10px;min-height:38px;border-bottom:1px solid #EEF5FB;font-size:13px"><span style="flex-grow:1">{{ r.a }}</span><span style="padding:3px 10px;border-radius:20px;background:{{ r.bg }};color:{{ r.fg }};font-size:12px">{{ r.b }}</span></div></sc-for>
+        </section>
+      </sc-for>
+    </div>
+    <div style="font-size:12px;color:#4A6580">Số liệu minh họa.</div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  state = { tab: 0 };
+  renderVals() {
+    const tone = { ok: ['#DDF3E4', '#1E6B43'], bad: ['#FBE3E4', '#9B2C34'], warn: ['#FFF1CF', '#6E4F00'], info: ['#E3F0FB', '#14486E'] };
+    const card = (title, rows) => ({ title: title, rows: rows.map((r) => ({ a: r[0], b: r[1], bg: tone[r[2]][0], fg: tone[r[2]][1] })) });
+    const views = [
+      [card('Đợt test: Release 2.4', [['Giao cho Lan · 18 case', 'Pass 14', 'ok'], ['Giao cho Minh · 12 case', 'Fail 2', 'bad'], ['Bị chặn', '1', 'warn'], ['Chưa chạy', '5', 'info']]),
+       card('Báo cáo theo release', [['Release 2.4 · Web bán hàng', '82%', 'info'], ['Release 2.3', '97%', 'ok'], ['Xuất Excel, PDF', 'xuất', 'info']])],
+      [card('Case thủ công', [['Kiểm tra email xác nhận', 'Pass', 'ok'], ['In hóa đơn giấy', 'Chưa chạy', 'info'], ['Hiển thị trên iPad', 'Fail + ảnh', 'bad']]),
+       card('Đang xem: Kiểm tra email xác nhận', [['Bước và kỳ vọng, đánh dấu từng bước', 'sửa', 'info'], ['Đính kèm ảnh', 'thêm', 'info'], ['Chuyển thành test tự động', 'mở Studio', 'info'], ['Nhập case từ Excel (map cột)', 'nhập', 'info']])],
+      [card('Độ phủ trang và checklist', [['/dat-hang (form)', '3/4 nhóm', 'warn'], ['/don-hang (danh sách)', '1/5 nhóm', 'bad'], ['/ho-so', 'chưa có test', 'bad']]),
+       card('Yêu cầu và ticket', [['HR-12 Duyệt đơn nghỉ', 'đạt', 'ok'], ['HR-15 Xuất bảng lương', 'chưa có test', 'warn']]),
+       card('Độ phủ phần tử trên ảnh trang', [['Quét trang đang mở, tô màu phần đã test', '68%', 'info']]),
+       card('Kỹ thuật, ISO 25010 và điểm tổng hợp', [['Biên, phân vùng, bảng quyết định…', 'xem', 'info'], ['Điểm độ phủ theo ngày', '64/100', 'info'], ['AI gợi ý case còn thiếu', 'gợi ý', 'info']])]
+    ];
+    const tabs = ['Đợt test', 'Case thủ công', 'Độ phủ'].map((l, i) => ({ label: l, bg: this.state.tab === i ? '#CDE5F8' : 'transparent', weight: this.state.tab === i ? 600 : 400, pick: () => this.setState({ tab: i }) }));
+    return { tabs: tabs, cards: views[this.state.tab], action: ['+ Đợt test', '+ Case thủ công', 'Khai báo trang'][this.state.tab] };
+  }
+}
+</script>
+</body>
+</html>

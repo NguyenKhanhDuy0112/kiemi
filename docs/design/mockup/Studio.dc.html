@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Studio ghi test</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit;font-size:13px;color:#1D2B36;cursor:pointer}
+button:hover{filter:brightness(0.97)}
+button:focus-visible,a:focus-visible{outline:2px solid #2E6E99;outline-offset:1px}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes shimmer{from{background-position:-320px 0}to{background-position:320px 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;background:#FFFFFF;color:#1D2B36;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:13px">
+
+  <nav aria-label="Điều hướng" style="width:68px;flex-shrink:0;background:#EEF5FA;border-right:1px solid #DCE7EF;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:4px;font-size:11px">
+    <svg width="40" height="40" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><ellipse cx="82" cy="186" rx="11" ry="6" fill="#F5B83D"></ellipse><ellipse cx="118" cy="186" rx="11" ry="6" fill="#F5B83D"></ellipse><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="36" cy="128" rx="15" ry="30" fill="#3F4FB0" transform="rotate(14 36 128)"></ellipse><ellipse cx="164" cy="128" rx="15" ry="30" fill="#3F4FB0" transform="rotate(-14 164 128)"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><circle cx="79" cy="85" r="4.5" fill="#FFFFFF"></circle><circle cx="129" cy="85" r="4.5" fill="#FFFFFF"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
+    <div style="height:10px"></div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3"><a href="{{ n.href }}" style="width:58px;padding:7px 0;border-radius:6px;background:{{ n.bg }};display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span></a></sc-for>
+    <div style="flex-grow:1"></div>
+    <a href="Settings.dc.html" style="padding:7px 4px">Cài đặt</a>
+  </nav>
+
+  <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
+    <header style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #DCE7EF">
+      <a href="Main.dc.html" style="color:#4E6475">Đặt hàng / Thanh toán</a><span style="color:#8AA0B0">/</span>
+      <h1 style="margin:0;font-size:14px;font-weight:600">Thanh toán bằng thẻ</h1>
+      <button type="button" style="height:28px;border:1px solid #E4CF8E;border-radius:6px;background:#FFF6D9;color:#5F4500">UAT ▾</button>
+      <span style="flex-grow:1"></span>
+      <sc-if value="{{ recording }}" hint-placeholder-val="{{ true }}"><span style="display:flex;align-items:center;gap:7px;color:#9B2C34;font-weight:600"><span style="width:8px;height:8px;border-radius:4px;background:#C2414B;animation:pulse 1.2s infinite"></span>{{ recText }}</span></sc-if>
+      <button type="button" onClick="{{ secondary }}" style="height:30px;padding:0 12px;border:1px solid #C9DAE6;border-radius:6px;background:#fff">{{ secondaryLabel }}</button>
+      <button type="button" onClick="{{ toggleAi }}" aria-pressed="{{ ai }}" style="height:30px;padding:0 12px;border:1px solid #C9DAE6;border-radius:6px;background:{{ aiBg }}">Trợ lý ⌘J</button>
+      <button type="button" onClick="{{ primary }}" style="height:30px;min-width:112px;border:1px solid #8FC0E2;border-radius:6px;background:#B8DAF2;font-weight:600">{{ primaryLabel }}</button>
+    </header>
+    <div style="height:2px;flex-shrink:0;background:#EEF5FA"><div style="height:2px;width:{{ progress }};background:#2E6E99;transition:width .5s ease"></div></div>
+
+    <div style="display:flex;gap:2px;align-items:center;height:38px;flex-shrink:0;padding:0 10px;border-bottom:1px solid #DCE7EF;background:#F8FBFD">
+      <sc-for list="{{ tools }}" as="t" hint-placeholder-count="7"><button type="button" onClick="{{ t.run }}" style="height:28px;display:flex;align-items:center;gap:6px;padding:0 9px;border:0;border-radius:5px;background:transparent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.d }}"></path></svg>{{ t.label }}</button></sc-for>
+    </div>
+
+    <div style="flex-grow:1;min-height:0;display:flex">
+      <section aria-label="Các bước" style="flex-grow:1;min-width:0;display:flex;flex-direction:column;overflow:hidden">
+        <div style="display:flex;height:26px;flex-shrink:0;align-items:center;border-bottom:1px solid #E7EFF5;color:#5A7080;font-size:11px;font-weight:600"><span style="width:44px;text-align:center">#</span><span style="width:26px"></span><span style="flex-grow:1">BƯỚC</span><span style="width:92px">PHIÊN</span><span style="width:70px">THỜI GIAN</span></div>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="8">
+          <button type="button" onClick="{{ s.pick }}" style="display:flex;align-items:center;height:36px;flex-shrink:0;padding:0;border:0;border-bottom:1px solid #EDF3F7;background:{{ s.bg }};box-shadow:{{ s.mark }};text-align:left;animation:rowIn .28s ease-out">
+            <span style="width:44px;display:flex;justify-content:center;color:#5A7080">
+              <sc-if value="{{ s.isNum }}"><span>{{ s.no }}</span></sc-if>
+              <sc-if value="{{ s.isRunning }}"><span role="img" aria-label="Đang chạy" style="width:12px;height:12px;border-radius:50%;border:2px solid #B8DAF2;border-top-color:#2E6E99;animation:spin .7s linear infinite"></span></sc-if>
+              <sc-if value="{{ s.isDone }}"><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="Đạt" fill="none" stroke="#1E7A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray:22;animation:draw .35s ease-out"></path></svg></sc-if>
+            </span>
+            <span style="width:26px;color:#4E6475;padding-left:{{ s.indent }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.d }}"></path></svg></span>
+            <span style="flex-grow:1;display:flex;gap:7px;align-items:center;padding-left:{{ s.indent }};white-space:nowrap;overflow:hidden"><b style="font-weight:600">{{ s.verb }}</b><span style="padding:1px 6px;border:1px solid #CBE0EF;border-radius:4px;background:#F0F8FD;color:#1D4F72">{{ s.target }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#40586A">{{ s.value }}</span></span>
+            <span style="width:92px;color:#5A7080">{{ s.session }}</span>
+            <span style="width:70px;color:#5A7080">{{ s.time }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ capturing }}" hint-placeholder-val="{{ true }}"><div aria-label="Đang chờ thao tác tiếp theo" style="display:flex;align-items:center;height:36px;flex-shrink:0;gap:10px;padding:0 14px;border-bottom:1px solid #EDF3F7"><span style="width:16px;height:10px;border-radius:3px;background:#E4EEF5"></span><span style="width:300px;height:10px;border-radius:3px;background:linear-gradient(90deg,#E4EEF5 25%,#F4F9FC 50%,#E4EEF5 75%);background-size:320px 100%;animation:shimmer 1.3s linear infinite"></span><span style="color:#5A7080">Thao tác trên trình duyệt…</span></div></sc-if>
+        <div style="flex-grow:1"></div>
+        <sc-if value="{{ suggest }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid #DCE7EF;background:#F3F9FD;animation:rowIn .3s ease-out"><span style="font-weight:600">Gợi ý:</span><span style="flex-grow:1">Kiểm tra thông báo chứa “Đã thêm vào giỏ”</span><button type="button" onClick="{{ accept }}" style="height:26px;border:1px solid #8FC0E2;border-radius:5px;background:#B8DAF2">Thêm</button><button type="button" onClick="{{ accept }}" style="height:26px;border:0;background:transparent">Bỏ qua</button></div></sc-if>
+      </section>
+
+      <aside aria-label="Chi tiết bước" style="width:316px;flex-shrink:0;border-left:1px solid #DCE7EF;background:#FBFDFE;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:7px">
+        <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="font-weight:700;font-size:14px">{{ cur.verb }} · bước {{ cur.no }}</div>
+            <div style="color:#4E6475;font-size:12px">Phần tử</div>
+            <div style="display:flex;align-items:center;height:32px;border:1px solid #C9DAE6;border-radius:6px;background:#fff;padding:0 3px 0 9px"><span style="flex-grow:1">{{ cur.target }}</span><button type="button" onClick="{{ openElements }}" style="height:24px;border:0;border-radius:4px;background:#EAF4FB">Chỉ / chọn</button></div>
+            <div style="color:#4E6475;font-size:12px">Giá trị</div>
+            <div style="display:flex;align-items:center;min-height:32px;border:1px solid #C9DAE6;border-radius:6px;background:#fff;padding:0 3px 0 9px"><span style="flex-grow:1;font-family:'JetBrains Mono',monospace;font-size:12px">{{ cur.value }}</span><button type="button" onClick="{{ openFormula }}" style="height:24px;border:0;border-radius:4px;background:#B8DAF2;font-weight:600">ƒx Chèn</button></div>
+            <sc-for list="{{ props }}" as="p"><div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #E7EFF5"><span>{{ p.k }}</span><span style="color:#4E6475">{{ p.v }}</span></div></sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ ai }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:700;font-size:14px">Trợ lý Kiemi</div>
+            <div style="align-self:flex-end;padding:6px 10px;border-radius:8px;background:#E3F0FB">Còn thiếu case nào?</div>
+            <div style="border:1px solid #DCE7EF;border-radius:6px;background:#fff;padding:9px;line-height:1.9">Đề xuất, chưa lưu:<br>☑ Thẻ hết hạn<br>☑ Số dư không đủ<br>☐ Bấm thanh toán 2 lần</div>
+            <button type="button" style="height:28px;border:1px solid #8FC0E2;border-radius:5px;background:#B8DAF2">Xem khác biệt rồi áp dụng</button>
+            <sc-for list="{{ aiActions }}" as="a"><button type="button" style="height:28px;text-align:left;border:1px solid #DCE7EF;border-radius:5px;background:#fff">{{ a }}</button></sc-for>
+            <div style="font-size:12px;color:#4E6475">Xem dữ liệu sẽ gửi · bí mật được che</div>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+
+    <section aria-label="Bảng công cụ" style="height:232px;flex-shrink:0;border-top:1px solid #C9DAE6;display:flex;flex-direction:column;background:#fff">
+      <div style="display:flex;height:32px;flex-shrink:0;border-bottom:1px solid #DCE7EF;background:#F3F8FB;padding:0 6px">
+        <sc-for list="{{ docks }}" as="k" hint-placeholder-count="7"><button type="button" onClick="{{ k.pick }}" style="padding:0 12px;border:0;border-bottom:2px solid {{ k.line }};background:transparent;font-weight:{{ k.weight }}">{{ k.label }}</button></sc-for>
+      </div>
+      <sc-if value="{{ isFormula }}" hint-placeholder-val="{{ true }}">
+        <div style="flex-grow:1;display:flex;min-height:0">
+          <div style="width:220px;border-right:1px solid #E7EFF5;padding:6px">
+            <sc-for list="{{ formulas }}" as="f"><button type="button" onClick="{{ f.pick }}" style="display:block;width:100%;text-align:left;padding:6px 8px;border:0;border-radius:5px;background:{{ f.bg }}"><span style="font-family:'JetBrains Mono',monospace;font-size:12px">{{ f.name }}</span></button></sc-for>
+            <button type="button" style="padding:6px 8px;border:0;background:transparent;color:#1D5C86;font-weight:600">+ Công thức mới</button>
+          </div>
+          <div style="flex-grow:1;padding:9px 12px;display:flex;flex-direction:column;gap:6px;min-width:0">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid #C9DAE6;border-radius:6px;padding:7px 9px">{{ formula.expr }}</div>
+            <div style="color:#4E6475;font-size:12px">Chạy thử với dữ liệu vừa ghi</div>
+            <sc-for list="{{ formula.trace }}" as="r"><div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;border-bottom:1px dashed #E2ECF3;padding:2px 0;animation:rowIn .25s ease-out"><span>{{ r.a }}</span><span>{{ r.b }}</span></div></sc-for>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:auto"><button type="button" onClick="{{ insert }}" style="height:28px;border:1px solid #8FC0E2;border-radius:5px;background:#B8DAF2;font-weight:600">Dùng cho bước đang chọn</button><span style="color:#4E6475;font-size:12px">{{ formula.used }}</span></div>
+          </div>
+          <div style="width:250px;border-left:1px solid #E7EFF5;padding:9px 12px;font-size:12px;line-height:1.8"><b>Hàm</b><br>SUM COUNT MIN MAX AVG<br>SUMIF COUNTIF FILTER<br>IF AND OR ROUND ROUNDUP<br>WORKDAYS ENDOFMONTH AGE<br>Số, tiền, ngày kiểu Việt Nam<br>So sánh có sai lệch ±</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+        <div style="flex-grow:1;padding:4px 12px;overflow:hidden">
+          <sc-for list="{{ rows }}" as="r"><div style="display:flex;gap:12px;align-items:center;height:30px;border-bottom:1px solid #EDF3F7"><span style="width:240px;font-weight:600">{{ r.a }}</span><span style="flex-grow:1;color:#40586A">{{ r.b }}</span><span style="color:#1D5C86">{{ r.c }}</span></div></sc-for>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  state = { mode: 'record', paused: false, shown: 4, run: 0, sel: 6, dock: 0, formula: 0, ai: false, used: false, suggest: true };
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const s = this.state;
+      if (s.mode === 'record' && !s.paused && s.shown < 8) this.setState({ shown: s.shown + 1 });
+      if (s.mode === 'run' && s.run < 8) this.setState({ run: s.run + 1 });
+    }, 1100);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const st = this.state;
+    const I = {
+      test: 'M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6', result: 'M4 20V10M10 20V4M16 20v-7M22 20H2', plan: 'M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01',
+      go: 'M3 12h18M13 5l7 7-7 7', click: 'M5 3l14 8-6 2-3 6z', type: 'M4 7V5h16v2M12 5v14M9 19h6', select: 'M6 9l6 6 6-6', check: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5', loop: 'M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4', save: 'M6 3h12v18l-6-4-6 4z', key: 'M14 10a4 4 0 11-8 0 4 4 0 018 0zM13 12l7 7M17 16l2-2', pick: 'M12 2v4M12 18v4M2 12h4M18 12h4M17 12a5 5 0 11-10 0 5 5 0 0110 0z', plus: 'M12 5v14M5 12h14', block: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', wait: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 7v5l3 3'
+    };
+    const raw = [
+      ['Gọi bước chung', 'Đăng nhập', 'khachhang', 'khách', I.block, 0],
+      ['Mở trang', '/dat-hang', '', 'khách', I.go, 0],
+      ['Lặp', 'giỏ hàng', 'mỗi sản phẩm', 'khách', I.loop, 0],
+      ['Bấm', 'Thêm vào giỏ', '{{row.tenSP}}', 'khách', I.click, 1],
+      ['Chọn', 'Phương thức', 'Thẻ ngân hàng', 'khách', I.select, 0],
+      ['Kiểm tra', 'Tổng tiền', st.used ? '= TongDon(gioHang) ±1' : '= 333.396', 'khách', I.check, 0],
+      ['Nhập', 'Số thẻ', '•••• secret.soThe', 'khách', I.type, 0],
+      ['Kiểm tra', 'Thông báo', 'chứa "Thành công"', 'quản lý', I.check, 0]
+    ];
+    const count = st.mode === 'record' ? st.shown : 8;
+    const steps = raw.slice(0, count).map((r, i) => {
+      const no = i + 1;
+      const done = (st.mode === 'run' || st.mode === 'done') && i < st.run;
+      const running = st.mode === 'run' && i === st.run;
+      const on = st.sel === no;
+      return { no: no, verb: r[0], target: r[1], value: r[2], session: r[3], d: r[4], indent: r[5] ? '18px' : '0px', isDone: done, isRunning: running, isNum: !done && !running, time: done ? ('0,' + (i % 5 + 3) + ' s') : '', bg: running ? '#EAF5FD' : (on ? '#E6F2FB' : '#fff'), mark: on ? 'inset 3px 0 0 #2E6E99' : 'none', pick: () => this.setState({ sel: no, ai: false }) };
+    });
+    const cur = steps.filter((x) => x.no === st.sel)[0] || steps[steps.length - 1];
+    const rec = st.mode === 'record';
+    let primaryLabel = '▶ Chạy thử';
+    if (rec) primaryLabel = '■ Dừng ghi';
+    if (st.mode === 'run') primaryLabel = st.run >= 8 ? '↻ Chạy lại' : '■ Dừng';
+    const primary = () => {
+      if (rec) this.setState({ mode: 'idle', shown: 8, suggest: false });
+      else if (st.mode === 'run' && st.run < 8) this.setState({ mode: 'done' });
+      else this.setState({ mode: 'run', run: 0 });
+    };
+    const dockNames = ['Công thức', 'Biến và bí mật', 'Dữ liệu', 'Phần tử', 'Biểu mẫu', 'Thêm bước', 'Nhật ký'];
+    const docks = dockNames.map((l, i) => ({ label: l, line: st.dock === i ? '#2E6E99' : 'transparent', weight: st.dock === i ? 600 : 400, pick: () => this.setState({ dock: i }) }));
+    const tables = [null,
+      [['giỏHàng', 'danh sách · 3 phần tử · lấy ở bước 3', 'Chèn'], ['mãĐơn', 'DH-0928 · lưu khi ghi', 'Chèn'], ['secret.soThe', '•••• · môi trường UAT', 'Chèn'], ['Giá trị hiệu lực', 'workspace → dự án → sản phẩm → môi trường → dòng', 'Xem'], ['Phiên', 'khách, quản lý · đăng nhập đã lưu', 'Sửa']],
+      [['Bảng dữ liệu', '12 dòng · bảng con “sản phẩm” nối bằng mã đơn', 'Mở'], ['Nhập', 'Excel, CSV nhiều sheet', 'Chọn file'], ['Biến giá trị vừa ghi thành cột', 'email, phương thức', 'Tạo cột'], ['Sinh tổ hợp', 'đầy đủ hoặc pairwise', 'Sinh'], ['Kỳ vọng và file', 'đối chiếu Excel với công thức · sinh file upload', 'Cấu hình']],
+      [['Nút Thêm vào giỏ', 'dùng ở 4 test', 'Tô sáng'], ['Tổng tiền', 'dùng ở 2 test', 'Tô sáng'], ['Chỉ phần tử mới trên trang', 'lưu nhiều lớp nhận diện', 'Bắt đầu'], ['Phạm vi sửa', 'test này · mọi nơi · bước chung', 'Chọn'], ['Nâng cao', 'xem và sửa bộ chọn', 'Mở']],
+      [['Quét form đang mở', '5 ô được nhận ra', 'Quét'], ['Quy tắc', 'email, SĐT, CCCD, MST, thông báo lỗi', 'Sửa'], ['Sinh case', 'biên, phân vùng, quyết định, pairwise, dữ liệu xấu', 'Sinh'], ['Kiểm tra lỗi theo ô', 'vị trí, nội dung, focus, validate máy chủ', 'Bật'], ['Ma trận kết quả', 'ô × quy tắc · xuất Excel', 'Mở']],
+      [['Điều hướng, nhập', 'mở, bấm, nhập, chọn, tick, phím, kéo thả, upload, grid, lịch', 'Chọn'], ['Kiểm tra', 'chữ, URL, bảng, sắp xếp, tổng, file, PDF, SEO, bố cục', 'Chọn'], ['Luồng và tab', 'nếu, lặp, chờ, dọn dẹp, tab, hộp thoại, so 2 nơi, realtime', 'Chọn'], ['Hệ thống', 'API, CSDL, giả API, email/OTP, UI = API = DB', 'Chọn'], ['Trình duyệt, site', 'giờ, mạng, quyền, clipboard, quét link, bảo mật', 'Chọn']],
+      [['Đang ghi', 'phiên khách · tab chính', ''], ['Gộp thao tác', '9 lần gõ phím thành 1 bước Nhập', 'Xem'], ['Mật khẩu', 'phát hiện ô mật khẩu → lưu thành bí mật', 'Lưu'], ['Chèn từ bước', 'chạy đến bước đã chọn rồi ghi tiếp', 'Chọn'], ['Sau khi ghi', 'sinh thêm case · kiểm tra chất lượng test', 'Mở']]
+    ];
+    const fx = [
+      { name: 'TongDon(gio)', expr: 'ROUND(SUM(gio, "thanhTien") * 1.08, 0)', trace: [{ a: 'SUM(gio, "thanhTien")', b: '308.700' }, { a: '× 1.08', b: '333.396' }, { a: 'ROUND(…, 0)', b: '333.396' }], used: 'Đang dùng ở 3 test' },
+      { name: 'PhiShip(tong)', expr: 'IF(tong >= 300000, 0, 25000)', trace: [{ a: 'tong >= 300000', b: 'đúng' }, { a: 'IF(…)', b: '0' }], used: 'Đang dùng ở 1 test' },
+      { name: 'NgayGiao(ngay)', expr: 'WORKDAY(ngay, 3)', trace: [{ a: 'ngay', b: '27/11/2026' }, { a: 'WORKDAY(ngay, 3)', b: '02/12/2026' }], used: 'Chưa dùng ở test nào' }
+    ];
+    const formulas = fx.map((f, i) => ({ name: f.name, bg: st.formula === i ? '#E3F0FB' : 'transparent', pick: () => this.setState({ formula: i }) }));
+    const toolDefs = [
+      ['Thêm bước  /', I.plus, 5], ['Thêm kiểm tra', I.check, 5], ['Lưu giá trị', I.save, 1], ['Chỉ phần tử', I.pick, 3], ['Công thức', I.type, 0], ['Bước chung', I.block, 5], ['Lưu đăng nhập', I.key, 1], ['Ghi chèn từ đây', I.wait, 6]
+    ];
+    return {
+      nav: [{ label: 'Test', href: 'Main.dc.html', d: I.test, bg: '#D3E8F7' }, { label: 'Kết quả', href: 'Results.dc.html', d: I.result, bg: 'transparent' }, { label: 'Kế hoạch', href: 'Plans.dc.html', d: I.plan, bg: 'transparent' }],
+      tools: toolDefs.map((t) => ({ label: t[0], d: t[1], run: () => this.setState({ dock: t[2] }) })),
+      steps: steps, cur: cur,
+      recording: rec, recText: st.paused ? 'Đã tạm dừng' : 'Đang ghi', capturing: rec && !st.paused, suggest: rec && st.suggest && st.shown >= 5,
+      accept: () => this.setState({ suggest: false }),
+      primaryLabel: primaryLabel, primary: primary,
+      secondaryLabel: rec ? (st.paused ? 'Ghi tiếp' : 'Tạm dừng') : 'Ghi lại từ đầu',
+      secondary: () => { if (rec) this.setState({ paused: !st.paused }); else this.setState({ mode: 'record', paused: false, shown: 1, sel: 1, run: 0, suggest: true }); },
+      progress: (st.mode === 'run' || st.mode === 'done') ? (Math.min(st.run, 8) * 12.5) + '%' : '0%',
+      ai: st.ai, aiBg: st.ai ? '#E3F0FB' : '#fff', showDetail: !st.ai, toggleAi: () => this.setState({ ai: !st.ai }),
+      aiActions: ['Mô tả tiếng Việt thành bước', 'Tài liệu thành case', 'Đề xuất sửa bước lỗi', 'Ghi nhớ vào ghi chú dự án'],
+      props: [{ k: 'Khi lỗi', v: 'Dừng test' }, { k: 'Chờ tối đa', v: '10 giây' }, { k: 'Phiên và tab', v: 'khách · chính' }, { k: 'Bỏ qua nếu', v: 'không đặt' }, { k: 'Nâng cao', v: '›' }],
+      openElements: () => this.setState({ dock: 3 }), openFormula: () => this.setState({ dock: 0 }),
+      docks: docks, isFormula: st.dock === 0, isTable: st.dock !== 0,
+      rows: (tables[st.dock] || []).map((r) => ({ a: r[0], b: r[1], c: r[2] })),
+      formulas: formulas, formula: fx[st.formula],
+      insert: () => this.setState({ used: true, sel: 6, formula: 0, shown: Math.max(st.shown, 6), ai: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

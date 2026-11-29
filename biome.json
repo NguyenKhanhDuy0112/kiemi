@@ -14,7 +14,8 @@
       "!**/coverage",
       "!**/.turbo",
       "!**/*.md",
-      "!packages/schema/json-schema"
+      "!packages/schema/json-schema",
+      "!docs/design/mockup"
     ]
   },
   "formatter": {
