@@ -40,7 +40,7 @@ const CSS = `
 main{max-width:980px;margin:0 auto;padding:32px 20px}
 .env{color:#111827;background:#fff;font-weight:600;padding:6px 16px;border-left:10px solid;border-radius:10px;margin-bottom:8px}
 header{background:var(--ink);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:20px}
-header .brand{display:flex;gap:12px;align-items:center}header .logo{flex:none;border-radius:10px}header h1{margin:0 0 4px;font-size:22px}header .app{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}header p{margin:0;opacity:.85}
+header .brand{display:flex;gap:12px;align-items:center}header .logo{flex:none;border-radius:10px}header h1{margin:0 0 4px;font-size:22px}header .app{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}header p{margin:0;opacity:.85}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid}
 .passed{color:var(--pass);border-color:var(--pass)}.failed,.error{color:var(--fail);border-color:var(--fail)}
 .skipped,.cancelled,.queued,.running{color:var(--muted);border-color:var(--muted)}
