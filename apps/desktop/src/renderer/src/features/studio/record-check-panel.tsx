@@ -1,4 +1,3 @@
-import type { PickedElement } from '@kiemi/recorder';
 import { Button } from '@renderer/components/ui/button';
 import { type ActionInfo, useActions } from '@renderer/lib/actions';
 import { errorMessage } from '@renderer/lib/errors';
@@ -13,12 +12,13 @@ import {
   Loader2,
   SquareCheckBig,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { describeTarget } from '../editor/describe';
 import { useEditorStore } from '../editor/editor-store';
 import { useRecordStore } from '../record/record-store';
 import { addRecordedStep, tryDraft } from './add-recorded-step';
+import { useCheckDraft } from './check-draft';
 import { CheckForm } from './check-form';
 import {
   CHECK_GROUPS,
@@ -40,12 +40,9 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
   const elements = useEditorStore((s) => s.doc?.elements);
   const picking = useRecordStore((s) => s.picking);
   const pickElement = useRecordStore((s) => s.pickElement);
-  const [picked, setPicked] = useState<PickedElement | null>(null);
-  const [draft, setDraft] = useState<{ type: string; params: Record<string, unknown> } | null>(
-    null,
-  );
+  const { picked, draft, mode, set, open } = useCheckDraft();
+  useEffect(() => open(testId), [open, testId]);
   const [all, setAll] = useState(false);
-  const [mode, setMode] = useState<'hard' | 'soft'>('hard');
   const [trying, setTrying] = useState(false);
   /** The last try, for exactly these params: editing them makes it stale. */
   const [tried, setTried] = useState<{
@@ -61,21 +58,21 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     try {
       const next = await pickElement(testId);
       if (!next) return;
-      setPicked(next);
-      setDraft(null);
+      set({ picked: next, draft: null });
       setAll(false);
     } catch (err) {
       toast.error(errorMessage(err, tx));
     }
   };
 
-  const [withElement, setWithElement] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const choose = (info: ActionInfo, element: boolean) => {
-    setWithElement(element);
-    setDraft({
-      type: info.type,
-      params: draftParams(info, element ? (picked ?? undefined) : undefined),
+    set({
+      draft: {
+        type: info.type,
+        params: draftParams(info, element ? (picked ?? undefined) : undefined),
+        element,
+      },
     });
   };
 
@@ -85,8 +82,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     if (!draft) return;
     addRecordedStep(draft.type, draft.params, { mode });
     toast.success(tx('ui.studio.check.added', { name: label(draft.type) }));
-    setDraft(null);
-    setPicked(null);
+    set({ draft: null, picked: null });
   };
 
   const tryIt = async () => {
@@ -138,7 +134,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
   const suggested = picked ? suggestedChecks(picked) : [];
   const others = forElement.map((a) => a.type).filter((t) => !suggested.includes(t));
   const shown = picked?.seen.value ?? picked?.seen.text;
-  const target = picked && withElement ? picked : null;
+  const target = picked && draft?.element ? picked : null;
 
   const withoutElement = (
     <section aria-label={tx('ui.studio.check.noElement')}>
@@ -174,7 +170,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
             <button
               type="button"
               className="flex items-center gap-1 self-start text-brand"
-              onClick={() => setDraft(null)}
+              onClick={() => set({ draft: null })}
             >
               <ChevronLeft className="size-4" /> {tx('ui.studio.check.otherType')}
             </button>
@@ -185,7 +181,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               params={draft.params}
               elements={elements ?? {}}
               observed={target ? observedValue(draft.type, target) : undefined}
-              onChange={(params) => setDraft({ type: draft.type, params })}
+              onChange={(params) => set({ draft: { ...draft, params } })}
             />
           </>
         ) : (
@@ -248,7 +244,7 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
                 variant="outline"
                 aria-pressed={mode === m}
                 className={cn(mode === m && 'border-brand bg-accent font-semibold')}
-                onClick={() => setMode(m)}
+                onClick={() => set({ mode: m })}
               >
                 {tx(`ui.enums.${m}`)}
               </Button>

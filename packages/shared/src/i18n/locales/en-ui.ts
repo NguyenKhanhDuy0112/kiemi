@@ -477,6 +477,7 @@ export const enUi = {
     list: { add: 'Add row', remove: 'Remove row' },
     nestedHint: 'Inner steps are shown and edited right in the step table.',
     json: 'Value (JSON)',
+    asJson: 'Enter a list or an object (JSON)',
     invalidJson: 'Not valid JSON',
   },
   vars: {

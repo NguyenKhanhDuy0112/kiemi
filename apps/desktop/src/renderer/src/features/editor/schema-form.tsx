@@ -47,7 +47,9 @@ export type FieldKind =
   | { kind: 'list' }
   | { kind: 'map' }
   | { kind: 'nested' }
-  | { kind: 'json' };
+  | { kind: 'json' }
+  /** Any value: a plain box. */
+  | { kind: 'value' };
 
 const variants = (s: JsonSchema): JsonSchema[] => s.anyOf ?? s.oneOf ?? [];
 
@@ -56,6 +58,11 @@ export function fieldKind(name: string, s: JsonSchema, rawParams: readonly strin
   if (name === 'target') return { kind: 'target' };
   if (name === 'steps' || name === 'elseSteps') return { kind: 'nested' };
   if (rawParams.includes(name)) return { kind: 'json' };
+  // Anything goes (an expected value…): a plain box, not JSON with quotes [K-07].
+  // A request body is usually a JSON object, so it keeps the JSON box.
+  if (name !== 'body' && !s.type && !s.enum && !s.anyOf && !s.oneOf && !s.properties && !s.items) {
+    return { kind: 'value' };
+  }
   if (Array.isArray(s.enum) && s.enum.every((v) => typeof v === 'string'))
     return { kind: 'enum', values: s.enum as string[] };
   const vs = variants(s);
@@ -218,16 +225,7 @@ function Field({
       return (
         <div className="flex flex-col gap-1.5" data-field={name}>
           {head}
-          <Input
-            id={id}
-            type="number"
-            autoFocus={autoFocus}
-            step={kind.integer ? 1 : 'any'}
-            min={kind.min}
-            max={kind.max}
-            value={typeof value === 'number' ? value : typeof value === 'string' ? value : ''}
-            onChange={(e) => onChange(e.target.value === '' ? undefined : Number(e.target.value))}
-          />
+          <NumberField id={id} value={value} onChange={onChange} autoFocus={autoFocus} />
         </div>
       );
     case 'text':
@@ -267,6 +265,13 @@ function Field({
           />
         </div>
       );
+    case 'value':
+      return (
+        <div className="flex flex-col gap-1.5" data-field={name}>
+          {head}
+          <ValueField id={id} value={value} onChange={onChange} />
+        </div>
+      );
     default:
       return (
         <div className="flex flex-col gap-1.5" data-field={name}>
@@ -275,6 +280,70 @@ function Field({
         </div>
       );
   }
+}
+
+/** A number, or a variable that holds one: "1." and "{{" must stay as typed [K-07]. */
+export const asNumber = (text: string): number | string | undefined => {
+  if (text === '') return undefined;
+  const n = Number(text);
+  return String(n) === text ? n : text;
+};
+
+function NumberField({
+  id,
+  value,
+  onChange,
+  autoFocus,
+}: {
+  id: string;
+  value: unknown;
+  onChange: (v: unknown) => void;
+  autoFocus: boolean;
+}) {
+  const text = typeof value === 'number' || typeof value === 'string' ? String(value) : '';
+  return (
+    <VariableInput
+      id={id}
+      autoFocus={autoFocus}
+      value={text}
+      invalid={text !== '' && !text.includes('{{') && Number.isNaN(Number(text))}
+      onChange={(v) => onChange(asNumber(v))}
+    />
+  );
+}
+
+/** A value of any kind: text or a variable; a list or object is written as JSON. */
+function ValueField({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: unknown;
+  onChange: (v: unknown) => void;
+}) {
+  const tx = useTx();
+  const structured = value !== null && typeof value === 'object';
+  const [json, setJson] = useState(structured);
+  if (json || structured) return <JsonField id={id} value={value} onChange={onChange} />;
+  return (
+    <>
+      <VariableInput
+        id={id}
+        value={value === undefined || value === null ? '' : String(value)}
+        onChange={(v) => onChange(v === '' ? undefined : v)}
+      />
+      {(value === undefined || value === '') && (
+        <button
+          type="button"
+          className="self-start text-[13px] text-brand underline"
+          onClick={() => setJson(true)}
+        >
+          {tx('ui.props.asJson')}
+        </button>
+      )}
+    </>
+  );
 }
 
 function ListField({ value, onChange }: { value: string[]; onChange: (v: unknown) => void }) {

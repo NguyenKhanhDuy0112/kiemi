@@ -8,7 +8,7 @@ export const scrollAction = defineAction({
   params: z.object({
     target: target.optional(),
     to: z.enum(['top', 'bottom']).optional(),
-    by: z.object({ x: z.number().default(0), y: z.number().default(0) }).optional(),
+    by: z.object({ x: z.coerce.number().default(0), y: z.coerce.number().default(0) }).optional(),
   }),
   ui: { label: 'actions.scroll', icon: 'arrow-down-up', group: 'input' },
   async execute({ target: t, to, by }, ctx) {

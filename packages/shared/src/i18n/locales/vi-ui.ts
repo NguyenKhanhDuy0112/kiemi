@@ -478,6 +478,7 @@ export const viUi = {
     list: { add: 'Thêm dòng', remove: 'Xóa dòng' },
     nestedHint: 'Các bước bên trong được hiển thị và sửa ngay trong bảng bước.',
     json: 'Giá trị (JSON)',
+    asJson: 'Nhập danh sách hoặc đối tượng (JSON)',
     invalidJson: 'Chưa đúng định dạng JSON',
   },
   vars: {

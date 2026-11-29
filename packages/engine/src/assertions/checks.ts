@@ -227,7 +227,7 @@ export const dateCheck = defineCheck({
       op: DateOpSchema.default('equals'),
       value: z.unknown().optional(),
       /** For `todayPlus`: days from today (negative = past). */
-      days: z.number().int().default(0),
+      days: z.coerce.number().int().default(0),
       /** Date format on the page, if unusual. */
       format: z.string().optional(),
     })
