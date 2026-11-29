@@ -388,6 +388,7 @@ export const viUi = {
     trace: 'Xem lại từng thao tác (trace)',
     traceHint: 'Mở cửa sổ tua lại từng thao tác: trang lúc đó, mạng, nhật ký.',
     openFolder: 'Mở thư mục kết quả',
+    fixPanelTitle: 'Sửa bước {{step}}',
     moreActions: 'Thêm lệnh',
     exportReport: 'Xuất báo cáo',
     exportExcel: 'Xuất Excel',

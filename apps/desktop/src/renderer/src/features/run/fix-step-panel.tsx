@@ -358,9 +358,16 @@ export function FixStepPanel({
 
   return (
     <aside
-      className="flex w-[340px] shrink-0 flex-col overflow-y-auto border-l"
+      className="panel-enter flex w-[360px] shrink-0 flex-col overflow-y-auto border-l bg-panel min-[1200px]:w-[400px]"
       aria-label={tx('ui.run.fixTitle')}
     >
+      <div className="flex h-11 shrink-0 items-center gap-2 border-b px-3">
+        <h2 className="min-w-0 flex-1 truncate text-[15px] font-semibold">
+          {tx('ui.run.fixPanelTitle', {
+            step: flatten(draft).find((r) => r.step.id === focusId)?.no ?? '',
+          })}
+        </h2>
+      </div>
       {failed && error && <QuickFixes kind={classifyFailure(error)} {...quick} />}
       <PickSourceContext.Provider value={source}>
         <StepForm
@@ -370,7 +377,7 @@ export function FixStepPanel({
           onPatch={(p) => setDraft((d) => updateStep(d, stepId, p))}
         />
       </PickSourceContext.Provider>
-      <div className="flex gap-2 border-t px-4 py-2">
+      <div className="flex flex-wrap gap-2 border-t px-3 py-2">
         {failed && (
           <Button
             size="sm"
@@ -415,7 +422,7 @@ export function FixStepPanel({
         </fieldset>
       )}
       <FixLog runId={runId} className="border-t px-4 py-3" />
-      <div className="sticky bottom-0 flex gap-2 border-t bg-background p-3">
+      <div className="sticky bottom-0 mt-auto flex flex-wrap gap-2 border-t bg-panel p-3">
         {failed && (
           <Button size="sm" disabled={busy} onClick={() => void apply(true)}>
             <RotateCcw /> {tx('ui.run.saveAndRetry')}
