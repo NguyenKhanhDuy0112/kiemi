@@ -23,9 +23,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 </helmet>
 <div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column;background:#7C8780;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
 <div data-mockbar="1" role="group" aria-label="Chỉ có trong mockup" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2B332F;color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif">
-  <span style="font-size:12px;white-space:nowrap">Mockup</span>
+  <span style="font-size:13px;white-space:nowrap">Mockup</span>
   <div style="display:flex;gap:6px;min-width:0;flex-grow:1;overflow-x:auto"><sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ sc.bg }};color:{{ sc.fg }}">{{ sc.label }}</button></sc-for></div>
-  <span style="font-size:12px;white-space:nowrap;padding-left:8px;border-left:1px solid #8FA398">Cỡ cửa sổ</span>
+  <button hidden type="button" onClick="{{ themeBtn.toggle }}" aria-pressed="{{ themeBtn.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:transparent;color:#fff">{{ themeBtn.label }}</button>
+  <span style="font-size:13px;white-space:nowrap;padding-left:8px;border-left:1px solid #8FA398">Cỡ cửa sổ</span>
   <sc-for list="{{ sizes }}" as="z"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ z.bg }};color:{{ z.fg }}">{{ z.label }}</button></sc-for>
 </div>
 <div style="position:relative;width:{{ win.w }};height:{{ win.h }};flex-shrink:0;overflow:hidden;background:#fff">
@@ -77,6 +78,8 @@ Component.prototype.renderVals = function () {
   v.win = { w: W + 'px', h: SIZES[i][2] + 'px', wide: W >= 1440, roomy: W >= 1200, tight: W < 1200, envPrefix: W >= 1200 ? 'Môi trường: ' : '', panel: W >= 1440 ? '470px' : (W >= 1200 ? '430px' : '360px') };
   if (v.panelW && W < 1440) v.panelW = v.panelW === '720px' ? (W >= 1200 ? '640px' : '560px') : (W >= 1200 ? '440px' : '370px');
   if (v.showBrowser !== undefined) v.showBrowser = v.showBrowser && v.win.wide;
+  const dark = !!this.state.dark; v.theme = dark ? 'dark' : 'light';
+  v.themeBtn = { label: dark ? '☾ Tối' : '☀ Sáng', on: dark, toggle: () => this.setState({ dark: !dark }) };
   v.sizes = SIZES.map((z, j) => ({ label: z[0], on: i === j, bg: i === j ? '#BDE3CA' : 'transparent', fg: i === j ? '#1C2B22' : '#FFFFFF', pick: () => this.setState({ win: j }) }));
   return v;
 };

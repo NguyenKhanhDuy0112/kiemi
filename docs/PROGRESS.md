@@ -7,12 +7,12 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17-02d** 🔒 đã vẽ xong, **chờ chủ dự án duyệt** (nhánh `milestone/m17-ui-design`; canvas trang "Mới: ghi test (xanh lá)", khung 11–16). Nếu duyệt → tick M17-02d, làm **M17-03** 🔒 (task cuối milestone: PR + merge sau khi duyệt). Thứ tự: M17 → M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
+**M17-03** 🔒 đã vẽ xong, **chờ chủ dự án duyệt** (canvas trang "Mới: ghi test (xanh lá)", khung 17–20 + nút Sáng/Tối ở các khung). Nếu duyệt → tick M17-03, mở PR `M17: Thiết kế & chuẩn nghiệm thu` từ `milestone/m17-ui-design`, CI xanh thì merge, xóa nhánh, rồi DỪNG. Kế tiếp: M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
 
 ## Lưu ý cho task sau
-- Chủ dự án yêu cầu **UI không vỡ**: quy tắc ở UI-REDESIGN §3; sửa mockup xong chạy `node scripts/check-mockups.mjs` (3 cỡ, 0 lỗi) rồi vẫn chụp xem (bộ kiểm không bắt chữ bị "…" hay đặt sai chỗ).
-- Còn chờ chốt riêng: K-08 (hỏi tự đóng popup lúc ghi; đề nghị chỉ cấp dự án), K-09 (phân loại khi thử ngay lỗi). Chưa thêm vào SPEC.
-- Bộ ghi hiện chỉ có 4 loại kiểm tra (`recorder/src/events.ts`); bảng K-07 ở cuối `PARITY.md`. Cạm bẫy M1–M16: `docs/progress-archive.md`.
+- Mockup chuẩn: `docs/design/mockup/{StudioCart,Record*,RecorderBar,Studio*,App*}`; token sáng/tối và quy tắc chống vỡ ở UI-REDESIGN §3. M18-01 lấy token từ đó.
+- Sửa mockup → `node scripts/check-mockups.mjs` (3 cỡ + tối, tương phản, 13px, 1 nút chính) rồi vẫn chụp xem. App thật phải kiểm ở 960×600.
+- Còn chờ chốt: K-08, K-09 (chưa vào SPEC), câu tự lưu (§7). Cạm bẫy M1–M16: `docs/progress-archive.md`.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
@@ -111,3 +111,5 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M17-02c | Đã vẽ 5 khung Studio soạn/chạy; cập nhật cột Mockup của PARITY. **Chờ duyệt** | Dựng các tình huống bằng script, chụp xem một số bằng Chrome |
 | 2026-11-29 | M17-02c | Chủ dự án **duyệt**; yêu cầu UI không vỡ → mockup co giãn 1440/1280/960, thêm `scripts/check-mockups.mjs` | Đã sửa các chỗ tràn, cắt chữ, 2 nút chính ở khung đã duyệt |
 | 2026-11-29 | M17-02d | Đã vẽ 6 khung Test, Chạy, Kết quả, Kế hoạch, Thư viện, Cài đặt. **Chờ duyệt** | check-mockups: 0 lỗi |
+| 2026-11-29 | M17-02d | Chủ dự án **duyệt** ("làm tiếp") | |
+| 2026-11-29 | M17-03 | Đã vẽ hộp thoại/toast, rỗng/lỗi, chào mừng/linh vật/chuyển động, báo cáo, giao diện tối; PARITY cột Mockup đủ. **Chờ duyệt** | check-mockups: 0 lỗi; sửa chữ 12px và tương phản số bước |

@@ -222,7 +222,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M17-02a** Duyệt phong cách: mockup `StudioCart` (xanh lá, bảng làm việc theo ngữ cảnh), cập nhật SPEC/UI-REDESIGN [U-07, U-12, U-19, K-06] *(duyệt 2026-11-29)*
 - [x] **M17-02b** 🔒 Mockup luồng ghi đủ K-07: mọi nhóm kiểm tra (có và không cần phần tử), lưu giá trị/danh sách/bảng, chèn biến/công thức, tạo công thức, thử ngay đạt/lỗi, tạm dừng, ghi chèn, popup, mật khẩu → bí mật, thanh nổi trên trình duyệt [K-07, P-11] *(duyệt 2026-11-29)*
 - [x] **M17-02c** 🔒 Mockup Studio còn lại: chi tiết bước, dữ liệu dạng lưới, phần tử, biểu mẫu, trợ lý, lịch sử/nhãn/chất lượng, chạy thử và bước lỗi [K-06] *(duyệt 2026-11-29)*
-- [ ] **M17-02d** 🔒 Vẽ lại theo phong cách đã duyệt: Test, Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt [U-26, U-21, U-20]
+- [x] **M17-02d** 🔒 Vẽ lại theo phong cách đã duyệt: Test, Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt [U-26, U-21, U-20] *(duyệt 2026-11-29)*
 - [ ] **M17-03** 🔒 Mockup hộp thoại, trạng thái rỗng/lỗi, chào mừng/splash/linh vật, giao diện tối; cập nhật PARITY cột mockup đến khi đủ [U-24, U-11, U-18]
 
 ## M18 — Nền giao diện

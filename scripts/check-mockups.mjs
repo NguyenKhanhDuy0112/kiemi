@@ -118,12 +118,13 @@ for (const file of files) {
   const board = load(file);
   const found = new Map();
   let count = 0;
-  for (const size of sizes) {
-    const base = size ? { ...board, initial: { ...board.initial, win: size } } : board;
+  for (const [size, dark] of [...sizes.map((z) => [z, false]), [0, true]]) {
+    const patch = { ...(size ? { win: size } : {}), ...(dark ? { dark: true } : {}) };
+    const base = { ...board, initial: { ...board.initial, ...patch } };
     const list = states(
       base,
-      (extras[file] || []).map((e) => (size ? { ...e, win: size } : e)),
-    ).filter((x) => (x.state.win || 0) === size);
+      (extras[file] || []).map((e) => ({ ...e, ...patch })),
+    ).filter((x) => (x.state.win || 0) === size && Boolean(x.state.dark) === dark);
     for (const { state, html } of list) {
       count++;
       const issues = await pg.evaluate(
@@ -197,6 +198,63 @@ for (const file of files) {
           const active = dlg ? green.filter((b) => dlg.contains(b)) : green;
           if (active.length > 1)
             out.push(`hơn 1 nút chính: ${active.map((b) => b.innerText).join(' | ')}`);
+          // navigation labels must never be cut, even with an ellipsis (buttons do not
+          // report it through scrollWidth: measure the text itself)
+          for (const el of document.querySelectorAll('#app nav button, #app [role=tab]')) {
+            if (!el.clientWidth) continue;
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const cs = getComputedStyle(el);
+            const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            if (range.getBoundingClientRect().width > room + 0.5)
+              out.push(`nhãn điều hướng bị cắt: ${label(el)}`);
+          }
+          const rgba = (c) => {
+            const m = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
+            return [m[0], m[1], m[2], m[3] ?? 1];
+          };
+          const lum = (c) => {
+            const [r, g, b] = c.map((v) => {
+              const x = v / 255;
+              return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const backdrop = (el) => {
+            const layers = [];
+            for (let n = el; n; n = n.parentElement) {
+              const c = rgba(getComputedStyle(n).backgroundColor);
+              if (c[3] > 0) layers.push(c);
+              if (c[3] === 1) break;
+            }
+            return layers
+              .reverse()
+              .reduce(
+                (under, c) => under.map((v, k) => c[k] * c[3] + v * (1 - c[3])),
+                [255, 255, 255],
+              );
+          };
+          for (const el of document.querySelectorAll('#app *')) {
+            if (el.closest('svg, [data-mockbar]') || el.tagName === 'OPTION') continue;
+            const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+            if (!own || !el.getClientRects().length) continue;
+            const cs = getComputedStyle(el);
+            const size = parseFloat(cs.fontSize);
+            if (size < 13) out.push(`chữ nhỏ hơn 13px (${size}px): ${label(el)}`);
+            let faded = false;
+            for (let n = el; n; n = n.parentElement)
+              if (parseFloat(getComputedStyle(n).opacity) < 1) faded = true; // disabled items
+            if (faded) continue;
+            const bg = backdrop(el);
+            const fg = rgba(cs.color);
+            const [hi, lo] = [lum(fg.slice(0, 3)), lum(bg)].sort((a, b) => b - a);
+            const ratio = (hi + 0.05) / (lo + 0.05);
+            const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+            if (ratio < (large ? 3 : 4.5))
+              out.push(
+                `tương phản thấp ${ratio.toFixed(2)} (chữ ${cs.color} nền rgb(${bg.map(Math.round)})): ${label(el)}`,
+              );
+          }
           for (const aside of document.querySelectorAll('#app aside, #app main')) {
             const box = aside.getBoundingClientRect();
             for (const b of aside.querySelectorAll('button')) {
@@ -211,7 +269,7 @@ for (const file of files) {
         [board.helmet, html],
       );
       for (const x of issues) {
-        const k = (size ? 'cỡ' + size + ' ' : '') + x;
+        const k = `${dark ? 'tối ' : ''}${size ? `cỡ${size} ` : ''}${x}`;
         if (!found.has(k)) found.set(k, JSON.stringify(state).slice(0, 110));
       }
     }

@@ -47,15 +47,58 @@ Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn gi�
 - Mỗi màn **một nút chính**; lệnh ít dùng vào menu, chuột phải, hoặc dòng đang chọn [U-23].
 - **Logo** [U-25]: nguồn `apps/desktop/build/icon.svg` (Cú Kiemi nền chàm `#1F2A5C`) + chữ "Kiemi"; luôn thấy ở sidebar mọi màn, cả Studio (thu gọn chỉ icon). Giữ màu logo, không đổi sang pastel.
 - **Một font** Be Vietnam Pro cho mọi chỗ, kể cả công thức và địa chỉ (không mono).
-- Giao diện tối (U-11) **chưa thiết kế**: M17-03.
-- Tương phản AA (U-13) phải có test; các mã màu trên chưa được đo.
+- Giao diện tối (U-11): bảng dưới (M17-03, chờ duyệt). Trang web đang test, thanh nổi của bộ ghi và báo cáo xuất ra **luôn sáng**. Logo, linh vật, màn khởi động giữ màu riêng (khởi động nền chàm **đặc**, không gradient).
+- Tương phản AA và chữ ≥ 13px (U-13): `check-mockups` đo chữ ở cả sáng và tối trên mockup (không đo viền, focus, bàn phím). Rail Studio rộng 68px. App thật vẫn cần test token riêng (M18-01).
+
+<details><summary>Token giao diện tối</summary>
+
+| Token (màu sáng) | Tối |
+|---|---|
+| `#FFFFFF` | `#141A17` |
+| `#F7FBF8` | `#18201C` |
+| `#EEF7F0` | `#1B2420` |
+| `#E6F4EA` | `#1F2E25` |
+| `#E8F1EB` | `#27342D` |
+| `#EDF0EE` | `#27342D` |
+| `#D8E8DD` | `#2E3C34` |
+| `#C3DACB` | `#3F5247` |
+| `#CBD3CF` | `#3F5247` |
+| `#1C2B22` | `#E7EFE9` |
+| `#4D6356` | `#A9BDB0` |
+| `#5E7366` | `#9DB2A5` |
+| `#55625B` | `#A9BDB0` |
+| `#256B43` | `#8FD6A9` |
+| `#2F7A4F` | `#5FC088` |
+| `#BDE3CA` | `#28593D` |
+| `#86C29D` | `#4E9A6E` |
+| `#D2ECD9` | `#2A4435` |
+| `#9CC7AC` | `#4E7A5F` |
+| `#7FBF97` | `#4E9A6E` |
+| `#DDF3E4` | `#1C3627` |
+| `#1E6B43` | `#8BDCA9` |
+| `#9FD3B0` | `#3D7A56` |
+| `#FBE3E4` | `#3B2024` |
+| `#9B2C34` | `#F2A7AD` |
+| `#E7AEB3` | `#7E454B` |
+| `#C2414B` | `#E0636D` |
+| `#FFF6D9` | `#372E14` |
+| `#E4CF8E` | `#6E5C23` |
+| `#5F4500` | `#F0D488` |
+| `#F2F4F3` | `#101512` |
+| `#FAFBFA` | `#18201C` |
+| `#E3E8E5` | `#2E3C34` |
+| `#EAF0FB` | `#202B44` |
+| `#B9C9EA` | `#41558A` |
+| `#25407A` | `#B8CBF7` |
+
+</details>
 
 ### Không vỡ bố cục (yêu cầu chủ dự án 2026-11-29)
 App cho thu cửa sổ đến **960×600** (`main/window-options.ts`). Mọi màn phải dùng được ở 1440×900, 1280×800 và 960×600:
 - Dưới 1440: ẩn cột trình duyệt minh họa. Bảng làm việc 470 → 430 → 360px. Dưới 1200: lệnh phụ ở thanh trên gom vào "⋯", nút môi trường chỉ còn tên.
 - Tên và đường dẫn dài cắt bằng "…"; nhóm nút xuống hàng; bảng rộng cuộn ngang **trong khung của nó**.
 - **Nút chính của bảng làm việc dính ở đáy** (luôn thấy).
-- Mỗi mockup (trừ `StudioCart`) có nút chọn cỡ cửa sổ. Sửa mockup xong chạy `node scripts/check-mockups.mjs` (0 lỗi mới được commit). Khi code (M18+) phải kiểm tra app thật ở 960×600.
+- Mỗi mockup (trừ `StudioCart`) có nút chọn cỡ cửa sổ và (trừ thanh nổi, báo cáo) nút Sáng/Tối. Sửa mockup xong chạy `node scripts/check-mockups.mjs` (0 lỗi mới được commit). Khi code (M18+) phải kiểm tra app thật ở 960×600.
 
 ## 4. Chuyển động của bước test [U-27] (xem `Studio.dc.html`)
 | Tình huống | Hiệu ứng | Thời lượng |
@@ -98,7 +141,7 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 - "Nhật ký ghi" là phần **mới** (K-06 đã liệt kê; app hiện chưa có).
 - M20-01 khảo sát bộ ghi (làm sớm, đầu M18).
 
-**Mockup M17-02d (chờ duyệt):** `AppTest`, `AppRun`, `AppResults`, `AppPlans`, `AppLibrary`, `AppSettings` (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng). Mẫu chung: sidebar (dưới 1200px thành rail 76px) · thanh trên (tab, một nút chính) · bảng hàng 38px (hẹp thì ẩn cột phụ) · một bảng chi tiết bên phải 420 → 380 → 330px · hộp thoại tối đa `100% − 48px`, cuộn bên trong. Mockup cũ `Main`, `Studio`, `Run`, `Results`, `Plans`, `Library`, `Settings` không còn là chuẩn.
+**Mockup M17-02d (duyệt 2026-11-29):** `AppTest`, `AppRun`, `AppResults`, `AppPlans`, `AppLibrary`, `AppSettings` (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng). Mẫu chung: sidebar (dưới 1200px thành rail 76px) · thanh trên (tab, một nút chính) · bảng hàng 38px (hẹp thì ẩn cột phụ) · một bảng chi tiết bên phải 420 → 380 → 330px · hộp thoại tối đa `100% − 48px`, cuộn bên trong. Mockup cũ `Main`, `Studio`, `Run`, `Results`, `Plans`, `Library`, `Settings` không còn là chuẩn.
 
 ## 6. Nghiệm thu: mọi thứ M1–M16 [U-24] — bắt buộc
 1. M17-01 lập `docs/design/PARITY.md`: **mỗi ID SPEC đã làm** một dòng: ID · tính năng · chỗ hiện tại · chỗ mới · mockup (`có`/`chưa`) · code (`chưa`/`xong`/`nền`). Nguồn: ROADMAP M1–M16, `node scripts/spec-lookup.mjs`, `docs/CODEMAP.md`.

@@ -21,18 +21,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 </helmet>
 <div style="width:1440px;height:900px;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
 
-  <nav aria-label="Điều hướng" style="width:64px;flex-shrink:0;box-sizing:border-box;background:#EEF7F0;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
+  <nav aria-label="Điều hướng" style="width:68px;flex-shrink:0;box-sizing:border-box;background:#EEF7F0;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
     <svg width="36" height="36" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
-    <div style="margin-top:10px;width:52px;padding:8px 0;border-radius:8px;background:#D2ECD9;font-size:12px;font-weight:600;text-align:center">Test</div>
-    <div style="font-size:12px;padding:8px 0">Kết quả</div>
-    <div style="font-size:12px;padding:8px 0">Kế hoạch</div>
+    <div style="margin-top:10px;width:62px;padding:8px 0;border-radius:8px;background:#D2ECD9;font-size:13px;font-weight:600;text-align:center">Test</div>
+    <div style="font-size:13px;padding:8px 0">Kết quả</div>
+    <div style="font-size:13px;padding:8px 0">Kế hoạch</div>
     <div style="flex-grow:1"></div>
-    <div style="font-size:12px">Cài đặt</div>
+    <div style="font-size:13px">Cài đặt</div>
   </nav>
 
   <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
     <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #D8E8DD">
-      <div style="min-width:0"><div style="font-size:12px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
+      <div style="min-width:0"><div style="font-size:13px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
       <button type="button" onClick="{{ toggleEnv }}" aria-expanded="{{ envOpen }}" style="height:34px;padding:0 12px;border:1px solid {{ env.border }};border-radius:7px;background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">Môi trường: {{ env.name }} ▾</button>
       <span style="flex-grow:1"></span>
       <span style="display:flex;align-items:center;gap:8px;color:#9B2C34;font-weight:600"><span style="width:9px;height:9px;border-radius:5px;background:#C2414B;animation:pulse 1.2s infinite"></span>{{ recText }}</span>
@@ -97,7 +97,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
         <div style="flex-grow:1;min-height:0;overflow:auto">
           <sc-for list="{{ steps }}" as="s">
             <div style="display:flex;gap:10px;padding:9px 16px;border-top:1px solid #E8F1EB;background:{{ s.bg }};animation:rowIn .28s ease-out">
-              <span style="width:20px;flex-shrink:0;color:#5E7366">{{ s.no }}</span>
+              <span style="width:20px;flex-shrink:0;color:#4D6356">{{ s.no }}</span>
               <span style="min-width:0"><span style="display:block">{{ s.text }}</span><sc-if value="{{ s.note }}"><span style="display:block;font-size:13px;color:{{ s.noteColor }}">{{ s.note }}</span></sc-if></span>
             </div>
           </sc-for>
