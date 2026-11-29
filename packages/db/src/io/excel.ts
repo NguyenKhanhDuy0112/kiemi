@@ -124,7 +124,11 @@ export async function writeWorkbook(sheets: ReportSheet[]): Promise<Uint8Array> 
       col.alignment = { vertical: 'top', wrapText: true };
     });
     sheet.intro?.forEach((_, i) => {
-      ws.getRow(i + 1).font = { bold: i === 0, size: i === 0 ? 14 : 11 };
+      ws.getRow(i + 1).font = {
+        bold: i === 0,
+        size: i === 0 ? 14 : 11,
+        ...(i === 0 ? { color: { argb: 'FF1F2A5C' } } : {}),
+      };
     });
   }
   return new Uint8Array(await wb.xlsx.writeBuffer());

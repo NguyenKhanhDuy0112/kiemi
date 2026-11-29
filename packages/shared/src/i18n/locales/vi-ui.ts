@@ -1571,7 +1571,7 @@ export const viUi = {
     tour: {
       steps: {
         title: 'Các bước của test',
-        text: 'Mỗi dòng là một bước, đọc như câu tiếng Việt. Bấm vào một bước để sửa ở panel bên phải.',
+        text: 'Mỗi dòng là một bước, đọc như câu tiếng Việt. Bấm vào một bước để sửa ở bảng bên phải.',
       },
       record: {
         title: 'Ghi lại',

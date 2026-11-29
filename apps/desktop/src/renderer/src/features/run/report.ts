@@ -31,13 +31,16 @@ const fmtSec = (ms: number | undefined) =>
 const fmtDate = (d: Date) =>
   `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
+/** Cú Kiemi, the same mark as the app icon (U-25), inline so the file stays self-contained. */
+export const REPORT_LOGO = `<svg class="logo" role="img" aria-label="Kiemi" width="40" height="40" viewBox="0 0 200 200"><title>Kiemi</title><rect width="200" height="200" rx="44" fill="#1F2A5C"/><g transform="translate(14 8) scale(.86)"><ellipse cx="82" cy="186" rx="11" ry="6" fill="#F5B83D"/><ellipse cx="118" cy="186" rx="11" ry="6" fill="#F5B83D"/><path d="M46 64 36 22l46 24zM154 64l10-42-46 24z" fill="#5B6CD6"/><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"/><ellipse cx="100" cy="150" rx="42" ry="32" fill="#fff"/><path d="m80 150 15 14 26-28" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="86" r="27" fill="#fff"/><circle cx="128" cy="86" r="27" fill="#fff"/><circle cx="75" cy="90" r="13" fill="#141B3D"/><circle cx="125" cy="90" r="13" fill="#141B3D"/></g></svg>`;
+
 const CSS = `
 :root{--ink:#1F2A5C;--pass:#13803f;--fail:#c8282e;--muted:#5b6280;--line:#e5e7eb;--bg:#fff}
-*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111827;background:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111827;background:#f6f7fb}
 main{max-width:980px;margin:0 auto;padding:32px 20px}
 .env{color:#111827;background:#fff;font-weight:600;padding:6px 16px;border-left:10px solid;border-radius:10px;margin-bottom:8px}
 header{background:var(--ink);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:20px}
-header h1{margin:0 0 4px;font-size:22px}header p{margin:0;opacity:.85}
+header .brand{display:flex;gap:12px;align-items:center}header .logo{flex:none;border-radius:10px}header h1{margin:0 0 4px;font-size:22px}header .app{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}header p{margin:0;opacity:.85}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid}
 .passed{color:var(--pass);border-color:var(--pass)}.failed,.error{color:var(--fail);border-color:var(--fail)}
 .skipped,.cancelled,.queued,.running{color:var(--muted);border-color:var(--muted)}
@@ -129,7 +132,7 @@ export function buildHtmlReport(input: ReportInput): string {
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(`${tx('ui.report.title')} — ${input.title}`)}</title><style>${CSS}</style></head>
 <body><main>
-${input.environmentColor && /^#[0-9a-fA-F]{6}$/.test(input.environmentColor) ? `<div class="env" style="border-left-color:${input.environmentColor}">${esc(input.environmentName ?? '')}${input.environmentProtected ? ` · ${esc(tx('ui.environments.protectedBadge'))}` : ''}</div>` : ''}<header><h1>${esc(input.title)} <span class="badge ${run.status}">${esc(statusLabel)}</span></h1><p>${meta}</p>
+${input.environmentColor && /^#[0-9a-fA-F]{6}$/.test(input.environmentColor) ? `<div class="env" style="border-left-color:${input.environmentColor}">${esc(input.environmentName ?? '')}${input.environmentProtected ? ` · ${esc(tx('ui.environments.protectedBadge'))}` : ''}</div>` : ''}<header><div class="brand">${REPORT_LOGO}<div><div class="app">Kiemi</div><h1>${esc(input.title)} <span class="badge ${run.status}">${esc(statusLabel)}</span></h1></div></div><p>${meta}</p>
 <div class="summary"><span>${esc(tx('ui.run.summary', { passed: n('passed'), total: run.cases.length }))}</span></div></header>
 ${runErr}${run.cases.map((c) => caseSection(c, input)).join('\n')}
 <footer>${esc(tx('ui.report.generated', { at: fmtDate(input.now ?? new Date()) }))}</footer>
