@@ -137,6 +137,7 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    stepNo: 'Step {{no}}',
     add: {
       button: 'Add step ( / )',
       check: 'Add check',

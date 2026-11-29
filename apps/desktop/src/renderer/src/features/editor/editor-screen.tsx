@@ -18,8 +18,9 @@ import { StudioHeader } from '../studio/studio-header';
 import { WorkPanel } from '../studio/work-panel';
 import { duplicateStep, findStep, savedVariables } from './doc-model';
 import { useEditorStore } from './editor-store';
-import { StepTable, useDeleteStep } from './step-table';
+import { StepTable } from './step-table';
 import { AdvancedModeContext } from './strategies';
+import { useDeleteStep } from './use-delete-step';
 import { VariableSourcesContext } from './variable-input';
 import type { VariableSources } from './variable-suggest';
 
@@ -343,7 +344,13 @@ export function EditorScreen({ testId }: { testId: string }) {
                 </>
               )}
             </section>
-            <WorkPanel testId={testId} doc={doc} focusParam={focusParam} beforeCreate={doSave} />
+            <WorkPanel
+              testId={testId}
+              doc={doc}
+              focusParam={focusParam}
+              beforeCreate={doSave}
+              onRunFrom={setRunFrom}
+            />
           </div>
         </div>
         <span hidden data-version={version} />

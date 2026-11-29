@@ -122,3 +122,4 @@ M19 trên nhánh `milestone/m19-studio` (đã push, chưa mở PR). Xong M19-00,
 | 2026-11-29 | M19-01b | xong | Danh sách bước kiểu mới: trạng thái thay cột số, dòng phụ (ghi chú/lỗi), thời gian, tiêu đề Dọn dẹp, vạch chọn trái, "Thêm bước" dính đáy; test 200 bước vẫn đạt |
 | 2026-11-29 | M19-01c | xong | Bảng làm việc một nội dung + menu Công cụ: bỏ 5 tab; chi tiết bước, Dữ liệu (nới rộng), Biến, Phiên, Môi trường, Chất lượng; Lịch sử/Biến thành dữ liệu/Sinh biến thể vào menu. App thật 960×600 đạt |
 | 2026-11-29 | M19-02a | xong | Bảng Thêm bước trong bảng làm việc (nhóm, tìm không dấu, ↑↓ Enter Esc, phím /), nút Thêm kiểm tra lọc nhóm kiểm tra; bỏ menu thả cũ |
+| 2026-11-29 | M19-02b | xong | Chi tiết bước theo mockup: "Bước N · …", Chạy từ bước này, menu ⋯ dùng chung với hàng bước; tên/ghi chú luôn hiện, kiểu lỗi dạng nút trong Nâng cao |

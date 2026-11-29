@@ -55,11 +55,13 @@ export function WorkPanel({
   doc,
   focusParam,
   beforeCreate,
+  onRunFrom,
 }: {
   testId: string;
   doc: TestCase;
   focusParam: string | null;
   beforeCreate: () => Promise<void>;
+  onRunFrom: (stepId: string) => void;
 }) {
   const tx = useTx();
   const panel = useEditorStore((s) => s.panel);
@@ -130,7 +132,9 @@ export function WorkPanel({
         </DropdownMenu>
       </div>
       <div className="min-h-0 flex-1 overflow-auto">
-        {panel === 'step' && <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} />}
+        {panel === 'step' && (
+          <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} onRunFrom={onRunFrom} />
+        )}
         {(panel === 'add' || panel === 'addCheck') && (
           <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />
         )}

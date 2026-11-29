@@ -240,7 +240,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M19-01b** Danh sách bước mới theo mockup đã duyệt, "Thêm bước" ở đáy; giữ kéo thả, phím tắt, 200 bước không giật [K-06]
 - [x] **M19-01c** Bảng làm việc theo ngữ cảnh + menu Công cụ: chuyển (chưa vẽ lại) chi tiết bước, các tab Dữ liệu/Biến/Phiên/Môi trường; lịch sử, chất lượng, lệnh phụ vào menu [K-06]
 - [x] **M19-02a** Bảng "Thêm bước ( / )" theo nhóm, có tìm; nút "Thêm kiểm tra" mở cùng bảng, lọc nhóm kiểm tra [K-06]
-- [ ] **M19-02b** Chi tiết bước theo mockup ("Bước N · …", Chạy từ bước này, ⋯, Nâng cao) [K-06]
+- [x] **M19-02b** Chi tiết bước theo mockup ("Bước N · …", Chạy từ bước này, ⋯, Nâng cao) [K-06]
 - [ ] **M19-03a** Bảng làm việc: Biến và bí mật [K-06]
 - [ ] **M19-03b** Bảng làm việc: Dữ liệu [K-06]
 - [ ] **M19-03c** Bảng làm việc: Phần tử (dùng lại component hiện có) [K-06]

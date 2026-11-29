@@ -14,67 +14,21 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { Step } from '@kiemi/schema';
 import { describeRunError } from '@kiemi/shared';
 import { PendingStep } from '@renderer/components/pending-step';
 import { Badge } from '@renderer/components/ui/badge';
-import { Button } from '@renderer/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@renderer/components/ui/dropdown-menu';
 import { useT } from '@renderer/i18n/use-t';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import {
-  Copy,
-  EyeOff,
-  GripVertical,
-  MoreHorizontal,
-  OctagonPause,
-  Power,
-  StepForward,
-  Trash2,
-} from 'lucide-react';
+import { EyeOff, GripVertical } from 'lucide-react';
 import { Fragment, memo, useMemo } from 'react';
-import { toast } from 'sonner';
 import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { StatusIcon, useStepResult } from '../run/step-status';
-import {
-  duplicateStep,
-  flatten,
-  moveStep,
-  type Row,
-  removeStep,
-  sameList,
-  toggleStep,
-} from './doc-model';
+import { flatten, moveStep, type Row, sameList } from './doc-model';
 import { useEditorStore } from './editor-store';
+import { StepMenu } from './step-menu';
 import { StepSentence } from './step-sentence';
-
-/** Deletes a step with an undo toast instead of a confirmation dialog (U-08). */
-export function useDeleteStep() {
-  const tx = useTx();
-  const apply = useEditorStore((s) => s.apply);
-  const undo = useEditorStore((s) => s.undo);
-  const select = useEditorStore((s) => s.select);
-  return (step: Step) => {
-    apply((d) => removeStep(d, step.id));
-    select(null);
-    toast(
-      tx('ui.actions.deleted', {
-        name: tx(`ui.steps.${step.action}.label`, undefined, step.action),
-      }),
-      {
-        action: { label: tx('common.undo'), onClick: () => undo() },
-      },
-    );
-  };
-}
 
 interface StepRowProps {
   row: Row;
@@ -131,8 +85,6 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
       s.recorded.some((r) => r.id === row.step.id),
   );
   const select = useEditorStore((s) => s.select);
-  const apply = useEditorStore((s) => s.apply);
-  const del = useDeleteStep();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: row.step.id,
   });
@@ -220,52 +172,11 @@ const StepRow = memo(function StepRow({ row, sharedNames, onChip, onRunFrom }: S
         </Badge>
       )}
       {result?.durationMs !== undefined && <StepDuration ms={result.durationMs} />}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
-            aria-label={tx('ui.actions.more')}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <MoreHorizontal />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            onSelect={() => {
-              let newId: string | undefined;
-              apply((d) => {
-                const r = duplicateStep(d, step.id);
-                newId = r.newId;
-                return r.doc;
-              });
-              if (newId) select(newId);
-            }}
-          >
-            <Copy /> {tx('ui.actions.duplicate')}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => apply((d) => toggleStep(d, step.id))}>
-            <Power /> {step.enabled ? tx('ui.editor.disable') : tx('ui.editor.enable')}
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() => testId && toggleBreakpoint(testId, step.id, latestRunId)}
-          >
-            <OctagonPause />{' '}
-            {tx(hasBreakpoint ? 'ui.run.breakpointRemove' : 'ui.run.breakpointAdd')}
-          </DropdownMenuItem>
-          {row.list.kind === 'root' && onRunFrom && (
-            <DropdownMenuItem onSelect={() => onRunFrom(step.id)}>
-              <StepForward /> {tx('ui.run.runFromHere')}
-            </DropdownMenuItem>
-          )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => del(step)}>
-            <Trash2 /> {tx('ui.actions.delete')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <StepMenu
+        row={row}
+        onRunFrom={onRunFrom}
+        className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
+      />
     </li>
   );
 }, sameRowProps);

@@ -136,6 +136,7 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    stepNo: 'Bước {{no}}',
     add: {
       button: 'Thêm bước ( / )',
       check: 'Thêm kiểm tra',
