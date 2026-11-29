@@ -1316,7 +1316,7 @@ export const viUi = {
   library: {
     pageTitle: 'Thư viện',
     tabs: 'Loại tài nguyên',
-    tab: { elements: 'Phần tử' },
+    tab: { elements: 'Phần tử', formulas: 'Công thức', forms: 'Biểu mẫu' },
     title: 'Dùng chéo dự án',
     hint: 'Đưa bước hoặc phần tử vào thư viện workspace để mọi dự án cùng dùng. Sửa ở thư viện sẽ ảnh hưởng mọi test đang dùng.',
     projectSteps: 'Bước dùng chung của dự án này',

@@ -1317,7 +1317,7 @@ export const enUi = {
   library: {
     pageTitle: 'Library',
     tabs: 'Resource kinds',
-    tab: { elements: 'Elements' },
+    tab: { elements: 'Elements', formulas: 'Formulas', forms: 'Forms' },
     title: 'Share across projects',
     hint: 'Put a step or element in the workspace library so every project can use it. Changing it affects every test that uses it.',
     projectSteps: 'Shared steps of this project',
