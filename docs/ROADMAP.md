@@ -293,7 +293,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M21-04a** Chi tiết kết quả: bước, ảnh, video, trace, lỗi và gợi ý [S-04, I-01..04]
 - [x] **M21-04b** Chi tiết kết quả: ma trận ô × quy tắc, so bảng [U-24]
 - [x] **M21-04c** Sửa dòng dữ liệu, nhật ký sửa, sửa nhanh, chạy lại từ Kết quả [FX-06, FX-09, FX-10]
-- [ ] **M21-04d** Tạo issue, đề xuất sửa [U-24]
+- [x] **M21-04d** Tạo issue, đề xuất sửa [U-24]
 - [ ] **M21-05** Kiểm tra app thật (`_electron.launch`) ở 1440×900 và 960×600, sửa lỗi, mở PR [U-24]
 
 ## M22 — Gọn toàn app

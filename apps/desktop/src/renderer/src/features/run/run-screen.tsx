@@ -843,21 +843,23 @@ function CaseView({
                   {diffOf(r.error.details) && (
                     <TableDiff diff={diffOf(r.error.details) as TableDiffView} />
                   )}
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="mt-1 h-6 px-2 text-xs"
-                    onClick={() => onCopyBug(step.id)}
-                  >
-                    <Bug /> {tx('ui.bug.copy')}
-                  </Button>
-                  <CreateIssueButton build={() => onBuildIssue(step.id)} />
-                  <SuggestFixButton
-                    testCaseId={c.testCaseId}
-                    stepId={step.id}
-                    error={r.error}
-                    environmentName={environmentName}
-                  />
+                  <div className="mt-2 flex flex-wrap items-start gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 px-2.5 text-[13px]"
+                      onClick={() => onCopyBug(step.id)}
+                    >
+                      <Bug /> {tx('ui.bug.copy')}
+                    </Button>
+                    <CreateIssueButton build={() => onBuildIssue(step.id)} />
+                    <SuggestFixButton
+                      testCaseId={c.testCaseId}
+                      stepId={step.id}
+                      error={r.error}
+                      environmentName={environmentName}
+                    />
+                  </div>
                 </div>
               )}
               {r?.artifacts.some((a) => a.kind === 'screenshot') && (
