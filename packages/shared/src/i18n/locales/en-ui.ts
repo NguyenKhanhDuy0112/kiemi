@@ -252,6 +252,8 @@ export const enUi = {
     workPanel: 'Work panel',
     tools: 'Tools',
     thisTest: 'This test',
+    exportTest: 'Export test to a file…',
+    exportedTest: 'Exported “{{name}}”.',
     panels: { variables: 'Variables and secrets', step: 'Step details' },
     seconds: '{{value}} s',
     cleanup: 'Cleanup',

@@ -251,6 +251,8 @@ export const viUi = {
     workPanel: 'Bảng làm việc',
     tools: 'Công cụ',
     thisTest: 'Test này',
+    exportTest: 'Xuất test ra file…',
+    exportedTest: 'Đã xuất “{{name}}”.',
     panels: { variables: 'Biến và bí mật', step: 'Chi tiết bước' },
     seconds: '{{value}} giây',
     cleanup: 'Dọn dẹp',

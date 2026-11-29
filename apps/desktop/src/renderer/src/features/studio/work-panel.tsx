@@ -8,6 +8,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu';
+import { downloadText } from '@renderer/lib/download';
+import { errorMessage } from '@renderer/lib/errors';
+import { trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
@@ -16,6 +19,7 @@ import {
   ClipboardList,
   Crosshair,
   Database,
+  Download,
   FlaskConical,
   Globe,
   History,
@@ -32,6 +36,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { ChatPanel } from '../ai/chat-panel';
 import { type StudioPanel, useEditorStore } from '../editor/editor-store';
 import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
@@ -96,6 +101,17 @@ export function WorkPanel({
   const warnings = useLintWarnings(doc);
   const recording = useRecordingHere(testId);
   const [dialog, setDialog] = useState<EditorDialog | null>(null);
+  /** Saves the test as a `.kiemi.json` file the way it is stored, after the pending edit is saved [J-03]. */
+  const exportTest = async () => {
+    try {
+      await beforeCreate();
+      const out = await trpcClient.io.exportTest.query({ id: testId });
+      downloadText(out.content, out.fileName, 'application/json');
+      toast.success(tx('ui.studio.exportedTest', { name: doc.name }));
+    } catch (err) {
+      toast.error(errorMessage(err, tx));
+    }
+  };
   const title = tx(
     panel === 'add' || panel === 'addCheck'
       ? ADD_TITLES[panel]
@@ -149,6 +165,9 @@ export function WorkPanel({
             <DropdownMenuLabel>{tx('ui.studio.thisTest')}</DropdownMenuLabel>
             <DropdownMenuItem data-testid="history-button" onSelect={() => openPanel('history')}>
               <History /> {tx('ui.history2.title')}
+            </DropdownMenuItem>
+            <DropdownMenuItem data-testid="export-test" onSelect={() => void exportTest()}>
+              <Download /> {tx('ui.studio.exportTest')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setDialog('data')}>
               <Table2 /> {tx('ui.toData.menu')}
