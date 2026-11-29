@@ -1540,6 +1540,7 @@ export const viUi = {
     pause: 'Tạm dừng',
     resume: 'Ghi tiếp',
     pausedHint: 'Đã tạm dừng — thao tác trên trình duyệt lúc này không được ghi',
+    recordAfterHere: 'Ghi tiếp sau bước này',
     stop: 'Dừng ghi',
     dialogTitle: 'Ghi thao tác',
     dialogText: 'Kiemi mở trình duyệt. Bạn thao tác như bình thường, mỗi thao tác thành một bước.',

@@ -41,6 +41,8 @@ interface RecordStore {
   start(o: StartOptions): Promise<void>;
   stop(): Promise<void>;
   setPaused(paused: boolean): Promise<void>;
+  /** Records the next steps after this one [K-06]. */
+  recordAfter(stepId: string): void;
   /** Pick an element in the browser; opens a Pick-only browser if none is open [C-06]. */
   pick(testId: string): Promise<Locator | null>;
   highlight(testId: string, locator: Locator): Promise<HighlightResult>;
@@ -79,12 +81,16 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     const editor = useEditorStore.getState();
     let track = s.track;
     if (editor.testId === s.testId) {
+      const before = track;
       fromRecorder = true;
-      editor.patch((doc) => {
-        const out = applyRecordChanges(doc, track, changes);
-        track = out.track;
-        return out.doc;
-      });
+      editor.patch(
+        (doc) => {
+          const out = applyRecordChanges(doc, before, changes);
+          track = out.track;
+          return out.doc;
+        },
+        (older) => applyRecordChanges(older, before, changes).doc,
+      );
       fromRecorder = false;
     } else {
       // The editor is closed: keep the mirror in sync anyway.
@@ -120,6 +126,13 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     }
   });
 
+  /** The event feed ended without a final status. */
+  const lost = (recordingId: string) => {
+    if (get().recordingId !== recordingId) return;
+    useEditorStore.getState().releaseHistory();
+    set({ state: 'idle', recordingId: null });
+  };
+
   const follow = (recordingId: string) => {
     unsubscribe?.();
     const sub = trpcClient.recorder.events.subscribe(
@@ -137,11 +150,13 @@ export const useRecordStore = create<RecordStore>((set, get) => {
                 });
                 ready?.resolve();
               } else if (e.state === 'error') {
+                useEditorStore.getState().releaseHistory();
                 set({ state: 'error', error: e.error ?? null, recordingId: null });
                 ready?.resolve();
               } else if (e.state === 'stopped') {
                 const count = get().track.recorded.length;
                 if (get().mode === 'record') get().onNotice?.({ kind: 'stopped', count });
+                useEditorStore.getState().releaseHistory();
                 set({ state: 'idle', recordingId: null, suggestions: [] });
                 ready?.resolve();
               }
@@ -168,12 +183,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
               return;
           }
         },
-        onComplete: () => {
-          if (get().recordingId === recordingId) set({ state: 'idle', recordingId: null });
-        },
-        onError: () => {
-          if (get().recordingId === recordingId) set({ state: 'idle', recordingId: null });
-        },
+        onComplete: () => lost(recordingId),
+        onError: () => lost(recordingId),
       },
     );
     unsubscribe = () => sub.unsubscribe();
@@ -237,7 +248,10 @@ export const useRecordStore = create<RecordStore>((set, get) => {
           ...(o.loginName ? { loginName: o.loginName } : {}),
         });
         // One undo removes everything recorded.
-        if (o.mode === 'record' && editor.testId === o.testId) editor.checkpoint();
+        if (o.mode === 'record' && editor.testId === o.testId) {
+          editor.checkpoint();
+          editor.holdHistory();
+        }
         set({ recordingId: info.recordingId, environmentId: info.environmentId });
         follow(info.recordingId);
       } catch (err) {
@@ -255,6 +269,19 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     async setPaused(paused) {
       const id = get().recordingId;
       if (id) await trpcClient.recorder.pause.mutate({ recordingId: id, paused });
+    },
+
+    recordAfter(stepId) {
+      const { recordingId, track } = get();
+      if (!recordingId) return;
+      // The next action starts a new step there instead of merging into the last one.
+      const last = track.recorded.at(-1)?.id;
+      const sealed = new Set(track.sealed);
+      if (last && !sealed.has(last)) {
+        sealed.add(last);
+        void trpcClient.recorder.seal.mutate({ recordingId, stepId: last });
+      }
+      set({ track: { ...track, cursor: stepId, sealed } });
     },
 
     async pick(testId) {

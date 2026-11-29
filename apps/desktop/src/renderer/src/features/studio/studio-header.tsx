@@ -12,7 +12,7 @@ import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Ellipsis, MessageSquare, Redo2, Undo2 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useEditorStore } from '../editor/editor-store';
+import { canUndo, useEditorStore } from '../editor/editor-store';
 import { UpdateNotice } from '../update/update-notice';
 import { folderPath } from './breadcrumb';
 import { EnvironmentMenu } from './environment-menu';
@@ -57,11 +57,11 @@ export function StudioHeader({
   const setAiOpen = useAppStore((s) => s.setAiOpen);
   const undo = useEditorStore((s) => s.undo);
   const redo = useEditorStore((s) => s.redo);
-  const canUndo = useEditorStore((s) => s.past.length > 0);
+  const undoable = useEditorStore(canUndo);
   const canRedo = useEditorStore((s) => s.future.length > 0);
   const path = useBreadcrumb(productId, folderId);
   const history = [
-    { key: 'undo', icon: Undo2, run: undo, off: !canUndo },
+    { key: 'undo', icon: Undo2, run: undo, off: !undoable },
     { key: 'redo', icon: Redo2, run: redo, off: !canRedo },
   ] as const;
 

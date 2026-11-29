@@ -254,7 +254,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-02a1** Lõi bộ ghi: tạm dừng phía Node, `seal` bước, lệnh qua engine process và tRPC (ADR 0026) [K-06]
 - [x] **M20-02a2** App áp thay đổi của bộ ghi theo id bước thay vì chỉ số (ADR 0026) [K-06]
 - [x] **M20-02b1** Ghi trong Studio: bắt đầu, tạm dừng/ghi tiếp, dừng; bước hiện ngay kèm chuyển động [K-06, U-27]
-- [ ] **M20-02b2** Sửa, xóa, đổi thứ tự khi đang ghi (niêm bước); ghi chèn [K-06]
+- [x] **M20-02b2** Sửa, xóa, đổi thứ tự khi đang ghi (niêm bước); ghi chèn [K-06]
 - [ ] **M20-02b3** Gợi ý kiểm tra, mật khẩu → bí mật, nhật ký ghi; bỏ `RecordButton`/`RecordPanel` cũ [K-06, U-24]
 - [ ] **M20-07a** Thanh nổi mới trên trình duyệt đang ghi (`recorder/src/injected.ts`) [K-06, U-24]
 - [ ] **M20-07b** Chỉ phần tử và tô sáng từ app khi đang ghi; đang chỉ thì bấm trên trang không tạo bước [K-06, K-07]
