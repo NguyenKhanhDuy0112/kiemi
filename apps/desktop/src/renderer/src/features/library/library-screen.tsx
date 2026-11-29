@@ -15,7 +15,7 @@ export function LibraryScreen() {
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="library-screen">
       <header className="flex h-12 shrink-0 items-center gap-4 border-b px-4">
-        <h1 className="text-base font-semibold">{tx('ui.library.pageTitle')}</h1>
+        <h1 className="sr-only">{tx('ui.library.pageTitle')}</h1>
         <div role="tablist" aria-label={tx('ui.library.tabs')} className="flex gap-1">
           {LIBRARY_TABS.map((t) => (
             <button
