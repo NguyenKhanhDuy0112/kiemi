@@ -137,6 +137,15 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    protectedNotice:
+      '“{{name}}” is protected: a run asks twice, and steps that write data are blocked.',
+    notForEnvironment: 'This test is set not to run on “{{name}}”.',
+    missing: 'No value for: {{names}}',
+    addMissing: 'Add values',
+    missingTitle: 'Missing values',
+    valueOf: 'Value of {{name}}',
+    saveToTest: 'Save to the test',
+    saveToEnvironment: 'Save to the environment',
     fixStep: 'Fix the step…',
     openResult: 'Full result',
     otherTests: '{{count}} other tests',

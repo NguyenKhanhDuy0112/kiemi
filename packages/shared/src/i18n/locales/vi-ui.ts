@@ -136,6 +136,15 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    protectedNotice:
+      '“{{name}}” được bảo vệ: khi chạy phải xác nhận 2 lần, các bước ghi dữ liệu bị chặn.',
+    notForEnvironment: 'Test này được đặt là không chạy trên “{{name}}”.',
+    missing: 'Chưa có giá trị: {{names}}',
+    addMissing: 'Thêm giá trị',
+    missingTitle: 'Giá trị còn thiếu',
+    valueOf: 'Giá trị của {{name}}',
+    saveToTest: 'Lưu vào test',
+    saveToEnvironment: 'Lưu vào môi trường',
     fixStep: 'Sửa bước lỗi…',
     openResult: 'Xem đầy đủ',
     otherTests: '{{count}} test khác',

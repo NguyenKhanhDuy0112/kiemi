@@ -1,3 +1,4 @@
+import type { TestCase } from '@kiemi/schema';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -7,6 +8,8 @@ import { VariablesTab } from '../editor/editor-tabs';
 import { EffectiveVariables } from '../editor/effective-variables';
 import { useCurrentEnvironment } from '../environments/current-environment';
 import { SecretsEditor } from '../environments/secrets-editor';
+import { MissingValuesForm } from './missing-values-form';
+import { useMissingValues } from './use-missing-values';
 
 /** Secrets of the environment picked on the top bar, added without leaving the Studio. */
 function CurrentSecrets() {
@@ -42,14 +45,20 @@ function CurrentSecrets() {
   );
 }
 
+function Missing({ doc }: { doc: TestCase }) {
+  return <MissingValuesForm missing={useMissingValues(doc)} />;
+}
+
 /** "Biến và bí mật" in the work panel: of the test, of the environment, then what wins [K-06]. */
 export function VariablesPanel() {
-  const testId = useEditorStore((s) => s.doc?.id);
+  const doc = useEditorStore((s) => s.doc);
+  if (!doc) return null;
   return (
     <div className="flex flex-col gap-4 p-3">
+      <Missing doc={doc} />
       <VariablesTab />
       <CurrentSecrets />
-      {testId && <EffectiveVariables testCaseId={testId} />}
+      <EffectiveVariables testCaseId={doc.id} />
     </div>
   );
 }

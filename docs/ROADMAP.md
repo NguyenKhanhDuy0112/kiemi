@@ -247,7 +247,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M19-04a** Công thức tại chỗ: ƒx ở ô giá trị, chèn biến/công thức không phải gõ `{{ }}` [P-11]
 - [x] **M19-04b** Bảng Công thức: tạo mới, chạy thử từng bước, nơi dùng [P-11]
 - [x] **M19-05a** Chạy thử và xem kết quả ngay trong Studio [K-06]
-- [ ] **M19-05b** Đổi môi trường (cảnh báo/chặn Production), thêm biến/bí mật còn thiếu [K-06, O-03, W-10]
+- [x] **M19-05b** Đổi môi trường (cảnh báo/chặn Production), thêm biến/bí mật còn thiếu [K-06, O-03, W-10]
 
 ## M20 — Studio: ghi và kiểm tra khi ghi (K-07)
 > Thứ tự theo phụ thuộc, làm từ trên xuống. M20-01 đã chuyển lên M18; task 08/09 chỉnh lại theo kết quả spike. Hết M20 = ghi được một test thật có đủ kiểm tra và công thức trên app mới.
