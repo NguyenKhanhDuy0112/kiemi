@@ -1,20 +1,29 @@
 import { secretRef, suggestSecretName } from '@kiemi/recorder/pure';
 import { Button } from '@renderer/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@renderer/components/ui/dropdown-menu';
 import { Input } from '@renderer/components/ui/input';
 import { errorMessage } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
-import { useMutation } from '@tanstack/react-query';
-import { Check, KeyRound, Lightbulb, X } from 'lucide-react';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { Check, ChevronDown, KeyRound, Lightbulb, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { findStep, updateStep } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
-import { type PasswordPrompt, useRecordStore } from './record-store';
+import { type PasswordPrompt, useRecordStore } from '../record/record-store';
 
-/** Under the editor header while recording: suggested checks and passwords [M-01, K-05]. */
-export function RecordPanel({ testId }: { testId: string }) {
+/**
+ * Top of the work panel while recording: what needs the tester's answer — suggested checks and
+ * typed passwords [M-01, K-05]. Also speaks for what happens in the browser.
+ */
+export function RecordNotices({ testId }: { testId: string }) {
   const tx = useTx();
   const rec = useRecordStore();
 
@@ -52,7 +61,8 @@ export function RecordPanel({ testId }: { testId: string }) {
     <section
       aria-live="polite"
       aria-label={tx('ui.record.suggestTitle')}
-      className="flex flex-col gap-2 border-b bg-info-soft px-4 py-2 text-sm"
+      data-testid="record-notices"
+      className="flex max-h-[45%] shrink-0 flex-col gap-2 overflow-auto border-b bg-info-soft px-3 py-2 text-sm"
     >
       {rec.prefixFailed && (
         <p role="alert" className="text-warning-text">
@@ -109,18 +119,26 @@ function PasswordRow({
   const doc = useEditorStore((s) => s.doc);
   const [name, setName] = useState(() => suggestSecretName(prompt.target));
   const setSecret = useMutation(trpc.environments.setSecret.mutationOptions());
+  const env = useQuery({
+    ...trpc.environments.get.queryOptions({ id: environmentId ?? '' }),
+    enabled: !!environmentId,
+  });
+  const existing = env.data?.secrets ?? [];
   const drop = useRecordStore((s) => s.dropPassword);
   const stepNo = doc ? doc.steps.findIndex((s) => s.id === prompt.stepId) + 1 : 0;
+
+  const use = (secret: string) =>
+    useEditorStore.getState().apply((d) => {
+      const step = findStep(d, prompt.stepId);
+      if (!step) return d;
+      return updateStep(d, prompt.stepId, { params: { ...step.params, value: secretRef(secret) } });
+    });
 
   const save = async () => {
     if (!environmentId) return;
     try {
       await setSecret.mutateAsync({ id: environmentId, name, value: prompt.value });
-      useEditorStore.getState().apply((d) => {
-        const step = findStep(d, prompt.stepId);
-        if (!step) return d;
-        return updateStep(d, prompt.stepId, { params: { ...step.params, value: secretRef(name) } });
-      });
+      use(name);
       toast.success(tx('ui.record.secretSaved', { name }));
       drop(prompt.stepId);
     } catch (err) {
@@ -150,6 +168,28 @@ function PasswordRow({
           >
             {tx('ui.record.saveSecret')}
           </Button>
+          {existing.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="sm" variant="outline">
+                  {tx('ui.record.useSecret')} <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {existing.map((s) => (
+                  <DropdownMenuItem
+                    key={s.name}
+                    onSelect={() => {
+                      use(s.name);
+                      drop(prompt.stepId);
+                    }}
+                  >
+                    {s.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </>
       ) : (
         <span className="text-muted-foreground">{tx('ui.record.noEnvForSecret')}</span>

@@ -26,7 +26,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { useRecordStore } from './record-store';
+import { useRecordStore } from '../record/record-store';
 
 const NO_LOGIN = '__none__';
 
@@ -39,8 +39,8 @@ function lastUrl(doc: TestCase): string {
   return '';
 }
 
-/** "Ghi lại" in the editor header [K-01, K-04, F-02]; see `RecordControls` while recording. */
-export function RecordButton({
+/** "Ghi lại" in the editor header [K-01, K-04, F-02]; `RecordControls` takes over while recording. */
+export function RecordStartButton({
   testId,
   doc,
   selectedId,

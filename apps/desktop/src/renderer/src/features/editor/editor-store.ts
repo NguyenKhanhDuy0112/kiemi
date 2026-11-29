@@ -14,6 +14,7 @@ export type StudioPanel =
   | 'elements'
   | 'formulas'
   | 'environments'
+  | 'recordLog'
   | 'quality';
 
 interface EditorState {

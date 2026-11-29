@@ -10,11 +10,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useCurrentEnvironment } from '../environments/current-environment';
 import { EditorTour } from '../onboarding/tour';
-import { RecordButton } from '../record/record-button';
-import { RecordPanel } from '../record/record-panel';
 import { EditorRunButton } from '../run/editor-run-button';
 import { EnvironmentNotices } from '../studio/environment-notices';
 import { RecordControls, useRecordingHere } from '../studio/record-controls';
+import { RecordStartButton } from '../studio/record-start-button';
 import { StudioRunBar } from '../studio/run-bar';
 import { AddButtons } from '../studio/step-list-footer';
 import { StudioHeader } from '../studio/studio-header';
@@ -289,7 +288,7 @@ export function EditorScreen({ testId }: { testId: string }) {
             ) : (
               <>
                 <span data-tour="record" className="inline-flex">
-                  <RecordButton
+                  <RecordStartButton
                     testId={testId}
                     doc={doc}
                     selectedId={selectedId}
@@ -310,7 +309,6 @@ export function EditorScreen({ testId }: { testId: string }) {
           </StudioHeader>
           <EnvironmentNotices doc={doc} />
           <StudioRunBar testId={testId} />
-          <RecordPanel testId={testId} />
           {lockedBy && (
             <div
               role="status"

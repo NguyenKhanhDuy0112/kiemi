@@ -4,6 +4,7 @@ import { trpcClient } from '@renderer/lib/trpc';
 import { create } from 'zustand';
 import { useEditorStore } from '../editor/editor-store';
 import { applyRecordChanges, followEdit, newTrack, type RecordTrack } from './apply-changes';
+import { appendLog, type LogEntry, logChanges } from './record-log';
 
 export type RecordState = 'idle' | 'starting' | 'recording' | 'error';
 
@@ -33,6 +34,10 @@ interface RecordStore {
   track: RecordTrack;
   paused: boolean;
   suggestions: Suggestion[];
+  /** "Nhật ký ghi": kept after stopping, until the next recording. */
+  log: LogEntry[];
+  /** Steps typed into password fields: masked in the log. */
+  secretIds: ReadonlySet<string>;
   passwords: PasswordPrompt[];
   prefixFailed: boolean;
   download: number | null;
@@ -110,7 +115,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         else passwords.push(p);
       }
     }
-    set({ track, passwords });
+    const secretIds = new Set([...s.secretIds, ...passwords.map((p) => p.stepId)]);
+    set({ track, passwords, secretIds, log: logChanges(s.log, changes, secretIds, Date.now()) });
   };
 
   // Anything else that changes the open test is the tester: those steps are theirs now.
@@ -133,6 +139,9 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     set({ state: 'idle', recordingId: null });
   };
 
+  const note = (type: 'started' | 'paused' | 'resumed' | 'stopped') =>
+    set({ log: appendLog(get().log, { at: Date.now(), type }) });
+
   const follow = (recordingId: string) => {
     unsubscribe?.();
     const sub = trpcClient.recorder.events.subscribe(
@@ -143,6 +152,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
           switch (e.type) {
             case 'status':
               if (e.state === 'recording') {
+                if (get().mode === 'record') note('started');
                 set({
                   state: 'recording',
                   download: null,
@@ -155,6 +165,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
                 ready?.resolve();
               } else if (e.state === 'stopped') {
                 const count = get().track.recorded.length;
+                if (get().mode === 'record') note('stopped');
                 if (get().mode === 'record') get().onNotice?.({ kind: 'stopped', count });
                 useEditorStore.getState().releaseHistory();
                 set({ state: 'idle', recordingId: null, suggestions: [] });
@@ -163,6 +174,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
               return;
             case 'paused':
               set({ paused: e.paused });
+              note(e.paused ? 'paused' : 'resumed');
               return;
             case 'download':
               set({ download: e.percent });
@@ -177,6 +189,7 @@ export const useRecordStore = create<RecordStore>((set, get) => {
               void get().stop();
               return;
             case 'loginSaved':
+              set({ log: appendLog(get().log, { at: Date.now(), type: 'login', name: e.name }) });
               get().onNotice?.({ kind: 'loginSaved', name: e.name });
               return;
             default:
@@ -218,6 +231,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
     track: newTrack(null),
     paused: false,
     suggestions: [],
+    log: [],
+    secretIds: new Set(),
     passwords: [],
     prefixFailed: false,
     download: null,
@@ -235,6 +250,8 @@ export const useRecordStore = create<RecordStore>((set, get) => {
         track: newTrack(anchorId),
         paused: false,
         suggestions: [],
+        // A Pick-only browser does not wipe the log of the last recording.
+        ...(o.mode === 'record' ? { log: [], secretIds: new Set<string>() } : {}),
         passwords: [],
         prefixFailed: false,
         download: null,

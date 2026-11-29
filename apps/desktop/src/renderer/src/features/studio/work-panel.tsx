@@ -19,6 +19,7 @@ import {
   History,
   ListChecks,
   Monitor,
+  ScrollText,
   ShieldCheck,
   Sigma,
   SquarePen,
@@ -37,6 +38,8 @@ import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
 import { FormulasPanel } from './formulas-panel';
+import { RecordLogPanel } from './record-log-panel';
+import { RecordNotices } from './record-notices';
 import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
@@ -47,6 +50,7 @@ const PANELS = [
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
+  { panel: 'recordLog', icon: ScrollText, title: 'ui.record.log.title' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
 ] as const satisfies readonly { panel: StudioPanel; icon: unknown; title: string }[];
 
@@ -142,6 +146,7 @@ export function WorkPanel({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      <RecordNotices testId={testId} />
       <div className="min-h-0 flex-1 overflow-auto">
         {panel === 'step' && (
           <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} onRunFrom={onRunFrom} />
@@ -157,6 +162,7 @@ export function WorkPanel({
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
+        {panel === 'recordLog' && <RecordLogPanel doc={doc} />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}
       </div>
       <HistoryDialog testId={testId} doc={doc} open={history} onOpenChange={setHistory} />
