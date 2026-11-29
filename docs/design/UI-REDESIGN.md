@@ -50,6 +50,13 @@ Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn gi�
 - Giao diện tối (U-11) **chưa thiết kế**: M17-03.
 - Tương phản AA (U-13) phải có test; các mã màu trên chưa được đo.
 
+### Không vỡ bố cục (yêu cầu chủ dự án 2026-11-29)
+App cho thu cửa sổ đến **960×600** (`main/window-options.ts`). Mọi màn phải dùng được ở 1440×900, 1280×800 và 960×600:
+- Dưới 1440: ẩn cột trình duyệt minh họa. Bảng làm việc 470 → 430 → 360px. Dưới 1200: lệnh phụ ở thanh trên gom vào "⋯", nút môi trường chỉ còn tên.
+- Tên và đường dẫn dài cắt bằng "…"; nhóm nút xuống hàng; bảng rộng cuộn ngang **trong khung của nó**.
+- **Nút chính của bảng làm việc dính ở đáy** (luôn thấy).
+- Mỗi mockup có nút chọn cỡ cửa sổ. Sửa mockup xong chạy `node scripts/check-mockups.mjs` (0 lỗi mới được commit). Khi code (M18+) phải kiểm tra app thật ở 960×600.
+
 ## 4. Chuyển động của bước test [U-27] (xem `Studio.dc.html`)
 | Tình huống | Hiệu ứng | Thời lượng |
 |---|---|---|
@@ -86,7 +93,7 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 - **Kỳ vọng độc lập:** tính từ giá trị lưu lúc thao tác và quy tắc tester nhập; app không tự điền quy tắc theo số trên trang đang kiểm tra.
 - **Mockup luồng ghi (M17-02b, duyệt 2026-11-29):** `RecordChecks` (mọi loại kiểm tra, form theo tham số thật, thử ngay), `RecordValues` (lưu giá trị/bảng, ƒx, tạo công thức, nơi dùng, biến/bí mật, thành dữ liệu), `RecordStates` (tạm dừng, ghi chèn, mật khẩu, popup, hộp thoại/tab, gợi ý, lỗi, mất trình duyệt, dừng ghi), `RecorderBar` (thanh nổi). Dải tối trên cùng chỉ để chọn tình huống, không thuộc app. Form trong `RecordChecks` là rút gọn: app thật tự sinh đủ tham số từ registry.
 - Mockup luồng ghi có 2 điều **chưa có trong SPEC**, phải chốt riêng trước khi code: hỏi "luôn tự đóng popup" ngay lúc ghi (nối W-09 vào bộ ghi); khi thử ngay lỗi, cho chọn "web sai / kỳ vọng sai / trang chưa xong".
-- **Mockup Studio còn lại (M17-02c, chờ duyệt):** `StudioEdit` (chi tiết bước + Nâng cao, Thêm bước đủ 84 thao tác, khối lặp, dọn dẹp, bước chung, rỗng, sửa trùng), `StudioData` (lưới, cây, tổ hợp, theo môi trường, biến hiệu lực, phiên/tab/đăng nhập, giới hạn môi trường, phần tử), `StudioAssist` (biểu mẫu, đọc từ trang, sinh test, trợ lý, dữ liệu sẽ gửi, nhật ký ghi), `StudioQuality` (menu Công cụ, lịch sử, tag/nhãn, chất lượng, xuất), `StudioRun` (tùy chọn, thiếu bí mật, Production, tải trình duyệt, đang chạy, tạm dừng, các kiểu lỗi và sửa, phạm vi sửa, chạy xong).
+- **Mockup Studio còn lại (M17-02c, duyệt 2026-11-29):** `StudioEdit` (chi tiết bước + Nâng cao, Thêm bước đủ 84 thao tác, khối lặp, dọn dẹp, bước chung, rỗng, sửa trùng), `StudioData` (lưới, cây, tổ hợp, theo môi trường, biến hiệu lực, phiên/tab/đăng nhập, giới hạn môi trường, phần tử), `StudioAssist` (biểu mẫu, đọc từ trang, sinh test, trợ lý, dữ liệu sẽ gửi, nhật ký ghi), `StudioQuality` (menu Công cụ, lịch sử, tag/nhãn, chất lượng, xuất), `StudioRun` (tùy chọn, thiếu bí mật, Production, tải trình duyệt, đang chạy, tạm dừng, các kiểu lỗi và sửa, phạm vi sửa, chạy xong).
 - Khi soạn, Studio không có cột trình duyệt; Dữ liệu nới bảng làm việc rộng 720px. Bảng làm việc có nút chính thì nút "Chạy thử" ở thanh trên thành nút thường.
 - "Nhật ký ghi" là phần **mới** (K-06 đã liệt kê; app hiện chưa có).
 - M20-01 khảo sát bộ ghi (làm sớm, đầu M18).

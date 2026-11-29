@@ -21,12 +21,14 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
 </style>
 </helmet>
-<div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column">
-<div role="group" aria-label="Chỉ có trong mockup: chọn tình huống" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 12px;background:#2B332F;color:#fff;overflow:auto;font-family:'Be Vietnam Pro',system-ui,sans-serif">
-  <span style="font-size:13px;white-space:nowrap">Chỉ có trong mockup · chọn tình huống:</span>
-  <sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 10px;border:1px solid #8FA398;border-radius:6px;background:{{ sc.bg }};color:{{ sc.fg }};font-size:13px;white-space:nowrap">{{ sc.label }}</button></sc-for>
+<div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column;background:#7C8780">
+<div data-mockbar="1" role="group" aria-label="Chỉ có trong mockup" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2B332F;color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif">
+  <span style="font-size:12px;white-space:nowrap">Mockup</span>
+  <div style="display:flex;gap:6px;min-width:0;flex-grow:1;overflow-x:auto"><sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ sc.bg }};color:{{ sc.fg }}">{{ sc.label }}</button></sc-for></div>
+  <span style="font-size:12px;white-space:nowrap;padding-left:8px;border-left:1px solid #8FA398">Cỡ cửa sổ</span>
+  <sc-for list="{{ sizes }}" as="z"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="height:30px;padding:0 9px;flex-shrink:0;border:1px solid #8FA398;border-radius:6px;font-size:13px;white-space:nowrap;background:{{ z.bg }};color:{{ z.fg }}">{{ z.label }}</button></sc-for>
 </div>
-<div style="width:1440px;height:900px;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="width:{{ win.w }};height:{{ win.h }};flex-shrink:0;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
   <nav aria-label="Điều hướng" style="width:64px;flex-shrink:0;box-sizing:border-box;background:#EEF7F0;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
     <svg width="36" height="36" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
     <div style="margin-top:10px;width:52px;padding:8px 0;border-radius:8px;background:#D2ECD9;font-size:12px;font-weight:600;text-align:center">Test</div>
@@ -37,14 +39,14 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
   </nav>
   <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
     <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D8E8DD">
-      <div style="min-width:0"><div style="font-size:12px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
-      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;border-color:{{ env.line }};background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">Môi trường: {{ env.name }} ▾</button>
+      <div style="min-width:0;flex-shrink:1;overflow:hidden"><div style="font-size:12px;color:#4D6356;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Giỏ hàng và mã giảm giá</h1></div>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;border-color:{{ env.line }};background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">{{ win.envPrefix }}{{ env.name }} ▾</button>
       <span style="flex-grow:1"></span>
-      <button type="button" aria-label="Hoàn tác (⌘Z)" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">↶</button><button type="button" aria-label="Làm lại (⌘⇧Z)" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">↷</button>
+      <sc-if value="{{ win.roomy }}"><button type="button" aria-label="Hoàn tác (⌘Z)" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">↶</button><button type="button" aria-label="Làm lại (⌘⇧Z)" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">↷</button></sc-if>
       <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">Lưu</button>
       <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff"><span style="color:#9B2C34">●</span> Ghi</button>
-      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">Trợ lý ⌘J</button>
-      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;background:{{ run.bg }};border-color:{{ run.line }};font-weight:600">▶ Chạy thử ▾</button>
+      <sc-if value="{{ win.roomy }}"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap">Trợ lý ⌘J</button></sc-if><sc-if value="{{ win.tight }}"><button type="button" aria-label="Thêm lệnh: hoàn tác, làm lại, trợ lý" style="height:34px;padding:0 12px;flex-shrink:0;border:1px solid #C3DACB;border-radius:7px;background:#fff">⋯</button></sc-if>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;white-space:nowrap;background:{{ run.bg }};border-color:{{ run.line }};font-weight:600">▶ Chạy thử ▾</button>
     </header>
     <div style="height:2px;flex-shrink:0;background:#E8F1EB"><div style="height:2px;width:{{ progress }};background:#2F7A4F;transition:width .5s"></div></div>
     
@@ -69,10 +71,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
     <sc-if value="{{ s.time }}"><span style="flex-shrink:0;font-size:13px;color:#4D6356">{{ s.time }}</span></sc-if>
   </button>
 </sc-for></div>
-        <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #D8E8DD;background:#F7FBF8">
-  <button type="button" onClick="{{ goAdd }}" style="flex-grow:1;height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;font-weight:600">Thêm bước ( / )</button>
-  <button type="button" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Thêm kiểm tra</button>
-  <button type="button" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Giá trị đã lưu</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid #D8E8DD;background:#F7FBF8">
+  <button type="button" onClick="{{ goAdd }}" style="flex-grow:1;min-height:40px;padding:6px 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;font-weight:600">Thêm bước ( / )</button>
+  <button type="button" style="min-height:40px;padding:6px 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Thêm kiểm tra</button>
+  <button type="button" style="min-height:40px;padding:6px 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Giá trị đã lưu</button>
 </div>
       </section>
       <aside aria-label="Bảng làm việc" style="width:{{ panelW }};flex-shrink:0;box-sizing:border-box;overflow:auto;padding:16px;background:#F7FBF8;display:flex;flex-direction:column;gap:12px">
@@ -80,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 <h2 style="margin:0;font-size:15px">Lịch sử phiên bản</h2><div style="font-size:13px;color:#4D6356">Chọn bản cũ để xem khác gì so với bản hiện tại. Khi khôi phục, bản hiện tại thành một bản trong lịch sử.</div>
 <div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ versions }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid #C3DACB;border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
 <div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><span style="color:#1E6B43">Thêm</span> bước 8: Kiểm tra “Tổng thanh toán”</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><span style="color:#5F4500">Sửa</span> bước 5: giá trị “GIAM10” → ‹mã giảm giá›</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><span style="color:#9B2C34">Xóa</span> bước: Chờ cố định 3 giây</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><span style="color:#256B43">Đổi chỗ</span> bước 6 và 7</span><span style="text-align:right"></span></div></div>
-<button type="button" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Khôi phục bản này</button><div style="font-size:13px;color:#4D6356">Giữ tối đa 30 bản.</div>
+<button type="button" style="min-height:40px;padding:6px 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 4px #F7FBF8;flex-shrink:0">Khôi phục bản này</button><div style="font-size:13px;color:#4D6356">Giữ tối đa 30 bản.</div>
 </sc-if>
 <sc-if value="{{ is_nohistory }}">
 <h2 style="margin:0;font-size:15px">Lịch sử phiên bản</h2><div>Chưa có bản cũ nào. Mỗi lần lưu có thay đổi sẽ giữ lại bản trước.</div>
@@ -130,6 +132,16 @@ class Component extends DCLogic {
       versions: chipList(this, 'ver', ['Hôm nay 14:05 · 7 bước', 'Hôm qua 09:12 · 6 bước', '25/11 · 5 bước']), techniques: chipList(this, 'tech', ['Chưa gắn', 'Phân vùng', 'Giá trị biên', 'Bảng quyết định', 'Chuyển trạng thái', 'Use case', 'Pairwise', 'Đoán lỗi', 'Khám phá']), qualities: chipList(this, 'qual', ['Chưa gắn', 'Chức năng', 'Bảo mật', 'Tương tác', 'Tin cậy', 'Tương thích', 'Hiệu năng'], 1) });
   }
 }
+const SIZES = [['1440 × 900', 1440, 900], ['1280 × 800', 1280, 800], ['960 × 600 (nhỏ nhất)', 960, 600]];
+const baseVals = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const v = baseVals.call(this); const i = this.state.win || 0; const W = SIZES[i][1];
+  v.win = { w: W + 'px', h: SIZES[i][2] + 'px', wide: W >= 1440, roomy: W >= 1200, tight: W < 1200, envPrefix: W >= 1200 ? 'Môi trường: ' : '', panel: W >= 1440 ? '470px' : (W >= 1200 ? '430px' : '360px') };
+  if (v.panelW && W < 1440) v.panelW = v.panelW === '720px' ? (W >= 1200 ? '640px' : '560px') : (W >= 1200 ? '440px' : '370px');
+  if (v.showBrowser !== undefined) v.showBrowser = v.showBrowser && v.win.wide;
+  v.sizes = SIZES.map((z, j) => ({ label: z[0], on: i === j, bg: i === j ? '#BDE3CA' : 'transparent', fg: i === j ? '#1C2B22' : '#FFFFFF', pick: () => this.setState({ win: j }) }));
+  return v;
+};
 </script>
 </body>
 </html>
