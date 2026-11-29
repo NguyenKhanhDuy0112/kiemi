@@ -21,9 +21,11 @@ export type View =
   | 'elements'
   | 'library'
   | 'results'
+  | 'planning'
   | 'settings';
 export type LibraryTabKey = 'elements' | 'steps' | 'formulas' | 'forms' | 'popups';
 export type ResultsTab = 'overview' | 'history' | 'compare';
+export type PlanningTab = 'plans' | 'manual' | 'coverage';
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 interface AppState {
@@ -38,6 +40,8 @@ interface AppState {
   libraryTab: LibraryTabKey;
   /** Tab shown on the Results page [U-20]. */
   resultsTab: ResultsTab;
+  /** Tab shown on the Planning page [U-20]. */
+  planningTab: PlanningTab;
   /** Assistant chat panel [AI-13]. */
   aiOpen: boolean;
   /** Recent and pinned projects [O-08]. */
@@ -53,6 +57,8 @@ interface AppState {
   openRun(id: string | null): void;
   setPaletteOpen(open: boolean): void;
   /** Opens the Library page on a tab. */
+  openPlanning(tab: PlanningTab): void;
+  setPlanningTab(tab: PlanningTab): void;
   openResults(tab: ResultsTab): void;
   setResultsTab(tab: ResultsTab): void;
   openLibrary(tab: LibraryTabKey): void;
@@ -79,6 +85,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   paletteOpen: false,
   libraryTab: 'elements',
   resultsTab: 'overview',
+  planningTab: 'plans',
   aiOpen: false,
   projectPrefs: loadPrefs(),
   pendingRecord: null,
@@ -98,6 +105,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   openTest: (openTestId) => set({ openTestId, view: 'tests', openRunId: null }),
   openRun: (openRunId) => set({ openRunId }),
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  openPlanning: (planningTab) => set({ planningTab, view: 'planning', openRunId: null }),
+  setPlanningTab: (planningTab) => set({ planningTab }),
   openResults: (resultsTab) => set({ resultsTab, view: 'results', openRunId: null }),
   setResultsTab: (resultsTab) => set({ resultsTab }),
   openLibrary: (libraryTab) => set({ libraryTab, view: 'library', openRunId: null }),

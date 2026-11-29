@@ -4,6 +4,7 @@ import type { viUi } from './vi-ui';
 /** English UI strings. Must have exactly the same keys as `vi-ui.ts`. */
 export const enUi = {
   nav: {
+    planning: 'Planning',
     results: 'Results',
     tests: 'Tests',
     dashboard: 'Overview',
@@ -464,6 +465,10 @@ export const enUi = {
       summary: '{{passed}}/{{total}} cells passed',
       close: 'Close',
     },
+  },
+  planning: {
+    tabs: 'Planning sections',
+    tab: { plans: 'Test plans', manual: 'Manual cases', coverage: 'Coverage' },
   },
   results: {
     tabs: 'Results sections',

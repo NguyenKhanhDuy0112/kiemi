@@ -32,6 +32,7 @@ import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
 import {
   BarChart3,
+  CalendarCheck,
   ChevronsUpDown,
   ClipboardCheck,
   ClipboardList,
@@ -61,6 +62,7 @@ import { toast } from 'sonner';
 const NAV: { view: View; icon: typeof FileText }[] = [
   { view: 'tests', icon: FileText },
   { view: 'results', icon: BarChart3 },
+  { view: 'planning', icon: CalendarCheck },
   { view: 'dashboard', icon: LayoutDashboard },
   { view: 'history', icon: History },
   { view: 'environments', icon: Globe },

@@ -300,7 +300,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M22-01** Cây test dạng bảng: chuột phải, kéo thả, đổi tên tại chỗ (xác định có cần cột thứ tự trong DB) [U-21]
 - [x] **M22-02** Màn Test: Tạo mới ▾, bộ test, trạng thái dùng chung, Phân quyền [U-20, U-23]
 - [x] **M22-03** Kết quả (Tổng quan, Lịch sử, So sánh) [U-20]
-- [ ] **M22-04** Kế hoạch (Đợt test, Case thủ công, Độ phủ) [U-20]
+- [x] **M22-04** Kế hoạch (Đợt test, Case thủ công, Độ phủ) [U-20]
 - [ ] **M22-05** Cài đặt 6 nhóm (gồm Môi trường) [U-20]
 - [ ] **M22-06** Gỡ mục sidebar và màn cũ đã có chỗ thay thế; ⌘K tới mọi màn [U-01, U-20]
 - [ ] **M22-07** Màn và hộp thoại còn lại: ma trận phân quyền, xung đột thư mục dự án + nhập secret thiếu, mở/nhập/xuất dự án, thông báo cập nhật, cấu hình môi trường (HTTP auth, chứng chỉ, CSDL, popup) [U-24]

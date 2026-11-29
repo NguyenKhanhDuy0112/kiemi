@@ -4,6 +4,7 @@
  */
 export const viUi = {
   nav: {
+    planning: 'Kế hoạch',
     results: 'Kết quả',
     tests: 'Test',
     dashboard: 'Tổng quan',
@@ -463,6 +464,10 @@ export const viUi = {
       summary: 'Đạt {{passed}}/{{total}} ô',
       close: 'Đóng',
     },
+  },
+  planning: {
+    tabs: 'Các mục của Kế hoạch',
+    tab: { plans: 'Đợt test', manual: 'Case thủ công', coverage: 'Độ phủ' },
   },
   results: {
     tabs: 'Các mục của Kết quả',
