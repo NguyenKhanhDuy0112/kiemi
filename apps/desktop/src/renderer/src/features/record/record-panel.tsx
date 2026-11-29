@@ -6,14 +6,14 @@ import { useAppStore } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useMutation } from '@tanstack/react-query';
-import { Check, KeyRound, Lightbulb, Loader2, Square, X } from 'lucide-react';
+import { Check, KeyRound, Lightbulb, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { findStep, updateStep } from '../editor/doc-model';
 import { useEditorStore } from '../editor/editor-store';
 import { type PasswordPrompt, useRecordStore } from './record-store';
 
-/** Live recording bar under the editor header: status, suggested checks, passwords [K-01, M-01, K-05]. */
+/** Under the editor header while recording: suggested checks and passwords [M-01, K-05]. */
 export function RecordPanel({ testId }: { testId: string }) {
   const tx = useTx();
   const rec = useRecordStore();
@@ -46,36 +46,14 @@ export function RecordPanel({ testId }: { testId: string }) {
   }, [rec.state, rec.error, rec.testId, testId, tx]);
 
   if (rec.testId !== testId || rec.mode !== 'record' || !rec.recordingId) return null;
+  if (!rec.prefixFailed && !rec.passwords.length && !rec.suggestions.length) return null;
 
   return (
     <section
       aria-live="polite"
-      aria-label={tx('ui.record.recording')}
+      aria-label={tx('ui.record.suggestTitle')}
       className="flex flex-col gap-2 border-b bg-info-soft px-4 py-2 text-sm"
     >
-      <div className="flex items-center gap-2">
-        {rec.state === 'starting' ? (
-          <>
-            <Loader2 className="size-4 animate-spin text-brand" />
-            <span>
-              {rec.download !== null
-                ? tx('ui.record.download', { percent: Math.round(rec.download) })
-                : tx('ui.record.starting')}
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="rec-dot size-2.5 rounded-full bg-fail" aria-hidden />
-            <strong>{tx('ui.record.recording')}</strong>
-            <span className="text-muted-foreground">
-              · {tx('ui.record.newSteps', { count: rec.track.recorded.length })}
-            </span>
-          </>
-        )}
-        <Button size="sm" variant="destructive" className="ml-auto" onClick={() => void rec.stop()}>
-          <Square /> {tx('ui.record.stop')}
-        </Button>
-      </div>
       {rec.prefixFailed && (
         <p role="alert" className="text-warning-text">
           {tx('ui.record.prefixFailed')}

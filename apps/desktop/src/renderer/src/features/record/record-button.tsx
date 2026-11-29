@@ -23,7 +23,7 @@ import { useAppStore } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
-import { Loader2, Square, Video } from 'lucide-react';
+import { Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useRecordStore } from './record-store';
@@ -39,7 +39,7 @@ function lastUrl(doc: TestCase): string {
   return '';
 }
 
-/** "Ghi lại" in the editor header [K-01, K-04, F-02]; turns into "Dừng ghi" while recording. */
+/** "Ghi lại" in the editor header [K-01, K-04, F-02]; see `RecordControls` while recording. */
 export function RecordButton({
   testId,
   doc,
@@ -62,7 +62,6 @@ export function RecordButton({
     ...trpc.savedLogins.list.queryOptions({ projectId: projectId ?? '' }),
     enabled: !!projectId && open,
   });
-  const busy = rec.testId === testId && rec.mode === 'record' && rec.recordingId !== null;
   const selectedIndex = selectedId ? doc.steps.findIndex((s) => s.id === selectedId) : -1;
   const pending = useAppStore((s) => s.pendingRecord);
 
@@ -80,15 +79,6 @@ export function RecordButton({
       }
     })();
   }, [pending, testId]);
-
-  if (busy) {
-    return (
-      <Button size="sm" variant="destructive" onClick={() => void rec.stop()}>
-        {rec.state === 'starting' ? <Loader2 className="animate-spin" /> : <Square />}{' '}
-        {tx('ui.record.stop')}
-      </Button>
-    );
-  }
 
   const begin = async () => {
     setOpen(false);

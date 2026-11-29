@@ -21,7 +21,7 @@ import { useT } from '@renderer/i18n/use-t';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import { EyeOff, GripVertical } from 'lucide-react';
-import { Fragment, memo, useMemo } from 'react';
+import { Fragment, memo, useEffect, useMemo, useRef } from 'react';
 import { useRecordStore } from '../record/record-store';
 import { useRunStore } from '../run/run-store';
 import { StatusIcon, useStepResult } from '../run/step-status';
@@ -207,6 +207,13 @@ export const StepTable = memo(function StepTable({
   const waiting = useRecordStore(
     (s) => s.state === 'recording' && s.mode === 'record' && s.testId === testId,
   );
+  const paused = useRecordStore((s) => s.paused);
+  // Keeps the row being recorded in view in a long test.
+  const tail = useRef<HTMLDivElement>(null);
+  const recordedCount = useRecordStore((s) => s.track.recorded.length);
+  useEffect(() => {
+    if (waiting && recordedCount > 0) tail.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [waiting, recordedCount]);
   // Same ids → same array, so the sortable context does not re-render every row.
   const idKey = rows.map((r) => r.step.id).join('\n');
   // biome-ignore lint/correctness/useExhaustiveDependencies: `idKey` stands for the ids in order.
@@ -233,8 +240,9 @@ export const StepTable = memo(function StepTable({
               <StepRow row={row} sharedNames={sharedNames} onChip={onChip} onRunFrom={onRunFrom} />
             </Fragment>
           ))}
-          {waiting && <PendingStep />}
+          {waiting && <PendingStep paused={paused} />}
         </ul>
+        <div ref={tail} />
       </SortableContext>
     </DndContext>
   );

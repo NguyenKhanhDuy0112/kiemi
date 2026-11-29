@@ -1539,6 +1539,11 @@ export const enUi = {
   },
   record: {
     start: 'Record',
+    live: 'Recording',
+    paused: 'Paused',
+    pause: 'Pause',
+    resume: 'Resume',
+    pausedHint: 'Paused — what you do in the browser is not recorded',
     stop: 'Stop recording',
     dialogTitle: 'Record actions',
     dialogText: 'Kiemi opens a browser. Use the page as usual; each action becomes a step.',
