@@ -274,7 +274,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 
 ## M20B — Studio: công cụ còn lại
 - [x] **M20-03a** Biểu mẫu trong Studio: panel `forms` (chọn form, sửa field, lưu), tách phần sửa form dùng chung với màn cũ [K-06, R-01]
-- [ ] **M20-03b** Biểu mẫu trong Studio: đọc từ trang/OpenAPI, catalog thông báo, sinh case [K-06, R-02, R-03, R-04, R-10]
+- [x] **M20-03b** Biểu mẫu trong Studio: đọc từ trang/OpenAPI, catalog thông báo, sinh case [K-06, R-02, R-03, R-04, R-10]
 - [ ] **M20-04a** Trợ lý AI thành panel `assistant` trong bảng làm việc (bỏ cột AI riêng ở Studio); chưa bật thì thiết lập ngay trong panel [U-22]
 - [ ] **M20-04b** Trợ lý tự đính kèm ngữ cảnh trang + bước đang chọn; phím ⌘J và mục trong ⌘K [U-22]
 - [ ] **M20-05a** Lịch sử phiên bản thành panel; nhãn của test trong Studio [K-06, T-05]

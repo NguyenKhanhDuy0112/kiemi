@@ -26,11 +26,11 @@ vi.mock('@renderer/lib/trpc', () => ({
 
 afterEach(cleanup);
 
-function mount(tools: boolean) {
+function mount() {
   return render(
     <I18nextProvider i18n={createI18n('vi')}>
       <QueryClientProvider client={new QueryClient()}>
-        <FormsEditor tools={tools} />
+        <FormsEditor />
       </QueryClientProvider>
     </I18nextProvider>,
   );
@@ -38,19 +38,18 @@ function mount(tools: boolean) {
 
 describe('forms editor in the Studio panel [K-06, R-01]', () => {
   it('lists the project forms, edits one and saves', async () => {
-    mount(false);
+    mount();
     await screen.findByRole('button', { name: 'Đăng ký' });
-    expect(screen.queryByTestId('infer-panel')).toBeNull();
     const save = screen.getAllByRole('button').find((b) => b.textContent === 'Lưu') as HTMLElement;
     expect(save).toHaveProperty('disabled', true);
-    fireEvent.change(screen.getAllByRole('textbox')[0] as HTMLElement, {
+    fireEvent.change(screen.getByLabelText('Tên form'), {
       target: { value: 'Đăng ký mới' },
     });
     await waitFor(() => expect(save).toHaveProperty('disabled', false));
   });
 
-  it('shows the page reader only when tools are on', async () => {
-    mount(true);
+  it('also offers reading forms from a page and the message catalog', async () => {
+    mount();
     await screen.findByTestId('infer-panel');
   });
 });

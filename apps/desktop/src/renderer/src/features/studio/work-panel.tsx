@@ -176,7 +176,7 @@ export function WorkPanel({
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
         {panel === 'forms' && (
           <div className="p-3">
-            <FormsEditor tools={false} />
+            <FormsEditor />
           </div>
         )}
         {panel === 'sessions' && <SessionsTab />}

@@ -18,9 +18,9 @@ import { MessageCatalogEditor } from './message-catalog';
 /**
  * The field specification of each form of the project — type and rules per field — the base for
  * generated validation tests [R-01]. Shared by the "Biểu mẫu" screen and the Studio panel [K-06];
- * `tools` adds reading forms from a page and the message catalog. Layout follows its own width (container query), so the narrow panel stacks the boxes.
+ * Layout follows its own width (container query), so the narrow panel stacks the boxes.
  */
-export function FormsEditor({ tools = true }: { tools?: boolean }) {
+export function FormsEditor() {
   const tx = useTx();
   const qc = useQueryClient();
   const projectId = useAppStore((s) => s.projectId) ?? '';
@@ -72,7 +72,7 @@ export function FormsEditor({ tools = true }: { tools?: boolean }) {
 
   return (
     <div className="@container flex flex-col gap-4" data-testid="forms-editor">
-      {tools && <InferPanel projectId={projectId} onAdd={addInferred} />}
+      <InferPanel projectId={projectId} onAdd={addInferred} />
       <div className="flex flex-wrap items-center gap-2">
         {forms.map((f) => (
           <Button
@@ -177,7 +177,7 @@ export function FormsEditor({ tools = true }: { tools?: boolean }) {
           </div>
         </section>
       )}
-      {tools && <MessageCatalogEditor projectId={projectId} />}
+      <MessageCatalogEditor projectId={projectId} />
       {generating && form && (
         <GenerateDialog projectId={projectId} form={form} onClose={() => setGenerating(false)} />
       )}
