@@ -7,11 +7,11 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17-02b** 🔒 đã vẽ xong, **chờ chủ dự án duyệt** (nhánh `milestone/m17-ui-design`; canvas trang "Mới: ghi test (xanh lá)", khung 2–5). Nếu sửa → vẽ lại; nếu duyệt → tick M17-02b, làm M17-02c 🔒 → M17-02d → M17-03. Thứ tự: M17 → M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
+**M17-02c** 🔒 đã vẽ xong, **chờ chủ dự án duyệt** (nhánh `milestone/m17-ui-design`; canvas trang "Mới: ghi test (xanh lá)", khung 6–10). Nếu duyệt → tick M17-02c, làm M17-02d 🔒 → M17-03. Thứ tự: M17 → M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
 
 ## Lưu ý cho task sau
-- Chuẩn phong cách: `StudioCart`; khung Studio dùng lại ở `Record*.dc.html` (nút đáy danh sách chỉ tô xanh khi bảng bên phải không có nút chính).
-- Chờ chốt khi duyệt: hỏi tự đóng popup lúc ghi, và 3 lựa chọn khi thử ngay lỗi (chưa có trong SPEC → theo CLAUDE.md §2b).
+- M17-02b đã duyệt. Còn chờ chốt riêng (đề xuất K-08 hỏi tự đóng popup lúc ghi, K-09 phân loại khi thử ngay lỗi): chưa thêm vào SPEC.
+- M17-02d: dùng phong cách `StudioCart`/`Studio*.dc.html`; một nút chính mỗi màn. Các dòng PARITY còn `chưa` ở Mockup thuộc M21+ (Chạy, Thư viện, Kế hoạch, Cài đặt…).
 - Bộ ghi hiện chỉ có 4 loại kiểm tra (`recorder/src/events.ts`); bảng K-07 ở cuối `PARITY.md`. Cạm bẫy M1–M16: `docs/progress-archive.md`.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
@@ -107,3 +107,5 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M17-01 | Xong — `docs/design/PARITY.md`: 248 ID (234 có giao diện, 14 nền), 74 file `*.tsx` + thanh nổi, báo cáo, splash → task làm lại | Đã đối chiếu bằng script: không sót ID/file trong phạm vi |
 | 2026-11-29 | M17-02a | Duyệt phong cách `StudioCart`; chốt K-07; sửa U-07/U-12/U-19/K-06; sắp lại M17–M23 (spike M20-01 lên đầu M18, tách M20-08/09, thêm M20B) | Chưa viết code app |
 | 2026-11-29 | M17-02b | Đã vẽ 4 khung luồng ghi (35 loại kiểm tra + giá trị/công thức, tình huống, thanh nổi); bảng K-07 trong PARITY. **Chờ duyệt** | Đã dựng mọi tình huống bằng script, chụp xem một số khung bằng Chrome |
+| 2026-11-29 | M17-02b | Chủ dự án **duyệt** 4 khung luồng ghi | |
+| 2026-11-29 | M17-02c | Đã vẽ 5 khung Studio soạn/chạy; cập nhật cột Mockup của PARITY. **Chờ duyệt** | Dựng các tình huống bằng script, chụp xem một số bằng Chrome |

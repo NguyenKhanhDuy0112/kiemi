@@ -4,7 +4,7 @@
 
 **Cách đọc**
 - **Phạm vi:** ID SPEC đã làm đến hết M16 (gắn ở task ROADMAP), cộng các yêu cầu nền không gắn task (N-02, N-04, U-01 → U-15). Không gồm ID đã bỏ, v1.x và ID mới của v1.3.
-- **Mockup:** `có` = chỗ mới đã xuất hiện trong mockup `Main`/`Studio` (xanh dương, bố cục cũ — phải vẽ lại theo bản đã duyệt `StudioCart` ở M17-02), có thể mới ở mức tổng quát, chưa đủ hộp thoại/rỗng/lỗi/tối. `chưa` = chưa vẽ hoặc chỉ có ở mockup phong cách cũ.
+- **Mockup:** `có` = chỗ mới đã được vẽ, có thể mới ở mức tổng quát, chưa đủ hộp thoại/rỗng/lỗi/tối. Phần Studio (task M19, M20) vẽ theo phong cách đã duyệt ở các khung `Record*`, `RecorderBar`, `Studio{Edit,Data,Assist,Quality,Run}`. Phần còn lại ghi `có` vẫn là mockup cũ `Main` (xanh dương), vẽ lại ở M17-02d. `chưa` = chưa vẽ hoặc chỉ có ở mockup phong cách cũ.
 - **Code:** `chưa` / `xong` / `nền` (không có giao diện). Task làm xong thì đổi `chưa` → `xong` ngay trong commit đó. Dòng ghi 2 task chỉ `xong` khi cả hai xong.
 - **Chỗ hiện tại / Chỗ mới** là chỗ của giao diện chính; hành động và kiểm tra dùng chung form tự sinh từ registry.
 
@@ -66,40 +66,40 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| A-01 | Mở URL | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-02 | Nhập | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-03 | Xóa ô | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-04 | Bấm, bấm đúp, chuột phải | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-05 | Hover | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-06 | Chọn dropdown | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-07 | Tick, radio | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-08 | Chọn ngày | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-09 | Nhấn phím | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-10 | Cuộn | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-11 | Upload file | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-12 | Tải lại, quay lại, tiến tới | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-13 | Tab, popup | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-14 | Hộp thoại trình duyệt | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-15 | Iframe | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-16 | Đổi phiên | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-17 | Xóa cookie/storage | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| A-18 | Chờ cố định (có cảnh báo) | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| A-01 | Mở URL | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-02 | Nhập | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-03 | Xóa ô | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-04 | Bấm, bấm đúp, chuột phải | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-05 | Hover | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-06 | Chọn dropdown | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-07 | Tick, radio | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-08 | Chọn ngày | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-09 | Nhấn phím | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-10 | Cuộn | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-11 | Upload file | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-12 | Tải lại, quay lại, tiến tới | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-13 | Tab, popup | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-14 | Hộp thoại trình duyệt | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-15 | Iframe | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-16 | Đổi phiên | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-17 | Xóa cookie/storage | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| A-18 | Chờ cố định (có cảnh báo) | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 
 ## Kiểm tra (B)
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| B-01 | Hiển thị, tồn tại | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-02 | Trạng thái phần tử | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-03 | Text | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-04 | Giá trị ô | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-05 | So sánh số | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-06 | So sánh ngày | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-07 | Đếm phần tử | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-08 | Bảng theo dòng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-09 | URL, tiêu đề | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-10 | Thông báo | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| B-11 | Kiểm tra cứng/mềm | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| B-01 | Hiển thị, tồn tại | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-02 | Trạng thái phần tử | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-03 | Text | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-04 | Giá trị ô | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-05 | So sánh số | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-06 | So sánh ngày | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-07 | Đếm phần tử | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-08 | Bảng theo dòng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-09 | URL, tiêu đề | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-10 | Thông báo | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| B-11 | Kiểm tra cứng/mềm | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 
 ## Phần tử (C)
 
@@ -118,9 +118,9 @@
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
 | D-01 | Bước chung có tham số | Màn Phần tử → thư viện dùng chung | Thư viện (Bước chung, dùng chéo dự án) | M21-02 | chưa | chưa |
-| D-02 | Chờ đến khi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| D-03 | If/Else | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| D-04 | Lặp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| D-02 | Chờ đến khi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| D-03 | If/Else | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| D-04 | Lặp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | D-05 | Cleanup luôn chạy | Soạn test → bảng bước | Studio → bảng bước | M19-01 | có | chưa |
 | D-06 | Tắt bước, bỏ qua có điều kiện | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
 | D-07 | Timeout từng bước | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
@@ -131,15 +131,15 @@
 |---|---|---|---|---|---|---|
 | E-01 | `{{biến}}` có gợi ý | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | E-02 | Phạm vi biến | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-03 | Dữ liệu Excel/CSV, bảng tay | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
-| E-04 | Lưu giá trị từ trang | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| E-03 | Dữ liệu Excel/CSV, bảng tay | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | chưa |
+| E-04 | Lưu giá trị từ trang | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | E-05 | Sinh dữ liệu | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | E-06 | Biến ngày | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | E-07 | Biểu thức | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | E-08 | Bí mật được che | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | F-01 | Nhiều phiên | Soạn test → tab Phiên, nhãn phiên trên bước | Studio → cột Phiên, chi tiết bước | M19-03 | có | chưa |
 | F-02 | Lưu và dùng lại đăng nhập | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
-| F-03 | Gọi API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| F-03 | Gọi API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | F-04 | Lỗi console/network | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | chưa | chưa |
 
 ## Trình duyệt, chạy, kết quả (G, H, I)
@@ -173,12 +173,12 @@
 | J-06 | Undo/redo | Soạn test → bảng bước | Studio → bảng bước | M19-01 | có | chưa |
 | K-01 | Ghi thao tác | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
 | K-02 | Gộp thao tác thừa | Không có giao diện | — | — | — | nền |
-| K-03 | Thanh công cụ nổi | Thanh nổi trên trình duyệt đang ghi | Thanh nổi giao diện mới | M20-07 | chưa | chưa |
+| K-03 | Thanh công cụ nổi | Thanh nổi trên trình duyệt đang ghi | Thanh nổi giao diện mới | M20-07 | có | chưa |
 | K-04 | Ghi chèn | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
 | K-05 | Mật khẩu → bí mật | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
 | M-01 | Gợi ý kiểm tra khi ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
-| M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | chưa | chưa |
-| M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | chưa | chưa |
+| M-02 | Biến thành dữ liệu | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
+| M-03 | Sinh biến thể từ form | Soạn test → menu ghi (…) | Studio → tab Dữ liệu / Biểu mẫu | M20-02, M20-03 | có | chưa |
 | L-01 | Test mẫu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | chưa | chưa |
 | L-02 | Hướng dẫn lần đầu | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | chưa | chưa |
 | L-03 | 8 bộ test mẫu theo loại | Chào mừng, tour, test mẫu | Giữ chỗ, giao diện mới | M23-01 | chưa | chưa |
@@ -191,8 +191,8 @@
 | O-02 | Ma trận Môi trường × Sản phẩm | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
 | O-03 | Loại và màu môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
 | O-04 | Kế thừa biến, giá trị hiệu lực | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
-| O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | chưa | chưa |
+| O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | chưa |
+| O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
 | O-07 | Tài nguyên dùng chung nhiều cấp | Màn Phần tử → thư viện dùng chung | Thư viện (Bước chung, dùng chéo dự án) | M21-02 | chưa | chưa |
 | O-08 | Chuyển dự án, tìm toàn workspace | Sidebar → chọn dự án, ⌘K | Sidebar → chọn dự án, ⌘K | M18-02, M22-06 | chưa | chưa |
 | O-09 | Chạy ma trận | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | chưa | chưa |
@@ -227,22 +227,22 @@
 | R-03 | Sinh test theo kỹ thuật chuẩn | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
 | R-04 | Bộ dữ liệu xấu | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
 | R-05 | Kiểm tra lỗi theo field | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
-| R-06 | Validate phía server | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| R-06 | Validate phía server | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | R-07 | Lưu rồi đọc lại | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
-| R-08 | Kiểm tra UI field | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| R-08 | Kiểm tra UI field | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | R-09 | Ma trận field × quy tắc | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | chưa | chưa |
 | R-10 | Quy tắc và catalog thông báo | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
-| R-11 | Crawl toàn site | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| R-12 | Bảo mật cơ bản | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| R-13 | Back/Refresh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| R-11 | Crawl toàn site | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| R-12 | Bảo mật cơ bản | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| R-13 | Back/Refresh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | R-14 | Import đặc tả từ Excel | Màn Biểu mẫu | Studio → tab Biểu mẫu + Thư viện | M20-03, M21-02 | chưa | chưa |
 | R-15 | Mẫu theo loại dự án | Màn Test, sidebar → tạo/nhập/mẫu | Test → Tạo mới ▾ | M22-02 | có | chưa |
-| CV-01 | Nhãn kỹ thuật, đặc tính | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | chưa | chưa |
+| CV-01 | Nhãn kỹ thuật, đặc tính | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
 | CV-02 | Độ phủ trang | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | chưa | chưa |
 | CV-03 | Độ phủ phần tử | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | chưa | chưa |
 | CV-04 | Độ phủ checklist | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | chưa | chưa |
 | CV-05 | Độ phủ yêu cầu | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | chưa | chưa |
-| CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | chưa | chưa |
+| CV-07 | Lint chất lượng test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
 | CV-08 | Nhắc sinh thêm case sau ghi | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
 | CV-09 | Điểm độ phủ, xu hướng | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | chưa | chưa |
 
@@ -250,52 +250,52 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| P-01 | Dataset lồng nhau | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
+| P-01 | Dataset lồng nhau | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | chưa |
 | P-02 | Biến danh sách, object | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | P-03 | Thư viện công thức | Màn Công thức | Studio → tab Công thức + Thư viện | M19-04 | có | chưa |
 | P-04 | So sánh số có sai lệch | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
 | P-05 | Kỳ vọng 2 nguồn | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
 | P-06 | So bảng theo khóa | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | chưa | chưa |
 | P-07 | Hàm ngày nghiệp vụ | Màn Công thức | Studio → tab Công thức + Thư viện | M19-04 | có | chưa |
-| P-08 | Sinh tổ hợp dữ liệu | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
-| P-09 | Sinh file upload | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| P-08 | Sinh tổ hợp dữ liệu | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | có | chưa |
+| P-09 | Sinh file upload | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | P-10 | Định dạng VN theo môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
-| Q-01 | Mọi dòng thỏa điều kiện | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-02 | Bảng được sắp xếp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-03 | Duyệt mọi trang, khớp tổng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-04 | Kiểm tra file tải về | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-05 | Thời gian phản hồi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-07 | Đối chiếu UI = API = DB | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Q-08 | Thao tác lặp nhanh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| Q-01 | Mọi dòng thỏa điều kiện | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-02 | Bảng được sắp xếp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-03 | Duyệt mọi trang, khớp tổng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-04 | Kiểm tra file tải về | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-05 | Thời gian phản hồi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-07 | Đối chiếu UI = API = DB | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Q-08 | Thao tác lặp nhanh | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | Q-09 | Ma trận phân quyền | Màn Phân quyền | Test → Tạo mới → Test phân quyền; ma trận ở Cài đặt | M22-02, M22-07 | chưa | chưa |
-| Q-10 | Chuyển trạng thái | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| Q-10 | Chuyển trạng thái | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 
 ## Web thực tế (V, Y, W)
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
 | V-01 | Tab có tên | Soạn test → tab Phiên, nhãn phiên trên bước | Studio → cột Phiên, chi tiết bước | M19-03 | có | chưa |
-| V-02 | Phạm vi khi mở tab | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| V-03 | So sánh 2 nơi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| V-04 | Đồng bộ realtime | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| V-02 | Phạm vi khi mở tab | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| V-03 | So sánh 2 nơi | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| V-04 | Đồng bộ realtime | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | V-06 | So sánh 2 môi trường | Màn Lịch sử | Kết quả → Lịch sử, So sánh | M22-03 | chưa | chưa |
-| V-07 | Điểm kiểm tra lan truyền | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-01 | Giả lập thời gian | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-02 | Giả lập mạng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-03 | Quyền trình duyệt | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-04 | Clipboard | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-05 | Kiểm tra request | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-06 | SEO/meta | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-07 | Đa ngôn ngữ web cần test | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| Y-09 | Vỡ bố cục | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| V-07 | Điểm kiểm tra lan truyền | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-01 | Giả lập thời gian | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-02 | Giả lập mạng | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-03 | Quyền trình duyệt | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-04 | Clipboard | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-05 | Kiểm tra request | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-06 | SEO/meta | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-07 | Đa ngôn ngữ web cần test | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| Y-09 | Vỡ bố cục | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | W-01 | HTTP Basic/NTLM | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | chưa | chưa |
 | W-02 | Client certificate | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | chưa | chưa |
-| W-03 | Grid phức tạp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| W-04 | Control phức tạp (cả khi ghi) | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| W-03 | Grid phức tạp | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| W-04 | Control phức tạp (cả khi ghi) | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | W-05 | Shadow DOM | Không có giao diện | — | — | — | nền |
-| W-06 | Upload input ẩn, kéo thả | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| W-07 | In/PDF | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| W-08 | Session hết hạn | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| W-06 | Upload input ẩn, kéo thả | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| W-07 | In/PDF | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| W-08 | Session hết hạn | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | W-09 | Popup toàn cục | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | chưa | chưa |
 | W-10 | Môi trường được bảo vệ | Hộp thoại tùy chọn chạy | Hộp thoại chạy mới | M21-03 | chưa | chưa |
 
@@ -307,15 +307,15 @@
 | T-02 | Đợt test | Màn Đợt test | Kế hoạch → Đợt test | M22-04 | chưa | chưa |
 | T-03 | Case thủ công | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | chưa | chưa |
 | T-04 | Yêu cầu/ticket | Màn Độ phủ | Kế hoạch → Độ phủ | M22-04 | chưa | chưa |
-| T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | chưa | chưa |
+| T-05 | Lịch sử phiên bản test | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | có | chưa |
 | T-07 | Xu hướng, chập chờn, chậm nhất | Màn Tổng quan | Kết quả → Tổng quan | M22-03 | chưa | chưa |
 | X-01 | Báo cáo Excel/PDF | Kết quả → Xuất báo cáo | Báo cáo xuất ra (HTML, Excel, PDF) | M23-01b | chưa | chưa |
 | X-02 | Copy báo cáo bug, tạo issue | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | chưa | chưa |
 | X-03 | Thông báo webhook/email | Cài đặt → Thông báo / công cụ lỗi | Cài đặt → Tích hợp | M22-05 | chưa | chưa |
 | X-04 | CLI, lịch chạy, JUnit | Dòng lệnh `kiemi` | Giữ nguyên | — | — | nền |
 | X-05 | Query DB + kết nối | Màn Môi trường → khối kết nối | Cài đặt → Môi trường | M22-07 | chưa | chưa |
-| X-06 | Email/OTP | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| X-07 | Mock API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
+| X-06 | Email/OTP | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
+| X-07 | Mock API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | có | chưa |
 | X-08 | Nhập case từ Excel | Màn Case thủ công | Kế hoạch → Case thủ công | M22-04 | chưa | chưa |
 
 ## Trợ lý AI (AI)

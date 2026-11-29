@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiemi — Studio: chạy thử và bước lỗi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#256B43}a:hover{color:#1C2B22}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:#1C2B22}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offset:1px}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="width:1440px;height:948px;box-sizing:border-box;display:flex;flex-direction:column">
+<div role="group" aria-label="Chỉ có trong mockup: chọn tình huống" style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 12px;background:#2B332F;color:#fff;overflow:auto;font-family:'Be Vietnam Pro',system-ui,sans-serif">
+  <span style="font-size:13px;white-space:nowrap">Chỉ có trong mockup · chọn tình huống:</span>
+  <sc-for list="{{ scenes }}" as="sc"><button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height:30px;padding:0 10px;border:1px solid #8FA398;border-radius:6px;background:{{ sc.bg }};color:{{ sc.fg }};font-size:13px;white-space:nowrap">{{ sc.label }}</button></sc-for>
+</div>
+<div style="width:1440px;height:900px;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
+  <nav aria-label="Điều hướng" style="width:64px;flex-shrink:0;box-sizing:border-box;background:#EEF7F0;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
+    <svg width="36" height="36" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
+    <div style="margin-top:10px;width:52px;padding:8px 0;border-radius:8px;background:#D2ECD9;font-size:12px;font-weight:600;text-align:center">Test</div>
+    <div style="font-size:12px;padding:8px 0">Kết quả</div>
+    <div style="font-size:12px;padding:8px 0">Kế hoạch</div>
+    <div style="flex-grow:1"></div>
+    <div style="font-size:12px">Cài đặt</div>
+  </nav>
+  <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
+    <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D8E8DD">
+      <div style="min-width:0"><div style="font-size:12px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
+      <button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;border-color:{{ env.line }};background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">Môi trường: {{ env.name }} ▾</button>
+      <span style="flex-grow:1"></span>
+      <sc-if value="{{ idle }}"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">Trợ lý ⌘J</button><button type="button" onClick="{{ goRunning }}" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;background:{{ run.bg }};border-color:{{ run.line }};font-weight:600">▶ {{ runLabel }}</button></sc-if>
+<sc-if value="{{ active }}"><span style="font-weight:600;white-space:nowrap">{{ statusText }}</span><button type="button" onClick="{{ goPaused }}" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">{{ pauseLabel }}</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">Bước tiếp</button><button type="button" onClick="{{ goOptions }}" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;font-weight:600">Dừng</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">Trợ lý ⌘J</button></sc-if>
+    </header>
+    <div style="height:2px;flex-shrink:0;background:#E8F1EB"><div style="height:2px;width:{{ progress }};background:#2F7A4F;transition:width .5s"></div></div>
+    <sc-if value="{{ isProd }}"><div role="alert" style="flex-shrink:0;padding:8px 16px;background:#FBE3E4;color:#9B2C34;font-weight:600">Đang chạy trên môi trường được bảo vệ “Production”. Các bước ghi dữ liệu bị chặn.</div></sc-if>
+    <div style="flex-grow:1;min-height:0;display:flex">
+      <sc-if value="{{ showBrowser }}"><section aria-label="Trình duyệt" style="width:430px;flex-shrink:0;box-sizing:border-box;padding:12px;background:#F2F4F3;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;color:#4D6356">Trình duyệt đang chạy (cửa sổ riêng, minh họa)</div><div style="flex-grow:1;min-height:0;overflow:auto;border:1px solid #CBD3CF;border-radius:8px;background:#fff"><div style="display:flex;padding:10px 16px;border-bottom:1px solid #E3E8E5;font-weight:700">Cửa hàng mẫu</div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px"><div>Áo thun cổ tròn · 2 · 258.000 ₫</div><div>Tất thể thao · 1 · 59.000 ₫</div><div style="display:flex;justify-content:space-between;padding:8px 6px;border-top:1px solid #CBD3CF;font-weight:700"><span>Tổng thanh toán</span><span>{{ total }}</span></div></div></div></section></sc-if>
+      <section aria-label="Các bước" style="flex-grow:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid #D8E8DD">
+        <div style="padding:12px 16px 8px;font-size:15px;font-weight:600">Các bước</div>
+        
+        <div style="flex-grow:1;min-height:0;overflow:auto"><sc-for list="{{ steps }}" as="s">
+  <sc-if value="{{ s.section }}"><div style="padding:10px 16px 4px;border-top:1px solid #D8E8DD;font-weight:600;color:#4D6356">{{ s.section }}</div></sc-if>
+  <button type="button" onClick="{{ s.pick }}" style="display:flex;gap:10px;width:100%;padding:9px 16px 9px 13px;text-align:left;border:0;border-top:1px solid #E8F1EB;border-left:3px solid {{ s.bar }};background:{{ s.bg }};opacity:{{ s.opacity }}">
+    <span style="width:22px;flex-shrink:0;margin-left:{{ s.indent }};color:#5E7366">
+      <sc-if value="{{ s.isNum }}">{{ s.no }}</sc-if>
+      <sc-if value="{{ s.isRun }}"><span role="img" aria-label="Đang chạy" style="display:inline-block;width:13px;height:13px;border:2px solid #C3DACB;border-top-color:#2F7A4F;border-radius:50%;animation:spin .7s linear infinite"></span></sc-if>
+      <sc-if value="{{ s.isPass }}"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Đạt"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#1E6B43" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="20" style="animation:draw .35s ease-out"></path></svg></sc-if>
+      <sc-if value="{{ s.isFail }}"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Lỗi"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="#9B2C34" stroke-width="2.2" stroke-linecap="round"></path></svg></sc-if>
+      <sc-if value="{{ s.isSkip }}"><span aria-label="Bỏ qua">–</span></sc-if>
+    </span>
+    <span style="min-width:0;flex-grow:1"><span style="display:block">{{ s.text }}</span><sc-if value="{{ s.note }}"><span style="display:block;font-size:13px;color:{{ s.noteColor }}">{{ s.note }}</span></sc-if></span>
+    <sc-if value="{{ s.brk }}"><span style="flex-shrink:0;font-size:13px;color:#9B2C34">● Điểm dừng</span></sc-if>
+    <sc-if value="{{ s.session }}"><span style="flex-shrink:0;align-self:flex-start;padding:0 6px;border:1px solid #C3DACB;border-radius:5px;font-size:12px">{{ s.session }}</span></sc-if>
+    <sc-if value="{{ s.time }}"><span style="flex-shrink:0;font-size:13px;color:#4D6356">{{ s.time }}</span></sc-if>
+  </button>
+</sc-for></div>
+        <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #D8E8DD;background:#F7FBF8;font-size:13px;color:#4D6356">Bấm số bước để đặt điểm dừng. Chuột phải: chạy từ bước này, chạy đến bước này.</div>
+      </section>
+      <aside aria-label="Bảng làm việc" style="width:{{ panelW }};flex-shrink:0;box-sizing:border-box;overflow:auto;padding:16px;background:#F7FBF8;display:flex;flex-direction:column;gap:12px">
+        <sc-if value="{{ is_options }}">
+<h2 style="margin:0;font-size:15px">Tùy chọn chạy</h2><div style="font-size:13px;color:#4D6356">Lựa chọn được nhớ cho lần sau.</div>
+<label style="display:flex;flex-direction:column;gap:4px">Môi trường<select style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"><option>UAT</option></select></label>
+<label style="display:flex;flex-direction:column;gap:4px">Chạy từ bước<select style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"><option>Từ bước đầu</option></select></label>
+<div>Chạy chậm</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ slows }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid #C3DACB;border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div><div>Chụp ảnh màn hình</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ shots }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid #C3DACB;border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
+<div>Màn hình</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ screens }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid #C3DACB;border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked> Hiện cửa sổ trình duyệt</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Tạm dừng trước bước đầu tiên (chạy từng bước)</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Quay video</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Ghi lại để xem từng thao tác (trace)</label>
+<div style="font-size:13px;color:#4D6356">4 dòng dữ liệu · chọn dòng chạy: tất cả</div>
+<button type="button" onClick="{{ goRunning }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Chạy</button><button type="button" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;flex-shrink:0">Chạy ma trận môi trường × trình duyệt…</button>
+</sc-if>
+<sc-if value="{{ is_missing }}">
+<h2 style="margin:0;font-size:15px">Thiếu giá trị trước khi chạy</h2><div style="padding:10px 12px;border:1px solid #E4CF8E;border-radius:8px;background:#FFF6D9;color:#5F4500;flex-shrink:0">Môi trường “UAT” chưa có bí mật <strong>apiToken</strong>.</div>
+<label style="display:flex;flex-direction:column;gap:4px">apiToken<input type="password" value="abcdef" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><div style="font-size:13px;color:#4D6356">Lưu mã hóa trên máy này.</div><button type="button" onClick="{{ goRunning }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Lưu và chạy</button>
+</sc-if>
+<sc-if value="{{ is_prod }}">
+<h2 style="margin:0;font-size:15px">Chạy trên “Production”?</h2><div style="padding:10px 12px;border:1px solid #E7AEB3;border-radius:8px;background:#FBE3E4;color:#9B2C34;flex-shrink:0">Đây là môi trường được bảo vệ (thường là hệ thống thật). Bước ghi dữ liệu sẽ bị chặn, nhưng thao tác trên trang vẫn chạy thật.</div>
+<label style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">Lần xác nhận 2: gõ đúng tên môi trường<input value="" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><button type="button" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;color:#9B2C34;opacity:.6;flex-shrink:0">Chạy trên Production</button><button type="button" onClick="{{ goOptions }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Hủy</button>
+</sc-if>
+<sc-if value="{{ is_download }}">
+<h2 style="margin:0;font-size:15px">Đang chuẩn bị</h2><div>Máy chưa có Edge hoặc Chrome. Đang tải trình duyệt…</div>
+<div style="height:8px;border-radius:4px;background:#E8F1EB;flex-shrink:0"><div style="width:64%;height:8px;border-radius:4px;background:#2F7A4F"></div></div><div style="font-size:13px;color:#4D6356">64% · chỉ tải một lần</div>
+</sc-if>
+<sc-if value="{{ is_running }}">
+<h2 style="margin:0;font-size:15px">Bước 6 · Bấm “Áp dụng”</h2><div style="font-size:13px;color:#4D6356">Dòng dữ liệu 1/4 · phiên default</div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff;padding:8px 12px;flex-shrink:0">Đang chờ nút “Áp dụng” bấm được…</div><strong>Giá trị trong lần chạy này</strong><div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">đơn giá Áo thun</span><span style="text-align:right">129.000</span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">mã giảm giá</span><span style="text-align:right">GIAM10</span></div></div>
+</sc-if>
+<sc-if value="{{ is_paused }}">
+<h2 style="margin:0;font-size:15px">Tạm dừng trước bước 7</h2><div style="padding:10px 12px;border:1px solid #86C29D;border-radius:8px;background:#E6F4EA;color:#1C2B22;flex-shrink:0">Trình duyệt vẫn mở để bạn xem trang.</div>
+<button type="button" onClick="{{ goRunning }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Tiếp tục</button><button type="button" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;flex-shrink:0">Bước tiếp</button><button type="button" onClick="{{ goOptions }}" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff;flex-shrink:0">Kết thúc test</button>
+</sc-if>
+<sc-if value="{{ is_failed }}">
+<h2 style="margin:0;font-size:15px">✕ Bước 8 không đạt</h2>
+<div style="padding:10px 12px;border:1px solid #E7AEB3;border-radius:8px;background:#FBE3E4;color:#9B2C34;flex-shrink:0"><strong>Tổng thanh toán: trang 335.660 ₫, mong đợi 333.124 ₫, lệch 2.536 ₫.</strong><div>Giá trị thực tế khác kỳ vọng. Đây là thay đổi đúng hay là bug?</div></div>
+<img alt="" src="" style="display:none">
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff;padding:8px 12px;flex-shrink:0">Ảnh chụp lúc lỗi · <button type="button" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline">Xem lớn</button> · <button type="button" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline">Xem lại từng thao tác</button></div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Đây là bug: sao chép báo cáo</strong><span style="display:block;font-size:13px;color:#4D6356">Kèm bước tái hiện, kỳ vọng, thực tế, ảnh. Tạo issue nếu đã nối Jira, GitHub…</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Thay đổi đúng: cập nhật kỳ vọng</strong><span style="display:block;font-size:13px;color:#4D6356">Với công thức: mở công thức để sửa, xem nơi dùng</span></span><span style="text-align:right"></span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Đề xuất sửa (Trợ lý)</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Sửa bước</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Sửa dữ liệu dòng 1</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Thêm bước trước</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Thêm bước sau</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Ghi thao tác từ đây</button></div>
+<strong>Đi tiếp</strong>
+<button type="button" onClick="{{ goFixed }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Lưu và thử lại bước này</button><div style="display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Tiếp tục từ đây</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Bỏ qua bước</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Kết thúc test</button></div>
+</sc-if>
+<sc-if value="{{ is_notfound }}">
+<h2 style="margin:0;font-size:15px">✕ Bước 6 không tìm thấy phần tử</h2><div style="padding:10px 12px;border:1px solid #E7AEB3;border-radius:8px;background:#FBE3E4;color:#9B2C34;flex-shrink:0">Không tìm thấy nút “Áp dụng”. Trang có thể đã đổi.</div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Chọn lại phần tử trên trang</strong></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Dùng phần tử tương tự: nút “Áp dụng mã”</strong><span style="display:block;font-size:13px;color:#4D6356">Chữ giống, cùng vị trí</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Chờ lâu hơn</strong><span style="display:block;font-size:13px;color:#4D6356">10 → 30 giây</span></span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0"><strong>Thêm bước chờ 3 giây</strong></span><span style="text-align:right"></span></div></div>
+<button type="button" onClick="{{ goScope }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Lưu và thử lại</button><div style="display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Bỏ qua bước</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Kết thúc test</button></div>
+</sc-if>
+<sc-if value="{{ is_blocked }}">
+<h2 style="margin:0;font-size:15px">✕ Bước 6 bị che</h2><div style="padding:10px 12px;border:1px solid #E7AEB3;border-radius:8px;background:#FBE3E4;color:#9B2C34;flex-shrink:0">Có thứ gì đó che nút “Áp dụng” (thường là popup).</div>
+<label style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">Chữ trên popup<input value="Chúng tôi dùng cookie" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><label style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">Chữ trên nút đóng<input value="Đồng ý" style="height:32px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;background:#fff;min-width:0"></label><button type="button" onClick="{{ goFixed }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Lưu quy tắc và thử lại</button>
+</sc-if>
+<sc-if value="{{ is_table }}">
+<h2 style="margin:0;font-size:15px">✕ Bước 7: bảng không khớp</h2><div style="padding:10px 12px;border:1px solid #E7AEB3;border-radius:8px;background:#FBE3E4;color:#9B2C34;flex-shrink:0">Sai 1 ô · thiếu 0 · thừa 0</div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">Áo thun · cột Thành tiền</span><span style="text-align:right">Mong đợi 258.000<br><span style="color:#9B2C34">Thực tế 248.000</span></span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Xuất Excel bảng khác nhau</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Sao chép báo cáo bug</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Sửa kỳ vọng</button></div>
+</sc-if>
+<sc-if value="{{ is_scope }}">
+<h2 style="margin:0;font-size:15px">Phần tử này còn dùng ở test khác</h2><div>“Nút Áp dụng” · áp dụng thay đổi cho:</div><div style="display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0"><sc-for list="{{ applies }}" as="o"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:30px;padding:2px 10px;border:1px solid #C3DACB;border-radius:6px;background:{{ o.bg }};font-weight:{{ o.weight }}">{{ o.label }}</button></sc-for></div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">Thanh toán thẻ · bước 4</span><span style="text-align:right"></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">Xem lại đơn · bước 2</span><span style="text-align:right"></span></div></div><button type="button" onClick="{{ goFixed }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Áp dụng</button>
+</sc-if>
+<sc-if value="{{ is_fixed }}">
+<h2 style="margin:0;font-size:15px">Chạy xong sau khi sửa</h2><div style="padding:10px 12px;border:1px solid #9FD3B0;border-radius:8px;background:#DDF3E4;color:#1E6B43;flex-shrink:0">✓ Test đạt · 8/8 bước · 6,2 giây</div>
+<div>Bạn đã sửa 2 chỗ trong phiên này. Chạy lại từ đầu để xác nhận?</div>
+<div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff"><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">Đổi phần tử của bước 6</span><span style="text-align:right"><button type="button" style="{LINK}">Hoàn tác</button></span></div><div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #E8F1EB"><span style="flex-grow:1;min-width:0">Sửa bước 8</span><span style="text-align:right"><button type="button" style="{LINK}">Hoàn tác</button></span></div></div>
+<button type="button" onClick="{{ goRunning }}" style="height:40px;padding:0 16px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600;flex-shrink:0">Chạy lại từ đầu</button><div style="display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Xem kết quả</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Xuất báo cáo HTML</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Xuất Excel</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Xuất PDF</button><button type="button" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff;height:30px;padding:0 10px;white-space:nowrap">Mở thư mục kết quả</button></div>
+</sc-if>
+
+      </aside>
+    </div>
+  </div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":948}}'>
+const sceneList = (self, list) => list.map((x) => { const on = self.state.scene === x[0]; return { label: x[1], on: on, bg: on ? '#BDE3CA' : 'transparent', fg: on ? '#1C2B22' : '#FFFFFF', pick: () => self.setState({ scene: x[0] }) }; });
+const chipList = (self, key, labels, dflt) => labels.map((label, i) => { const cur = self.state[key] === undefined ? (dflt || 0) : self.state[key]; const on = cur === i; return { label: label, on: on, bg: on ? '#D2ECD9' : '#fff', weight: on ? 600 : 400, pick: () => self.setState({ [key]: i }) }; });
+const st = (no, text, o) => { const x = o || {}; return { no: no, text: text, note: x.note || '', noteColor: x.noteColor || '#4D6356', session: x.session || '', time: x.time || '', indent: x.indent ? '28px' : '0px', section: x.section || '', bg: x.sel ? '#D2ECD9' : (x.run ? '#E6F4EA' : (x.fail ? '#FBE3E4' : (x.check ? '#EEF7F0' : '#fff'))), bar: x.sel || x.run ? '#2F7A4F' : (x.fail ? '#9B2C34' : 'transparent'), opacity: x.off ? '.5' : '1', isNum: !x.state || x.state === 'queued', isRun: x.state === 'running', isPass: x.state === 'passed', isFail: x.state === 'failed', isSkip: x.state === 'skipped', brk: !!x.brk, pick: x.pick || (() => {}) }; };
+const flags = (k, names) => { const f = {}; names.forEach((n) => { f['is_' + n] = k === n; }); return f; };
+const UAT = { name: 'UAT', bg: '#FFF6D9', line: '#E4CF8E', fg: '#5F4500' }; const PROD = { name: 'Production', bg: '#FBE3E4', line: '#E7AEB3', fg: '#9B2C34' };
+const BASE = ['Mở trang /san-pham của ‹địa chỉ ứng dụng›','Bấm vào “Thêm vào giỏ” của Áo thun (2 lần)','Bấm vào “Thêm vào giỏ” của Tất','Bấm vào “Giỏ hàng”','Nhập “Mã giảm giá” = ‹mã giảm giá›','Bấm vào “Áp dụng”','Kiểm tra bảng “Giỏ hàng” khớp danh sách kỳ vọng','Kiểm tra số ở “Tổng thanh toán” bằng ‹Tổng đơn hàng›'];
+
+class Component extends DCLogic {
+  state = { scene: 'running' };
+  renderVals() {
+    const s = this.state; const k = s.scene; const go = (scene) => () => this.setState({ scene: scene });
+    const NAMES = ['options', 'missing', 'prod', 'download', 'running', 'paused', 'failed', 'notfound', 'blocked', 'table', 'scope', 'fixed'];
+    const common = Object.assign({ scenes: sceneList(this, [['options', 'Tùy chọn chạy'], ['missing', 'Thiếu bí mật'], ['prod', 'Production'], ['download', 'Tải trình duyệt'], ['running', 'Đang chạy'], ['paused', 'Tạm dừng'], ['failed', 'Sai kỳ vọng'], ['notfound', 'Mất phần tử'], ['blocked', 'Bị che'], ['table', 'Bảng sai'], ['scope', 'Phạm vi sửa'], ['fixed', 'Chạy xong']]), run: ['options', 'missing', 'prod', 'paused', 'failed', 'notfound', 'blocked', 'scope', 'fixed'].indexOf(k) >= 0 ? { bg: '#fff', line: '#C3DACB' } : { bg: '#BDE3CA', line: '#86C29D' }, env: UAT, progress: '0%', panelW: '520px', goAdd: go('add'), showBrowser: false }, flags(k, NAMES));
+    const active = ['running', 'paused', 'failed', 'notfound', 'blocked', 'table', 'scope', 'download'].indexOf(k) >= 0;
+    const stopAt = { running: [5, 'running'], paused: [6, 'queued'], failed: [7, 'failed'], notfound: [5, 'failed'], blocked: [5, 'failed'], table: [6, 'failed'], scope: [5, 'failed'], fixed: [8, 'passed'] }[k];
+    const times = ['0,8 s', '0,6 s', '0,3 s', '0,4 s', '0,2 s', '0,5 s', '0,3 s', '0,1 s'];
+    const steps = BASE.map((t, i) => { if (!stopAt) return st(i + 1, t, { check: i >= 6, state: 'queued', brk: i === 6 });
+      const state = i < stopAt[0] ? 'passed' : (i === stopAt[0] ? stopAt[1] : 'queued');
+      return st(i + 1, t, { state: state, run: state === 'running' || (k === 'paused' && i === 6), fail: state === 'failed', brk: i === 6, time: state === 'passed' ? times[i] : '' }); });
+    const pct = stopAt ? Math.round(stopAt[0] / 8 * 100) + '%' : '0%';
+    const status = { running: 'Đang chạy bước 6 / 8', paused: 'Đã tạm dừng', download: 'Đang chuẩn bị…', failed: 'Bước 8 lỗi', notfound: 'Bước 6 lỗi', blocked: 'Bước 6 lỗi', table: 'Bước 7 lỗi', scope: 'Bước 6 lỗi' }[k] || '';
+    return Object.assign(common, { steps: steps, progress: pct, env: k === 'prod' ? PROD : UAT, isProd: k === 'prod', idle: !active, active: active, statusText: status, runLabel: k === 'fixed' ? 'Chạy lại' : 'Chạy thử', pauseLabel: k === 'paused' ? 'Tiếp tục' : 'Tạm dừng',
+      showBrowser: ['options', 'missing', 'prod', 'download'].indexOf(k) < 0, total: ['failed'].indexOf(k) >= 0 ? '335.660 ₫' : '333.124 ₫', panelW: '470px',
+      goRunning: go('running'), goPaused: go(k === 'paused' ? 'running' : 'paused'), goOptions: go('options'), goFixed: go('fixed'), goScope: go('scope'),
+      slows: chipList(this, 'slow', ['Tắt', '0,5 giây', '1 giây']), shots: chipList(this, 'shot', ['Khi bước lỗi', 'Mọi bước', 'Không chụp']), screens: chipList(this, 'screen', ['Máy tính', 'Máy tính bảng', 'Điện thoại', 'Tự nhập']), applies: chipList(this, 'apply', ['Chỉ test này', 'Mọi nơi dùng phần tử (2 test khác bị ảnh hưởng)']) });
+  }
+}
+</script>
+</body>
+</html>
