@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown, ChevronRight, Globe, Layers, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { refFromName } from './elements-screen';
+import { refFromName } from './ref-name';
 
 /** Tests that would feel a change to a workspace step, grouped by project [O-07, FX-08]. */
 function Impact({ sharedStepId }: { sharedStepId: string }) {

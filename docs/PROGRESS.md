@@ -125,3 +125,4 @@ M19 trên nhánh `milestone/m19-studio` (đã push, chưa mở PR). Xong M19-00,
 | 2026-11-29 | M19-02b | xong | Chi tiết bước theo mockup: "Bước N · …", Chạy từ bước này, menu ⋯ dùng chung với hàng bước; tên/ghi chú luôn hiện, kiểu lỗi dạng nút trong Nâng cao |
 | 2026-11-29 | M19-03a | xong | Bảng "Biến và bí mật": biến của test, bí mật của môi trường đang chọn (thêm/xóa ngay trong Studio, dùng chung SecretsEditor với màn Môi trường), giá trị hiệu lực |
 | 2026-11-29 | M19-03b | xong | Bảng Dữ liệu: nới rộng, bảng cuộn trong khung riêng, số thứ tự và số dòng; sửa khung flex thiếu min-w-0 làm trang tràn ngang ở 960×600 |
+| 2026-11-29 | M19-03c | xong | Bảng Phần tử: phần tử của test (đổi tên, nơi dùng, xóa khi không dùng; sửa qua trình soạn nên hoàn tác được), lấy từ kho dự án cho bước đang chọn, mở Thư viện đầy đủ |

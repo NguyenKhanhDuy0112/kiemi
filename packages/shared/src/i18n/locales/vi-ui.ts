@@ -136,6 +136,10 @@ export const viUi = {
     moveTo: 'Chuyển vào thư mục',
   },
   studio: {
+    noLibrary: 'Chưa có phần tử dùng chung nào.',
+    searchElements: 'Tìm phần tử',
+    useForStep: 'Dùng cho bước {{no}}',
+    openLibrary: 'Mở Thư viện đầy đủ',
     secretsOf: 'Bí mật của “{{name}}”',
     secretsNeedEnvironment: 'Chọn một môi trường ở thanh trên để thêm bí mật.',
     stepNo: 'Bước {{no}}',

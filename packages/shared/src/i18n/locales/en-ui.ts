@@ -137,6 +137,10 @@ export const enUi = {
     moveTo: 'Move to folder',
   },
   studio: {
+    noLibrary: 'No shared element yet.',
+    searchElements: 'Find an element',
+    useForStep: 'Use for step {{no}}',
+    openLibrary: 'Open the full library',
     secretsOf: 'Secrets of “{{name}}”',
     secretsNeedEnvironment: 'Pick an environment on the top bar to add secrets.',
     stepNo: 'Step {{no}}',

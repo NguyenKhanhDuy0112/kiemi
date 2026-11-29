@@ -1,10 +1,9 @@
-import type { LocatorStrategy, TestCase } from '@kiemi/schema';
+import type { TestCase } from '@kiemi/schema';
 import { EmptyState } from '@renderer/components/empty-state';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import { Input } from '@renderer/components/ui/input';
 import { elementUsages } from '@renderer/features/editor/doc-model';
-import { strategyText } from '@renderer/features/editor/strategies';
 import { errorMessage } from '@renderer/lib/errors';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
@@ -13,23 +12,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Crosshair, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { refFromName } from './ref-name';
 import { SharedLibrary } from './shared-library';
-
-/** A ref key derived from an element name: "Nút Lưu" → el_Nut_Luu. */
-export function refFromName(name: string, taken: ReadonlySet<string>): string {
-  const base = `el_${
-    name
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/đ/gi, 'd')
-      .replace(/[^A-Za-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '')
-      .slice(0, 40) || 'phan_tu'
-  }`;
-  let ref = base;
-  for (let n = 2; taken.has(ref); n++) ref = `${base}_${n}`;
-  return ref;
-}
+import { StrategyList } from './strategy-list';
 
 /** Element library + "where used" (J-01, J-02). */
 export function ElementsScreen() {
@@ -242,19 +227,5 @@ export function ElementsScreen() {
         />
       </div>
     </div>
-  );
-}
-
-/** Advanced mode: the raw ways to find an element, in the order they are tried (C-07). */
-function StrategyList({ strategies }: { strategies: readonly LocatorStrategy[] }) {
-  return (
-    <ol className="mt-2 flex list-decimal flex-col gap-0.5 pl-9 font-mono text-xs text-muted-foreground">
-      {strategies.map((s, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: order is the identity.
-        <li key={i} className="break-all">
-          {strategyText(s)}
-        </li>
-      ))}
-    </ol>
   );
 }

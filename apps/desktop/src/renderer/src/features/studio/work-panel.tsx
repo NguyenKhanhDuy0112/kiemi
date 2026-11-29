@@ -12,6 +12,7 @@ import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import {
   ChevronDown,
+  Crosshair,
   Database,
   FlaskConical,
   Globe,
@@ -33,12 +34,14 @@ import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
+import { ElementsPanel } from './elements-panel';
 import { VariablesPanel } from './variables-panel';
 
 const PANELS = [
   { panel: 'step', icon: SquarePen, title: 'ui.studio.panels.step' },
   { panel: 'data', icon: Database, title: 'ui.editor.tabs.data' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
+  { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
   { panel: 'quality', icon: ListChecks, title: 'ui.lint.title' },
@@ -57,12 +60,14 @@ export function WorkPanel({
   focusParam,
   beforeCreate,
   onRunFrom,
+  productId,
 }: {
   testId: string;
   doc: TestCase;
   focusParam: string | null;
   beforeCreate: () => Promise<void>;
   onRunFrom: (stepId: string) => void;
+  productId: string | null;
 }) {
   const tx = useTx();
   const panel = useEditorStore((s) => s.panel);
@@ -141,6 +146,7 @@ export function WorkPanel({
         )}
         {panel === 'data' && <DataTab />}
         {panel === 'variables' && <VariablesPanel />}
+        {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
         {panel === 'quality' && <QualityPanel warnings={warnings} />}

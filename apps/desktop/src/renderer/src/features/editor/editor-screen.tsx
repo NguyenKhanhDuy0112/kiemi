@@ -350,6 +350,7 @@ export function EditorScreen({ testId }: { testId: string }) {
               focusParam={focusParam}
               beforeCreate={doSave}
               onRunFrom={setRunFrom}
+              productId={test.data?.productId ?? null}
             />
           </div>
         </div>

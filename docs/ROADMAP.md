@@ -243,7 +243,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M19-02b** Chi tiết bước theo mockup ("Bước N · …", Chạy từ bước này, ⋯, Nâng cao) [K-06]
 - [x] **M19-03a** Bảng làm việc: Biến và bí mật [K-06]
 - [x] **M19-03b** Bảng làm việc: Dữ liệu [K-06]
-- [ ] **M19-03c** Bảng làm việc: Phần tử (dùng lại component hiện có) [K-06]
+- [x] **M19-03c** Bảng làm việc: Phần tử (dùng lại component hiện có) [K-06]
 - [ ] **M19-04a** Công thức tại chỗ: ƒx ở ô giá trị, chèn biến/công thức không phải gõ `{{ }}` [P-11]
 - [ ] **M19-04b** Bảng Công thức: tạo mới, chạy thử từng bước, nơi dùng [P-11]
 - [ ] **M19-05a** Chạy thử và xem kết quả ngay trong Studio [K-06]
