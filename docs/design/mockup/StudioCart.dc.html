@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
           </sc-for>
         </div>
         <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #D8E8DD;background:#F7FBF8">
-          <button type="button" onClick="{{ startPick }}" style="flex-grow:1;height:40px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600">Thêm kiểm tra</button>
+          <button type="button" onClick="{{ startPick }}" style="flex-grow:1;height:40px;border:1px solid {{ foot.line }};border-radius:8px;background:{{ foot.bg }};font-weight:600">Thêm kiểm tra</button>
           <button type="button" onClick="{{ showValues }}" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Giá trị đã lưu ({{ valueCount }})</button>
         </div>
       </section>
@@ -242,6 +242,7 @@ class Component extends DCLogic {
       toggleBug: () => this.setState({ bug: !s.bug }),
       steps: s.log.map((x, i) => ({ no: i + 1, text: x.text, note: x.note || '', noteColor: x.color || '#256B43', bg: x.check ? '#EEF7F0' : '#fff' })),
       valueCount: lines.length * 2,
+      foot: (s.panel === 'total' && s.source === 0) || s.panel === 'table' ? { bg: '#fff', line: '#C3DACB' } : { bg: '#BDE3CA', line: '#86C29D' },
       isValues: s.panel === 'values', isPick: picking, isTotal: s.panel === 'total', isTable: s.panel === 'table',
       showValues: () => this.setState({ panel: 'values' }),
       startPick: () => this.setState({ panel: 'pick' }),

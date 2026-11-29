@@ -187,7 +187,17 @@ for (const file of files) {
                 out.push('chữ trong nút xuống dòng: ' + label(el));
             }
           }
-          for (const aside of document.querySelectorAll('#app aside')) {
+          const green = [...document.querySelectorAll('#app button')].filter(
+            (b) =>
+              !b.closest('[data-mockbar]') &&
+              getComputedStyle(b).backgroundColor === 'rgb(189, 227, 202)',
+          );
+          // with a modal dialog open only the dialog counts [U-23]
+          const dlg = document.querySelector('#app [role=dialog]');
+          const active = dlg ? green.filter((b) => dlg.contains(b)) : green;
+          if (active.length > 1)
+            out.push(`hơn 1 nút chính: ${active.map((b) => b.innerText).join(' | ')}`);
+          for (const aside of document.querySelectorAll('#app aside, #app main')) {
             const box = aside.getBoundingClientRect();
             for (const b of aside.querySelectorAll('button')) {
               if (getComputedStyle(b).backgroundColor !== 'rgb(189, 227, 202)') continue;

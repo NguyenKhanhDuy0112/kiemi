@@ -55,7 +55,7 @@ App cho thu cửa sổ đến **960×600** (`main/window-options.ts`). Mọi mà
 - Dưới 1440: ẩn cột trình duyệt minh họa. Bảng làm việc 470 → 430 → 360px. Dưới 1200: lệnh phụ ở thanh trên gom vào "⋯", nút môi trường chỉ còn tên.
 - Tên và đường dẫn dài cắt bằng "…"; nhóm nút xuống hàng; bảng rộng cuộn ngang **trong khung của nó**.
 - **Nút chính của bảng làm việc dính ở đáy** (luôn thấy).
-- Mỗi mockup có nút chọn cỡ cửa sổ. Sửa mockup xong chạy `node scripts/check-mockups.mjs` (0 lỗi mới được commit). Khi code (M18+) phải kiểm tra app thật ở 960×600.
+- Mỗi mockup (trừ `StudioCart`) có nút chọn cỡ cửa sổ. Sửa mockup xong chạy `node scripts/check-mockups.mjs` (0 lỗi mới được commit). Khi code (M18+) phải kiểm tra app thật ở 960×600.
 
 ## 4. Chuyển động của bước test [U-27] (xem `Studio.dc.html`)
 | Tình huống | Hiệu ứng | Thời lượng |
@@ -98,7 +98,7 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 - "Nhật ký ghi" là phần **mới** (K-06 đã liệt kê; app hiện chưa có).
 - M20-01 khảo sát bộ ghi (làm sớm, đầu M18).
 
-Các màn Chạy và sửa lỗi, Kết quả, Thư viện, Kế hoạch, Cài đặt (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng): nội dung theo mockup cũ, vẽ lại theo mục 3.
+**Mockup M17-02d (chờ duyệt):** `AppTest`, `AppRun`, `AppResults`, `AppPlans`, `AppLibrary`, `AppSettings` (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng). Mẫu chung: sidebar (dưới 1200px thành rail 76px) · thanh trên (tab, một nút chính) · bảng hàng 38px (hẹp thì ẩn cột phụ) · một bảng chi tiết bên phải 420 → 380 → 330px · hộp thoại tối đa `100% − 48px`, cuộn bên trong. Mockup cũ `Main`, `Studio`, `Run`, `Results`, `Plans`, `Library`, `Settings` không còn là chuẩn.
 
 ## 6. Nghiệm thu: mọi thứ M1–M16 [U-24] — bắt buộc
 1. M17-01 lập `docs/design/PARITY.md`: **mỗi ID SPEC đã làm** một dòng: ID · tính năng · chỗ hiện tại · chỗ mới · mockup (`có`/`chưa`) · code (`chưa`/`xong`/`nền`). Nguồn: ROADMAP M1–M16, `node scripts/spec-lookup.mjs`, `docs/CODEMAP.md`.
