@@ -62,6 +62,10 @@ export function EditorScreen({ testId }: { testId: string }) {
     ...trpc.environments.get.queryOptions({ id: environment?.id ?? '' }),
     enabled: !!environment,
   });
+  const project = useQuery({
+    ...trpc.projects.get.queryOptions({ id: projectId ?? '' }),
+    enabled: !!projectId,
+  });
   // Workspace library steps are called by id too [O-07].
   const library = useQuery(trpc.sharedResources.list.queryOptions({ kind: 'shared_step' }));
   const shared = useQuery({
@@ -228,8 +232,9 @@ export function EditorScreen({ testId }: { testId: string }) {
       data: columns,
       secret: (env.data?.secrets ?? []).map((s) => s.name),
       saved: doc ? savedVariables(doc) : [],
+      formulas: Object.entries(project.data?.formulas ?? {}).map(([name, f]) => ({ name, ...f })),
     };
-  }, [doc, env.data, datasets.data]);
+  }, [doc, env.data, datasets.data, project.data]);
 
   const sharedNames = useMemo(
     () =>

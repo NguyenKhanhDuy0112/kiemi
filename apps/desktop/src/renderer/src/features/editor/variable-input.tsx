@@ -2,8 +2,10 @@ import { Input } from '@renderer/components/ui/input';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
 import { createContext, useContext, useId, useRef, useState } from 'react';
+import { ValuePicker } from './value-picker';
 import {
   applySuggestion,
+  insertValue,
   openTemplateAt,
   type Suggestion,
   suggest,
@@ -63,7 +65,7 @@ export function VariableInput({
   };
 
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('relative flex gap-1', className)}>
       <Input
         ref={ref}
         id={id}
@@ -100,12 +102,23 @@ export function VariableInput({
           }
         }}
       />
+      <ValuePicker
+        sources={sources}
+        formulas={sources.formulas ?? []}
+        onManage={sources.manageFormulas}
+        onPick={(expression) => {
+          const el = ref.current;
+          const next = insertValue(value, el?.selectionStart ?? value.length, expression);
+          onChange(next.text);
+          setItems([]);
+        }}
+      />
       {items.length > 0 && (
         <div
           id={listId}
           role="listbox"
           aria-label={tx('ui.vars.suggest')}
-          className="absolute z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+          className="absolute top-full z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
         >
           {items.map((s, i) => (
             <div

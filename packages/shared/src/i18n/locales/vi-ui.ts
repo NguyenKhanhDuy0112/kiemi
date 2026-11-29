@@ -421,6 +421,13 @@ export const viUi = {
     invalidJson: 'Chưa đúng định dạng JSON',
   },
   vars: {
+    insert: 'Chèn biến hoặc công thức',
+    search: 'Tìm biến, công thức…',
+    formulas: 'Công thức',
+    values: 'Giá trị',
+    argHint: 'Chọn biến đã có, hoặc gõ số, “chữ”.',
+    insertFormula: 'Chèn công thức',
+    manageFormulas: 'Tạo hoặc sửa công thức…',
     suggest: 'Gợi ý biến',
     groups: {
       environment: 'Môi trường',

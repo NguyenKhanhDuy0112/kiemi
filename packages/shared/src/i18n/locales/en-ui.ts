@@ -421,6 +421,13 @@ export const enUi = {
     invalidJson: 'Not valid JSON',
   },
   vars: {
+    insert: 'Insert a variable or formula',
+    search: 'Find a variable or formula…',
+    formulas: 'Formulas',
+    values: 'Values',
+    argHint: 'Pick a variable, or type a number or “text”.',
+    insertFormula: 'Insert formula',
+    manageFormulas: 'Create or edit formulas…',
     suggest: 'Variable suggestions',
     groups: {
       environment: 'Environment',

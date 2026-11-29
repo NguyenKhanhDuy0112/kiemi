@@ -18,7 +18,13 @@ import {
 } from './doc-model';
 import { useEditorStore } from './editor-store';
 import { fieldKind, targetKind } from './schema-form';
-import { applySuggestion, openTemplateAt, suggest } from './variable-suggest';
+import {
+  applySuggestion,
+  formulaCall,
+  insertValue,
+  openTemplateAt,
+  suggest,
+} from './variable-suggest';
 
 const doc = (): TestCase =>
   TestCaseSchema.parse({
@@ -326,5 +332,17 @@ describe('studio work panel [K-06]', () => {
     expect(s().panel).toBe('variables');
     s().load('other', doc(), 1);
     expect(s().panel).toBe('step');
+  });
+});
+
+describe('value picker [P-11]', () => {
+  it('writes the braces for the tester', () => {
+    expect(insertValue('Mã ', 3, 'row.ma')).toEqual({ text: 'Mã {{row.ma}}', caret: 13 });
+    expect(insertValue('', 0, formulaCall('Tong', [' gio ', '0'])).text).toBe('{{Tong(gio, 0)}}');
+  });
+
+  it('adds no second pair of braces inside a template', () => {
+    expect(insertValue('{{a + }}', 6, 'phi').text).toBe('{{a + phi}}');
+    expect(insertValue('{{ro', 4, 'row.ma').text).toBe('{{row.ma}}');
   });
 });
