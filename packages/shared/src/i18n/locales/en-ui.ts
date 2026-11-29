@@ -129,6 +129,7 @@ export const enUi = {
     steps: '{{count}} steps',
     namePrompt: 'Name',
     defaultTestName: 'New test',
+    addIn: 'Add inside {{name}}',
     defaultFolderName: 'New folder',
     defaultSuiteName: 'New suite',
     tags: 'Tags (comma separated)',

@@ -50,7 +50,9 @@ import { Fragment, type ReactNode, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useOpenSamples } from '../onboarding/onboarding';
 import { useStartRun } from '../run/run-dialog';
+import { AddMenu } from './add-menu';
 import { SuiteDialog } from './suite-dialog';
+import { expand, pathTo } from './tree-reveal';
 
 const fold = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -144,6 +146,12 @@ export function TestTree() {
     }
   };
 
+  /** A new item must be on screen: open its parents and drop a search that would hide it [U-21]. */
+  const reveal = (folderId: string | null, productId: string | null) => {
+    setQuery('');
+    setCollapsed((c) => expand(c, pathTo(folders.data ?? [], folderId, productId)));
+  };
+
   const newTest = (folderId: string | null = null, productId = firstProductId) =>
     setDialog({
       title: tx('ui.tree.newTest'),
@@ -151,6 +159,7 @@ export function TestTree() {
       onSubmit: (name) =>
         run(async () => {
           const t = await createTest.mutateAsync({ projectId, productId, folderId, name });
+          reveal(folderId, productId);
           openTest(t.id);
         }),
     });
@@ -159,7 +168,10 @@ export function TestTree() {
       title: tx('ui.tree.newFolder'),
       initial: tx('ui.tree.defaultFolderName'),
       onSubmit: (name) =>
-        run(() => createFolder.mutateAsync({ projectId, productId, parentId, name })),
+        run(async () => {
+          await createFolder.mutateAsync({ projectId, productId, parentId, name });
+          reveal(parentId, productId);
+        }),
     });
   const newProduct = () =>
     setDialog({
@@ -226,7 +238,7 @@ export function TestTree() {
   const testRow = (t: (typeof visibleTests)[number], depth: number) => (
     <li
       key={t.id}
-      className="group flex items-center gap-2 rounded-md py-1 pr-1 hover:bg-accent"
+      className="group flex min-h-9 items-center gap-2 border-b py-1 pr-1 hover:bg-accent"
       style={{ paddingLeft: depth * 20 + 8 }}
     >
       <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -340,7 +352,7 @@ export function TestTree() {
     return (
       <Fragment key={f.id}>
         <li
-          className="group flex items-center gap-1 rounded-md py-1 pr-1 hover:bg-accent"
+          className="group flex min-h-9 items-center gap-1 border-b py-1 pr-1 hover:bg-accent"
           style={{ paddingLeft: depth * 20 + 4 }}
         >
           <button
@@ -353,6 +365,11 @@ export function TestTree() {
             <Folder className="size-4 text-muted-foreground" aria-hidden />
             <span className="truncate">{f.name}</span>
           </button>
+          <AddMenu
+            name={f.name}
+            onNewTest={() => newTest(f.id)}
+            onNewFolder={() => newFolder(f.id)}
+          />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -414,7 +431,7 @@ export function TestTree() {
     const open = q !== '' || !collapsed.has(p.id);
     return (
       <Fragment key={p.id}>
-        <li className="group flex items-center gap-1 rounded-md py-1 pr-1 hover:bg-accent">
+        <li className="group flex min-h-9 items-center gap-1 border-b py-1 pr-1 hover:bg-accent">
           <button
             type="button"
             className="flex min-w-0 flex-1 items-center gap-1 pl-1 text-left text-sm font-semibold"
@@ -426,6 +443,11 @@ export function TestTree() {
             <Boxes className="size-4 text-brand" aria-hidden />
             <span className="truncate">{p.name}</span>
           </button>
+          <AddMenu
+            name={p.name}
+            onNewTest={() => newTest(null, p.id)}
+            onNewFolder={() => newFolder(null, p.id)}
+          />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button

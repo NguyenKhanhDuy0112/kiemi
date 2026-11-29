@@ -128,6 +128,7 @@ export const viUi = {
     steps: '{{count}} bước',
     namePrompt: 'Tên',
     defaultTestName: 'Test mới',
+    addIn: 'Tạo mới trong {{name}}',
     defaultFolderName: 'Thư mục mới',
     defaultSuiteName: 'Bộ test mới',
     tags: 'Tag (cách nhau bằng dấu phẩy)',
