@@ -1,6 +1,12 @@
 import { FIELD_SPEC_TEMPLATE, formFromTable, readExcel, writeExcel } from '@kiemi/db';
 import { formSpecsFromSchema, inferForm, pageContextText } from '@kiemi/engine';
-import { elementCoverage, LocatorSchema, usedStrategies } from '@kiemi/schema';
+import {
+  ElementSchema,
+  elementCoverage,
+  LocatorSchema,
+  StepSchema,
+  usedStrategies,
+} from '@kiemi/schema';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { generateFormTests } from '../../forms/generate-tests';
@@ -43,6 +49,20 @@ export const recorderRouter = router({
     const element = await manager(ctx).pick(input.recordingId);
     return { locator: element?.locator ?? null, element };
   }),
+
+  /** "Thử ngay": one read-only step on the open page [K-07]. */
+  try: publicProcedure
+    .input(
+      recordingId.extend({
+        step: StepSchema,
+        elements: z.record(z.string(), ElementSchema),
+        testVariables: z.record(z.string(), z.string()),
+      }),
+    )
+    .mutation(({ ctx, input }) => {
+      const { recordingId: id, ...what } = input;
+      return manager(ctx).tryStep(id, what);
+    }),
 
   cancelPick: publicProcedure
     .input(recordingId)

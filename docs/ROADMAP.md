@@ -262,7 +262,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M20-08a2** Kỳ vọng gõ tay/giá trị đang thấy/biến/cột dữ liệu, sai lệch, cứng/mềm [K-07]
 - [x] **M20-08b** Kiểm tra không cần phần tử khi đang ghi: URL, tiêu đề, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục và các loại còn lại trong registry; test đối chiếu registry ↔ danh sách chọn (thiếu loại nào là đỏ) [K-07]
 - [x] **M20-08c1** Engine thử trên trang đang mở: dùng lại phiên, giữ biến giữa các lần thử, cờ action chỉ đọc (ADR 0026) [K-07]
-- [ ] **M20-08c2** Thử ngay một kiểm tra, hiện đạt/lỗi + giá trị thực tế; không chạy bước ghi dữ liệu trên môi trường được bảo vệ [K-07, W-10]
+- [x] **M20-08c2** Thử ngay một kiểm tra, hiện đạt/lỗi + giá trị thực tế; không chạy bước ghi dữ liệu trên môi trường được bảo vệ [K-07, W-10]
 - [ ] **M20-09a1** Lưu giá trị/danh sách/bảng thành biến khi đang ghi, dùng được ngay; bảng "Giá trị đã lưu" [K-07, P-02]
 - [ ] **M20-09a2** Chèn biến/bí mật/giá trị vừa lưu vào mọi ô giá trị [K-07, P-02]
 - [ ] **M20-09b1** Bộ ghi lấy giá trị liên quan quanh thao tác; e2e bố cục bảng và dạng thẻ [K-07]

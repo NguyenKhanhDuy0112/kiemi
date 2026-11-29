@@ -146,6 +146,7 @@ export function createEngineWorker(post: (msg: WorkerToHost) => void, deps: Work
   // One process = one run or one recording.
   const recording = createRecordSession(post, {
     registry,
+    db,
     ...(deps.launch ? { launch: deps.launch } : {}),
     ...(deps.run ? { run: deps.run } : {}),
     ...(deps.startRecorder ? { start: deps.startRecorder } : {}),

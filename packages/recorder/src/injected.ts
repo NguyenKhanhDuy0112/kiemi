@@ -1056,6 +1056,11 @@ export function installRecorder(binding: string, config: InjectedConfig): void {
       shown.paused = paused;
       paintBar?.();
     },
+    /** Hidden while a check is tried, so it is not part of what the check sees. */
+    setHidden: (hidden: boolean) => {
+      const host = root?.host as HTMLElement | undefined;
+      if (host) host.style.display = hidden ? 'none' : '';
+    },
     showSuggestions,
     askLogin: () => {
       if (window.top === window) loginMenu();

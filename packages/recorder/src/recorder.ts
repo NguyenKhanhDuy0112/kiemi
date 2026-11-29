@@ -88,6 +88,11 @@ export interface Recorder {
    * (ADR 0026) [K-06].
    */
   setPaused(paused: boolean): void;
+  /**
+   * Runs `fn` on the pages without recording what it does there, with the recorder's own
+   * UI hidden — to try a check (ADR 0026) [K-07].
+   */
+  quiet<T>(fn: () => Promise<T>): Promise<T>;
   /** The tester edited, moved or deleted this step: leave it alone from now on [K-06]. */
   seal(stepId: string): void;
   /** Stops listening; already-open pages keep working normally. */
@@ -111,6 +116,7 @@ type PageApi = {
   setPick(purpose: PickPurpose | null): void;
   setSteps(count: number): void;
   setPaused(paused: boolean): void;
+  setHidden(hidden: boolean): void;
   askLogin(): void;
   showSuggestions(list: { id: string; kind: string; text: string }[]): void;
   highlight(els: Element[] | null, label?: string): void;
@@ -149,6 +155,8 @@ export async function startRecorder(
   let nextFrame = 1;
   let stopped = false;
   let paused = false;
+  /** Checks being tried right now. */
+  let trying = 0;
   let startPage: Page | undefined;
   let lastPage: Page | undefined;
   let pending: ((t: PickedElement | null) => void) | undefined;
@@ -176,7 +184,7 @@ export async function startRecorder(
   };
 
   const emit = (event: RecordedEvent) => {
-    if (stopped || !config.capture) return;
+    if (stopped || !config.capture || trying) return;
     // Checked here, not in the page: a flag in the document is lost on reload (ADR 0026).
     // While pointing, a click chooses an element. A frame that loaded just now may not know
     // yet, so this is checked here too [K-07].
@@ -227,7 +235,7 @@ export async function startRecorder(
   };
   const suggest = (items: Omit<Suggestion, 'id' | 'afterStepId'>[]) => {
     const after = lastTrigger ?? collector.steps.at(-1)?.id;
-    if (stopped || paused || !config.capture || !after || !items.length) return;
+    if (stopped || paused || trying || !config.capture || !after || !items.length) return;
     for (const item of items) {
       const key = JSON.stringify(item.step);
       if (suggestions.some((x) => JSON.stringify(x.step) === key)) continue;
@@ -467,6 +475,20 @@ export async function startRecorder(
     suggestions: () => [...suggestions],
     resolveSuggestion,
     setPaused: applyPaused,
+    async quiet(fn) {
+      const hide = (hidden: boolean) =>
+        eachFrame((f) =>
+          f.evaluate((h) => (window as unknown as W).__kiemiRecorder?.setHidden(h), hidden),
+        );
+      trying++;
+      try {
+        await hide(true);
+        return await fn();
+      } finally {
+        trying--;
+        if (!trying) await hide(false);
+      }
+    },
     seal: (stepId) => collector.seal(stepId),
     cancelPick,
     async pick() {

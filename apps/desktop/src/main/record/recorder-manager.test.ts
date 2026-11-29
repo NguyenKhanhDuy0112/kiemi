@@ -76,6 +76,10 @@ function setup() {
       highlight: async () => ({ count: 2 }),
       suggestions: () => [],
       resolveSuggestion: (id, accept) => calls.resolved.push([id, accept]),
+      quiet: (fn) => {
+        calls.control.push('quiet');
+        return fn();
+      },
       setPaused: (paused) => calls.control.push(`pause:${paused}`),
       seal: (stepId) => calls.control.push(`seal:${stepId}`),
       stop: async () => steps,
@@ -267,6 +271,32 @@ describe('RecorderManager [M5]', () => {
     await caller.recorder.stop({ recordingId });
     await until(recorder, recordingId, () => false);
     expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: false });
+  });
+
+  it('tries a read-only step on the open page and refuses the others [K-07]', async () => {
+    const { recorder, caller, testId, calls } = setup();
+    const { recordingId } = await caller.recorder.start({ testCaseId: testId });
+    await until(recorder, recordingId, (e) => e.type === 'changes');
+    const tryIt = (action: string, params: Record<string, unknown>) =>
+      caller.recorder.try({
+        recordingId,
+        step: { id: 'k1', action, params },
+        elements: {},
+        testVariables: { ten: 'An' },
+      });
+    // A check on a value needs no page content: the engine really runs it.
+    expect(await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'An' })).toMatchObject(
+      { status: 'passed' },
+    );
+    expect(
+      await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'Bình' }),
+    ).toMatchObject({ status: 'failed', error: { code: 'ASSERTION_FAILED' } });
+    expect(await tryIt('click', { target: { css: '#a' } })).toMatchObject({
+      status: 'failed',
+      error: { code: 'NOT_TRYABLE' },
+    });
+    expect(calls.control).toContain('quiet');
+    await caller.recorder.stop({ recordingId });
   });
 
   it('records from step X in its session, after running the steps up to X [K-04]', async () => {

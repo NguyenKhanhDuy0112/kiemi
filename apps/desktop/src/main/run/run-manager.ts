@@ -122,7 +122,7 @@ interface CasePlan {
 
 const KEEP_FINISHED = 20;
 
-function datasetOf(
+export function datasetOf(
   tc: TestCase,
   services: Services,
   overrideId?: string | null,

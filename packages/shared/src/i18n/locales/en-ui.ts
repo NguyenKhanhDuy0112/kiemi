@@ -138,6 +138,10 @@ export const enUi = {
   },
   studio: {
     check: {
+      try: 'Try now',
+      tryPassed: 'Try now: passed',
+      tryFailed: 'Try now: failed',
+      notTryable: 'This one only runs with the whole test — you can still add it.',
       noElement: 'No element needed',
       groups: {
         page: 'Page and messages',

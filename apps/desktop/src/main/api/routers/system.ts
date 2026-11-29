@@ -24,6 +24,8 @@ export interface ActionInfo {
   /** Param keys holding nested steps / conditions. */
   rawParams: string[];
   container: boolean;
+  /** Can be tried while recording ("Thử ngay"); some only for certain params [K-07]. */
+  tryable: boolean;
   /** JSON Schema used by the renderer to generate the step form (M3-03). */
   schema: Record<string, unknown>;
 }
@@ -37,6 +39,7 @@ export function actionCatalog(): ActionInfo[] {
     icon: a.ui.icon,
     rawParams: [...(a.rawParams ?? [])],
     container: a.container === true,
+    tryable: !!a.readOnly,
     schema: paramsSchema(a.params),
   }));
   return catalog;

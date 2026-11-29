@@ -137,6 +137,10 @@ export const viUi = {
   },
   studio: {
     check: {
+      try: 'Thử ngay',
+      tryPassed: 'Thử ngay: đạt',
+      tryFailed: 'Thử ngay: lỗi',
+      notTryable: 'Loại này chỉ chạy khi chạy cả test — vẫn thêm được.',
       noElement: 'Không cần chỉ vào phần tử',
       groups: {
         page: 'Trang và thông báo',

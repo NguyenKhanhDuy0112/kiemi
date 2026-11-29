@@ -4,13 +4,21 @@ import { type ActionInfo, useActions } from '@renderer/lib/actions';
 import { errorMessage } from '@renderer/lib/errors';
 import { useTx } from '@renderer/lib/tx';
 import { cn } from '@renderer/lib/utils';
-import { ChevronDown, ChevronLeft, ChevronRight, Crosshair, SquareCheckBig } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  FlaskConical,
+  Loader2,
+  SquareCheckBig,
+} from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { describeTarget } from '../editor/describe';
 import { useEditorStore } from '../editor/editor-store';
 import { useRecordStore } from '../record/record-store';
-import { addRecordedStep } from './add-recorded-step';
+import { addRecordedStep, tryDraft } from './add-recorded-step';
 import { CheckForm } from './check-form';
 import {
   CHECK_GROUPS,
@@ -20,6 +28,7 @@ import {
   observedValue,
   suggestedChecks,
 } from './check-types';
+import { TryResult } from './try-result';
 
 /**
  * "Thêm kiểm tra" while recording: point at the page, take a check that suits the element, add
@@ -37,6 +46,12 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
   );
   const [all, setAll] = useState(false);
   const [mode, setMode] = useState<'hard' | 'soft'>('hard');
+  const [trying, setTrying] = useState(false);
+  /** The last try, for exactly these params: editing them makes it stale. */
+  const [tried, setTried] = useState<{
+    params: Record<string, unknown>;
+    outcome: Awaited<ReturnType<typeof tryDraft>>;
+  } | null>(null);
 
   const forElement = elementChecks(actions);
   const byType = new Map(actions.map((a) => [a.type, a]));
@@ -72,6 +87,19 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
     toast.success(tx('ui.studio.check.added', { name: label(draft.type) }));
     setDraft(null);
     setPicked(null);
+  };
+
+  const tryIt = async () => {
+    if (!draft) return;
+    const { type, params } = draft;
+    setTrying(true);
+    try {
+      setTried({ params, outcome: await tryDraft(type, params) });
+    } catch (err) {
+      toast.error(errorMessage(err, tx));
+    } finally {
+      setTrying(false);
+    }
   };
 
   const pointButton = (
@@ -226,6 +254,21 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               </Button>
             ))}
           </fieldset>
+          {tried?.outcome && tried.params === draft.params && (
+            <TryResult status={tried.outcome.status} error={tried.outcome.error} />
+          )}
+          {info.tryable ? (
+            <Button
+              variant="outline"
+              disabled={missing.length > 0 || trying}
+              onClick={() => void tryIt()}
+            >
+              {trying ? <Loader2 className="animate-spin" /> : <FlaskConical />}
+              {tx('ui.studio.check.try')}
+            </Button>
+          ) : (
+            <p className="text-[13px] text-muted-foreground">{tx('ui.studio.check.notTryable')}</p>
+          )}
           <Button disabled={missing.length > 0} onClick={add}>
             <SquareCheckBig /> {tx('ui.studio.check.add')}
           </Button>

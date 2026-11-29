@@ -683,3 +683,23 @@ describe('what a pointed element shows [K-07]', () => {
     await steps(rec, 1);
   });
 });
+
+describe('trying a check while recording (ADR 0026) [K-07]', () => {
+  it('records nothing done during the try and hides the toolbar meanwhile', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const bar = page.getByRole('toolbar');
+    await bar.waitFor();
+    await rec.quiet(async () => {
+      expect(await bar.isVisible()).toBe(false);
+      await page.locator('#username').focus();
+      await page.keyboard.press('Enter');
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(await bar.isVisible()).toBe(true);
+    await steps(rec, 1);
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 2);
+  });
+});

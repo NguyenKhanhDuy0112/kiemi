@@ -23,8 +23,8 @@ import {
 import { translations } from '@kiemi/shared';
 import { v7 as uuidv7 } from 'uuid';
 import { z } from 'zod';
-import type { RecordCommand, RecordStart, WorkerToHost } from '../run/protocol';
-import type { WorkerHandle } from '../run/run-manager';
+import type { RecordCommand, RecordStart, TryOutcome, WorkerToHost } from '../run/protocol';
+import { datasetOf, type WorkerHandle } from '../run/run-manager';
 import { type OpenTunnel, prepareNetwork, type TunnelLike, usedProducts } from '../tunnel/network';
 
 const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -206,6 +206,24 @@ export class RecorderManager {
         options: { stopAfterStepId: 'login' },
       };
     }
+    // What a check tried while recording runs with [K-07]: same variables as a real run,
+    // and the first data row.
+    const dataset = row ? datasetOf(tc, s, null, environmentId) : undefined;
+    const formulas = s.projects.formulas(projectId);
+    const tryRequest: RunRequest = {
+      ...base,
+      runId: `try-${id}`,
+      testCase: { ...tc, steps: [], cleanup: [] },
+      ...(dataset?.rows.length ? { dataset, rowIndex: 0 } : {}),
+      ...(Object.keys(formulas).length ? { formulas } : {}),
+      variables: {
+        workspace: settings.workspaceVariables,
+        project: s.projects.get(projectId).variables ?? {},
+        product:
+          s.products.list(projectId).find((p) => p.key === (tc.product ?? env?.defaultProduct))
+            ?.variables ?? {},
+      },
+    };
     const lang = settings.language;
     const msg: RecordStart = {
       type: 'record',
@@ -222,6 +240,7 @@ export class RecorderManager {
       ...(prefix ? { prefix } : {}),
       strings: { ...translations[lang].recorder },
       capture: input.mode === 'record',
+      tryRequest,
     };
 
     const active: Active = {
@@ -339,6 +358,21 @@ export class RecorderManager {
     return true;
   }
 
+  /** Tries one read-only step on the page open in the browser [K-07]. */
+  tryStep(
+    recordingId: string,
+    input: Omit<Extract<RecordCommand, { kind: 'try' }>, 'kind' | 'requestId'>,
+  ): Promise<TryOutcome | null> {
+    const a = this.#get(recordingId);
+    if (!a) return Promise.resolve(null);
+    const requestId = uuidv7();
+    const done = new Promise<TryOutcome | null>((resolve) =>
+      a.waiting.set(requestId, (v) => resolve(v as TryOutcome | null)),
+    );
+    this.#send(a, { kind: 'try', requestId, ...input });
+    return done;
+  }
+
   /** Pause / resume recording; the browser stays open [K-06]. */
   setPaused(recordingId: string, paused: boolean): boolean {
     const a = this.#get(recordingId);
@@ -420,6 +454,7 @@ export class RecorderManager {
           ...start,
           env: proxied,
           ...(start.prefix ? { prefix: { ...start.prefix, env: proxied } } : {}),
+          ...(start.tryRequest ? { tryRequest: { ...start.tryRequest, env: proxied } } : {}),
         };
       } catch (err) {
         this.#finish(a, 'error', {
@@ -503,6 +538,10 @@ export class RecorderManager {
         return;
       case 'scanResult':
         a.waiting.get(m.requestId)?.(m.forms);
+        a.waiting.delete(m.requestId);
+        return;
+      case 'tryResult':
+        a.waiting.get(m.requestId)?.(m.outcome);
         a.waiting.delete(m.requestId);
         return;
       case 'pageContextResult':
