@@ -4,7 +4,7 @@
 
 **Cách đọc**
 - **Phạm vi:** ID SPEC đã làm đến hết M16 (gắn ở task ROADMAP), cộng các yêu cầu nền không gắn task (N-02, N-04, U-01 → U-15). Không gồm ID đã bỏ, v1.x và ID mới của v1.3.
-- **Mockup:** `có` = chỗ mới đã xuất hiện trong mockup phong cách mới (`Main`, `Studio`; **chưa được duyệt**), có thể mới ở mức tổng quát, chưa đủ hộp thoại/rỗng/lỗi/tối. `chưa` = chưa vẽ hoặc chỉ có ở mockup phong cách cũ.
+- **Mockup:** `có` = chỗ mới đã xuất hiện trong mockup `Main`/`Studio` (xanh dương, bố cục cũ — phải vẽ lại theo bản đã duyệt `StudioCart` ở M17-02), có thể mới ở mức tổng quát, chưa đủ hộp thoại/rỗng/lỗi/tối. `chưa` = chưa vẽ hoặc chỉ có ở mockup phong cách cũ.
 - **Code:** `chưa` / `xong` / `nền` (không có giao diện). Task làm xong thì đổi `chưa` → `xong` ngay trong commit đó. Dòng ghi 2 task chỉ `xong` khi cả hai xong.
 - **Chỗ hiện tại / Chỗ mới** là chỗ của giao diện chính; hành động và kiểm tra dùng chung form tự sinh từ registry.
 
@@ -129,14 +129,14 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| E-01 | `{{biến}}` có gợi ý | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-02 | Phạm vi biến | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-03 | Dữ liệu Excel/CSV, bảng tay | Soạn test → tab Dữ liệu | Studio → bảng công cụ: Dữ liệu | M19-03 | chưa | chưa |
+| E-01 | `{{biến}}` có gợi ý | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-02 | Phạm vi biến | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-03 | Dữ liệu Excel/CSV, bảng tay | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
 | E-04 | Lưu giá trị từ trang | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
-| E-05 | Sinh dữ liệu | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-06 | Biến ngày | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-07 | Biểu thức | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| E-08 | Bí mật được che | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-05 | Sinh dữ liệu | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-06 | Biến ngày | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-07 | Biểu thức | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| E-08 | Bí mật được che | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | F-01 | Nhiều phiên | Soạn test → tab Phiên, nhãn phiên trên bước | Studio → cột Phiên, chi tiết bước | M19-03 | có | chưa |
 | F-02 | Lưu và dùng lại đăng nhập | Soạn test → nút Ghi, thanh ghi | Studio → chế độ ghi | M20-02 | có | chưa |
 | F-03 | Gọi API | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
@@ -190,8 +190,8 @@
 | O-01 | Cấp Sản phẩm | Màn Test (cây) | Test: bảng cây | M22-01 | có | chưa |
 | O-02 | Ma trận Môi trường × Sản phẩm | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
 | O-03 | Loại và màu môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
-| O-04 | Kế thừa biến, giá trị hiệu lực | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
-| O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng công cụ: Dữ liệu | M19-03 | chưa | chưa |
+| O-04 | Kế thừa biến, giá trị hiệu lực | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| O-05 | Dữ liệu, tài khoản theo môi trường | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
 | O-06 | Giới hạn test theo môi trường | Soạn test → Lịch sử phiên bản, nút Chất lượng, nhãn, xuất | Studio | M20-05 | chưa | chưa |
 | O-07 | Tài nguyên dùng chung nhiều cấp | Màn Phần tử → thư viện dùng chung | Thư viện (Bước chung, dùng chéo dự án) | M21-02 | chưa | chưa |
 | O-08 | Chuyển dự án, tìm toàn workspace | Sidebar → chọn dự án, ⌘K | Sidebar → chọn dự án, ⌘K | M18-02, M22-06 | chưa | chưa |
@@ -250,14 +250,14 @@
 
 | ID | Tính năng | Chỗ hiện tại | Chỗ mới | Task | Mockup | Code |
 |---|---|---|---|---|---|---|
-| P-01 | Dataset lồng nhau | Soạn test → tab Dữ liệu | Studio → bảng công cụ: Dữ liệu | M19-03 | chưa | chưa |
-| P-02 | Biến danh sách, object | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng công cụ: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
+| P-01 | Dataset lồng nhau | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
+| P-02 | Biến danh sách, object | Soạn test → tab Biến, ô gợi ý `{{` | Studio → bảng làm việc: Biến và bí mật; ƒx Chèn | M19-03 | có | chưa |
 | P-03 | Thư viện công thức | Màn Công thức | Studio → tab Công thức + Thư viện | M19-04 | có | chưa |
 | P-04 | So sánh số có sai lệch | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
 | P-05 | Kỳ vọng 2 nguồn | Soạn test → panel thuộc tính | Studio → chi tiết bước (phải) | M19-02 | có | chưa |
 | P-06 | So bảng theo khóa | Màn Chạy/Kết quả của một lần chạy | Kết quả → mở một lần chạy | M21-04 | chưa | chưa |
 | P-07 | Hàm ngày nghiệp vụ | Màn Công thức | Studio → tab Công thức + Thư viện | M19-04 | có | chưa |
-| P-08 | Sinh tổ hợp dữ liệu | Soạn test → tab Dữ liệu | Studio → bảng công cụ: Dữ liệu | M19-03 | chưa | chưa |
+| P-08 | Sinh tổ hợp dữ liệu | Soạn test → tab Dữ liệu | Studio → bảng làm việc: Dữ liệu | M19-03 | chưa | chưa |
 | P-09 | Sinh file upload | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |
 | P-10 | Định dạng VN theo môi trường | Màn Môi trường | Cài đặt → Môi trường | M22-05 | chưa | chưa |
 | Q-01 | Mọi dòng thỏa điều kiện | Soạn test → thêm bước, form tự sinh | Studio → Thêm bước ( / ), chi tiết bước | M19-02 | chưa | chưa |

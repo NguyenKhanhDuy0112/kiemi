@@ -7,12 +7,12 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17-02** 🔒 (nhánh `milestone/m17-ui-design`): chờ chủ dự án duyệt **phong cách** mockup `StudioCart` (xanh lá; `UI-REDESIGN.md` §2) → khi duyệt sửa SPEC U-12/U-19 rồi vẽ các màn còn lại. **K-07 đã chốt** (SPEC, ROADMAP M20-08/09). Màn ghi còn phải vẽ chi tiết các loại kiểm tra không theo phần tử, lưu bảng, chèn biến/công thức. Câu tự lưu chưa trả lời.
+**M17-02b** 🔒 (nhánh `milestone/m17-ui-design`): vẽ mockup luồng ghi đủ K-07 theo bản đã duyệt `StudioCart`, rồi gửi chủ dự án duyệt. Sau đó M17-02c → M17-02d → M17-03. Thứ tự: M17 → M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
 
 ## Lưu ý cho task sau
-- `docs/design/PARITY.md` (M17-01): cột Mockup còn `chưa` là danh sách phải vẽ ở M17-02/03; M17-03 cập nhật cột này. Từ M18 mỗi task đổi cột Code → `xong`.
-- Mockup `docs/design/mockup/` (chỉ `Main`, `Studio` đúng phong cách mới, **chưa được duyệt**). Cạm bẫy M1–M16: `docs/progress-archive.md` ("Lưu ý đến hết M16").
-- Máy trước không có `gh`. Test từng chập chờn: `cross-check.e2e` "logs in again" (sửa `6e2bbac`), mẫu L-03 #8.
+- Chuẩn phong cách: `docs/design/mockup/StudioCart.dc.html` (xanh lá, 14px, một bảng làm việc theo ngữ cảnh); artifact trang "Mới: ghi test (xanh lá)". `docs/design/PARITY.md`: cột Mockup cập nhật khi vẽ xong.
+- Bộ ghi hiện chỉ có 4 loại kiểm tra + lưu chữ/giá trị (`recorder/src/events.ts`); K-07 phải phủ cả registry. Câu tự lưu chưa trả lời → giữ nút Lưu.
+- Cạm bẫy M1–M16: `docs/progress-archive.md`. Máy trước không có `gh`. Test từng chập chờn: `cross-check.e2e` "logs in again" (`6e2bbac`), mẫu L-03 #8.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
@@ -105,3 +105,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-26 | M10-11 | xong | Demo-site ca lỗi + e2e luồng sửa khi fail (7 test); cả M10: lint + typecheck + test pass; app thật OK |
 | 2026-11-27 | M15-01a | Xong — chạy ma trận (suite × môi trường × trình duyệt) [O-09]; chia M15-01 thành a–d | test `startMatrix` + `matrix.test.ts` |
 | 2026-11-29 | M17-01 | Xong — `docs/design/PARITY.md`: 248 ID (234 có giao diện, 14 nền), 74 file `*.tsx` + thanh nổi, báo cáo, splash → task làm lại | Đã đối chiếu bằng script: không sót ID/file trong phạm vi |
+| 2026-11-29 | M17-02a | Duyệt phong cách `StudioCart`; chốt K-07; sửa U-07/U-12/U-19/K-06; sắp lại M17–M23 (spike M20-01 lên đầu M18, tách M20-08/09, thêm M20B) | Chưa viết code app |

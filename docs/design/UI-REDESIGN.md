@@ -12,22 +12,22 @@
 6. Bản pastel bo tròn + kính: "**quá AI**, muốn giống người làm hơn"; **bắt buộc có logo Kiemi**; **bước test có loading/animation mượt**; **giao diện record đầy đủ tính năng (công thức…)**; **mọi thứ M1–M16 phải có trong bản giao diện mới**.
 7. Xem mockup (2026-11-29): giao diện và các tab **còn sơ sài**; theme là **xanh lá pastel** ("xanh pastel" trước đây bị hiểu nhầm là xanh dương); kiểu chữ và bố cục **rối mắt khi test**; màn ghi phải **đủ tính năng test**, vd đang ghi thêm giỏ hàng, sang giỏ hàng phải **tính được tổng mong đợi**.
 
-**Chưa được duyệt:** phong cách mới nhất (sau phản hồi 6) — hỏi chủ dự án ở M17-02.
+**Đã duyệt (2026-11-29):** phong cách và bố cục của `StudioCart` — chuẩn cho mọi màn. `Main`, `Studio` (xanh dương) chỉ còn dùng để tham khảo nội dung.
 
 Nguyên nhân đã xác minh trong code: thư mục lồng có hỗ trợ nhưng chỉ ở menu "…" hiện khi rê chuột, nút trên cùng chỉ tạo ở gốc, cha đang đóng không tự mở, màn Test chưa kéo thả/chuyển thư mục (`features/tests/tests-screen.tsx`); `features/editor|record/` không nhắc tới công thức; màn Test không có nút ghi; AI chỉ là icon không chữ và tắt mặc định.
 
 ## 2. Mockup
 - Mã nguồn: `docs/design/mockup/*.dc.html` (công cụ Design; **không mở thẳng bằng trình duyệt được**, đọc mã để lấy bố cục/màu/chữ/animation). Xem trực quan: https://claude.ai/artifact/HwzqKBQ3RpPzJHTTxAiHCx (riêng tư theo tài khoản đã tạo). Chưa được kiểm tra hiển thị bằng ảnh chụp.
-- **Phong cách mới (chuẩn tham chiếu):** `Main.dc.html`, `Studio.dc.html`.
+- **Phong cách chuẩn:** `StudioCart.dc.html`. `Main`, `Studio` (xanh dương, phải vẽ lại): tham khảo nội dung; `Studio` còn là mẫu chuyển động (§4).
 - **Phong cách cũ** (chỉ tham khảo nội dung, phải vẽ lại ở M17-02): `Run`, `Results`, `Plans`, `Library`, `Settings`. `FeatureMap` là bản gộp tính năng theo nhóm, viết trước khi Studio đổi bố cục.
 - Số liệu và tên trong mockup là minh họa.
 
-**Bản đang chờ duyệt (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Khác §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. Nếu được duyệt → sửa SPEC U-12/U-19 và §3, §5. **K-07 đã chốt (2026-11-29)**: kiểm tra, biến, công thức đầy đủ khi đang ghi; màn ghi phải hiện dự án · sản phẩm · môi trường.
+**Bản chuẩn tham chiếu (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Đã đưa vào §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. **Đã duyệt 2026-11-29** (màu, chữ, bố cục). **K-07 đã chốt (2026-11-29)**: kiểm tra, biến, công thức đầy đủ khi đang ghi; màn ghi phải hiện dự án · sản phẩm · môi trường.
 
 ## 3. Phong cách [U-12, U-19, U-25, U-26]
 **Giống công cụ desktop do người thiết kế, không giống "giao diện AI".**
 
-Làm: dày thông tin; bảng hàng 34–36px, kẻ mảnh, cột thẳng hàng; bo góc 5–8px; icon nét đồng bộ (Lucide, nét ~1.7); chọn dòng bằng nền nhạt + vạch trái 3px; chữ 13px (tiêu đề 14–15px, không tiêu đề khổng lồ).
+Làm: dày thông tin; bảng hàng ≥ 36px, kẻ mảnh, cột thẳng hàng; bo góc 5–8px; icon nét đồng bộ (Lucide, nét ~1.7); chọn dòng bằng nền nhạt + vạch trái 3px; chữ 14px (phụ 13px, tiêu đề 15–16px, không tiêu đề khổng lồ); mỗi vùng một việc, mỗi lúc một bảng làm việc.
 Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn giống nhau; nút viên thuốc to có quầng sáng; ký hiệu ✦ cho AI; emoji hay ký tự thay icon; đoạn chú thích giải thích tính năng rải trên màn; kính/blur trang trí.
 
 > Yêu cầu "liquid glass" ban đầu đã được bỏ khỏi mockup sau phản hồi 4 và 6. Nếu chủ dự án muốn lại: chỉ cân nhắc blur nhẹ cho menu/hộp thoại nổi.
@@ -35,19 +35,18 @@ Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn gi�
 | Token | Sáng | Dùng cho |
 |---|---|---|
 | nền nội dung | `#FFFFFF` | bảng, vùng chính |
-| nền sidebar / thanh phụ | `#EEF5FA` / `#F8FBFD` | |
-| viền mảnh / viền control | `#DCE7EF` / `#C9DAE6` | |
-| chữ / chữ phụ | `#1D2B36` / `#4E6475` | |
-| nút chính / viền | `#B8DAF2` / `#8FC0E2` | chữ `#1D2B36` |
-| nhấn (vạch chọn, tiến độ, focus) | `#2E6E99` | |
-| mục chọn sidebar / dòng chọn | `#D3E8F7` / `#E6F2FB` | |
-| chip phần tử | nền `#F0F8FD`, viền `#CBE0EF`, chữ `#1D4F72` | |
-| đạt / lỗi | chữ `#1E6B43` / `#9B2C34` (nền `#DDF3E4` / `#FBE3E4`) | |
-| cảnh báo / môi trường | nền `#FFF6D9`, viền `#E4CF8E`, chữ `#5F4500` | |
+| nền sidebar / bảng làm việc | `#EEF7F0` / `#F7FBF8` | |
+| viền mảnh / viền control | `#D8E8DD` / `#C3DACB` | |
+| chữ / chữ phụ | `#1C2B22` / `#4D6356` | |
+| nút chính / viền | `#BDE3CA` / `#86C29D` | chữ `#1C2B22` |
+| nhấn (focus, tiến độ, viền chỉ phần tử) | `#2F7A4F` | liên kết `#256B43` |
+| mục chọn / phân đoạn đang bật | `#D2ECD9` | dòng bước kiểm tra `#EEF7F0` |
+| đạt / lỗi | chữ `#1E6B43` / `#9B2C34` (nền `#DDF3E4` / `#FBE3E4`) | luôn kèm tick/chữ (U-07) |
+| cảnh báo / môi trường UAT | nền `#FFF6D9`, viền `#E4CF8E`, chữ `#5F4500` | Staging xanh dương nhạt, Production đỏ |
 
 - Mỗi màn **một nút chính**; lệnh ít dùng vào menu, chuột phải, hoặc dòng đang chọn [U-23].
 - **Logo** [U-25]: nguồn `apps/desktop/build/icon.svg` (Cú Kiemi nền chàm `#1F2A5C`) + chữ "Kiemi"; luôn thấy ở sidebar mọi màn, cả Studio (thu gọn chỉ icon). Giữ màu logo, không đổi sang pastel.
-- Font Be Vietnam Pro. Chữ code/công thức: dùng **font mono của hệ điều hành** (mockup dùng JetBrains Mono từ Google Fonts; app chạy offline nên không thêm font).
+- **Một font** Be Vietnam Pro cho mọi chỗ, kể cả công thức và địa chỉ (không mono).
 - Giao diện tối (U-11) **chưa thiết kế**: M17-03.
 - Tương phản AA (U-13) phải có test; các mã màu trên chưa được đo.
 
@@ -78,14 +77,15 @@ Sidebar [U-20]: logo · chọn dự án · **Test · Kết quả · Kế hoạch
 
 **Test** [U-21]: dạng bảng cây (Tên · Bước · Lần chạy cuối · Kết quả), nhiều cấp, ＋/… trên dòng đang rê/chọn, chuột phải, kéo thả thư mục và test, đổi tên tại chỗ, tự mở cha khi tạo. Nút chính "Ghi test"; "Tạo mới ▾" gồm test trống, thư mục, sản phẩm, bộ test, từ mô tả AI, từ biểu mẫu, phân quyền, nhập file, mẫu/nhân bản dự án, mở thư mục dự án, test mẫu.
 
-**Studio** [K-06, P-11] — một màn cho soạn, ghi và chạy thử:
-- Thanh trên: đường dẫn, tên, môi trường, trạng thái ghi, Tạm dừng/Ghi tiếp, "Trợ lý ⌘J", nút chính đổi theo trạng thái (Dừng ghi → Chạy thử → Dừng/Chạy lại).
-- Thanh công cụ ghi: Thêm bước (/), Thêm kiểm tra, Lưu giá trị, Chỉ phần tử, Công thức, Bước chung, Lưu đăng nhập, Ghi chèn từ đây.
-- Giữa: bảng bước (# trạng thái · icon · câu tiếng Việt · phiên · thời gian) + gợi ý kiểm tra ở đáy bảng.
-- Phải: chi tiết bước (phần tử, giá trị + **ƒx Chèn**, khi lỗi, chờ, phiên/tab, bỏ qua nếu, Nâng cao); mở Trợ lý thì thay chỗ.
-- Dưới: **bảng công cụ** có tab Công thức (danh sách, biểu thức, **chạy thử từng bước tính** bằng dữ liệu vừa ghi, nơi dùng, tra hàm, tạo mới) · Biến và bí mật · Dữ liệu · Phần tử · Biểu mẫu · Thêm bước · Nhật ký ghi. Cần thu gọn/kéo đổi chiều cao được.
-- Mockup chưa vẽ: Dữ liệu dạng lưới thật, trình sửa công thức gõ được, lịch sử phiên bản + nhãn + chất lượng test, popup, trạng thái lỗi. Phải có trong thiết kế chi tiết (M17-02/03).
-- M20-01 khảo sát bộ ghi: tạm dừng, sửa/xóa/đổi thứ tự khi đang ghi.
+**Studio** [K-06, K-07, P-11] — một màn cho soạn, ghi và chạy thử. Bố cục đã duyệt:
+- **Thanh trên:** dự án / sản phẩm / thư mục, tên test, nút **Môi trường** (đổi môi trường; Production có dải cảnh báo đỏ), trạng thái ghi, Tạm dừng/Ghi tiếp, "Trợ lý ⌘J", một nút chính đổi theo trạng thái.
+- **Danh sách bước:** câu tiếng Việt, dòng phụ (đã lưu giá trị gì, thử ngay đạt/lỗi), phiên và thời gian. Đáy danh sách: **Thêm kiểm tra** (chính khi đang ghi), Thêm bước ( / ), Giá trị đã lưu.
+- **Một bảng làm việc bên phải**, đổi theo việc đang làm: chi tiết bước · thêm kiểm tra · giá trị đã lưu · công thức · biến và bí mật · dữ liệu · phần tử · biểu mẫu · thêm bước · nhật ký ghi · trợ lý. **Không** có thanh 8 nút hay dãy tab cố định. Mở nội dung bằng ngữ cảnh (chọn bước, chỉ phần tử, ƒx ở ô giá trị), nút đáy danh sách, menu "Công cụ" của bảng, ⌘K.
+- **Trình duyệt đang ghi là cửa sổ riêng** đặt cạnh app; cột trình duyệt trong mockup chỉ để minh họa. App không nhúng trình duyệt.
+- **Thêm kiểm tra** [K-07]: chỉ phần tử (hoặc chọn loại không cần phần tử) → loại phù hợp → kỳ vọng từ: tính toán · nhập tay · biến · cột dữ liệu · công thức → sai lệch, cứng/mềm → thử ngay → thêm. "Tính toán" là các dòng phép tính không cần gõ cú pháp, có "Xem dạng công thức", lưu thành công thức dùng chung.
+- **Kỳ vọng độc lập:** tính từ giá trị lưu lúc thao tác và quy tắc tester nhập; app không tự điền quy tắc theo số trên trang đang kiểm tra.
+- M17-02b/c phải vẽ thêm: loại không cần phần tử, lưu bảng, chèn biến/công thức, tạo công thức, dữ liệu dạng lưới, lịch sử + nhãn + chất lượng, popup, bước lỗi, chạy thử.
+- M20-01 khảo sát bộ ghi (làm sớm, đầu M18).
 
 Các màn Chạy và sửa lỗi, Kết quả, Thư viện, Kế hoạch, Cài đặt (Môi trường, Dự án và nhóm, Tích hợp, Trợ lý AI, Chung, Ứng dụng): nội dung theo mockup cũ, vẽ lại theo mục 3.
 
@@ -97,8 +97,7 @@ Các màn Chạy và sửa lỗi, Kết quả, Thư viện, Kế hoạch, Cài �
 5. Mỗi màn có mockup chi tiết (hộp thoại, rỗng, lỗi, tối) và chủ dự án duyệt trước khi code.
 
 ## 7. Câu hỏi chưa chốt
-1. Phong cách mới nhất (bớt "AI") đã đạt chưa? Màu "xanh pastel" đang hiểu là xanh dương.
-2. Tự lưu (bỏ nút Lưu) **chưa được đồng ý**. Nếu làm: chỉ tạo phiên bản (T-05, tối đa 30) khi rời test hoặc bấm Chạy. Chưa đồng ý thì giữ nút Lưu. (Mockup hiện không vẽ nút Lưu.)
+1. Tự lưu (bỏ nút Lưu) **chưa được trả lời** → mặc định **giữ nút Lưu**; hỏi lại trước M19-01. Nếu làm: chỉ tạo phiên bản (T-05, tối đa 30) khi rời test hoặc bấm Chạy.
 
 ## 8. Cách làm tiếp
 - Gõ `Làm tiếp.` → đọc `docs/PROGRESS.md` "Tiếp theo" → làm milestone hiện tại theo CLAUDE.md §2. Task có 🔒 phải dừng chờ chủ dự án duyệt.

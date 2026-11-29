@@ -14,3 +14,6 @@ v0.2.0 khó dùng: nhiều mục ngang hàng, nhiều nút, công thức/phần 
 
 ## Hệ quả
 Sửa U-01, U-12; thêm U-19 → U-27, K-06, P-11. Bàn giao chi tiết: `docs/design/UI-REDESIGN.md`.
+
+## Bổ sung 2026-11-29 (đã duyệt phong cách)
+Màu chủ đạo là **xanh lá** pastel; chữ 14px, một font (bỏ font mono ở quyết định 2); Studio dùng **một bảng làm việc theo ngữ cảnh** thay thanh công cụ + dãy tab dưới (quyết định 3). Thêm K-07.
