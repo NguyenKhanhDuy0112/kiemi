@@ -70,6 +70,8 @@ export type RecordCommand =
       /** From the test as the app holds it now (it may not be saved yet). */
       elements: TestCase['elements'];
       testVariables: TestCase['variables'];
+      /** The project's formulas now: one may have been saved during the recording. */
+      formulas?: RunRequest['formulas'];
     }
   | { kind: 'highlight'; requestId: string; locator: Locator }
   | { kind: 'scanForms'; requestId: string }

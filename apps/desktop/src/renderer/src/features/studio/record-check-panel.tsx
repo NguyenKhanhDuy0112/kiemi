@@ -34,10 +34,18 @@ import { TryResult } from './try-result';
  * "Thêm kiểm tra" while recording: point at the page, take a check that suits the element, add
  * it where recording is, without stopping [K-07].
  */
-export function RecordCheckPanel({ testId }: { testId: string }) {
+export function RecordCheckPanel({
+  testId,
+  environment,
+}: {
+  testId: string;
+  /** Variables of the environment, for calculations. */
+  environment: Record<string, string>;
+}) {
   const tx = useTx();
   const { data: actions = [] } = useActions();
   const elements = useEditorStore((s) => s.doc?.elements);
+  const doc = useEditorStore((s) => s.doc);
   const picking = useRecordStore((s) => s.picking);
   const pickElement = useRecordStore((s) => s.pickElement);
   const { picked, draft, mode, set, open } = useCheckDraft();
@@ -182,6 +190,16 @@ export function RecordCheckPanel({ testId }: { testId: string }) {
               elements={elements ?? {}}
               observed={target ? observedValue(draft.type, target) : undefined}
               onChange={(params) => set({ draft: { ...draft, params } })}
+              {...(doc
+                ? {
+                    calc: {
+                      doc,
+                      environment,
+                      lines: draft.calc,
+                      onChange: (calc, params) => set({ draft: { ...draft, calc, params } }),
+                    },
+                  }
+                : {})}
             />
           </>
         ) : (

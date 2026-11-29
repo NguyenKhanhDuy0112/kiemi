@@ -72,6 +72,7 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
         tryStep(
           {
             ...tryRequest,
+            ...(c.formulas ? { formulas: c.formulas } : {}),
             testCase: {
               ...tryRequest.testCase,
               elements: c.elements,

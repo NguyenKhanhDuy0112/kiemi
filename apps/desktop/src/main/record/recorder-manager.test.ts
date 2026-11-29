@@ -274,7 +274,7 @@ describe('RecorderManager [M5]', () => {
   });
 
   it('tries a read-only step on the open page and refuses the others [K-07]', async () => {
-    const { recorder, caller, testId, calls } = setup();
+    const { recorder, caller, testId, calls, services, projectId } = setup();
     const { recordingId } = await caller.recorder.start({ testCaseId: testId });
     await until(recorder, recordingId, (e) => e.type === 'changes');
     const tryIt = (action: string, params: Record<string, unknown>) =>
@@ -296,6 +296,14 @@ describe('RecorderManager [M5]', () => {
       error: { code: 'NOT_TRYABLE' },
     });
     expect(calls.control).toContain('quiet');
+    // A formula saved after the recording started is known to the next try.
+    services.projects.setFormulas(projectId, { Gap: { params: ['x'], expression: 'x * 2' } });
+    expect(await tryIt('assertVariable', { name: 'ten', op: 'equals', value: 'An' })).toMatchObject(
+      { status: 'passed' },
+    );
+    expect(await tryIt('assertNumber', { actual: '{{Gap(3)}}', value: '6' })).toMatchObject({
+      status: 'passed',
+    });
     // A value read earlier and kept by the tester is there for the next try.
     await caller.recorder.setValue({ recordingId, name: 'donGia', value: '129.000' });
     expect(

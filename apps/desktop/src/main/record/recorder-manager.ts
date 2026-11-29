@@ -377,7 +377,8 @@ export class RecorderManager {
     const done = new Promise<TryOutcome | null>((resolve) =>
       a.waiting.set(requestId, (v) => resolve(v as TryOutcome | null)),
     );
-    this.#send(a, { kind: 'try', requestId, ...input });
+    const formulas = this.#d.services.projects.formulas(a.projectId);
+    this.#send(a, { kind: 'try', requestId, ...input, formulas });
     return done;
   }
 

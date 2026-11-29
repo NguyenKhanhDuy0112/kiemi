@@ -158,7 +158,7 @@ export function WorkPanel({
           <PropsPanel key={selectedId ?? 'none'} focusParam={focusParam} onRunFrom={onRunFrom} />
         )}
         {panel === 'addCheck' && recording ? (
-          <RecordCheckPanel testId={testId} />
+          <RecordCheckPanel testId={testId} environment={environment} />
         ) : (
           (panel === 'add' || panel === 'addCheck') && (
             <AddStepPanel key={panel} checksOnly={panel === 'addCheck'} />

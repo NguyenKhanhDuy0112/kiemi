@@ -1,11 +1,14 @@
 import type { PickedElement } from '@kiemi/recorder';
 import { create } from 'zustand';
+import type { CalcLine } from './calc';
 
 export interface CheckDraft {
   type: string;
   params: Record<string, unknown>;
   /** Made for the pointed element (not from the list that needs none). */
   element: boolean;
+  /** "Tính toán": the lines the expected value is worked out from. */
+  calc?: CalcLine[] | undefined;
 }
 
 interface CheckDraftStore {
