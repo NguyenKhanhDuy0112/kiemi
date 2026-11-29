@@ -45,6 +45,74 @@
   }
 }
 
+/*
+ * Test steps [U-27]: new step slides in while recording, skeleton while waiting for the
+ * next action, spinner while running, the tick draws itself, thin smooth progress line.
+ * Only the few rows that are new, running or waiting animate, so 200 steps stay smooth.
+ */
+.step-enter {
+  animation: kiemi-step-in 280ms ease-out backwards;
+}
+@keyframes kiemi-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.step-spin {
+  animation: kiemi-spin 700ms linear infinite;
+}
+@keyframes kiemi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tick-draw {
+  stroke-dasharray: 1;
+  animation: kiemi-tick 350ms ease-out backwards;
+}
+@keyframes kiemi-tick {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+.progress-fill {
+  transition: transform 500ms ease-out;
+}
+.rec-dot {
+  animation: kiemi-blink-dot 1.2s ease-in-out infinite;
+}
+@keyframes kiemi-blink-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* The only gradient in the app: the light that runs over a loading skeleton [U-12]. */
+.step-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+}
+.step-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--background), transparent);
+  animation: kiemi-shine 1.3s linear infinite;
+}
+@keyframes kiemi-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 /* Cú Kiemi [U-16]. */
 .mascot .mascot-blink,
 .mascot-wing-l,

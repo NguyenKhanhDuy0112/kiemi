@@ -3,6 +3,7 @@ import { describeRunError } from '@kiemi/shared';
 import { artifactUrl } from '@main/results/artifact-url';
 import { Mascot } from '@renderer/components/mascot/mascot';
 import { moodForStatus } from '@renderer/components/mascot/mood';
+import { ProgressLine } from '@renderer/components/progress-line';
 import { Badge } from '@renderer/components/ui/badge';
 import { Button } from '@renderer/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@renderer/components/ui/dialog';
@@ -429,7 +430,7 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           ) : (
             <>
-              <Loader2 className="size-4 animate-spin text-brand" />
+              <Loader2 className="step-spin size-4 text-brand" />
               {view.downloadPercent !== undefined
                 ? tx('ui.run.downloading', { percent: Math.round(view.downloadPercent) })
                 : view.stopping
@@ -443,6 +444,14 @@ export function RunScreen({ runId }: { runId: string }) {
             </>
           )}
         </div>
+      )}
+
+      {running && current && current.stepCount > 0 && (
+        <ProgressLine
+          value={current.stepsDone}
+          max={current.stepCount}
+          label={tx('ui.run.progressLabel')}
+        />
       )}
 
       {!running && fixCount > 0 && (

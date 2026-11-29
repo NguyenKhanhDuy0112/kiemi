@@ -1,5 +1,6 @@
+import { DrawnCheck } from '@renderer/components/drawn-check';
 import { useTx } from '@renderer/lib/tx';
-import { CircleCheck, CircleMinus, CircleX, Loader2 } from 'lucide-react';
+import { CircleMinus, CircleX, Loader2 } from 'lucide-react';
 import type { LiveStepStatus } from './run-state';
 import { useRunStore } from './run-store';
 
@@ -10,9 +11,8 @@ export function StatusIcon({ status }: { status: LiveStepStatus | undefined }) {
   const label = tx(`ui.run.status.${status}`);
   const cls = 'size-4 shrink-0';
   if (status === 'running')
-    return <Loader2 className={`${cls} animate-spin text-brand`} aria-label={label} />;
-  if (status === 'passed')
-    return <CircleCheck className={`${cls} status-pop text-pass-text`} aria-label={label} />;
+    return <Loader2 className={`${cls} step-spin text-brand`} aria-label={label} />;
+  if (status === 'passed') return <DrawnCheck className={`${cls} text-pass-text`} label={label} />;
   if (status === 'failed')
     return <CircleX className={`${cls} status-pop text-fail-text`} aria-label={label} />;
   return <CircleMinus className={`${cls} text-muted-foreground`} aria-label={label} />;

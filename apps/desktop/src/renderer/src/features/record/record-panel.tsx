@@ -65,7 +65,7 @@ export function RecordPanel({ testId }: { testId: string }) {
           </>
         ) : (
           <>
-            <span className="size-2.5 animate-pulse rounded-full bg-fail" aria-hidden />
+            <span className="rec-dot size-2.5 rounded-full bg-fail" aria-hidden />
             <strong>{tx('ui.record.recording')}</strong>
             <span className="text-muted-foreground">
               · {tx('ui.record.newSteps', { count: rec.recorded.length })}

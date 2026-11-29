@@ -161,6 +161,7 @@ export const viUi = {
     back: 'Quay lại danh sách',
   },
   run: {
+    progressLabel: 'Tiến độ cả test',
     protectedBanner:
       'Đang chạy trên môi trường được bảo vệ “{{name}}”. Các bước ghi dữ liệu bị chặn.',
     confirmProtected: {
@@ -1495,6 +1496,7 @@ export const viUi = {
     begin: 'Bắt đầu ghi',
     starting: 'Đang mở trình duyệt…',
     recording: 'Đang ghi trên trình duyệt',
+    waiting: 'Đang chờ thao tác tiếp theo trên trình duyệt',
     newSteps: '{{count}} bước mới',
     prefixFailed: 'Có bước trước bước chèn bị lỗi — trang có thể chưa đúng trạng thái.',
     stopped: 'Đã dừng ghi · thêm {{count}} bước',
