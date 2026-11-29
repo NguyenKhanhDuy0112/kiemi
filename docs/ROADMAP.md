@@ -308,7 +308,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 ## M23 — Nghiệm thu & phát hành v1.3
 - [x] **M23-01** Chào mừng, tour, splash, màn rỗng, linh vật theo giao diện mới [U-18, U-06]
 - [x] **M23-01b** Báo cáo xuất ra (HTML, Excel, PDF) đồng bộ logo và màu [U-25, U-24]
-- [ ] **M23-02** Soát PARITY 100% trên app thật, sửa phần thiếu [U-24]
+- [x] **M23-02** Soát PARITY 100% trên app thật, sửa phần thiếu [U-24]
 - [ ] **M23-03** Tương phản, bàn phím, giảm chuyển động, 200 bước [U-13, U-27]
 - [ ] **M23-04** 🔒 Hướng dẫn sử dụng, changeset, chủ dự án dùng thử (U-15) [U-15]
 
