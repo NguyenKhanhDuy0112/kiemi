@@ -423,7 +423,7 @@ export function TestTree() {
             onClick={() => toggle(p.id)}
           >
             {open ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
-            <Boxes className="size-4 text-primary" aria-hidden />
+            <Boxes className="size-4 text-brand" aria-hidden />
             <span className="truncate">{p.name}</span>
           </button>
           <DropdownMenu>

@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: radial-gradient(circle at 50% 42%, #2b3878 0%, #1f2a5c 55%, #161e45 100%);
+  background: #1f2a5c;
   color: #fff;
   font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   transition:

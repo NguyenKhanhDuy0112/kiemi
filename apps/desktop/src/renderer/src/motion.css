@@ -32,7 +32,7 @@
 }
 @keyframes kiemi-breathe {
   50% {
-    box-shadow: inset 3px 0 0 var(--primary);
+    box-shadow: inset 3px 0 0 var(--brand);
   }
 }
 .status-pop {

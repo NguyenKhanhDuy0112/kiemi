@@ -10,7 +10,7 @@ export function StatusIcon({ status }: { status: LiveStepStatus | undefined }) {
   const label = tx(`ui.run.status.${status}`);
   const cls = 'size-4 shrink-0';
   if (status === 'running')
-    return <Loader2 className={`${cls} animate-spin text-primary`} aria-label={label} />;
+    return <Loader2 className={`${cls} animate-spin text-brand`} aria-label={label} />;
   if (status === 'passed')
     return <CircleCheck className={`${cls} status-pop text-pass-text`} aria-label={label} />;
   if (status === 'failed')
