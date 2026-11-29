@@ -22,36 +22,6 @@ import { useQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect } from 'react';
 
 /** Secondary screens load on first use: less code to parse at start-up (N-05). */
-const ElementsScreen = lazy(() =>
-  import('@renderer/features/elements/elements-screen').then((m) => ({
-    default: m.ElementsScreen,
-  })),
-);
-const EnvironmentsScreen = lazy(() =>
-  import('@renderer/features/environments/environments-screen').then((m) => ({
-    default: m.EnvironmentsScreen,
-  })),
-);
-const CoverageScreen = lazy(() =>
-  import('@renderer/features/test-coverage/coverage-screen').then((m) => ({
-    default: m.CoverageScreen,
-  })),
-);
-const ManualScreen = lazy(() =>
-  import('@renderer/features/manual/manual-screen').then((m) => ({
-    default: m.ManualScreen,
-  })),
-);
-const DashboardScreen = lazy(() =>
-  import('@renderer/features/dashboard/dashboard-screen').then((m) => ({
-    default: m.DashboardScreen,
-  })),
-);
-const PlansScreen = lazy(() =>
-  import('@renderer/features/plans/plans-screen').then((m) => ({
-    default: m.PlansScreen,
-  })),
-);
 const PermissionsScreen = lazy(() =>
   import('@renderer/features/permissions/permissions-screen').then((m) => ({
     default: m.PermissionsScreen,
@@ -67,17 +37,6 @@ const LibraryScreen = lazy(() =>
   import('@renderer/features/library/library-screen').then((m) => ({
     default: m.LibraryScreen,
   })),
-);
-const FormulasScreen = lazy(() =>
-  import('@renderer/features/formulas/formulas-screen').then((m) => ({
-    default: m.FormulasScreen,
-  })),
-);
-const FormsScreen = lazy(() =>
-  import('@renderer/features/forms/forms-screen').then((m) => ({ default: m.FormsScreen })),
-);
-const HistoryScreen = lazy(() =>
-  import('@renderer/features/history/history-screen').then((m) => ({ default: m.HistoryScreen })),
 );
 const RunScreen = lazy(() =>
   import('@renderer/features/run/run-screen').then((m) => ({ default: m.RunScreen })),
@@ -166,18 +125,9 @@ export function App() {
             ) : projectId ? (
               <main key={view} className="screen-enter flex min-h-0 min-w-0 flex-1 flex-col">
                 {view === 'tests' && <TestsScreen />}
-                {view === 'environments' && <EnvironmentsScreen />}
-                {view === 'forms' && <FormsScreen />}
-                {view === 'coverage' && <CoverageScreen />}
-                {view === 'formulas' && <FormulasScreen />}
-                {view === 'manual' && <ManualScreen />}
-                {view === 'dashboard' && <DashboardScreen />}
-                {view === 'plans' && <PlansScreen />}
                 {view === 'permissions' && <PermissionsScreen />}
-                {view === 'elements' && <ElementsScreen />}
                 {view === 'library' && <LibraryScreen />}
                 {view === 'settings' && <SettingsScreen />}
-                {view === 'history' && <HistoryScreen />}
                 {view === 'results' && <ResultsScreen />}
                 {view === 'planning' && <PlanningScreen />}
               </main>

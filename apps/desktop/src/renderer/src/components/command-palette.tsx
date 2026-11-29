@@ -8,12 +8,18 @@ import {
   CommandShortcut,
 } from '@renderer/components/ui/command';
 import { toggleAssistant } from '@renderer/features/ai/open-assistant';
+import { LIBRARY_TABS } from '@renderer/features/library/library-tabs';
+import { PLANNING_TABS } from '@renderer/features/planning/planning-tabs';
+import { RESULTS_TABS } from '@renderer/features/results/results-tabs';
+import { SETTINGS_TABS } from '@renderer/features/settings/settings-tabs';
 import { orderProjects } from '@renderer/lib/recent-projects';
 import { useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  BarChart3,
+  CalendarCheck,
   Crosshair,
   FilePlus2,
   FileText,
@@ -24,6 +30,7 @@ import {
   Library,
   Moon,
   Settings,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { useEffect } from 'react';
@@ -45,6 +52,40 @@ export function CommandPalette() {
   const index = useQuery({ ...trpc.search.index.queryOptions(), enabled: open }).data;
   const projects = orderProjects(index?.projects ?? [], prefs);
   const other = (pid: string | null) => (pid && pid !== projectId ? pid : null);
+  const st = useAppStore.getState;
+  /** Every screen and tab, reachable by name [U-20, U-10]. */
+  const screens: { key: string; label: string; icon: typeof Library; open: () => void }[] = [
+    ...RESULTS_TABS.map((t) => ({
+      key: `results.${t}`,
+      label: `${tx('ui.nav.results')} → ${tx(`ui.results.tab.${t}`)}`,
+      icon: BarChart3,
+      open: () => st().openResults(t),
+    })),
+    ...PLANNING_TABS.map((t) => ({
+      key: `planning.${t}`,
+      label: `${tx('ui.nav.planning')} → ${tx(`ui.planning.tab.${t}`)}`,
+      icon: CalendarCheck,
+      open: () => st().openPlanning(t),
+    })),
+    ...LIBRARY_TABS.map((t) => ({
+      key: `library.${t}`,
+      label: `${tx('ui.nav.library')} → ${tx(`ui.library.tab.${t}`)}`,
+      icon: Library,
+      open: () => st().openLibrary(t),
+    })),
+    ...SETTINGS_TABS.map((t) => ({
+      key: `settings.${t}`,
+      label: `${tx('ui.nav.settings')} → ${tx(`ui.settingsScreen.tab.${t}`)}`,
+      icon: t === 'env' ? Globe : Settings,
+      open: () => st().openSettings(t),
+    })),
+    {
+      key: 'permissions',
+      label: tx('ui.nav.permissions'),
+      icon: ShieldCheck,
+      open: () => st().setView('permissions'),
+    },
+  ];
   const where = (name: string | null) => (name ? <CommandShortcut>{name}</CommandShortcut> : null);
 
   useEffect(() => {
@@ -106,15 +147,11 @@ export function CommandPalette() {
             <Sparkles /> {tx('ui.palette.assistant')}
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => go(() => setView('environments'))}>
-            <Globe /> {tx('ui.palette.goEnvironments')}
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => setView('library'))}>
-            <Library /> {tx('ui.palette.goLibrary')}
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => setView('settings'))}>
-            <Settings /> {tx('ui.palette.goSettings')}
-          </CommandItem>
+          {screens.map((sc) => (
+            <CommandItem key={sc.key} value={`${sc.label} ${sc.key}`} onSelect={() => go(sc.open)}>
+              <sc.icon /> {sc.label}
+            </CommandItem>
+          ))}
           <CommandItem
             onSelect={() => go(() => setThemeChoice(theme === 'dark' ? 'light' : 'dark'))}
           >
@@ -158,7 +195,7 @@ export function CommandPalette() {
               onSelect={() =>
                 go(() => {
                   if (other(e.projectId)) setProject(e.projectId);
-                  setView('elements');
+                  useAppStore.getState().openLibrary('elements');
                 })
               }
             >
@@ -175,7 +212,7 @@ export function CommandPalette() {
               onSelect={() =>
                 go(() => {
                   if (other(s.projectId)) setProject(s.projectId as string);
-                  setView('elements');
+                  useAppStore.getState().openLibrary('elements');
                 })
               }
             >

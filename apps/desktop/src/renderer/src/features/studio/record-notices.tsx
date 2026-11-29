@@ -40,7 +40,7 @@ export function RecordNotices({ testId }: { testId: string }) {
             description: t('ui.record.moreCasesHint'),
             action: {
               label: t('ui.record.moreCases'),
-              onClick: () => useAppStore.getState().setView('forms'),
+              onClick: () => useAppStore.getState().openLibrary('forms'),
             },
           });
         else toast.success(t('ui.record.stopped', { count: n.count }));

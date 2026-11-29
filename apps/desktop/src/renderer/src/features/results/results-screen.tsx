@@ -6,7 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@renderer/components/ui/select';
-import { type ResultsTab, useAppStore } from '@renderer/lib/store';
+import { useAppStore } from '@renderer/lib/store';
 import { trpc } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery } from '@tanstack/react-query';
@@ -14,8 +14,7 @@ import { useState } from 'react';
 import { DashboardScreen } from '../dashboard/dashboard-screen';
 import { CompareView } from '../history/compare-dialog';
 import { HistoryScreen } from '../history/history-screen';
-
-export const RESULTS_TABS: readonly ResultsTab[] = ['overview', 'history', 'compare'];
+import { RESULTS_TABS } from './results-tabs';
 
 /** "Kết quả": overview, run history and run comparison in one page [U-20, S-05, O-10, V-06]. */
 export function ResultsScreen() {

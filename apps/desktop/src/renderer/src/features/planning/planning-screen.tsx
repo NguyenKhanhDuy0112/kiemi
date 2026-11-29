@@ -1,11 +1,10 @@
 import { TabbedPage } from '@renderer/components/tabbed-page';
-import { type PlanningTab, useAppStore } from '@renderer/lib/store';
+import { useAppStore } from '@renderer/lib/store';
 import { useTx } from '@renderer/lib/tx';
 import { ManualScreen } from '../manual/manual-screen';
 import { PlansScreen } from '../plans/plans-screen';
 import { CoverageScreen } from '../test-coverage/coverage-screen';
-
-export const PLANNING_TABS: readonly PlanningTab[] = ['plans', 'manual', 'coverage'];
+import { PLANNING_TABS } from './planning-tabs';
 
 /** "Kế hoạch": test plans, manual cases and coverage in one page [U-20, T-02, T-03, CV-01]. */
 export function PlanningScreen() {

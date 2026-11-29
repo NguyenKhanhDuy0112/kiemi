@@ -13,7 +13,7 @@ import {
 import { Switch } from '@renderer/components/ui/switch';
 import { useT } from '@renderer/i18n/use-t';
 import { errorMessage } from '@renderer/lib/errors';
-import { type SettingsTab, type ThemeChoice, useAppStore } from '@renderer/lib/store';
+import { type ThemeChoice, useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -26,17 +26,9 @@ import { NotifySection } from '../notify/notify-section';
 import { useOpenSamples, useSaveSettings } from '../onboarding/onboarding';
 import { useProjectActions } from '../projects/project-actions';
 import { UpdateSection } from '../update/update-section';
+import { SETTINGS_TABS } from './settings-tabs';
 
 type SettingsPatch = Parameters<typeof trpcClient.system.updateSettings.mutate>[0];
-
-export const SETTINGS_TABS: readonly SettingsTab[] = [
-  'env',
-  'project',
-  'notify',
-  'ai',
-  'general',
-  'app',
-];
 
 /** Settings (S-07, U-20): six groups, one tab each. */
 export function SettingsScreen() {

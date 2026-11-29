@@ -22,7 +22,6 @@ import { addElement, hasTarget, removeElement, renameElement, setTarget } from '
 export function ElementsPanel({ doc, productId }: { doc: TestCase; productId: string | null }) {
   const tx = useTx();
   const projectId = useAppStore((s) => s.projectId) ?? '';
-  const setView = useAppStore((s) => s.setView);
   const apply = useEditorStore((s) => s.apply);
   const select = useEditorStore((s) => s.select);
   const selectedId = useEditorStore((s) => s.selectedId);
@@ -139,7 +138,7 @@ export function ElementsPanel({ doc, productId }: { doc: TestCase; productId: st
           variant="outline"
           size="sm"
           className="self-start"
-          onClick={() => setView('elements')}
+          onClick={() => useAppStore.getState().openLibrary('elements')}
         >
           <ExternalLink /> {tx('ui.studio.openLibrary')}
         </Button>

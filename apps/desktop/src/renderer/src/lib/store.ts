@@ -7,22 +7,7 @@ import {
   touchRecent,
 } from './recent-projects';
 
-export type View =
-  | 'tests'
-  | 'dashboard'
-  | 'history'
-  | 'environments'
-  | 'forms'
-  | 'coverage'
-  | 'formulas'
-  | 'manual'
-  | 'plans'
-  | 'permissions'
-  | 'elements'
-  | 'library'
-  | 'results'
-  | 'planning'
-  | 'settings';
+export type View = 'tests' | 'results' | 'planning' | 'permissions' | 'library' | 'settings';
 export type LibraryTabKey = 'elements' | 'steps' | 'formulas' | 'forms' | 'popups';
 export type ResultsTab = 'overview' | 'history' | 'compare';
 export type PlanningTab = 'plans' | 'manual' | 'coverage';
