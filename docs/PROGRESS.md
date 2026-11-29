@@ -7,12 +7,12 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17 — Thiết kế & chuẩn nghiệm thu** (nhánh `milestone/m17-ui-design`, đã có kế hoạch): bắt đầu **M17-01**. **Đọc `docs/design/UI-REDESIGN.md` trước.** M16 đã merge (PR #9). M17 chỉ làm tài liệu + mockup; M17-02 và M17-03 phải chờ chủ dự án duyệt.
+**M17-02** 🔒 (nhánh `milestone/m17-ui-design`): **hỏi chủ dự án duyệt phong cách `Main`/`Studio`** (và 2 câu ở `UI-REDESIGN.md` §7) trước khi vẽ lại Chạy, Kết quả, Kế hoạch, Thư viện, Cài đặt. **Đọc `docs/design/UI-REDESIGN.md` trước.** M17 chỉ làm tài liệu + mockup.
 
 ## Lưu ý cho task sau
-- Kế hoạch UI v1.3: `docs/design/UI-REDESIGN.md` + mockup `docs/design/mockup/` (chỉ `Main`, `Studio` đúng phong cách mới, **chưa được duyệt**) + ADR 0025 + ROADMAP M17–M23.
-- Cạm bẫy theo từng tính năng M1–M16 đã chuyển sang `docs/progress-archive.md` ("Lưu ý đến hết M16") — tra khi làm PARITY hoặc làm lại giao diện tính năng đó.
-- Máy trước không có `gh` (PR #9 chủ dự án tự merge). Test từng chập chờn: `cross-check.e2e` "logs in again" (sửa `6e2bbac`), mẫu L-03 #8.
+- `docs/design/PARITY.md` (M17-01): cột Mockup còn `chưa` là danh sách phải vẽ ở M17-02/03; M17-03 cập nhật cột này. Từ M18 mỗi task đổi cột Code → `xong`.
+- Mockup `docs/design/mockup/` (chỉ `Main`, `Studio` đúng phong cách mới, **chưa được duyệt**). Cạm bẫy M1–M16: `docs/progress-archive.md` ("Lưu ý đến hết M16").
+- Máy trước không có `gh`. Test từng chập chờn: `cross-check.e2e` "logs in again" (sửa `6e2bbac`), mẫu L-03 #8.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
@@ -104,3 +104,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-26 | M10-09, M10-10 | xong | Sửa và chạy lại từ Kết quả; nhật ký sửa + Hoàn tác + đề nghị chạy lại từ đầu; test `fix-diff.test.ts` |
 | 2026-11-26 | M10-11 | xong | Demo-site ca lỗi + e2e luồng sửa khi fail (7 test); cả M10: lint + typecheck + test pass; app thật OK |
 | 2026-11-27 | M15-01a | Xong — chạy ma trận (suite × môi trường × trình duyệt) [O-09]; chia M15-01 thành a–d | test `startMatrix` + `matrix.test.ts` |
+| 2026-11-29 | M17-01 | Xong — `docs/design/PARITY.md`: 248 ID (234 có giao diện, 14 nền), 74 file `*.tsx` + thanh nổi, báo cáo, splash → task làm lại | Đã đối chiếu bằng script: không sót ID/file trong phạm vi |

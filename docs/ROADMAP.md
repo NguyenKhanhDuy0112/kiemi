@@ -218,7 +218,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 > **Mockup chỉ để duyệt thiết kế, không phải sản phẩm.** Từ M18, mỗi task làm trên app thật với dữ liệu và logic thật (không dữ liệu giả, không nút chỉ để xem). Task cuối mỗi milestone: build, chạy `_electron.launch` qua các luồng của milestone, chụp màn hình gửi chủ dự án xem; còn nút chưa hoạt động = chưa xong milestone.
 
 ## M17 — Thiết kế & chuẩn nghiệm thu (chỉ tài liệu và mockup, chưa sửa app)
-- [ ] **M17-01** `docs/design/PARITY.md`: mỗi ID SPEC của M1–M16 → chỗ hiện tại, chỗ mới, mockup, code; **và mỗi file `*.tsx` trong `renderer/src/{features,components}` (trừ `ui/`, test), thanh nổi của bộ ghi, báo cáo xuất ra** → task nào làm lại [U-24]
+- [x] **M17-01** `docs/design/PARITY.md`: mỗi ID SPEC của M1–M16 → chỗ hiện tại, chỗ mới, mockup, code; **và mỗi file `*.tsx` trong `renderer/src/{features,components}` (trừ `ui/`, test), thanh nổi của bộ ghi, báo cáo xuất ra** → task nào làm lại [U-24]
 - [ ] **M17-02** 🔒 Hỏi duyệt phong cách `Main`/`Studio`; vẽ lại theo phong cách đó: Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt; bổ sung Studio (lưới dữ liệu, sửa công thức, lịch sử/nhãn/chất lượng, popup, bước lỗi) [U-26, K-06, P-11]
 - [ ] **M17-03** 🔒 Mockup hộp thoại, trạng thái rỗng/lỗi, chào mừng/splash/linh vật, giao diện tối; cập nhật PARITY cột mockup đến khi đủ [U-24, U-11, U-18]
 
