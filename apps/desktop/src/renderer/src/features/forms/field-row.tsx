@@ -131,8 +131,8 @@ export function FieldRow({
   const texty = !numeric && field.type !== 'checkbox' && field.type !== 'file';
   return (
     <div className="rounded-md border p-3" data-testid="field-row">
-      <div className="grid items-end gap-2 md:grid-cols-12">
-        <div className="md:col-span-3">
+      <div className="grid items-end gap-2 @3xl:grid-cols-12">
+        <div className="@3xl:col-span-3">
           <Box label={tx('ui.forms.label')}>
             <Input
               aria-label={tx('ui.forms.label')}
@@ -154,7 +154,7 @@ export function FieldRow({
             />
           </Box>
         </div>
-        <div className="md:col-span-2">
+        <div className="@3xl:col-span-2">
           <Box label={tx('ui.forms.type')}>
             <Pick
               label={tx('ui.forms.type')}
@@ -164,7 +164,7 @@ export function FieldRow({
             />
           </Box>
         </div>
-        <div className="flex items-center gap-2 pb-2 text-xs md:col-span-2">
+        <div className="flex items-center gap-2 pb-2 text-xs @3xl:col-span-2">
           <Checkbox
             checked={field.required}
             aria-label={tx('ui.forms.required')}
@@ -174,7 +174,7 @@ export function FieldRow({
         </div>
         {texty && (
           <>
-            <div className="md:col-span-1">
+            <div className="@3xl:col-span-1">
               <Box label={tx('ui.forms.minLength')}>
                 <Input
                   inputMode="numeric"
@@ -184,7 +184,7 @@ export function FieldRow({
                 />
               </Box>
             </div>
-            <div className="md:col-span-1">
+            <div className="@3xl:col-span-1">
               <Box label={tx('ui.forms.maxLength')}>
                 <Input
                   inputMode="numeric"
@@ -198,7 +198,7 @@ export function FieldRow({
         )}
         {numeric && (
           <>
-            <div className="md:col-span-1">
+            <div className="@3xl:col-span-1">
               <Box label={tx('ui.forms.min')}>
                 <Input
                   inputMode="decimal"
@@ -208,7 +208,7 @@ export function FieldRow({
                 />
               </Box>
             </div>
-            <div className="md:col-span-1">
+            <div className="@3xl:col-span-1">
               <Box label={tx('ui.forms.max')}>
                 <Input
                   inputMode="decimal"
@@ -220,7 +220,7 @@ export function FieldRow({
             </div>
           </>
         )}
-        <div className="flex justify-end gap-1 md:col-span-3 md:col-start-10">
+        <div className="flex justify-end gap-1 @3xl:col-span-3 @3xl:col-start-10">
           <Button size="sm" variant="ghost" onClick={() => setOpen(!open)} aria-expanded={open}>
             {open ? <ChevronDown /> : <ChevronRight />} {tx('ui.forms.moreRules')}
           </Button>
@@ -235,7 +235,7 @@ export function FieldRow({
         </div>
       </div>
       {open && (
-        <div className="mt-3 grid gap-3 border-t pt-3 md:grid-cols-2">
+        <div className="mt-3 grid gap-3 border-t pt-3 @3xl:grid-cols-2">
           <Box label={tx('ui.forms.key')}>
             <Input
               aria-label={tx('ui.forms.key')}
@@ -386,7 +386,7 @@ export function FieldRow({
             </div>
           </Box>
           {rulesFor(field.type).length > 0 && (
-            <div className="flex flex-col gap-1 text-xs md:col-span-2">
+            <div className="flex flex-col gap-1 text-xs @3xl:col-span-2">
               {tx('ui.forms.libraryRules')}
               <div className="flex flex-wrap gap-4">
                 {rulesFor(field.type).map((r) => (
@@ -409,7 +409,7 @@ export function FieldRow({
               </div>
             </div>
           )}
-          <div className="flex flex-wrap items-center gap-4 text-xs md:col-span-2">
+          <div className="flex flex-wrap items-center gap-4 text-xs @3xl:col-span-2">
             <div className="flex items-center gap-2">
               <Checkbox
                 checked={field.unique}

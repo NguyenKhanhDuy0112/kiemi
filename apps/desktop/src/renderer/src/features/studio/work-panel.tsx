@@ -13,6 +13,7 @@ import { cn } from '@renderer/lib/utils';
 import {
   BookmarkCheck,
   ChevronDown,
+  ClipboardList,
   Crosshair,
   Database,
   FlaskConical,
@@ -35,6 +36,7 @@ import { DataTab, EnvironmentsTab, SessionsTab } from '../editor/editor-tabs';
 import { HistoryDialog } from '../editor/history-dialog';
 import { PropsPanel } from '../editor/props-panel';
 import { QualityPanel, useLintWarnings } from '../editor/quality-panel';
+import { FormsEditor } from '../forms/forms-editor';
 import { type EditorDialog, EditorDialogs } from '../record/editor-dialogs';
 import { AddStepPanel } from './add-step-panel';
 import { ElementsPanel } from './elements-panel';
@@ -52,6 +54,7 @@ const PANELS = [
   { panel: 'values', icon: BookmarkCheck, title: 'ui.studio.values.title' },
   { panel: 'variables', icon: Variable, title: 'ui.studio.panels.variables' },
   { panel: 'formulas', icon: Sigma, title: 'ui.formulas.title' },
+  { panel: 'forms', icon: ClipboardList, title: 'ui.forms.title' },
   { panel: 'elements', icon: Crosshair, title: 'ui.elements.title' },
   { panel: 'sessions', icon: Monitor, title: 'ui.editor.tabs.sessions' },
   { panel: 'environments', icon: Globe, title: 'ui.editor.tabs.environments' },
@@ -102,7 +105,7 @@ export function WorkPanel({
       className={cn(
         'panel-enter flex shrink-0 flex-col border-l bg-panel',
         // Data grids need the room; other contents stay narrow [U-26].
-        panel === 'data'
+        panel === 'data' || panel === 'forms'
           ? 'w-[min(720px,62%)]'
           : 'w-[360px] min-[1200px]:w-[430px] min-[1440px]:w-[470px]',
       )}
@@ -171,6 +174,11 @@ export function WorkPanel({
           <FormulasPanel testId={testId} doc={doc} environment={environment} />
         )}
         {panel === 'elements' && <ElementsPanel doc={doc} productId={productId} />}
+        {panel === 'forms' && (
+          <div className="p-3">
+            <FormsEditor tools={false} />
+          </div>
+        )}
         {panel === 'sessions' && <SessionsTab />}
         {panel === 'environments' && <EnvironmentsTab />}
         {panel === 'recordLog' && <RecordLogPanel doc={doc} />}
