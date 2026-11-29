@@ -218,6 +218,7 @@ Mỗi yêu cầu có ID để ROADMAP, commit và test tham chiếu.
 | K-04 | Ghi chèn vào giữa test có sẵn (từ step X) | v1 |
 | K-05 | Tự nhận ô password → đề nghị chuyển thành Secret | v1 |
 | K-06 | **Studio test**: một màn để soạn, ghi và chạy thử: bước hiện trực tiếp (sửa/xóa/đổi thứ tự, tạm dừng/ghi tiếp), thanh công cụ ghi, chi tiết bước, bảng công cụ (công thức, biến/bí mật, dữ liệu, phần tử, biểu mẫu, thêm bước, nhật ký), trợ lý, đổi môi trường; có nút Ghi test ở màn Test. Tiêu chí: ghi, thêm kiểm tra, dùng công thức, gắn dữ liệu, chạy và sửa mà không rời Studio | v1.3 |
+| K-07 | **Kiểm tra, biến và công thức đầy đủ khi đang ghi** (bổ sung K-03, K-06): (1) mọi loại kiểm tra app đang có thêm được mà không phải dừng ghi, chèn đúng vị trí đang ghi — theo phần tử (chỉ trên trang rồi chọn loại phù hợp: chữ, số, ngày, trạng thái, bảng, sắp xếp, tổng…) và không theo phần tử (URL, thông báo, file tải về, API, CSDL, email, request, SEO, bố cục…); (2) kỳ vọng gõ tay, lấy giá trị đang thấy, hoặc từ biến / bí mật / cột dữ liệu / công thức, có sai lệch cho phép và cứng/mềm; **tính kỳ vọng không cần gõ cú pháp công thức**; (3) lưu một giá trị, danh sách hoặc cả bảng thành biến dùng được ngay; **tự lưu giá trị liên quan khi thao tác** (vd giá, số lượng khi thêm vào giỏ), tester xem và sửa được; (4) chèn biến/công thức vào mọi ô giá trị, tạo công thức mới, xem kết quả bằng dữ liệu vừa ghi; (5) **thử ngay** kiểm tra trên trang đang mở. Tiêu chí: bảng đối chiếu cho thấy mọi loại kiểm tra trong registry thêm được khi đang ghi (`docs/design/PARITY.md`); một test giỏ hàng lưu bảng, so tổng bằng công thức và chạy đạt mà không rời Studio | v1.3 |
 
 ## M. Tạo test nhanh
 | ID | Yêu cầu | Ưu tiên |
@@ -495,6 +496,7 @@ Load testing · Pentest · App mobile native · App desktop · Vượt captcha �
 | 2026-11-16 | N-11, N-12, N-14 | v1 phát hành **chưa ký code**; mac chưa ký chỉ thông báo bản mới; ký code tách thành N-14 (v1.x) | Chưa có chứng chỉ; người dùng chốt phát hành không ký |
 | 2026-11-23 | O, FX, R, CV, P, Q, V, Y, W, T, X, AI, L-03 | Thêm **Phần 2 — Sẵn sàng cho dự án thật** (v1.1 → v1.2) từ đề xuất 0001; thay thế A-20, B-12, B-13, C-08, F-05 → F-08, H-07, H-08, I-06, I-07, J-05, M-04 → M-06; E-02 mở rộng bởi O-04, M-03 mở rộng bởi R-03; V-05 bỏ (thay O-02) | Dùng được cho QC ở mọi dự án web thật — người dùng chốt |
 | 2026-11-29 | U-01, U-12, U-19 → U-27, K-06, P-11 | Làm lại UI/UX: xanh pastel kiểu công cụ desktop, sidebar 3 mục, Studio test gom công thức/dữ liệu/phần tử/biểu mẫu, logo, chuyển động bước, giữ đủ M1–M16 | Phản hồi người dùng trên v0.2.0 và 3 vòng mockup; bỏ yêu cầu liquid glass ban đầu |
+| 2026-11-29 | K-07 | Thêm: kiểm tra, biến, công thức đầy đủ khi đang ghi; tự lưu giá trị; tính kỳ vọng không cần gõ cú pháp; thử ngay | Thanh ghi hiện chỉ có 4 loại kiểm tra, không có công thức — người dùng chốt |
 
 ---
 

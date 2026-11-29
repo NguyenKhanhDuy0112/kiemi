@@ -219,7 +219,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 
 ## M17 — Thiết kế & chuẩn nghiệm thu (chỉ tài liệu và mockup, chưa sửa app)
 - [x] **M17-01** `docs/design/PARITY.md`: mỗi ID SPEC của M1–M16 → chỗ hiện tại, chỗ mới, mockup, code; **và mỗi file `*.tsx` trong `renderer/src/{features,components}` (trừ `ui/`, test), thanh nổi của bộ ghi, báo cáo xuất ra** → task nào làm lại [U-24]
-- [ ] **M17-02** 🔒 Hỏi duyệt phong cách `Main`/`Studio`; vẽ lại theo phong cách đó: Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt; bổ sung Studio (lưới dữ liệu, sửa công thức, lịch sử/nhãn/chất lượng, popup, bước lỗi) [U-26, K-06, P-11]
+- [ ] **M17-02** 🔒 Hỏi duyệt phong cách `Main`/`Studio`; vẽ lại theo phong cách đó: Chạy và sửa lỗi, Kết quả, Kế hoạch, Thư viện, Cài đặt; bổ sung Studio (lưới dữ liệu, sửa công thức, lịch sử/nhãn/chất lượng, popup, bước lỗi); màn ghi đủ luồng thêm kiểm tra/biến/công thức, có dự án · sản phẩm · môi trường [U-26, K-06, K-07, P-11]
 - [ ] **M17-03** 🔒 Mockup hộp thoại, trạng thái rỗng/lỗi, chào mừng/splash/linh vật, giao diện tối; cập nhật PARITY cột mockup đến khi đủ [U-24, U-11, U-18]
 
 ## M18 — Nền giao diện
@@ -238,13 +238,15 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [ ] **M19-05** Chạy thử ngay trong Studio + đổi môi trường, thêm biến/bí mật còn thiếu [K-06]
 
 ## M20 — Studio: ghi
-- [ ] **M20-01** Spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi đang ghi [K-06]
+- [ ] **M20-01** Spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi đang ghi; thử kiểm tra và lấy giá trị/bảng thật trên trang đang ghi; cách tìm giá trị liên quan quanh phần tử được bấm (đổi kiến trúc → thêm ADR) [K-06, K-07]
 - [ ] **M20-02** Ghi trực tiếp: thanh công cụ ghi, gợi ý kiểm tra, mật khẩu → bí mật, ghi chèn, nhật ký [K-06, U-27]
+- [ ] **M20-08** Thêm kiểm tra khi đang ghi: mọi loại trong registry (theo phần tử và không theo phần tử), kỳ vọng nhiều nguồn, sai lệch, cứng/mềm, thử ngay; bảng đối chiếu trong PARITY [K-07] (làm ngay sau M20-02; L → chia nhỏ trước khi code)
+- [ ] **M20-09** Biến và công thức khi đang ghi: lưu giá trị/danh sách/bảng, tự lưu giá trị liên quan, chèn vào mọi ô, tính kỳ vọng không cần gõ cú pháp, tạo công thức; e2e ca giỏ hàng [K-07, P-11] (làm ngay sau M20-08)
 - [ ] **M20-03** Tab Biểu mẫu trong Studio (quét, quy tắc, sinh case) [K-06]
 - [ ] **M20-04** Trợ lý AI trong Studio, tự đính kèm ngữ cảnh trang, nút có chữ + ⌘J [U-22]
 - [ ] **M20-05** Lịch sử phiên bản, nhãn, chất lượng test, xuất trong Studio [K-06]
 - [ ] **M20-06** Nút "Ghi test" ở màn Test (tạo test và ghi luôn) [K-06]
-- [ ] **M20-07** Thanh nổi, menu chỉ phần tử, tô sáng trên trình duyệt khi ghi (`recorder/src/injected.ts`) theo giao diện mới [K-06, U-24]
+- [ ] **M20-07** Thanh nổi, menu chỉ phần tử, tô sáng trên trình duyệt khi ghi (`recorder/src/injected.ts`) theo giao diện mới, gồm chỉ phần tử để thêm mọi loại kiểm tra [K-06, K-07, U-24]
 
 ## M21 — Chạy & sửa lỗi, Thư viện
 - [ ] **M21-01** Màn Chạy và sửa lỗi theo giao diện mới [U-26, U-27]
