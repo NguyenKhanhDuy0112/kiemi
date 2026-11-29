@@ -372,7 +372,7 @@ describe('floating toolbar [K-03]', () => {
     // Only the top frame shows the toolbar.
     await expect.poll(() => page.locator('kiemi-recorder .bar').count()).toBe(1);
     expect(await page.frameLocator('#outer-frame').locator('kiemi-recorder .bar').count()).toBe(0);
-    await page.getByRole('button', { name: 'Dừng' }).click();
+    await page.getByRole('button', { name: 'Dừng', exact: true }).click();
     await expect.poll(() => stopAsked).toBe(1);
     await rec.stop();
     expect(await page.locator('kiemi-recorder').count()).toBe(0);
@@ -606,5 +606,31 @@ describe('recorder while paused (ADR 0026) [K-06]', () => {
     await page.locator('#password').pressSequentially('z');
     const after = await steps(rec, 4);
     expect(after.map((s) => s.params.value)).toEqual([undefined, 'nhan', 'xy', 'xyz']);
+  });
+});
+
+describe('floating toolbar [K-06]', () => {
+  it('pauses from the page, keeps its state after a reload and can be collapsed', async () => {
+    const rec = await record('/login.html', 300);
+    const page = rec.page;
+    if (!page) throw new Error('no page');
+    const bar = page.getByRole('toolbar');
+    await bar.getByRole('button', { name: 'Tạm dừng' }).click();
+    await bar.getByRole('button', { name: 'Ghi tiếp' }).waitFor();
+    await new Promise((r) => setTimeout(r, 400));
+    await page.reload();
+    // The new document gets the state back.
+    await expect.poll(() => bar.getByRole('status').textContent()).toContain('Đã tạm dừng');
+    await expect.poll(() => bar.textContent()).toContain('1 bước');
+    await page.locator('#username').pressSequentially('an');
+    await steps(rec, 1);
+
+    await bar.getByRole('button', { name: 'Thu gọn thanh ghi' }).click();
+    expect(await bar.getByRole('button', { name: 'Ghi tiếp' }).isVisible()).toBe(false);
+    await bar.getByRole('button', { name: 'Mở thanh ghi' }).click();
+    await bar.getByRole('button', { name: 'Ghi tiếp' }).click();
+    await bar.getByRole('button', { name: 'Tạm dừng' }).waitFor();
+    await page.locator('#password').pressSequentially('1');
+    await steps(rec, 2);
   });
 });

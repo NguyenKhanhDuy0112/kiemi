@@ -249,9 +249,16 @@ describe('RecorderManager [M5]', () => {
     expect(await caller.recorder.current()).toMatchObject({ paused: true });
     const events = await until(recorder, recordingId, (e) => e.type === 'changes');
     expect(events).toContainEqual({ type: 'paused', recordingId, paused: true });
+    // "Ghi tiếp" then "Tạm dừng" pressed on the toolbar in the browser.
+    calls.options?.onPauseRequest?.(false);
+    await expect.poll(() => caller.recorder.current()).toMatchObject({ paused: false });
+    calls.options?.onPauseRequest?.(true);
+    await expect.poll(() => caller.recorder.current()).toMatchObject({ paused: true });
     await caller.recorder.seal({ recordingId, stepId: 'r1' });
     await caller.recorder.pause({ recordingId, paused: false });
-    await expect.poll(() => calls.control).toEqual(['pause:true', 'seal:r1', 'pause:false']);
+    await expect
+      .poll(() => calls.control)
+      .toEqual(['pause:true', 'pause:false', 'pause:true', 'seal:r1', 'pause:false']);
     await caller.recorder.stop({ recordingId });
     await until(recorder, recordingId, () => false);
     expect(await caller.recorder.pause({ recordingId, paused: true })).toEqual({ ok: false });

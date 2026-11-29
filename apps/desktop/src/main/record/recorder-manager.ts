@@ -471,6 +471,10 @@ export class RecorderManager {
       case 'recordStopRequest':
         this.#publish(a, { type: 'stopRequest', recordingId });
         return;
+      case 'recordPauseRequest':
+        // Main owns the state, so the app and the toolbar cannot disagree.
+        this.setPaused(recordingId, m.paused);
+        return;
       case 'loginSaved':
         // Cookies: stored encrypted, never sent to the UI [F-02, N-07].
         try {

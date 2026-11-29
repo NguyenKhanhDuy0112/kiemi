@@ -67,7 +67,7 @@ export type PageEvent = z.infer<typeof PageEventSchema>;
 export const UiEventSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('command'),
-    command: z.enum(['assert', 'extract', 'saveLogin', 'stop']),
+    command: z.enum(['assert', 'extract', 'saveLogin', 'pause', 'resume', 'stop']),
   }),
   /** Pick mode ended (menu answered, or Esc). */
   z.object({ kind: z.literal('pickDone'), cancelled: z.boolean().optional() }),

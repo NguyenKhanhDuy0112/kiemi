@@ -155,6 +155,7 @@ export function createRecordSession(post: (msg: WorkerToHost) => void, deps: Rec
         onChange: (changes) => post({ type: 'recordChanges', changes }),
         onSuggestions: (list) => post({ type: 'recordSuggestions', list }),
         onStopRequest: () => post({ type: 'recordStopRequest' }),
+        onPauseRequest: (paused) => post({ type: 'recordPauseRequest', paused }),
         onSaveLogin: (name, state) =>
           post({
             type: 'loginSaved',

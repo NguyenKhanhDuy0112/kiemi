@@ -132,6 +132,7 @@ export type WorkerToHost =
   | { type: 'recordSuggestions'; list: Suggestion[] }
   /** "Dừng" pressed on the in-page toolbar. */
   | { type: 'recordStopRequest' }
+  | { type: 'recordPauseRequest'; paused: boolean }
   /** Saved from the toolbar or by a prefix step — cookies: main stores them, never the UI [F-02]. */
   | { type: 'loginSaved'; name: string; login: SavedLogin }
   | { type: 'liveRecorded'; requestId: string; steps: Step[] }

@@ -22,6 +22,11 @@ export interface RecorderOptions extends CollectorOptions {
   onChange?: (changes: StepChange[], steps: Step[]) => void;
   /** The tester pressed "Dừng" on the in-page toolbar [K-03]. */
   onStopRequest?: () => void;
+  /**
+   * "Tạm dừng" / "Ghi tiếp" on the toolbar [K-06]. Without a handler the recorder applies it
+   * itself; with one, the handler decides and calls `setPaused`.
+   */
+  onPauseRequest?: (paused: boolean) => void;
   /** The list of suggested checks changed [M-01]. */
   onSuggestions?: (list: Suggestion[]) => void;
   /** The tester saved the login session from the toolbar [F-02]. */
@@ -99,6 +104,7 @@ interface TabState {
 type PageApi = {
   setPick(purpose: 'pick' | 'assert' | 'extract' | null): void;
   setSteps(count: number): void;
+  setPaused(paused: boolean): void;
   askLogin(): void;
   showSuggestions(list: { id: string; kind: string; text: string }[]): void;
   highlight(els: Element[] | null, label?: string): void;
@@ -167,6 +173,28 @@ export async function startRecorder(
         p.mainFrame().evaluate((n) => (window as unknown as W).__kiemiRecorder?.setSteps(n), count),
       ),
     ).catch(() => undefined);
+  };
+
+  /** A new document starts with an empty bar: give it the current state. */
+  const paintToolbar = (page: Page) =>
+    page
+      .mainFrame()
+      .evaluate(
+        (state) => {
+          const api = (window as unknown as W).__kiemiRecorder;
+          api?.setSteps(state.count);
+          api?.setPaused(state.paused);
+        },
+        { count: collector.steps.length, paused },
+      )
+      .catch(() => undefined);
+
+  const applyPaused = (next: boolean) => {
+    if (next === paused) return;
+    paused = next;
+    // What was typed while paused must not overwrite the step recorded before it.
+    if (next) collector.seal();
+    for (const page of livePages()) void paintToolbar(page);
   };
 
   const publishSuggestions = () => {
@@ -267,6 +295,9 @@ export async function startRecorder(
     });
     lastPage = page;
     page.on('framenavigated', (frame) => onNavigated(page, frame));
+    page.on('domcontentloaded', () => {
+      if (!stopped) void paintToolbar(page);
+    });
     page.on('close', () => tabs.delete(page));
   };
 
@@ -290,7 +321,11 @@ export async function startRecorder(
     switch (e.kind) {
       case 'command':
         if (e.command === 'stop') options.onStopRequest?.();
-        else if (e.command === 'saveLogin')
+        else if (e.command === 'pause' || e.command === 'resume') {
+          const next = e.command === 'pause';
+          if (options.onPauseRequest) options.onPauseRequest(next);
+          else applyPaused(next);
+        } else if (e.command === 'saveLogin')
           await page
             .mainFrame()
             .evaluate(() => (window as unknown as W).__kiemiRecorder?.askLogin());
@@ -395,12 +430,7 @@ export async function startRecorder(
     activePage: active,
     suggestions: () => [...suggestions],
     resolveSuggestion,
-    setPaused(next) {
-      if (next === paused) return;
-      paused = next;
-      // What was typed while paused must not overwrite the step recorded before it.
-      if (next) collector.seal();
-    },
+    setPaused: applyPaused,
     seal: (stepId) => collector.seal(stepId),
     async pick() {
       pending?.(null);
