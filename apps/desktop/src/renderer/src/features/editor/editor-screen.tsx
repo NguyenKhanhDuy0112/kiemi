@@ -114,8 +114,13 @@ export function EditorScreen({ testId }: { testId: string }) {
     const s = useEditorStore.getState();
     if (!s.doc || !s.dirty || s.testId !== testId) return;
     try {
-      const row = await save.mutateAsync({ id: testId, version: s.version, content: s.doc });
-      useEditorStore.getState().markSaved(row.version);
+      const row = await save.mutateAsync({
+        id: testId,
+        version: s.version,
+        content: s.doc,
+        keepVersion: s.unversioned !== null,
+      });
+      useEditorStore.getState().markSaved(row.version, s.doc);
       qc.setQueryData(trpc.testCases.get.queryKey({ id: testId }), row);
       if (projectId)
         void qc.invalidateQueries({ queryKey: trpc.testCases.list.queryKey({ projectId }) });
@@ -125,13 +130,24 @@ export function EditorScreen({ testId }: { testId: string }) {
     }
   }, [save, testId, qc, projectId, tx]);
 
+  // Pressing Run ends the editing session [T-05].
+  const saveForRun = useCallback(async () => {
+    await doSave();
+    useEditorStore.getState().startSession();
+  }, [doSave]);
+
   // Leaving the editor: flush unsaved changes, then forget the document.
   useEffect(
     () => () => {
       const s = useEditorStore.getState();
       if (s.dirty && s.doc && s.testId === testId) {
         void trpcClient.testCases.save
-          .mutate({ id: testId, version: s.version, content: s.doc })
+          .mutate({
+            id: testId,
+            version: s.version,
+            content: s.doc,
+            keepVersion: s.unversioned !== null,
+          })
           .then(() =>
             qc.invalidateQueries({ queryKey: trpc.testCases.get.queryKey({ id: testId }) }),
           )
@@ -308,7 +324,7 @@ export function EditorScreen({ testId }: { testId: string }) {
                 <EditorRunButton
                   testId={testId}
                   testCase={doc}
-                  beforeRun={doSave}
+                  beforeRun={saveForRun}
                   dialogStartAt={runFrom ?? undefined}
                   onDialogClose={() => setRunFrom(null)}
                 />

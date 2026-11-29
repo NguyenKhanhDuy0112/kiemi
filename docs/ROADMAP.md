@@ -235,7 +235,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M18-06** Khuôn chung cho hộp thoại, menu, toast, màn rỗng (`name-dialog`, `empty-state`) [U-26, U-24]
 
 ## M19 — Studio: soạn và chạy thử
-- [ ] **M19-00** Gọn lịch sử phiên bản: tự lưu chỉ tạo một phiên bản mỗi đợt sửa [T-05]
+- [x] **M19-00** Gọn lịch sử phiên bản: tự lưu chỉ tạo một phiên bản mỗi đợt sửa [T-05]
 - [ ] **M19-01** Khung Studio: thanh trên (dự án/sản phẩm/thư mục, môi trường), danh sách bước mới, khung bảng làm việc theo ngữ cảnh + menu Công cụ (tự lưu, không có nút Lưu — UI-REDESIGN §7) [K-06]
 - [ ] **M19-02** Chi tiết bước + Thêm bước ( / ) theo nhóm [K-06]
 - [ ] **M19-03** Bảng làm việc: Biến và bí mật, Dữ liệu, Phần tử (dùng lại component hiện có) [K-06]

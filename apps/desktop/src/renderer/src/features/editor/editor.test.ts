@@ -147,8 +147,35 @@ describe('undo / redo [J-06]', () => {
     s().apply((d) => toggleStep(d, 's2'));
     expect(s().future).toEqual([]);
     expect(s().dirty).toBe(true);
-    s().markSaved(2);
+    s().markSaved(2, s().doc as TestCase);
     expect(s()).toMatchObject({ dirty: false, version: 2 });
+  });
+});
+
+describe('one history version per editing session [T-05]', () => {
+  beforeEach(() => useEditorStore.getState().load('t', doc(), 1));
+  const s = () => useEditorStore.getState();
+  const current = () => s().doc as TestCase;
+
+  it('asks for a version until a changing save, and again after Run', () => {
+    // An edit undone before the save changes nothing, so the version is still owed.
+    s().apply((d) => removeStep(d, 's1'));
+    s().undo();
+    s().markSaved(2, current());
+    expect(s().unversioned).not.toBeNull();
+    s().apply((d) => removeStep(d, 's1'));
+    s().markSaved(3, current());
+    expect(s().unversioned).toBeNull();
+    s().startSession();
+    expect(s().unversioned).toBe(s().doc);
+  });
+
+  it('stays dirty when edits arrive while a save is on its way', () => {
+    s().apply((d) => removeStep(d, 's1'));
+    const sent = current();
+    s().apply((d) => removeStep(d, 's4'));
+    s().markSaved(2, sent);
+    expect(s().dirty).toBe(true);
   });
 });
 

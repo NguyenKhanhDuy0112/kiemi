@@ -272,9 +272,11 @@ export const testCasesRouter = router({
     .mutation(({ ctx, input }) => ctx.services.testCases.create(input)),
   /** Saves the whole document (validated / migrated by `@kiemi/schema`). */
   save: publicProcedure
-    .input(z.object({ id, version, content: z.unknown() }))
+    .input(z.object({ id, version, content: z.unknown(), keepVersion: z.boolean().optional() }))
     .mutation(({ ctx, input }) =>
-      ctx.services.testCases.save(input.id, input.content, input.version),
+      ctx.services.testCases.save(input.id, input.content, input.version, {
+        keepVersion: input.keepVersion ?? true,
+      }),
     ),
   /** Earlier saved versions, newest first [T-05]. */
   history: publicProcedure

@@ -51,4 +51,14 @@ describe('test version history [T-05]', () => {
     expect(row.content.steps).toHaveLength(0);
     expect(services.testCases.history(t.id)[0]?.steps).toBe(2);
   });
+
+  it('adds one version for a whole editing session of autosaves', () => {
+    const { services, defaultProjectId: p } = createMemoryServices();
+    const t = services.testCases.create({ projectId: p, name: 'A' });
+    for (let i = 1; i <= 40; i++)
+      services.testCases.save(t.id, { ...t.content, name: `A ${i}` }, undefined, {
+        keepVersion: i === 1,
+      });
+    expect(services.testCases.history(t.id).map((v) => v.name)).toEqual(['A']);
+  });
 });

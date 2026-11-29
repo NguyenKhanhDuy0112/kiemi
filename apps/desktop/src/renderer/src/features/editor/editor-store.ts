@@ -12,6 +12,13 @@ interface EditorState {
   future: TestCase[];
   selectedId: string | null;
   dirty: boolean;
+  /**
+   * The doc as it was when this editing session began, while no history version holds it yet:
+   * the next save that changes it keeps one. Null once kept [T-05].
+   */
+  unversioned: TestCase | null;
+  /** A session ends (Run): the next change keeps a new version [T-05]. */
+  startSession(): void;
   /** Loads a test fresh from the database (clears history). */
   load(testId: string, doc: TestCase, version: number): void;
   /** Applies an edit; it can be undone (J-06). */
@@ -23,7 +30,8 @@ interface EditorState {
   undo(): void;
   redo(): void;
   select(id: string | null): void;
-  markSaved(version: number): void;
+  /** `saved` is the doc the database now holds; later edits stay dirty. */
+  markSaved(version: number, saved: TestCase): void;
 }
 
 export const useEditorStore = create<EditorState>((set, get) => ({
@@ -34,8 +42,19 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   future: [],
   selectedId: null,
   dirty: false,
+  unversioned: null,
+  startSession: () => set({ unversioned: get().doc }),
   load: (testId, doc, version) =>
-    set({ testId, doc, version, past: [], future: [], selectedId: null, dirty: false }),
+    set({
+      testId,
+      doc,
+      version,
+      past: [],
+      future: [],
+      selectedId: null,
+      dirty: false,
+      unversioned: doc,
+    }),
   apply: (change) => {
     const { doc, past } = get();
     if (!doc) return;
@@ -66,5 +85,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     set({ doc: next, past: [...past, doc], future: rest, dirty: true });
   },
   select: (selectedId) => set({ selectedId }),
-  markSaved: (version) => set({ version, dirty: false }),
+  markSaved: (version, saved) => {
+    const { doc, unversioned } = get();
+    set({ version, dirty: doc !== saved, unversioned: saved === unversioned ? unversioned : null });
+  },
 }));

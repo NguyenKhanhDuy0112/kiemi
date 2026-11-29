@@ -9,7 +9,7 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 **M19 — Studio: soạn và chạy thử** (M19-00 → M19-05), nhánh `milestone/m19-studio`. Câu tự lưu đã chốt (T-05 sửa). M19-01 lớn hơn ngưỡng CLAUDE.md §2: chia nhỏ phải được chốt trước khi code. Đọc `docs/design/UI-REDESIGN.md` trước.
 
 ## Lưu ý cho task sau
-- Token mới (skill `branding` đã cập nhật): `primary` chỉ là nền nút chính, nhấn dùng `brand`; một nút chính mỗi màn. Khung: `components/{top-bar,kiemi-logo,pending-step,progress-line,drawn-check}.tsx`; `ui/dialog` tự cuộn, footer dính đáy.
+- Lưu test: tự lưu, `editor-store.unversioned` + cờ `keepVersion` của `testCases.save` (T-05); Studio phải gọi `startSession()` khi bấm Chạy.
 - Bộ ghi: đọc ADR 0026 trước M20. Khi đang ghi app còn 2 nút "Dừng ghi" + nút "Chạy" kiểu chính → Studio mới phải gọn lại.
 - Kiểm tra app thật: `_electron.launch({ args: [appDir, '--user-data-dir=<tạm>'] })` + `KIEMI_PROJECTS_DIR=<tạm>`, bỏ `ELECTRON_RUN_AS_NODE`; "Mở test mẫu" mở thẳng editor kèm hướng dẫn (bấm "Bỏ qua"). Test component không được nạp `lib/trpc` (mock store). Còn chờ chốt: K-08, K-09.
 
@@ -114,3 +114,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M17-03 | Đã vẽ hộp thoại/toast, rỗng/lỗi, chào mừng/linh vật/chuyển động, báo cáo, giao diện tối; PARITY cột Mockup đủ. **Chờ duyệt** | check-mockups: 0 lỗi; sửa chữ 12px và tương phản số bước |
 | 2026-11-29 | M17-03 | Chủ dự án **duyệt**, đổi theme sang chàm nhạt theo logo (U-07/U-12/U-19), đổi màu mọi mockup. **M17 xong** | check-mockups 0 lỗi; sửa thêm 13 nút chưa được gắn kiểu |
 | 2026-11-29 | M20-01, M18-01 → M18-06 | xong | Spike bộ ghi (ADR 0026, tách M20-02a/b); token sáng/tối, khung app + logo, chuyển động bước, skill branding, ＋ trên cây + tự mở cha, khuôn hộp thoại/menu/toast/bảng/màn rỗng. App thật: thư mục 3 cấp, chạy test mẫu, đang ghi, tối, 960×600 |
+| 2026-11-29 | M19-00 | xong | Sửa T-05: tự lưu chỉ giữ một phiên bản mỗi đợt sửa (rời test hoặc Chạy); sửa luôn lỗi sửa trong lúc đang lưu bị coi là đã lưu |
