@@ -7,12 +7,12 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 (không có)
 
 ## Tiếp theo
-**M17-03** 🔒 đã vẽ xong, **chờ chủ dự án duyệt** (canvas trang "Mới: ghi test (xanh lá)", khung 17–20 + nút Sáng/Tối ở các khung). Nếu duyệt → tick M17-03, mở PR `M17: Thiết kế & chuẩn nghiệm thu` từ `milestone/m17-ui-design`, CI xanh thì merge, xóa nhánh, rồi DỪNG. Kế tiếp: M18 (đầu tiên là spike M20-01) → M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
+**M18 — Nền giao diện**, task đầu: **M20-01** (spike bộ ghi: tạm dừng/ghi tiếp, sửa-xóa-đổi thứ tự khi ghi, thử kiểm tra và lấy giá trị/bảng trên trang đang ghi, tìm giá trị liên quan), rồi M18-01 → M18-06. Tạo nhánh `milestone/m18-ui-foundation` từ `main`. Sau đó M19 → M20 → M20B → M21 → M22 → M23. **Đọc `docs/design/UI-REDESIGN.md` trước.**
 
 ## Lưu ý cho task sau
-- Mockup chuẩn: `docs/design/mockup/{StudioCart,Record*,RecorderBar,Studio*,App*}`; token sáng/tối và quy tắc chống vỡ ở UI-REDESIGN §3. M18-01 lấy token từ đó.
-- Sửa mockup → `node scripts/check-mockups.mjs` (3 cỡ + tối, tương phản, 13px, 1 nút chính) rồi vẫn chụp xem. App thật phải kiểm ở 960×600.
-- Còn chờ chốt: K-08, K-09 (chưa vào SPEC), câu tự lưu (§7). Cạm bẫy M1–M16: `docs/progress-archive.md`.
+- Theme **chàm nhạt theo logo** (không còn xanh lá; xanh lá = "đạt"). M18-01 lấy token sáng/tối ở UI-REDESIGN §3; skill `branding` còn cũ tới M18-04 → UI-REDESIGN thắng.
+- Mockup chuẩn: `{StudioCart,Record*,RecorderBar,Studio*,App*}.dc.html` (sinh bằng script tạm không lưu trong repo → từ nay sửa thẳng file). Sửa xong chạy `node scripts/check-mockups.mjs` rồi vẫn chụp xem. App thật phải dùng được ở 960×600.
+- Còn chờ chốt: K-08, K-09 (chưa vào SPEC; M20-01 nên khảo sát cả popup), câu tự lưu (§7). Cạm bẫy M1–M16: `docs/progress-archive.md`.
 
 ## Vấn đề tồn đọng / Câu hỏi cho người dùng
 - **Đã sửa (CI Windows, sau M11):** `tunnel/router.ts` `readUntil` làm mất byte đầu khi máy đích nói trước và gói đến cùng lúc với trả lời SOCKS5 (loopback Windows hay gộp) → nay đọc kiểu `readable` + `read()`; test `network.test.ts` "keeps data that arrives in the same chunk".
@@ -113,3 +113,4 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 | 2026-11-29 | M17-02d | Đã vẽ 6 khung Test, Chạy, Kết quả, Kế hoạch, Thư viện, Cài đặt. **Chờ duyệt** | check-mockups: 0 lỗi |
 | 2026-11-29 | M17-02d | Chủ dự án **duyệt** ("làm tiếp") | |
 | 2026-11-29 | M17-03 | Đã vẽ hộp thoại/toast, rỗng/lỗi, chào mừng/linh vật/chuyển động, báo cáo, giao diện tối; PARITY cột Mockup đủ. **Chờ duyệt** | check-mockups: 0 lỗi; sửa chữ 12px và tương phản số bước |
+| 2026-11-29 | M17-03 | Chủ dự án **duyệt**, đổi theme sang chàm nhạt theo logo (U-07/U-12/U-19), đổi màu mọi mockup. **M17 xong** | check-mockups 0 lỗi; sửa thêm 13 nút chưa được gắn kiểu |

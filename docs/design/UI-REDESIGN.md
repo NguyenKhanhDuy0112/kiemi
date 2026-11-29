@@ -18,11 +18,10 @@ Nguyên nhân đã xác minh trong code: thư mục lồng có hỗ trợ nhưng
 
 ## 2. Mockup
 - Mã nguồn: `docs/design/mockup/*.dc.html` (công cụ Design; **không mở thẳng bằng trình duyệt được**, đọc mã để lấy bố cục/màu/chữ/animation). Xem trực quan: https://claude.ai/artifact/HwzqKBQ3RpPzJHTTxAiHCx (riêng tư theo tài khoản đã tạo). Chưa được kiểm tra hiển thị bằng ảnh chụp.
-- **Phong cách chuẩn:** `StudioCart.dc.html`. `Main`, `Studio` (xanh dương, phải vẽ lại): tham khảo nội dung; `Studio` còn là mẫu chuyển động (§4).
-- **Phong cách cũ** (chỉ tham khảo nội dung, phải vẽ lại ở M17-02): `Run`, `Results`, `Plans`, `Library`, `Settings`. `FeatureMap` là bản gộp tính năng theo nhóm, viết trước khi Studio đổi bố cục.
+- **Chuẩn:** `StudioCart` (bố cục gốc), `Record*`, `RecorderBar`, `Studio{Edit,Data,Assist,Quality,Run}`, `App*`; màu theo §3. `Main`, `Studio`, `Run`, `Results`, `Plans`, `Library`, `Settings`, `FeatureMap` là bản cũ, chỉ tham khảo (`Studio` còn là mẫu chuyển động, §4).
 - Số liệu và tên trong mockup là minh họa.
 
-**Bản chuẩn tham chiếu (sau phản hồi 7): `StudioCart.dc.html`** (trang "Mới: ghi test (xanh lá)" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Đã đưa vào §3/§5: xanh lá pastel (nền phụ `#EEF7F0`, viền `#D8E8DD`, nút chính `#BDE3CA`/`#86C29D`, nhấn `#2F7A4F`); chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. **Đã duyệt 2026-11-29** (màu, chữ, bố cục). **K-07 đã chốt (2026-11-29)**: kiểm tra, biến, công thức đầy đủ khi đang ghi; màn ghi phải hiện dự án · sản phẩm · môi trường.
+**Bản chuẩn tham chiếu (sau phản hồi 7): `StudioCart.dc.html`** (trang "Giao diện mới" trên artifact). Chỉ là màn ghi, ca giỏ hàng. Đã đưa vào §3/§5: chữ 14px, một font, không font mono; 3 cột (trình duyệt minh họa · bước đã ghi · một bảng làm việc theo ngữ cảnh), bỏ thanh 8 nút và 7 tab dưới. **Đã duyệt 2026-11-29** (chữ, bố cục). **Màu đổi cùng ngày** sang chàm nhạt theo logo (chủ dự án chọn phương án B; trước đó là xanh lá pastel) — xem §3. **K-07 đã chốt (2026-11-29)**: kiểm tra, biến, công thức đầy đủ khi đang ghi; màn ghi phải hiện dự án · sản phẩm · môi trường.
 
 ## 3. Phong cách [U-12, U-19, U-25, U-26]
 **Giống công cụ desktop do người thiết kế, không giống "giao diện AI".**
@@ -32,48 +31,47 @@ Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn gi�
 
 > Yêu cầu "liquid glass" ban đầu đã được bỏ khỏi mockup sau phản hồi 4 và 6. Nếu chủ dự án muốn lại: chỉ cân nhắc blur nhẹ cho menu/hộp thoại nổi.
 
+Chủ đề **chàm nhạt theo màu logo** [U-19]. Xanh lá **chỉ** nghĩa là "đạt" [U-07].
+
 | Token | Sáng | Dùng cho |
 |---|---|---|
 | nền nội dung | `#FFFFFF` | bảng, vùng chính |
-| nền sidebar / bảng làm việc | `#EEF7F0` / `#F7FBF8` | |
-| viền mảnh / viền control | `#D8E8DD` / `#C3DACB` | |
-| chữ / chữ phụ | `#1C2B22` / `#4D6356` | |
-| nút chính / viền | `#BDE3CA` / `#86C29D` | chữ `#1C2B22` |
-| nhấn (focus, tiến độ, viền chỉ phần tử) | `#2F7A4F` | liên kết `#256B43` |
-| mục chọn / phân đoạn đang bật | `#D2ECD9` | dòng bước kiểm tra `#EEF7F0` |
-| đạt / lỗi | chữ `#1E6B43` / `#9B2C34` (nền `#DDF3E4` / `#FBE3E4`) | luôn kèm tick/chữ (U-07) |
+| nền sidebar / bảng làm việc | `#EFF1FC` / `#F8F9FE` | |
+| viền mảnh / viền control | `#DADEF1` / `#C5CAE8` | |
+| chữ / chữ phụ | `#1A2046` / `#4A5178` | |
+| nút chính / viền | `#CBD2F8` / `#8E9AE3` | chữ `#1A2046` |
+| nhấn (focus, tiến độ, viền chỉ phần tử, liên kết) | `#3F4FB0` | màu cánh cú |
+| mục chọn / phân đoạn đang bật | `#DEE2FB` | thông báo thông tin `#E9ECFB` |
+| đạt / lỗi | chữ `#1E6B43` / `#9B2C34` (nền `#DDF3E4` / `#FBE3E4`) | luôn kèm tick/chữ |
 | cảnh báo / môi trường UAT | nền `#FFF6D9`, viền `#E4CF8E`, chữ `#5F4500` | Staging xanh dương nhạt, Production đỏ |
 
 - Mỗi màn **một nút chính**; lệnh ít dùng vào menu, chuột phải, hoặc dòng đang chọn [U-23].
 - **Logo** [U-25]: nguồn `apps/desktop/build/icon.svg` (Cú Kiemi nền chàm `#1F2A5C`) + chữ "Kiemi"; luôn thấy ở sidebar mọi màn, cả Studio (thu gọn chỉ icon). Giữ màu logo, không đổi sang pastel.
 - **Một font** Be Vietnam Pro cho mọi chỗ, kể cả công thức và địa chỉ (không mono).
-- Giao diện tối (U-11): bảng dưới (M17-03, chờ duyệt). Trang web đang test, thanh nổi của bộ ghi và báo cáo xuất ra **luôn sáng**. Logo, linh vật, màn khởi động giữ màu riêng (khởi động nền chàm **đặc**, không gradient).
+- Giao diện tối (U-11): bảng dưới (M17-03, duyệt 2026-11-29). Trang web đang test, thanh nổi của bộ ghi và báo cáo xuất ra **luôn sáng**. Logo, linh vật, màn khởi động giữ màu riêng (khởi động nền chàm **đặc**, không gradient).
 - Tương phản AA và chữ ≥ 13px (U-13): `check-mockups` đo chữ ở cả sáng và tối trên mockup (không đo viền, focus, bàn phím). Rail Studio rộng 68px. App thật vẫn cần test token riêng (M18-01).
 
 <details><summary>Token giao diện tối</summary>
 
 | Token (màu sáng) | Tối |
 |---|---|
-| `#FFFFFF` | `#141A17` |
-| `#F7FBF8` | `#18201C` |
-| `#EEF7F0` | `#1B2420` |
-| `#E6F4EA` | `#1F2E25` |
-| `#E8F1EB` | `#27342D` |
-| `#EDF0EE` | `#27342D` |
-| `#D8E8DD` | `#2E3C34` |
-| `#C3DACB` | `#3F5247` |
-| `#CBD3CF` | `#3F5247` |
-| `#1C2B22` | `#E7EFE9` |
-| `#4D6356` | `#A9BDB0` |
-| `#5E7366` | `#9DB2A5` |
-| `#55625B` | `#A9BDB0` |
-| `#256B43` | `#8FD6A9` |
-| `#2F7A4F` | `#5FC088` |
-| `#BDE3CA` | `#28593D` |
-| `#86C29D` | `#4E9A6E` |
-| `#D2ECD9` | `#2A4435` |
-| `#9CC7AC` | `#4E7A5F` |
-| `#7FBF97` | `#4E9A6E` |
+| `#FFFFFF` | `#12152A` |
+| `#F8F9FE` | `#171B33` |
+| `#EFF1FC` | `#1A1F3A` |
+| `#E9ECFB` | `#1F2547` |
+| `#E9EBF6` | `#262C4A` |
+| `#EDEEF6` | `#262C4A` |
+| `#DADEF1` | `#2F365A` |
+| `#C5CAE8` | `#414A7A` |
+| `#CBCFDF` | `#414A7A` |
+| `#1A2046` | `#E8EAF8` |
+| `#4A5178` | `#AEB4D6` |
+| `#3F4FB0` | `#9AA6F2` |
+| `#CBD2F8` | `#36408A` |
+| `#8E9AE3` | `#6672C4` |
+| `#DEE2FB` | `#2C3466` |
+| `#A3ACE4` | `#525C9A` |
+| `#5B6CD6` | `#6F7FE0` |
 | `#DDF3E4` | `#1C3627` |
 | `#1E6B43` | `#8BDCA9` |
 | `#9FD3B0` | `#3D7A56` |
@@ -84,9 +82,9 @@ Không: gradient (trừ vệt skeleton đang tải); lưới thẻ bo tròn gi�
 | `#FFF6D9` | `#372E14` |
 | `#E4CF8E` | `#6E5C23` |
 | `#5F4500` | `#F0D488` |
-| `#F2F4F3` | `#101512` |
-| `#FAFBFA` | `#18201C` |
-| `#E3E8E5` | `#2E3C34` |
+| `#F2F3F8` | `#0E1122` |
+| `#FAFBFD` | `#171B33` |
+| `#E3E5EF` | `#2F365A` |
 | `#EAF0FB` | `#202B44` |
 | `#B9C9EA` | `#41558A` |
 | `#25407A` | `#B8CBF7` |
@@ -105,7 +103,7 @@ App cho thu cửa sổ đến **960×600** (`main/window-options.ts`). Mọi mà
 |---|---|---|
 | Bước mới xuất hiện khi ghi | trượt xuống 6px + hiện dần | ~280ms |
 | Đang chờ thao tác tiếp | hàng skeleton có vệt sáng chạy | lặp 1,3s |
-| Bước đang chạy | vòng quay ở cột số, nền dòng xanh nhạt | lặp 0,7s |
+| Bước đang chạy | vòng quay ở cột số, nền dòng chàm nhạt | lặp 0,7s |
 | Bước đạt | dấu tick tự vẽ | ~350ms |
 | Tiến độ cả test | thanh mảnh 2px chạy mượt | transition 0,5s |
 | Đang ghi | chấm đỏ nhấp nháy | lặp 1,2s |

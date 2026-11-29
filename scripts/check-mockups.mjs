@@ -188,14 +188,14 @@ for (const file of files) {
                 out.push('chữ trong nút xuống dòng: ' + label(el));
             }
           }
-          const green = [...document.querySelectorAll('#app button')].filter(
+          const primaries = [...document.querySelectorAll('#app button')].filter(
             (b) =>
               !b.closest('[data-mockbar]') &&
-              getComputedStyle(b).backgroundColor === 'rgb(189, 227, 202)',
+              getComputedStyle(b).backgroundColor === 'rgb(203, 210, 248)',
           );
           // with a modal dialog open only the dialog counts [U-23]
           const dlg = document.querySelector('#app [role=dialog]');
-          const active = dlg ? green.filter((b) => dlg.contains(b)) : green;
+          const active = dlg ? primaries.filter((b) => dlg.contains(b)) : primaries;
           if (active.length > 1)
             out.push(`hơn 1 nút chính: ${active.map((b) => b.innerText).join(' | ')}`);
           // navigation labels must never be cut, even with an ellipsis (buttons do not
@@ -258,7 +258,7 @@ for (const file of files) {
           for (const aside of document.querySelectorAll('#app aside, #app main')) {
             const box = aside.getBoundingClientRect();
             for (const b of aside.querySelectorAll('button')) {
-              if (getComputedStyle(b).backgroundColor !== 'rgb(189, 227, 202)') continue;
+              if (getComputedStyle(b).backgroundColor !== 'rgb(203, 210, 248)') continue;
               const r = b.getBoundingClientRect();
               if (r.bottom > box.bottom + 1 || r.top < box.top - 1)
                 out.push('nút chính nằm ngoài tầm nhìn: ' + label(b));

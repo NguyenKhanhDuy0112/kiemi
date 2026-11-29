@@ -17,3 +17,6 @@ Sửa U-01, U-12; thêm U-19 → U-27, K-06, P-11. Bàn giao chi tiết: `docs/d
 
 ## Bổ sung 2026-11-29 (đã duyệt phong cách)
 Màu chủ đạo là **xanh lá** pastel; chữ 14px, một font (bỏ font mono ở quyết định 2); Studio dùng **một bảng làm việc theo ngữ cảnh** thay thanh công cụ + dãy tab dưới (quyết định 3). Thêm K-07.
+
+## Bổ sung 2026-11-29 (đổi màu khi đóng M17)
+Theme đổi sang **chàm nhạt theo màu logo** (thay "xanh lá" ở mục trên); xanh lá chỉ còn nghĩa "đạt". Lý do: chủ dự án muốn theme giống logo, chọn sau khi so 3 bộ màu. Bố cục, chữ, quy tắc không gradient giữ nguyên. Token: `docs/design/UI-REDESIGN.md` §3.

@@ -11,19 +11,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#256B43}a:hover{color:#1C2B22}
-button,input{font-family:inherit;font-size:14px;color:#1C2B22}button{cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offset:1px}
+a{color:#3F4FB0}a:hover{color:#1A2046}
+button,input{font-family:inherit;font-size:14px;color:#1A2046}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #3F4FB0;outline-offset:1px}
 @keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
 </style>
 </helmet>
-<div style="width:1440px;height:900px;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1C2B22;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="width:1440px;height:900px;box-sizing:border-box;overflow:hidden;display:flex;background:#fff;color:#1A2046;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45">
 
-  <nav aria-label="Điều hướng" style="width:68px;flex-shrink:0;box-sizing:border-box;background:#EEF7F0;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
+  <nav aria-label="Điều hướng" style="width:68px;flex-shrink:0;box-sizing:border-box;background:#EFF1FC;border-right:1px solid #DADEF1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0">
     <svg width="36" height="36" viewBox="0 0 1024 1024" role="img" aria-label="Kiemi"><rect x="64" y="64" width="896" height="896" rx="200" fill="#1F2A5C"></rect><g transform="translate(72 41) scale(4.4)"><path d="M46 64 L36 22 L82 46 Z M154 64 L164 22 L118 46 Z" fill="#5B6CD6"></path><ellipse cx="100" cy="112" rx="70" ry="74" fill="#5B6CD6"></ellipse><ellipse cx="100" cy="150" rx="42" ry="32" fill="#FFFFFF"></ellipse><path d="M80 150 L95 164 L121 136" stroke="#3DDC84" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="128" cy="86" r="27" fill="#FFFFFF"></circle><circle cx="75" cy="90" r="13" fill="#141B3D"></circle><circle cx="125" cy="90" r="13" fill="#141B3D"></circle><path d="M100 104 L91 114 Q100 121 109 114 Z" fill="#F5B83D"></path></g></svg>
-    <div style="margin-top:10px;width:62px;padding:8px 0;border-radius:8px;background:#D2ECD9;font-size:13px;font-weight:600;text-align:center">Test</div>
+    <div style="margin-top:10px;width:62px;padding:8px 0;border-radius:8px;background:#DEE2FB;font-size:13px;font-weight:600;text-align:center">Test</div>
     <div style="font-size:13px;padding:8px 0">Kết quả</div>
     <div style="font-size:13px;padding:8px 0">Kế hoạch</div>
     <div style="flex-grow:1"></div>
@@ -31,18 +31,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
   </nav>
 
   <div style="flex-grow:1;min-width:0;display:flex;flex-direction:column">
-    <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #D8E8DD">
-      <div style="min-width:0"><div style="font-size:13px;color:#4D6356;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
+    <header style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #DADEF1">
+      <div style="min-width:0"><div style="font-size:13px;color:#4A5178;white-space:nowrap">Dự án đầu tiên / Web bán hàng / Đặt hàng</div><h1 style="margin:0;font-size:16px;white-space:nowrap">Giỏ hàng và mã giảm giá</h1></div>
       <button type="button" onClick="{{ toggleEnv }}" aria-expanded="{{ envOpen }}" style="height:34px;padding:0 12px;border:1px solid {{ env.border }};border-radius:7px;background:{{ env.bg }};color:{{ env.fg }};font-weight:600;white-space:nowrap">Môi trường: {{ env.name }} ▾</button>
       <span style="flex-grow:1"></span>
       <span style="display:flex;align-items:center;gap:8px;color:#9B2C34;font-weight:600"><span style="width:9px;height:9px;border-radius:5px;background:#C2414B;animation:pulse 1.2s infinite"></span>{{ recText }}</span>
-      <button type="button" onClick="{{ reset }}" style="height:34px;padding:0 12px;border:0;background:transparent;color:#4D6356">Làm lại ví dụ</button>
-      <button type="button" onClick="{{ togglePause }}" style="height:34px;padding:0 14px;border:1px solid #C3DACB;border-radius:7px;background:#fff">{{ pauseLabel }}</button>
-      <button type="button" style="height:34px;padding:0 16px;border:1px solid #C3DACB;border-radius:7px;background:#fff;font-weight:600">Dừng ghi</button>
+      <button type="button" onClick="{{ reset }}" style="height:34px;padding:0 12px;border:0;background:transparent;color:#4A5178">Làm lại ví dụ</button>
+      <button type="button" onClick="{{ togglePause }}" style="height:34px;padding:0 14px;border:1px solid #C5CAE8;border-radius:7px;background:#fff">{{ pauseLabel }}</button>
+      <button type="button" style="height:34px;padding:0 16px;border:1px solid #C5CAE8;border-radius:7px;background:#fff;font-weight:600">Dừng ghi</button>
     </header>
 
     <sc-if value="{{ envOpen }}">
-      <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid #D8E8DD;background:#F7FBF8">
+      <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid #DADEF1;background:#F8F9FE">
         <span>Sản phẩm <strong>Web bán hàng</strong> chạy ở:</span>
         <sc-for list="{{ envs }}" as="v"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="padding:4px 12px;border:{{ v.line }};border-radius:7px;background:{{ v.bg }};color:{{ v.fg }};text-align:left"><strong>{{ v.name }}</strong> · {{ v.url }}</button></sc-for>
       </div>
@@ -53,118 +53,118 @@ button:focus-visible,input:focus-visible{outline:2px solid #2F7A4F;outline-offse
 
     <div style="flex-grow:1;min-height:0;display:flex">
 
-      <section aria-label="Trình duyệt đang ghi" style="width:548px;flex-shrink:0;box-sizing:border-box;padding:14px;background:#F2F4F3;border-right:1px solid #D8E8DD;display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:13px;color:#4D6356">Trình duyệt đang ghi (cửa sổ riêng, đặt cạnh để minh họa)</div>
-        <div style="flex-grow:1;min-height:0;display:flex;flex-direction:column;border:1px solid #CBD3CF;border-radius:8px;background:#fff;overflow:hidden">
-          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E3E8E5;background:#FAFBFA;font-size:13px;color:#55625B">{{ env.url }}/{{ path }}</div>
-          <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #E3E8E5">
+      <section aria-label="Trình duyệt đang ghi" style="width:548px;flex-shrink:0;box-sizing:border-box;padding:14px;background:#F2F3F8;border-right:1px solid #DADEF1;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:13px;color:#4A5178">Trình duyệt đang ghi (cửa sổ riêng, đặt cạnh để minh họa)</div>
+        <div style="flex-grow:1;min-height:0;display:flex;flex-direction:column;border:1px solid #CBCFDF;border-radius:8px;background:#fff;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #E3E5EF;background:#FAFBFD;font-size:13px;color:#4A5178">{{ env.url }}/{{ path }}</div>
+          <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #E3E5EF">
             <button type="button" onClick="{{ goShop }}" style="border:0;background:transparent;padding:0;font-weight:700">Cửa hàng mẫu</button>
             <span style="flex-grow:1"></span>
-            <button type="button" onClick="{{ goCart }}" style="height:32px;padding:0 12px;border:1px solid #CBD3CF;border-radius:6px;background:#fff">Giỏ hàng ({{ count }})</button>
+            <button type="button" onClick="{{ goCart }}" style="height:32px;padding:0 12px;border:1px solid #CBCFDF;border-radius:6px;background:#fff">Giỏ hàng ({{ count }})</button>
           </div>
 
           <sc-if value="{{ isShop }}">
             <div style="padding:6px 16px;display:flex;flex-direction:column">
-              <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #EDF0EE"><span style="flex-grow:1"><strong>Áo thun cổ tròn</strong><br>129.000 ₫</span><button type="button" onClick="{{ addA }}" style="height:34px;padding:0 14px;border:1px solid #33413A;border-radius:6px;background:#33413A;color:#fff">Thêm vào giỏ</button></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #EDEEF6"><span style="flex-grow:1"><strong>Áo thun cổ tròn</strong><br>129.000 ₫</span><button type="button" onClick="{{ addA }}" style="height:34px;padding:0 14px;border:1px solid #33413A;border-radius:6px;background:#33413A;color:#fff">Thêm vào giỏ</button></div>
               <div style="display:flex;align-items:center;gap:12px;padding:14px 0"><span style="flex-grow:1"><strong>Tất thể thao</strong><br>59.000 ₫</span><button type="button" onClick="{{ addB }}" style="height:34px;padding:0 14px;border:1px solid #33413A;border-radius:6px;background:#33413A;color:#fff">Thêm vào giỏ</button></div>
-              <div style="margin-top:12px;padding:10px 12px;border-radius:6px;background:#EEF7F0;font-size:13px">Thử: thêm 2 áo và 1 đôi tất, mở Giỏ hàng, áp dụng mã GIAM10, rồi bấm “Thêm kiểm tra”.</div>
+              <div style="margin-top:12px;padding:10px 12px;border-radius:6px;background:#EFF1FC;font-size:13px">Thử: thêm 2 áo và 1 đôi tất, mở Giỏ hàng, áp dụng mã GIAM10, rồi bấm “Thêm kiểm tra”.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ isCart }}">
             <div style="padding:10px 16px;display:flex;flex-direction:column;gap:10px">
               <button type="button" onClick="{{ pickTable }}" style="display:block;width:100%;padding:4px 6px;text-align:left;border:{{ tableOutline }};border-radius:6px;background:#fff">
-                <span style="display:flex;padding:4px 0;font-size:13px;color:#55625B"><span style="flex-grow:1">Sản phẩm</span><span style="width:90px;text-align:right">Đơn giá</span><span style="width:40px;text-align:right">SL</span><span style="width:100px;text-align:right">Thành tiền</span></span>
-                <sc-for list="{{ cart }}" as="c"><span style="display:flex;padding:7px 0;border-top:1px solid #EDF0EE"><span style="flex-grow:1">{{ c.name }}</span><span style="width:90px;text-align:right">{{ c.price }}</span><span style="width:40px;text-align:right">{{ c.qty }}</span><span style="width:100px;text-align:right">{{ c.line }}</span></span></sc-for>
+                <span style="display:flex;padding:4px 0;font-size:13px;color:#4A5178"><span style="flex-grow:1">Sản phẩm</span><span style="width:90px;text-align:right">Đơn giá</span><span style="width:40px;text-align:right">SL</span><span style="width:100px;text-align:right">Thành tiền</span></span>
+                <sc-for list="{{ cart }}" as="c"><span style="display:flex;padding:7px 0;border-top:1px solid #EDEEF6"><span style="flex-grow:1">{{ c.name }}</span><span style="width:90px;text-align:right">{{ c.price }}</span><span style="width:40px;text-align:right">{{ c.qty }}</span><span style="width:100px;text-align:right">{{ c.line }}</span></span></sc-for>
               </button>
-              <sc-if value="{{ empty }}"><div style="color:#55625B">Giỏ hàng trống. Quay lại cửa hàng để thêm sản phẩm.</div></sc-if>
-              <div style="display:flex;gap:8px;align-items:center"><span style="flex-grow:1;padding:6px 10px;border:1px solid #CBD3CF;border-radius:6px">GIAM10</span><button type="button" onClick="{{ applyCode }}" style="height:34px;padding:0 14px;border:1px solid #33413A;border-radius:6px;background:#fff">{{ codeLabel }}</button></div>
-              <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid #CBD3CF">
+              <sc-if value="{{ empty }}"><div style="color:#4A5178">Giỏ hàng trống. Quay lại cửa hàng để thêm sản phẩm.</div></sc-if>
+              <div style="display:flex;gap:8px;align-items:center"><span style="flex-grow:1;padding:6px 10px;border:1px solid #CBCFDF;border-radius:6px">GIAM10</span><button type="button" onClick="{{ applyCode }}" style="height:34px;padding:0 14px;border:1px solid #33413A;border-radius:6px;background:#fff">{{ codeLabel }}</button></div>
+              <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid #CBCFDF">
                 <div style="display:flex;justify-content:space-between"><span>Tạm tính</span><span>{{ web.sub }}</span></div>
                 <div style="display:flex;justify-content:space-between"><span>Giảm giá</span><span>{{ web.disc }}</span></div>
                 <div style="display:flex;justify-content:space-between"><span>VAT 8%</span><span>{{ web.vat }}</span></div>
                 <div style="display:flex;justify-content:space-between"><span>Phí giao hàng</span><span>{{ web.ship }}</span></div>
                 <button type="button" onClick="{{ pickTotal }}" style="display:flex;justify-content:space-between;width:100%;padding:8px 6px;border:{{ totalOutline }};border-radius:6px;background:#fff;font-size:16px;font-weight:700"><span>Tổng thanh toán</span><span>{{ web.total }}</span></button>
               </div>
-              <button type="button" onClick="{{ toggleBug }}" aria-pressed="{{ bug }}" style="align-self:flex-start;border:0;background:transparent;padding:0;font-size:13px;color:#55625B;text-decoration:underline">{{ bugLabel }}</button>
+              <button type="button" onClick="{{ toggleBug }}" aria-pressed="{{ bug }}" style="align-self:flex-start;border:0;background:transparent;padding:0;font-size:13px;color:#4A5178;text-decoration:underline">{{ bugLabel }}</button>
             </div>
           </sc-if>
         </div>
       </section>
 
-      <section aria-label="Các bước đã ghi" style="flex-grow:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid #D8E8DD">
+      <section aria-label="Các bước đã ghi" style="flex-grow:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid #DADEF1">
         <div style="padding:12px 16px 8px;font-size:15px;font-weight:600">Các bước đã ghi</div>
         <div style="flex-grow:1;min-height:0;overflow:auto">
           <sc-for list="{{ steps }}" as="s">
-            <div style="display:flex;gap:10px;padding:9px 16px;border-top:1px solid #E8F1EB;background:{{ s.bg }};animation:rowIn .28s ease-out">
-              <span style="width:20px;flex-shrink:0;color:#4D6356">{{ s.no }}</span>
+            <div style="display:flex;gap:10px;padding:9px 16px;border-top:1px solid #E9EBF6;background:{{ s.bg }};animation:rowIn .28s ease-out">
+              <span style="width:20px;flex-shrink:0;color:#4A5178">{{ s.no }}</span>
               <span style="min-width:0"><span style="display:block">{{ s.text }}</span><sc-if value="{{ s.note }}"><span style="display:block;font-size:13px;color:{{ s.noteColor }}">{{ s.note }}</span></sc-if></span>
             </div>
           </sc-for>
         </div>
-        <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #D8E8DD;background:#F7FBF8">
+        <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #DADEF1;background:#F8F9FE">
           <button type="button" onClick="{{ startPick }}" style="flex-grow:1;height:40px;border:1px solid {{ foot.line }};border-radius:8px;background:{{ foot.bg }};font-weight:600">Thêm kiểm tra</button>
-          <button type="button" onClick="{{ showValues }}" style="height:40px;padding:0 14px;border:1px solid #C3DACB;border-radius:8px;background:#fff">Giá trị đã lưu ({{ valueCount }})</button>
+          <button type="button" onClick="{{ showValues }}" style="height:40px;padding:0 14px;border:1px solid #C5CAE8;border-radius:8px;background:#fff">Giá trị đã lưu ({{ valueCount }})</button>
         </div>
       </section>
 
-      <aside aria-label="Bảng làm việc" style="width:430px;flex-shrink:0;box-sizing:border-box;overflow:auto;padding:16px;background:#F7FBF8;display:flex;flex-direction:column;gap:12px">
+      <aside aria-label="Bảng làm việc" style="width:430px;flex-shrink:0;box-sizing:border-box;overflow:auto;padding:16px;background:#F8F9FE;display:flex;flex-direction:column;gap:12px">
 
         <sc-if value="{{ isValues }}">
           <h2 style="margin:0;font-size:15px">Giá trị đã lưu khi ghi</h2>
-          <div style="color:#4D6356">Giá và số lượng được lấy tự động lúc bấm “Thêm vào giỏ”. Dùng chúng để tính kết quả mong đợi.</div>
-          <sc-if value="{{ empty }}"><div style="padding:12px;border:1px dashed #C3DACB;border-radius:8px">Chưa có giá trị nào.</div></sc-if>
+          <div style="color:#4A5178">Giá và số lượng được lấy tự động lúc bấm “Thêm vào giỏ”. Dùng chúng để tính kết quả mong đợi.</div>
+          <sc-if value="{{ empty }}"><div style="padding:12px;border:1px dashed #C5CAE8;border-radius:8px">Chưa có giá trị nào.</div></sc-if>
           <sc-for list="{{ cart }}" as="c">
-            <div style="padding:10px 12px;border:1px solid #D8E8DD;border-radius:8px;background:#fff"><strong>{{ c.name }}</strong><div style="display:flex;justify-content:space-between"><span>Đơn giá ở trang sản phẩm</span><span>{{ c.price }}</span></div><div style="display:flex;justify-content:space-between"><span>Số lượng đã thêm</span><span>{{ c.qty }}</span></div></div>
+            <div style="padding:10px 12px;border:1px solid #DADEF1;border-radius:8px;background:#fff"><strong>{{ c.name }}</strong><div style="display:flex;justify-content:space-between"><span>Đơn giá ở trang sản phẩm</span><span>{{ c.price }}</span></div><div style="display:flex;justify-content:space-between"><span>Số lượng đã thêm</span><span>{{ c.qty }}</span></div></div>
           </sc-for>
         </sc-if>
 
         <sc-if value="{{ isPick }}">
           <h2 style="margin:0;font-size:15px">Bạn muốn kiểm tra gì?</h2>
-          <div style="padding:12px;border:1px solid #86C29D;border-radius:8px;background:#E6F4EA">Bấm vào chỗ có viền xanh trên trang: <strong>bảng giỏ hàng</strong> hoặc <strong>Tổng thanh toán</strong>. Lúc này bấm trên trang không tạo bước.</div>
+          <div style="padding:12px;border:1px solid #8E9AE3;border-radius:8px;background:#E9ECFB">Bấm vào chỗ có viền chàm trên trang: <strong>bảng giỏ hàng</strong> hoặc <strong>Tổng thanh toán</strong>. Lúc này bấm trên trang không tạo bước.</div>
           <sc-if value="{{ isShop }}"><div style="color:#5F4500">Mở Giỏ hàng để chỉ vào bảng hoặc tổng tiền.</div></sc-if>
           <div style="font-weight:600">Không cần chỉ vào phần tử</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            <sc-for list="{{ others }}" as="o"><span style="padding:8px 10px;border:1px solid #D8E8DD;border-radius:7px;background:#fff">{{ o }}</span></sc-for>
+            <sc-for list="{{ others }}" as="o"><span style="padding:8px 10px;border:1px solid #DADEF1;border-radius:7px;background:#fff">{{ o }}</span></sc-for>
           </div>
-          <div style="font-size:13px;color:#4D6356">Các loại trong khung này chưa được vẽ chi tiết.</div>
+          <div style="font-size:13px;color:#4A5178">Các loại trong khung này chưa được vẽ chi tiết.</div>
         </sc-if>
 
         <sc-if value="{{ isTotal }}">
-          <div><h2 style="margin:0;font-size:15px">Kiểm tra “Tổng thanh toán”</h2><div style="color:#4D6356">Trên trang đang là <strong>{{ web.total }}</strong></div></div>
-          <div role="group" aria-label="Kết quả mong đợi lấy từ đâu" style="display:flex;border:1px solid #C3DACB;border-radius:8px;overflow:hidden;background:#fff">
+          <div><h2 style="margin:0;font-size:15px">Kiểm tra “Tổng thanh toán”</h2><div style="color:#4A5178">Trên trang đang là <strong>{{ web.total }}</strong></div></div>
+          <div role="group" aria-label="Kết quả mong đợi lấy từ đâu" style="display:flex;border:1px solid #C5CAE8;border-radius:8px;overflow:hidden;background:#fff">
             <sc-for list="{{ sources }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex-grow:1;height:34px;border:0;background:{{ t.bg }};font-weight:{{ t.weight }}">{{ t.label }}</button></sc-for>
           </div>
 
           <sc-if value="{{ srcCalc }}">
-            <div style="border:1px solid #D8E8DD;border-radius:8px;background:#fff">
-              <div style="display:flex;justify-content:space-between;gap:8px;padding:9px 12px"><span>Tạm tính<br><span style="font-size:13px;color:#4D6356">{{ subHow }}</span></span><strong>{{ exp.sub }}</strong></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #E8F1EB"><span>Trừ giảm giá</span><input aria-label="Phần trăm giảm giá" value="{{ discPct }}" onChange="{{ setDisc }}" style="width:48px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C3DACB;border-radius:5px;text-align:right"><span style="flex-grow:1">%</span><strong>{{ exp.disc }}</strong></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #E8F1EB"><span>Cộng VAT</span><input aria-label="Phần trăm VAT" value="{{ vatPct }}" onChange="{{ setVat }}" style="width:48px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C3DACB;border-radius:5px;text-align:right"><span style="flex-grow:1">% sau giảm</span><strong>{{ exp.vat }}</strong></div>
-              <div style="padding:9px 12px;border-top:1px solid #E8F1EB"><div style="display:flex;align-items:center;gap:8px"><span style="flex-grow:1">Cộng phí giao hàng</span><strong>{{ exp.ship }}</strong></div><div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:#4D6356"><input aria-label="Phí giao hàng" value="{{ shipFee }}" onChange="{{ setShip }}" style="width:72px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C3DACB;border-radius:5px;text-align:right"><span>₫, miễn phí khi sau giảm từ</span><input aria-label="Ngưỡng miễn phí giao hàng" value="{{ freeFrom }}" onChange="{{ setFree }}" style="width:80px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C3DACB;border-radius:5px;text-align:right"></div></div>
-              <div style="display:flex;justify-content:space-between;padding:11px 12px;border-top:2px solid #C3DACB;font-size:16px"><strong>Mong đợi</strong><strong>{{ exp.total }}</strong></div>
+            <div style="border:1px solid #DADEF1;border-radius:8px;background:#fff">
+              <div style="display:flex;justify-content:space-between;gap:8px;padding:9px 12px"><span>Tạm tính<br><span style="font-size:13px;color:#4A5178">{{ subHow }}</span></span><strong>{{ exp.sub }}</strong></div>
+              <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #E9EBF6"><span>Trừ giảm giá</span><input aria-label="Phần trăm giảm giá" value="{{ discPct }}" onChange="{{ setDisc }}" style="width:48px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C5CAE8;border-radius:5px;text-align:right"><span style="flex-grow:1">%</span><strong>{{ exp.disc }}</strong></div>
+              <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #E9EBF6"><span>Cộng VAT</span><input aria-label="Phần trăm VAT" value="{{ vatPct }}" onChange="{{ setVat }}" style="width:48px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C5CAE8;border-radius:5px;text-align:right"><span style="flex-grow:1">% sau giảm</span><strong>{{ exp.vat }}</strong></div>
+              <div style="padding:9px 12px;border-top:1px solid #E9EBF6"><div style="display:flex;align-items:center;gap:8px"><span style="flex-grow:1">Cộng phí giao hàng</span><strong>{{ exp.ship }}</strong></div><div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:#4A5178"><input aria-label="Phí giao hàng" value="{{ shipFee }}" onChange="{{ setShip }}" style="width:72px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C5CAE8;border-radius:5px;text-align:right"><span>₫, miễn phí khi sau giảm từ</span><input aria-label="Ngưỡng miễn phí giao hàng" value="{{ freeFrom }}" onChange="{{ setFree }}" style="width:80px;height:28px;box-sizing:border-box;padding:0 6px;border:1px solid #C5CAE8;border-radius:5px;text-align:right"></div></div>
+              <div style="display:flex;justify-content:space-between;padding:11px 12px;border-top:2px solid #C5CAE8;font-size:16px"><strong>Mong đợi</strong><strong>{{ exp.total }}</strong></div>
             </div>
-            <div style="display:flex;gap:8px"><span style="flex-grow:1;color:#4D6356">Thêm phép tính: cộng, trừ, phần trăm, làm tròn, điều kiện, hàm</span><button type="button" onClick="{{ toggleText }}" style="border:0;background:transparent;padding:0;color:#256B43;text-decoration:underline">Xem dạng công thức</button></div>
-            <sc-if value="{{ showText }}"><div style="padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #D8E8DD;font-size:13px">tạmTính = SUM(giỏHàng, đơnGiá × sốLượng)<br>sauGiảm = tạmTính × (1 − {{ discPct }}%)<br>tổng = ROUND(sauGiảm × (1 + {{ vatPct }}%), 0) + IF(sauGiảm >= {{ freeFrom }}, 0, {{ shipFee }})</div></sc-if>
+            <div style="display:flex;gap:8px"><span style="flex-grow:1;color:#4A5178">Thêm phép tính: cộng, trừ, phần trăm, làm tròn, điều kiện, hàm</span><button type="button" onClick="{{ toggleText }}" style="border:0;background:transparent;padding:0;color:#3F4FB0;text-decoration:underline">Xem dạng công thức</button></div>
+            <sc-if value="{{ showText }}"><div style="padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #DADEF1;font-size:13px">tạmTính = SUM(giỏHàng, đơnGiá × sốLượng)<br>sauGiảm = tạmTính × (1 − {{ discPct }}%)<br>tổng = ROUND(sauGiảm × (1 + {{ vatPct }}%), 0) + IF(sauGiảm >= {{ freeFrom }}, 0, {{ shipFee }})</div></sc-if>
           </sc-if>
-          <sc-if value="{{ srcOther }}"><div style="padding:12px;border:1px dashed #C3DACB;border-radius:8px;background:#fff">{{ otherSourceText }}</div></sc-if>
+          <sc-if value="{{ srcOther }}"><div style="padding:12px;border:1px dashed #C5CAE8;border-radius:8px;background:#fff">{{ otherSourceText }}</div></sc-if>
 
           <sc-if value="{{ srcCalc }}">
             <div style="padding:11px 12px;border-radius:8px;background:{{ verdict.bg }};color:{{ verdict.fg }}"><strong>{{ verdict.title }}</strong><div>{{ verdict.detail }}</div></div>
-            <div style="display:flex;align-items:center;gap:8px"><span>Cho phép lệch ±</span><input aria-label="Sai lệch cho phép" value="{{ tol }}" onChange="{{ setTol }}" style="width:70px;height:30px;box-sizing:border-box;padding:0 8px;border:1px solid #C3DACB;border-radius:6px;text-align:right"><span>₫</span></div>
-            <div style="display:flex;align-items:center;gap:8px"><span>Nếu sai</span><button type="button" onClick="{{ toggleSoft }}" style="height:30px;padding:0 12px;border:1px solid #C3DACB;border-radius:6px;background:#fff">{{ softLabel }}</button></div>
-            <button type="button" onClick="{{ addTotal }}" style="height:40px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600">Thêm kiểm tra vào test</button>
-            <button type="button" onClick="{{ showValues }}" style="height:32px;border:0;background:transparent;color:#4D6356">Hủy</button>
+            <div style="display:flex;align-items:center;gap:8px"><span>Cho phép lệch ±</span><input aria-label="Sai lệch cho phép" value="{{ tol }}" onChange="{{ setTol }}" style="width:70px;height:30px;box-sizing:border-box;padding:0 8px;border:1px solid #C5CAE8;border-radius:6px;text-align:right"><span>₫</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span>Nếu sai</span><button type="button" onClick="{{ toggleSoft }}" style="height:30px;padding:0 12px;border:1px solid #C5CAE8;border-radius:6px;background:#fff">{{ softLabel }}</button></div>
+            <button type="button" onClick="{{ addTotal }}" style="height:40px;border:1px solid #8E9AE3;border-radius:8px;background:#CBD2F8;font-weight:600">Thêm kiểm tra vào test</button>
+            <button type="button" onClick="{{ showValues }}" style="height:32px;border:0;background:transparent;color:#4A5178">Hủy</button>
           </sc-if>
         </sc-if>
 
         <sc-if value="{{ isTable }}">
           <h2 style="margin:0;font-size:15px">Kiểm tra bảng giỏ hàng</h2>
-          <div style="color:#4D6356">Mỗi dòng phải đúng: <strong>Thành tiền = đơn giá đã lưu × số lượng đã thêm</strong></div>
-          <sc-for list="{{ cart }}" as="c"><div style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #D8E8DD;border-radius:8px;background:#fff"><span>{{ c.name }}<br><span style="font-size:13px;color:#4D6356">{{ c.price }} × {{ c.qty }}</span></span><span style="text-align:right">{{ c.line }}<br><span style="font-size:13px;color:#1E6B43;font-weight:600">Đúng</span></span></div></sc-for>
-          <div style="color:#4D6356">Cũng kiểm tra được: đủ dòng, không thừa dòng, thứ tự, mọi dòng thỏa điều kiện.</div>
-          <button type="button" onClick="{{ addTable }}" style="height:40px;border:1px solid #86C29D;border-radius:8px;background:#BDE3CA;font-weight:600">Thêm kiểm tra vào test</button>
-          <button type="button" onClick="{{ showValues }}" style="height:32px;border:0;background:transparent;color:#4D6356">Hủy</button>
+          <div style="color:#4A5178">Mỗi dòng phải đúng: <strong>Thành tiền = đơn giá đã lưu × số lượng đã thêm</strong></div>
+          <sc-for list="{{ cart }}" as="c"><div style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #DADEF1;border-radius:8px;background:#fff"><span>{{ c.name }}<br><span style="font-size:13px;color:#4A5178">{{ c.price }} × {{ c.qty }}</span></span><span style="text-align:right">{{ c.line }}<br><span style="font-size:13px;color:#1E6B43;font-weight:600">Đúng</span></span></div></sc-for>
+          <div style="color:#4A5178">Cũng kiểm tra được: đủ dòng, không thừa dòng, thứ tự, mọi dòng thỏa điều kiện.</div>
+          <button type="button" onClick="{{ addTable }}" style="height:40px;border:1px solid #8E9AE3;border-radius:8px;background:#CBD2F8;font-weight:600">Thêm kiểm tra vào test</button>
+          <button type="button" onClick="{{ showValues }}" style="height:32px;border:0;background:transparent;color:#4A5178">Hủy</button>
         </sc-if>
       </aside>
     </div>
@@ -219,7 +219,7 @@ class Component extends DCLogic {
     return {
       env: envList[s.envIndex], isProd: s.envIndex === 2, envOpen: s.envOpen,
       toggleEnv: () => this.setState({ envOpen: !s.envOpen }),
-      envs: envList.map((v, i) => Object.assign({}, v, { on: s.envIndex === i, line: s.envIndex === i ? '2px solid #2F7A4F' : '2px solid ' + v.border, pick: () => this.setState({ envIndex: i, envOpen: false }) })),
+      envs: envList.map((v, i) => Object.assign({}, v, { on: s.envIndex === i, line: s.envIndex === i ? '2px solid #3F4FB0' : '2px solid ' + v.border, pick: () => this.setState({ envIndex: i, envOpen: false }) })),
       recText: s.paused ? 'Đã tạm dừng' : 'Đang ghi',
       pauseLabel: s.paused ? 'Ghi tiếp' : 'Tạm dừng',
       togglePause: () => this.setState({ paused: !s.paused }),
@@ -240,18 +240,18 @@ class Component extends DCLogic {
       bug: s.bug,
       bugLabel: s.bug ? 'Đang giả lập web tính sai VAT. Bấm để sửa lại' : 'Giả lập web tính sai VAT',
       toggleBug: () => this.setState({ bug: !s.bug }),
-      steps: s.log.map((x, i) => ({ no: i + 1, text: x.text, note: x.note || '', noteColor: x.color || '#256B43', bg: x.check ? '#EEF7F0' : '#fff' })),
+      steps: s.log.map((x, i) => ({ no: i + 1, text: x.text, note: x.note || '', noteColor: x.color || '#3F4FB0', bg: x.check ? '#EFF1FC' : '#fff' })),
       valueCount: lines.length * 2,
-      foot: (s.panel === 'total' && s.source === 0) || s.panel === 'table' ? { bg: '#fff', line: '#C3DACB' } : { bg: '#BDE3CA', line: '#86C29D' },
+      foot: (s.panel === 'total' && s.source === 0) || s.panel === 'table' ? { bg: '#fff', line: '#C5CAE8' } : { bg: '#CBD2F8', line: '#8E9AE3' },
       isValues: s.panel === 'values', isPick: picking, isTotal: s.panel === 'total', isTable: s.panel === 'table',
       showValues: () => this.setState({ panel: 'values' }),
       startPick: () => this.setState({ panel: 'pick' }),
-      tableOutline: picking ? '2px dashed #2F7A4F' : '2px solid transparent',
-      totalOutline: picking ? '2px dashed #2F7A4F' : (s.panel === 'total' ? '2px solid #2F7A4F' : '2px solid transparent'),
+      tableOutline: picking ? '2px dashed #3F4FB0' : '2px solid transparent',
+      totalOutline: picking ? '2px dashed #3F4FB0' : (s.panel === 'total' ? '2px solid #3F4FB0' : '2px solid transparent'),
       pickTotal: () => { if (picking) this.setState({ panel: 'total', source: 0 }); },
       pickTable: () => { if (picking && lines.length) this.setState({ panel: 'table' }); },
       others: ['Địa chỉ trang', 'Thông báo hiện ra', 'File tải về', 'Kết quả API', 'Cơ sở dữ liệu', 'Email, mã OTP', 'Request gửi đi', 'Bố cục, SEO'],
-      sources: names.map((label, i) => ({ label: label, on: s.source === i, bg: s.source === i ? '#D2ECD9' : '#fff', weight: s.source === i ? 600 : 400, pick: () => this.setState({ source: i }) })),
+      sources: names.map((label, i) => ({ label: label, on: s.source === i, bg: s.source === i ? '#DEE2FB' : '#fff', weight: s.source === i ? 600 : 400, pick: () => this.setState({ source: i }) })),
       srcCalc: s.source === 0, srcOther: s.source !== 0, otherSourceText: otherText[s.source],
       discPct: s.discPct, vatPct: s.vatPct, shipFee: s.shipFee, freeFrom: s.freeFrom, tol: s.tol,
       setDisc: (ev) => this.setState({ discPct: ev.target.value }),
