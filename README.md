@@ -57,6 +57,7 @@ Bạn thao tác trên trang như bình thường — Kiemi ghi lại, chạy l�
 | 🔎 **Lỗi dễ hiểu** | *"Bước 5: Không tìm thấy nút 'Lưu' sau 10 giây"* + gợi ý cách sửa, ảnh chụp, video, xem lại từng thao tác, báo cáo HTML. |
 | 🔒 **Riêng tư & offline** | Chạy hoàn toàn trên máy bạn, không tài khoản. Mật khẩu được mã hóa bằng khóa của hệ điều hành và luôn bị che. |
 | 🏢 **Hợp môi trường doanh nghiệp** | Cài không cần quyền admin, có bản portable cho máy chỉ vào được qua Remote Desktop, hỗ trợ proxy và SSH. |
+| 🗂️ **Gọn, dễ tìm** | Menu chỉ 5 mục: **Test, Kết quả, Kế hoạch, Thư viện, Cài đặt**. Phần tử, bước chung, công thức, biểu mẫu dùng lại ở **Thư viện**. |
 | 🔄 **Luôn mới** | Tự kiểm tra bản mới, tải ngầm, bấm một nút để cập nhật — test và dữ liệu giữ nguyên. |
 
 ## Gặp Cú Kiemi 🦉
@@ -95,7 +96,7 @@ Mọi thứ nằm trên máy bạn: Windows `%APPDATA%\Kiemi`, macOS `~/Library/
 <details>
 <summary><b>Trang web của tôi chỉ vào được trong mạng nội bộ?</b></summary>
 
-Không sao — Kiemi chạy trên máy bạn nên vào được mọi trang máy bạn vào được. Cần đi qua proxy hoặc máy chủ SSH thì khai báo trong **Môi trường**.
+Không sao — Kiemi chạy trên máy bạn nên vào được mọi trang máy bạn vào được. Cần đi qua proxy hoặc máy chủ SSH thì khai báo trong **Cài đặt → Môi trường**.
 </details>
 
 <details>

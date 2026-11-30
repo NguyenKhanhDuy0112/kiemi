@@ -43,7 +43,7 @@ Màn hình chào mừng cho bạn 2 lựa chọn:
 
 Sau đó có một hướng dẫn ngắn 3 bước. Muốn xem lại: **Cài đặt → Hướng dẫn**.
 
-Màn hình chính chia 3 vùng: bên trái là menu (**Test, Lịch sử, Môi trường, Phần tử, Cài đặt**) và cây test; ở giữa là bảng các bước; bên phải là chi tiết bước đang chọn. Nhấn **Ctrl K** (macOS: **⌘ K**) để tìm nhanh test hoặc lệnh.
+Màn hình chính chia 3 vùng: bên trái là menu 5 mục (**Test, Kết quả, Kế hoạch, Thư viện, Cài đặt**) và danh sách test; ở giữa là bảng các bước; bên phải là chi tiết bước đang chọn. Nhấn **Ctrl K** (macOS: **⌘ K**) để tìm nhanh test hoặc lệnh.
 
 ## 3. Tạo test bằng cách ghi lại
 
@@ -64,14 +64,14 @@ Mẹo:
 - Mỗi bước đọc như một câu: *Bấm vào* `Nút Lưu`, *Nhập* `Ô Họ tên` = `Nguyễn Văn An`. Bấm vào bước để sửa ở panel bên phải.
 - **Thêm bước**: chọn loại thao tác (mở trang, nhập, bấm, chọn, kiểm tra, chờ, gọi API, lặp, điều kiện…).
 - **Kéo** tay nắm bên trái để đổi thứ tự; **tắt** một bước để tạm bỏ qua mà không xóa.
-- **Phần tử**: chọn từ *Phần tử đã lưu* hoặc tìm theo chữ hiển thị, nhãn ô, chữ gợi ý. Nút **Chọn trên trang** cho bạn bấm thẳng vào phần tử trên trình duyệt; nút **Hiện trên trang** cho bạn xem Kiemi đang hiểu phần tử nào.
+- **Phần tử**: chọn từ *Phần tử đã lưu* (quản lý ở **Thư viện → Phần tử**) hoặc tìm theo chữ hiển thị, nhãn ô, chữ gợi ý. Nút **Chọn trên trang** cho bạn bấm thẳng vào phần tử trên trình duyệt; nút **Hiện trên trang** cho bạn xem Kiemi đang hiểu phần tử nào.
 - **Kiểm tra mềm**: bước kiểm tra lỗi vẫn ghi nhận nhưng test chạy tiếp.
 - Kiemi **tự lưu**. Ctrl Z / Ctrl Shift Z để hoàn tác / làm lại.
 - **Chế độ Nâng cao** (Cài đặt): hiện cách tìm kỹ thuật (CSS, XPath, mã kiểm thử) cho người đã quen.
 
 ## 5. Môi trường, biến và bí mật
 
-Vào **Môi trường** để tạo môi trường (vd *Thử nghiệm*, *Chính thức*):
+Vào **Cài đặt → Môi trường** để tạo môi trường (vd *Thử nghiệm*, *Chính thức*):
 - **Địa chỉ gốc**: các bước *Mở trang* chỉ cần ghi `/login.html`.
 - **Biến**: giá trị dùng chung, viết trong ô bằng `{{tenBien}}`.
 - **Bí mật** (mật khẩu, token): được mã hóa bằng khóa của hệ điều hành, không bao giờ hiện lại, bị che trong kết quả, ảnh chụp và báo cáo. Dùng bằng `{{secret.tenBiMat}}`.
@@ -95,7 +95,7 @@ Tab **Dữ liệu** của test: nhập bảng tay hoặc **Nhập từ Excel/CSV
 
 - **Bộ test**: gom nhiều test chạy theo thứ tự, có môi trường mặc định. Hoặc **Chạy theo tag** để chạy mọi test gắn tag đó.
 - **Nhiều vai trò trong một test**: tab **Phiên** — mỗi phiên là một người dùng riêng (vd *nhân viên* tạo đơn → *quản lý* duyệt).
-- **Lịch sử**: mọi lần chạy, lọc theo test/bộ test/kết quả. Chọn 2 lần chạy → **So sánh 2 lần chạy** để thấy bước nào khác nhau.
+- **Kết quả → Lịch sử**: mọi lần chạy, lọc theo test/bộ test/kết quả. Chọn 2 lần chạy → **So sánh 2 lần chạy** để thấy bước nào khác nhau.
 
 ## 9. Chia sẻ test
 
@@ -126,18 +126,18 @@ Kiemi chạy hoàn toàn offline. Chỉ cần mạng để tải trình duyệt 
 
 ## 12. Làm việc nhóm QA
 
-Các mục dưới đây nằm ở thanh bên trái của Kiemi. Cái nào cũng lưu theo **dự án**, nên chia sẻ cùng thư mục dự án (Git, ổ mạng).
+Các mục dưới đây nằm ở **Kế hoạch** (Đợt test, Case thủ công, Độ phủ), **Kết quả**, **Thư viện** và **Cài đặt**. Cái nào cũng lưu theo **dự án**, nên chia sẻ cùng thư mục dự án (Git, ổ mạng).
 
 **Case thủ công** — soạn từng case gồm *làm gì* và *kết quả mong đợi*, chạy tay rồi bấm **Đạt / Lỗi / Bị chặn** cho từng bước, ghi *thực tế đã thấy* và đính ảnh. Muốn chuyển sang tự động: **Chuyển sang test tự động** tạo sẵn một test cùng tên rồi mở trình ghi. Có sẵn **Nhập từ Excel**: tải *file mẫu*, mỗi dòng là một bước (Mã/Tên case chỉ cần điền ở dòng đầu của case; ô "1. … 2. …" tự tách thành nhiều bước). Nhập lại file có cùng Mã sẽ cập nhật, không nhân đôi.
 
 **Đợt test** — một vòng test cho một bản phát hành: chọn test tự động và case thủ công, giao người, theo dõi **Chưa chạy / Đạt / Lỗi / Bị chặn**. Có dòng tóm tắt "Release 3.2: 120 case, 110 đạt…" (bấm biểu tượng chép để dán vào chat). **Lấy kết quả từ lần chạy…** điền kết quả cho các test tự động; **Lấy kết quả case thủ công** điền cho các case. **Xuất Excel** cho cả đợt.
 
-**Phân quyền** — lập bảng *chức năng × vai trò* (**Thấy** = có trong menu và mở được; **Không thấy** = không có trong menu; **Bị chặn** = gõ thẳng địa chỉ thì báo không có quyền), hoặc nhập từ Excel. Điền tên đăng nhập từng vai trò (mật khẩu dùng bí mật của môi trường, ví dụ `{{secret.matKhau}}`) rồi **Sinh test mỗi vai trò**. Khi có ô sai, kết quả ghi đúng "Vai trò × Chức năng".
+**Phân quyền** (Cài đặt → Phân quyền) — lập bảng *chức năng × vai trò* (**Thấy** = có trong menu và mở được; **Không thấy** = không có trong menu; **Bị chặn** = gõ thẳng địa chỉ thì báo không có quyền), hoặc nhập từ Excel. Điền tên đăng nhập từng vai trò (mật khẩu dùng bí mật của môi trường, ví dụ `{{secret.matKhau}}`) rồi **Sinh test mỗi vai trò**. Khi có ô sai, kết quả ghi đúng "Vai trò × Chức năng".
 
 **Báo cáo** — ở màn Kết quả: **Xuất Excel** (sheet *Tổng hợp* và *Chi tiết* có cột Kỳ vọng / Thực tế) và **Xuất PDF**, ngoài báo cáo HTML.
 
 **Thông báo kết quả** — **Cài đặt → Thông báo kết quả**: thêm kênh Slack, Microsoft Teams, Google Chat, Telegram hoặc email (SMTP), chọn "Mọi lần chạy" hay "Chỉ khi có lỗi", bấm **Gửi thử**. Địa chỉ webhook và mật khẩu được mã hóa trên máy bạn, không nằm trong thư mục dự án.
 
-**Cơ sở dữ liệu** — **Môi trường → Cơ sở dữ liệu**: thêm kết nối PostgreSQL, MySQL, SQL Server hoặc file SQLite, chọn bí mật chứa mật khẩu, bấm **Thử kết nối**. Trong test dùng bước **Hỏi cơ sở dữ liệu**: viết câu `SELECT … WHERE mã = ?`, truyền giá trị ở *Tham số*, đặt *Số dòng phải trả về*. Mặc định **chỉ đọc**; ghi dữ liệu phải bật và xác nhận riêng, và **không bao giờ** chạy được trên môi trường được bảo vệ (Production).
+**Cơ sở dữ liệu** — **Cài đặt → Môi trường → Cơ sở dữ liệu**: thêm kết nối PostgreSQL, MySQL, SQL Server hoặc file SQLite, chọn bí mật chứa mật khẩu, bấm **Thử kết nối**. Trong test dùng bước **Hỏi cơ sở dữ liệu**: viết câu `SELECT … WHERE mã = ?`, truyền giá trị ở *Tham số*, đặt *Số dòng phải trả về*. Mặc định **chỉ đọc**; ghi dữ liệu phải bật và xác nhận riêng, và **không bao giờ** chạy được trên môi trường được bảo vệ (Production).
 
 **Dòng lệnh và hẹn giờ** — chạy bộ test không cần mở Kiemi, xuất JUnit XML cho CI, in lệnh Task Scheduler/cron: xem [cli.md](cli.md).
