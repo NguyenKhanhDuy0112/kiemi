@@ -432,6 +432,29 @@ export function TestTree() {
     folderList.length === 0 &&
     productList.length <= 1;
 
+  const testTable = (
+    <TestTable
+      rows={rows}
+      folders={folderList}
+      selectedKey={selectedKey}
+      renamingKey={renamingKey}
+      onSelect={setSelectedKey}
+      onToggle={toggle}
+      onOpenTest={openTest}
+      onNewTest={(r) =>
+        newTest(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
+      }
+      onNewFolder={(r) =>
+        newFolder(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
+      }
+      onRename={renameRow}
+      onCancelRename={() => setRenamingKey(null)}
+      onStartRename={(r) => setRenamingKey(`${r.kind}:${r.id}`)}
+      menuFor={menuFor}
+      onMove={moveRow}
+    />
+  );
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
@@ -479,46 +502,31 @@ export function TestTree() {
           ))}
         </div>
       ) : empty ? (
-        <EmptyState
-          icon={FileText}
-          title={tx('ui.tree.emptyTitle')}
-          text={tx('ui.tree.emptyText')}
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Button onClick={() => recordTest()}>
-                <Video /> {tx('ui.tree.recordTest')}
-              </Button>
-              <Button variant="outline" onClick={() => newTest()}>
-                <FilePlus2 /> {tx('ui.tree.emptyAction')}
-              </Button>
-              <Button variant="outline" onClick={() => void run(openSamples)}>
-                <BookOpen /> {tx('ui.onboarding.sampleAction')}
-              </Button>
-            </div>
-          }
-        />
+        <div className="flex min-h-0 flex-1 flex-col">
+          {/* Keep the product row on screen: a single empty product must not look deleted. */}
+          <div className="px-3 pt-3">{testTable}</div>
+          <EmptyState
+            icon={FileText}
+            title={tx('ui.tree.emptyTitle')}
+            text={tx('ui.tree.emptyText')}
+            action={
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button onClick={() => recordTest()}>
+                  <Video /> {tx('ui.tree.recordTest')}
+                </Button>
+                <Button variant="outline" onClick={() => newTest()}>
+                  <FilePlus2 /> {tx('ui.tree.emptyAction')}
+                </Button>
+                <Button variant="outline" onClick={() => void run(openSamples)}>
+                  <BookOpen /> {tx('ui.onboarding.sampleAction')}
+                </Button>
+              </div>
+            }
+          />
+        </div>
       ) : (
         <div className="flex-1 overflow-auto p-3">
-          <TestTable
-            rows={rows}
-            folders={folderList}
-            selectedKey={selectedKey}
-            renamingKey={renamingKey}
-            onSelect={setSelectedKey}
-            onToggle={toggle}
-            onOpenTest={openTest}
-            onNewTest={(r) =>
-              newTest(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
-            }
-            onNewFolder={(r) =>
-              newFolder(r.kind === 'folder' ? r.id : null, r.kind === 'folder' ? r.productId : r.id)
-            }
-            onRename={renameRow}
-            onCancelRename={() => setRenamingKey(null)}
-            onStartRename={(r) => setRenamingKey(`${r.kind}:${r.id}`)}
-            menuFor={menuFor}
-            onMove={moveRow}
-          />
+          {testTable}
           {q && !hasTestRow && (
             <p className="p-4 text-sm text-muted-foreground">{tx('ui.tree.noMatch', { query })}</p>
           )}
