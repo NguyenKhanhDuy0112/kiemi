@@ -58,9 +58,12 @@ export function SettingsScreen() {
       {tab === 'env' && <EnvironmentsScreen />}
       {tab === 'project' && (
         <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-          <Page>
-            <ProjectSection />
-          </Page>
+          {/* shrink-0: the project card must not be squeezed under the permissions block. */}
+          <div className="shrink-0">
+            <Page>
+              <ProjectSection />
+            </Page>
+          </div>
           <div className="flex min-h-[36rem] flex-col border-t" data-testid="permissions-section">
             <PermissionsScreen />
           </div>
