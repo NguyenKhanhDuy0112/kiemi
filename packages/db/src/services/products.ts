@@ -41,10 +41,21 @@ export class ProductService {
     return this.repo.get(id);
   }
 
-  create(input: z.input<typeof ProductInputSchema>): ProductRow {
+  /** `replacePlaceholder`: the untouched auto-created "Web" gives way to the new product. */
+  create(
+    input: z.input<typeof ProductInputSchema>,
+    opts: { replacePlaceholder?: boolean } = {},
+  ): ProductRow {
     const p = ProductInputSchema.safeParse(input);
     if (!p.success) throw validation('product', p.error.issues);
     const existing = this.list(p.data.projectId);
+    // The auto-created "Web" is only a placeholder: while it is untouched, the first product
+    // the user adds takes its place instead of sitting next to an empty "Web".
+    const [only] = existing;
+    if (opts.replacePlaceholder && existing.length === 1 && only && this.#isPristineDefault(only)) {
+      const key = p.data.key ?? productKeyFrom(p.data.name, []);
+      return this.repo.update(only.id, { key, name: p.data.name, kind: p.data.kind });
+    }
     const key =
       p.data.key ??
       productKeyFrom(
@@ -59,6 +70,14 @@ export class ProductService {
       kind: p.data.kind,
       sortOrder: existing.length,
     });
+  }
+
+  /** The placeholder product: default key and name, nothing inside it yet. */
+  #isPristineDefault(p: ProductRow): boolean {
+    if (p.key !== DEFAULT_PRODUCT_KEY || p.name !== 'Web') return false;
+    const used = (t: typeof testCases | typeof folders | typeof elements) =>
+      new Repo(this.#ctx, t, 'x').list(eq(t.productId, p.id)).length > 0;
+    return !used(testCases) && !used(folders) && !used(elements);
   }
 
   update(

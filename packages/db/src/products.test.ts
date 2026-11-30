@@ -37,6 +37,23 @@ describe('products [O-01]', () => {
     expect(t.productId).toBe(web?.id);
   });
 
+  it('the first product a user adds replaces the untouched "Web" placeholder', () => {
+    const { services: s, defaultProjectId: projectId } = createMemoryServices();
+    s.products.list(projectId); // placeholder "Web"
+    s.products.create({ projectId, name: 'Delivery' }, { replacePlaceholder: true });
+    expect(s.products.list(projectId).map((p) => p.name)).toEqual(['Delivery']);
+    // Second product: nothing to replace any more.
+    s.products.create({ projectId, name: 'Admin' }, { replacePlaceholder: true });
+    expect(s.products.list(projectId).map((p) => p.name)).toEqual(['Delivery', 'Admin']);
+  });
+
+  it('a "Web" that already holds a test is kept', () => {
+    const { services: s, defaultProjectId: projectId } = createMemoryServices();
+    s.testCases.create({ projectId, name: 'A' });
+    s.products.create({ projectId, name: 'Delivery' }, { replacePlaceholder: true });
+    expect(s.products.list(projectId).map((p) => p.name)).toEqual(['Web', 'Delivery']);
+  });
+
   it('keeps tests and elements of products apart; folders carry their product', () => {
     const { services: s, defaultProjectId: projectId } = createMemoryServices();
     const web = s.products.list(projectId)[0] as { id: string };

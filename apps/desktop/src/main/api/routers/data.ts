@@ -179,7 +179,9 @@ export const productsRouter = router({
     .query(({ ctx, input }) => ctx.services.products.list(input.projectId)),
   create: publicProcedure
     .input(ProductInputSchema)
-    .mutation(({ ctx, input }) => ctx.services.products.create(input)),
+    .mutation(({ ctx, input }) =>
+      ctx.services.products.create(input, { replacePlaceholder: true }),
+    ),
   update: publicProcedure
     .input(z.object({ id, version, patch: ProductInputSchema.omit({ projectId: true }).partial() }))
     .mutation(({ ctx, input }) =>
