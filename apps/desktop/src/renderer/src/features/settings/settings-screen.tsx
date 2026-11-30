@@ -18,7 +18,16 @@ import { type ThemeChoice, useAppStore } from '@renderer/lib/store';
 import { trpc, trpcClient } from '@renderer/lib/trpc';
 import { useTx } from '@renderer/lib/tx';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, Download, FolderOpen, FolderSearch, GraduationCap, Loader2 } from 'lucide-react';
+import {
+  BookOpen,
+  Download,
+  FolderOpen,
+  FolderSearch,
+  GraduationCap,
+  Loader2,
+  Pencil,
+  Trash2,
+} from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { toast } from 'sonner';
 import { AiSection } from '../ai/ai-section';
@@ -316,6 +325,18 @@ function ProjectSection() {
           }
         >
           <Download /> {tx('ui.settingsScreen.exportProject')}
+        </Button>
+        <Button variant="outline" disabled={!projectId} onClick={actions.renameCurrent}>
+          <Pencil /> {tx('ui.settingsScreen.renameProject')}
+        </Button>
+        <Button
+          variant="outline"
+          className="text-destructive"
+          disabled={!projectId || !actions.canDelete}
+          title={actions.canDelete ? undefined : tx('ui.settingsScreen.lastProject')}
+          onClick={actions.deleteCurrent}
+        >
+          <Trash2 /> {tx('ui.settingsScreen.deleteProject')}
         </Button>
       </div>
       {actions.dialog}

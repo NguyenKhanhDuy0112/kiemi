@@ -136,3 +136,13 @@ describe('products [O-01]', () => {
     expect(s.testCases.forRun(t.id).product).toBe('web');
   });
 });
+
+describe('projects: delete [O-14]', () => {
+  it('removes a project but keeps the last one', () => {
+    const { services: s, defaultProjectId } = createMemoryServices();
+    const second = s.projects.create({ name: 'Hai' });
+    s.projects.remove(second.id);
+    expect(s.projects.list().map((p) => p.id)).toEqual([defaultProjectId]);
+    expect(() => s.projects.remove(defaultProjectId)).toThrow(/at least one project/);
+  });
+});

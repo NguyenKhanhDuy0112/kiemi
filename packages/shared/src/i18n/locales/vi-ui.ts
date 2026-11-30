@@ -1629,6 +1629,12 @@ export const viUi = {
     sshHost: 'bastion.congty.vn',
   },
   settingsScreen: {
+    renameProject: 'Đổi tên dự án',
+    deleteProject: 'Xóa dự án',
+    deleteProjectConfirm:
+      'Xóa dự án “{{name}}” cùng mọi test, sản phẩm và dữ liệu bên trong? Thao tác này không hoàn tác được.',
+    lastProject: 'Cần giữ ít nhất một dự án.',
+    projectDeleted: 'Đã xóa dự án “{{name}}”',
     exportProject: 'Xuất dự án (.zip)',
     tabs: 'Các nhóm cài đặt',
     tab: {

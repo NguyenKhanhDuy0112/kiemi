@@ -61,6 +61,11 @@ export class ProjectService {
     return this.repo.update(id, p.data, expectedVersion);
   }
   remove(id: string) {
+    if (this.list().length <= 1)
+      throw new DbError('VALIDATION', 'A workspace needs at least one project', {
+        entity: 'project',
+        reason: 'lastProject',
+      });
     this.repo.remove(id);
   }
   /** Popups every test of the project closes by itself [W-09]. */

@@ -1634,6 +1634,12 @@ export const enUi = {
     sshHost: 'bastion.example.com',
   },
   settingsScreen: {
+    renameProject: 'Rename project',
+    deleteProject: 'Delete project',
+    deleteProjectConfirm:
+      'Delete the project “{{name}}” with all its tests, products and data? This cannot be undone.',
+    lastProject: 'Keep at least one project.',
+    projectDeleted: 'Deleted project “{{name}}”',
     exportProject: 'Export project (.zip)',
     tabs: 'Settings groups',
     tab: {

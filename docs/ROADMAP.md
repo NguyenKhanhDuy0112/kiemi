@@ -311,7 +311,7 @@ Mỗi task: làm trong 1 phiên, tham chiếu ID trong `SPEC.md`. Tick `[x]` khi
 - [x] **M23-02** Soát PARITY 100% trên app thật, sửa phần thiếu [U-24]
 - [x] **M23-03** Tương phản, bàn phím, giảm chuyển động, 200 bước [U-13, U-27]
 - [ ] **M23-04** 🔒 Hướng dẫn sử dụng, changeset, chủ dự án dùng thử (U-15) [U-15]
-- [ ] **M23-05** Đổi tên và xóa dự án trong Cài đặt → Dự án [O-14]
+- [x] **M23-05** Đổi tên và xóa dự án trong Cài đặt → Dự án [O-14]
 
 ## Sau v1.2 (v1.x)
 N-14 (ký code Windows + notarize macOS, khi có chứng chỉ).

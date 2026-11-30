@@ -9,6 +9,7 @@ M0 — Nền móng **xong**. M1 — Schema & Engine lõi **xong** (M1-01 → M1-
 **M23-04** 🔒 phần tài liệu xong (hướng dẫn cập nhật menu v1.3, changeset `ui-redesign-v13`). Còn chờ **chủ dự án dùng thử (U-15)** và duyệt; sau đó tick M23-04, tạo PR/merge (máy chưa có `gh`), tag v1.3.0.
 
 ## Lưu ý cho task sau
+- M23-05: đổi tên/xóa dự án nằm ở `useProjectActions` (`projects/project-actions.tsx`) + nút ở `ProjectSection` (settings). `projects.remove` từ chối xóa dự án cuối. Sửa kèm: sản phẩm đầu tiên thay "Web" rỗng (`products.create(..., {replacePlaceholder})`), dòng sản phẩm luôn hiện ở màn Test.
 - M23-01/01b/02: logo báo cáo = `REPORT_LOGO` ở `features/run/report.ts` (PDF dựng từ HTML này); Excel tiêu đề màu chàm ở `packages/db/src/io/excel.ts`. PARITY không còn dòng `chưa`. Kiểm tra app thật: script `_electron.launch` với `--user-data-dir` mới + `KIEMI_PROJECTS_DIR` (lần đầu: splash → chào mừng → mở mẫu → tour).
 - M22-06: `View` chỉ còn tests|results|planning|library|settings|permissions; mở tab bằng `openResults/openPlanning/openLibrary/openSettings(tab)`; danh sách tab ở `*-tabs.ts` (palette dùng chung).
 - M22-05: `settings/settings-screen.tsx` = 6 tab (env dùng nguyên `EnvironmentsScreen`); Phân quyền (ma trận) chưa vào Cài đặt → M22-07.
