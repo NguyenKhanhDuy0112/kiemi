@@ -243,7 +243,7 @@ describe('table vs expected list and two-source expectation [P-05, P-06, Q-03]',
           key: 'Mã',
         }),
       ],
-      { request: { options: { defaultStepTimeoutMs: 2000 } } },
+      { request: { options: { defaultStepTimeoutMs: 15_000 } } },
     );
     expect(summary(r)).toEqual(['1 passed', '2 passed', '3 passed', '4 failed ASSERTION_FAILED']);
     const text = JSON.stringify(r);

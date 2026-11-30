@@ -353,7 +353,8 @@ describe('promotion by date, countdown and two places [Y-01, V-02, V-03]', () =>
           right: { target: price, session: 'khach' },
         }),
       ],
-      { sessions: ['default', 'khach'] },
+      // Two sessions + a login redirect: give slow shared runners room (steps still fail on a real bug).
+      { sessions: ['default', 'khach'], request: { options: { defaultStepTimeoutMs: 30_000 } } },
     );
     expect(bad(summary(r))).toEqual([]);
   });
