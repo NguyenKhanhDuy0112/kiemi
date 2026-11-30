@@ -97,8 +97,6 @@ export const viUi = {
     deleteConfirm: 'Xóa “{{name}}” và mọi thứ bên trong? Thao tác này không hoàn tác được.',
     more: 'Thêm thao tác',
     close: 'Đóng',
-    current: 'Môi trường chạy: {{name}}',
-    noCurrent: 'Chưa chọn môi trường',
     add: 'Thêm',
     cancel: 'Hủy',
     save: 'Lưu',
@@ -1417,6 +1415,8 @@ export const viUi = {
     openTestFirst: 'Mở một test để xem phần tử của test đó.',
   },
   environments: {
+    current: 'Môi trường chạy: {{name}}',
+    noCurrent: 'Chưa chọn môi trường',
     type: 'Loại môi trường',
     color: 'Màu nhận diện',
     colorHint: 'Hiện trên thanh tiêu đề, màn Chạy và báo cáo để không nhầm môi trường.',

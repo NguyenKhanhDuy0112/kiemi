@@ -98,8 +98,6 @@ export const enUi = {
     deleteConfirm: 'Delete “{{name}}” and everything inside? This cannot be undone.',
     more: 'More actions',
     close: 'Close',
-    current: 'Run environment: {{name}}',
-    noCurrent: 'No environment chosen',
     add: 'Add',
     cancel: 'Cancel',
     save: 'Save',
@@ -1419,6 +1417,8 @@ export const enUi = {
     openTestFirst: 'Open a test to see its elements.',
   },
   environments: {
+    current: 'Run environment: {{name}}',
+    noCurrent: 'No environment chosen',
     type: 'Environment type',
     color: 'Colour',
     colorHint:
