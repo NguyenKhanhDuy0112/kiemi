@@ -261,6 +261,7 @@ Mỗi yêu cầu có ID để ROADMAP, commit và test tham chiếu.
 | O-11 | **Mỗi dự án = 1 thư mục/repo riêng** (gắn T-01); workspace mở nhiều thư mục dự án; xuất/nhập từng dự án; **secret không bao giờ nằm trong thư mục dự án** (chỉ tên tham chiếu, giá trị trong keychain máy) | v1.1 | Xuất dự án → file không chứa secret; nhập trên máy khác → yêu cầu nhập secret còn thiếu |
 | O-12 | **Tạo dự án/sản phẩm từ template** (R-15) hoặc nhân bản dự án có sẵn | v1.2 | |
 | O-13 | **Phiên bản sản phẩm**: test plan (T-02) gắn với sản phẩm + release; báo cáo theo release | v1.2 | |
+| O-14 | **Đổi tên và xóa dự án** trong Cài đặt → Dự án: hỏi xác nhận nêu rõ "mọi test, sản phẩm bên trong"; không cho xóa dự án cuối cùng; xóa xong chuyển sang dự án khác (xóa mềm) | v1 | Xóa xong dự án biến khỏi danh sách; đổi tên xong tên mới hiện ở ô Dự án; dự án cuối cùng không có nút Xóa |
 
 ## FX. Sửa khi fail (tại chỗ, không chạy lại từ đầu)
 Nối H-03, K-04, I-04 thành một luồng sửa lỗi liền mạch trên màn Chạy.
@@ -502,6 +503,7 @@ Load testing · Pentest · App mobile native · App desktop · Vượt captcha �
 | 2026-11-29 | T-05 | Sửa: giữ tự lưu; mỗi đợt sửa chỉ tạo một phiên bản (kết thúc khi rời test hoặc Chạy) | Tự lưu 0,8 giây tạo phiên bản liên tục, đẩy hết bản cũ ra khỏi giới hạn 30 — người dùng chốt |
 
 ---
+| 2026-11-30 | O-14 | Thêm đổi tên và xóa dự án | Giao diện chưa có cách xóa dự án dù dịch vụ đã hỗ trợ |
 
 ## Phụ lục 1 — Step DSL v1 (định hướng)
 ```json
